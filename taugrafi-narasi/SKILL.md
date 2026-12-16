@@ -45,8 +45,11 @@ Kecepatan VO: **2,2–2,7 kata/detik**.
 
 Jangan menulis fenomena musiman seolah sedang terjadi kalau tidak cocok dengan bulan tayang.
 
-### 2. Riset fakta (wajib, sebelum menulis)
-Ikuti `references/riset-fakta.md`:
+### 2. Riset fakta oleh tim (wajib, sebelum menulis)
+Jalankan **tim pencari fakta** (`references/tim-riset.md`): Pemandu Sudut (apa yang menarik,
+hook), Analis Data Keras, Reporter Lapangan (paralel bila bisa), lalu Verifikator. Pakai Google
+SERP + AI Overview (`produksi/serp.py`) bila kuncinya ada, lalu browser, lalu WebSearch.
+Hasilnya **dosir riset**. Aturan sumber dan status ikuti `references/riset-fakta.md`:
 - Urutan sumber: resmi, lalu berita (≤12 bulan), lalu lapangan (Google Maps/ulasan), lalu
   Google SERP/AI Overview yang **hanya dipakai sebagai petunjuk**.
 - Jarak dihitung sendiri dengan OSRM (`produksi/routes.py`).
