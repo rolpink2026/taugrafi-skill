@@ -7,8 +7,10 @@
 - Informatif dulu, baru seru. Tidak lebay, tidak pakai kata kasar.
 
 ## Aturan kalimat
-1. **Pendek, satu fakta per kalimat.** Rata-rata 8–15 kata per kalimat.
-2. **Angka konkret di hampir setiap kalimat:** km, Rp, jam, mdpl, kg, tahun, bulan.
+1. **Satu fakta per kalimat, tapi mengalir.** Rata-rata 12–15 kata per kalimat: rangkai kota dengan
+   koma, sambung dengan "lalu/tapi/sampai/biar", dan sisipkan satu frasa yang bisa dibayangkan.
+2. **Angka konkret, tapi sedikit dan besar:** satu kalimat satu angka; angka menumpuk hanya di
+   "Habis berapa?". Batas per jenis video ada di `kalibrasi.md`.
 3. **Pertanyaan retoris sebagai pembuka bagian:** "Emang bisa?", "Lewat mana aja?",
    "Aman nggak?", "Habis berapa?". Lalu langsung dijawab.
 4. **Daftar kota berurutan dengan koma**, ditutup "lalu [kota terakhir], sejauh X km".

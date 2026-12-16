@@ -37,9 +37,9 @@ sumber.
 | Tingkat | Sumber | Contoh |
 |---|---|---|
 | A, resmi | Pemerintah atau operator | Perda/Perbup retribusi, situs Dinas Pariwisata kabupaten, Pertamina (harga BBM), ASDP/Ferizy (tarif feri), KAI, pengelola objek wisata, akun Instagram resmi pengelola |
-| B, berita | Media nasional atau lokal, maksimal 12 bulan terakhir | detik, Kompas, Antara, Tribun, Radar, RRI |
-| C, lapangan | Google Maps: jam buka, foto menu atau papan tarif, ulasan 3 bulan terakhir; video kreator lokal terbaru | ulasan "tiket masuk 15rb per orang" |
-| D, petunjuk awal | **Google SERP dan AI Overview**, Rome2rio, blog wisata | hanya untuk menemukan sumber A, B, dan C |
+| B, berita/ilmiah | Media nasional atau lokal; jurnal ilmiah, buku, skripsi/tesis; Wikipedia yang mengutip sumber | detik, Kompas, Antara, Tribun, Radar, RRI, jurnal peternakan/pertanian |
+| C, lapangan/komersial | Google Maps (jam buka, foto papan tarif, ulasan 3 bulan terakhir), agen travel, situs penjual, listing penginapan, video kreator lokal terbaru | ulasan "tiket masuk 15rb per orang"; 2 agen travel dengan tarif feri sama |
+| D, petunjuk awal | **Google SERP dan AI Overview**, ringkasan alat pencarian (WebSearch), Rome2rio, blog wisata | hanya untuk menemukan sumber A, B, dan C |
 
 **AI Overview Google dipakai sebagai petunjuk, bukan bukti.** Buka tautan sumber yang
 dikutipnya, lalu catat sumber aslinya. AI Overview sering mencampur tarif lama dan baru,
@@ -70,6 +70,34 @@ Setiap fakta diberi status:
 | 🟡 Cukup | 1 sumber B atau C terbaru, tidak ada yang bertentangan | Ya, dengan kata "sekitar" atau "±" |
 | 🔴 Lemah | Hanya AI Overview, blog lama (lebih dari 12 bulan), atau tebakan | Tidak. Cari lagi atau tanyakan ke user |
 | ⚠️ Bertentangan | Sumber saling beda | Tidak, sampai jelas. Tulis kedua angka di laporan dan pilih yang tingkatnya lebih tinggi |
+
+
+### Fakta tetap vs fakta cepat berubah
+- **Cepat berubah** (tarif, jadwal kapal, harga, jam buka, kondisi jalan, promo, status jalan baru):
+  sumber maksimal **12 bulan**, dan dicek ulang maksimal 7 hari sebelum tayang.
+- **Tetap** (jarak, letak, ketinggian, sejarah, asal-usul, ciri fisik, nama varian, lama
+  pelayaran normal): **usia sumber tidak dibatasi**, asal tingkat A atau B dan tidak dibantah
+  sumber yang lebih baru.
+
+### Status 🔵 Asumsi (khusus biaya hidup)
+Biaya makan dan penginapan boleh berupa **asumsi penulis** kalau sudah dicari tapi tidak ada
+angka pasti. Syaratnya: ditandai 🔵 di dosir beserta cara menghitungnya (misalnya rata-rata 3
+listing penginapan dan 3 ulasan warung), hanya dipakai di beat "Habis berapa?", diucapkan
+dengan "sekitar", dan boleh digabung ("makan dan penginapan 2 hari 1 malam sekitar 400 ribuan").
+Kalau tidak ada data sama sekali, sebut tanpa angka terpisah dan cukup masukkan ke total "sekitar".
+
+### Kalau OSRM tidak bisa dijalankan
+Jumlahkan jarak per ruas dari Google Maps atau Rome2rio, beri status 🟡, dan tulis
+"hitung ulang dengan OSRM sebelum produksi" di catatan. Jangan menebak.
+
+### Harga promo
+Promo (misalnya diskon feri Nataru) **boleh disebut di VO tanpa tanggal**: "lagi ada promo
+libur akhir tahun, tiket motor cuma sekitar 19 ribuan". Tanggal berlakunya ditulis di dosir dan
+di layar.
+
+### Ejaan lokal
+Coba semua variasi ejaan dalam kueri ("Simimang", "Si Mimang", "Mimang"; "Pototano",
+"Poto Tano"). Untuk naskah, pakai ejaan resmi pemerintah daerah atau OSM.
 
 Aturan tambahan:
 - **Angka yang dihitung sendiri** (jarak OSRM, bensin, total biaya) dicatat lengkap dengan rumusnya.

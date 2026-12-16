@@ -4,7 +4,9 @@ Dipelajari dari: Durian Simimang Banjarnegara (57 dtk, 123 kata) dan
 Domba Batur Banjarnegara (60 dtk, 130 kata). Cocok juga untuk kuliner khas, hewan/tanaman
 lokal, kerajinan, tradisi, atau satu destinasi wisata.
 
-Target: **±60 detik, 120–140 kata, 6 beat.**
+Target: **±55 detik, 115–135 kata, 6 beat, total angka 1–5** (lihat `kalibrasi.md`).
+Musim hanya disebut kalau menentukan **kapan** objek bisa dinikmati (panen, festival); jangan
+menambahkan peringatan cuaca generik. Ajakan follow tidak diucapkan; cukup di layar dan caption.
 
 | # | Beat | Waktu | Isi wajib |
 |---|---|---|---|

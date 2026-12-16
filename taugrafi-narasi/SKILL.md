@@ -17,8 +17,8 @@ Inti narasinya: **satu peta, satu cerita, angka konkret di setiap kalimat.** Jaw
 pertanyaan yang ada di kepala penonton: *lewat mana, aman nggak, habis berapa?* (rute) atau
 *apa itu, di mana persisnya, kapan waktunya?* (daerah).
 
-> - Ajakan follow (VO dan layar) memakai nama **Lewat Sini Ajah**: "Tulis di komentar dan
->   follow Lewat Sini Ajah ya!" Hashtag penutup `#lewatsiniajah`.
+> - Ajakan follow memakai nama **Lewat Sini Ajah**: di VO untuk video rute ("Tulis di komentar dan
+>   follow Lewat Sini Ajah ya!"); untuk video daerah cukup di layar dan caption. Hashtag penutup `#lewatsiniajah`.
 > - **Tidak ada slot jualan** / promosi produk / "keranjang kiri bawah". Tips persiapan tetap
 >   ada, tanpa menyebut produk.
 
@@ -27,8 +27,8 @@ pertanyaan yang ada di kepala penonton: *lewat mana, aman nggak, habis berapa?* 
 ### 1. Tentukan jenis video dan bulan tayang
 | Jenis | Kapan dipakai | Durasi | Jumlah kata VO |
 |---|---|---|---|
-| **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 90–180 dtk | 230–430 kata |
-| **B. Keunikan Daerah** | Satu tempat, komoditas, hewan, kuliner, atau tradisi | 55–65 dtk | 120–140 kata |
+| **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 100–170 dtk | 1 pulau 240–270 · etape 250–280 · epik >1.000 km 380–420 kata |
+| **B. Keunikan Daerah** | Satu tempat, komoditas, hewan, kuliner, atau tradisi | ±55 dtk | 115–135 kata |
 
 Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau ragu, tanyakan sekali.
 Kecepatan VO: **2,2–2,7 kata/detik**.
@@ -77,8 +77,15 @@ Yang perlu dicari untuk **daerah (B)**:
 ### 3. Tulis naskah (standar Tau Grafi)
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
 - Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`
-- Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. Kolom "Layar" di contoh itu
-  menggambarkan visual asli Tau Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
+- **Kalibrasi terukur** (anggaran kata per beat, kepadatan angka, panjang kalimat, sudut yang
+  sering terlewat, hal yang bukan gaya Tau Grafi): `references/kalibrasi.md`
+- Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca minimal 2 contoh yang
+  jenisnya sama** sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
+  Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
+- **Cek otomatis lalu revisi sampai lolos:** `python3 produksi/cek_naskah.py naskah.md --jenis
+  rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
+  pindahkan angka ke "Habis berapa?", dan buang peringatan generik. Alat ini sudah diuji: keenam
+  naskah asli Tau Grafi lolos.
 
 ### 4. Susun storyboard: apa, di mana, kapan
 Ikuti `references/storyboard.md`:
@@ -119,13 +126,14 @@ diam sebelum render penuh.
       dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±")
 - [ ] Rute: **2 pilihan jalur** dengan plus dan minus, ada "Aman nggak?" dan "Habis berapa?"
 - [ ] Daerah: **lokasi di peta dengan penanda arah** dan **waktu terbaik**
-- [ ] Penutup: pertanyaan "A atau B?" + ajakan komentar (+ "follow Lewat Sini Ajah ya!")
+- [ ] Penutup: pertanyaan "A atau B?" + ajakan komentar; **rute**: + "follow Lewat Sini Ajah ya!" di VO;
+      **daerah**: tanpa follow di VO (cukup di layar/caption)
+- [ ] `cek_naskah.py` lolos (panjang, kepadatan angka, hook ≤ 30 kata, tanpa peringatan generik)
 - [ ] Peringatan, sorotan, dan perlengkapan sesuai **musim di bulan tayang**
 - [ ] Storyboard: setiap baris punya kata pemicu, zona, dan sisipan; tidak lebih dari 1 kartu besar +
       1 stiker + presenter; subtitle dan titik aktif tidak tertutup
 - [ ] Foto asli berlisensi bebas dengan kredit; foto AI berlabel "Ilustrasi AI"; tidak ada foto Google/Bing
 - [ ] Tidak ada promosi produk; nama tempat dieja benar
-- [ ] Total kata sesuai target durasi
 
 ## Format keluaran
 
