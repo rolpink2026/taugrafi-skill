@@ -1,0 +1,74 @@
+# Gaya Bahasa Tau Grafi
+
+## Nada
+- Bahasa Indonesia santai, seperti teman satu tongkrongan anak motor yang sudah pernah
+  lewat rutenya. Menyapa penonton dengan **"kamu"**.
+- Yakin dan menenangkan: keraguan penonton selalu dijawab "aman banget, asal …".
+- Informatif dulu, baru seru. Tidak lebay, tidak pakai kata kasar.
+
+## Aturan kalimat
+1. **Pendek, satu fakta per kalimat.** Rata-rata 8–15 kata per kalimat.
+2. **Angka konkret di hampir setiap kalimat:** km, Rp, jam, mdpl, kg, tahun, bulan.
+3. **Pertanyaan retoris sebagai pembuka bagian:** "Emang bisa?", "Lewat mana aja?",
+   "Aman nggak?", "Habis berapa?". Lalu langsung dijawab.
+4. **Daftar kota berurutan dengan koma**, ditutup "lalu [kota terakhir], sejauh X km".
+5. **Plus lalu minus** dalam satu napas: "Jalannya lebar dan lurus … Tapi kamu harus sabar …".
+6. **Kata "wajib"** untuk tips penting: "wajib berhenti", "wajib pakai".
+7. **Akhiran partikel** untuk kesan ngobrol: "nih", "ya", "kok", "aja".
+
+## Cara menulis angka (untuk VO, ditulis seperti diucapkan)
+| Konteks | Ditulis di naskah VO | Ditulis di layar |
+|---|---|---|
+| Bensin | "cuma modal bensin 240 ribu" | "Rp240rb" / "≈ Rp240 ribuan" |
+| Total | "sekitar 1,3 jutaan", "di kisaran 1 jutaan" | "± Rp1,3 JUTAAN!" |
+| Jarak | "sejauh 285 km", "lebih dari 1.100 km" | "285 km" |
+| Durasi | "sekitar 4,5 sampai 5 jam", "satu jam pelayaran" | "(±4,5–5 jam)" |
+| Ketinggian | "lebih dari 1.600 meter" | "1.600+ MDPL" |
+| Inap | "2 hari 1 malam" | "2H1M" |
+
+Selalu pakai "cuma", "sekitar", "ribuan", "jutaan", karena angkanya estimasi.
+
+## Bank frasa
+
+**Pembuka / hook**
+- "… naik motor, cuma modal bensin X sekali jalan. Emang kuat?"
+- "Emang bisa? Lewat mana aja? Dan habis total berapa ya?"
+- "[Pecinta X] wajib tau."
+- "Biasanya di Indonesia kita lihat … Tapi di …"
+
+**Transisi**
+- "Sebelum tancap gas ke …"
+- "Start dari … pagi hari, kamu punya 2 pilihan jalur."
+- "Pertama, … / Kedua, kalau pengen suasana yang lebih …"
+- "Etape pertama, …"
+- "Dari [pelabuhan], motor kamu langsung naik …"
+- "Bagian paling seru sebelum sampai … adalah …"
+- "Begitu sampai / turun di …, kamu bisa langsung …"
+- "Kenalan dengan …" / "Namanya …" / "Uniknya, …" / "Di peta, …"
+
+**Kondisi jalan**
+- (+) "aspalnya mulus, lebar, minim lampu merah", "lebar, lurus, dan relatif datar",
+  "gampang cari SPBU serta bengkel", "pemandangannya langsung laut serta perbukitan kapur",
+  "pemandangannya hijau segar"
+- (−) "siap-siap ketemu bus dan truk besar yang sering bikin macet",
+  "sepi penerangan kalau malam", "angin pantainya lumayan kencang",
+  "kadang kena banjir rob", "panjang, panas, dan banyak tanjakan"
+
+**Keamanan**
+- "Aman banget, asal …"
+- "berangkat pagi biar sampai sebelum gelap", "hindari kebut-kebutan di tikungan",
+  "jangan memaksakan diri ngebut tanpa istirahat", "hindari jalan malam di jalur sepi",
+  "cek jadwal kapal dan cuaca ombak sebelum berangkat", "pastikan kondisi rem dan ban prima",
+  "bawa jas hujan"
+
+**Penutup**
+- "Kamu tim [A yang …] atau [B yang …] nih? Tulis di komentar dan follow Tau Grafi ya!"
+- "Berani coba …? Tulis di komentar dan follow Tau Grafi ya!"
+- "Kalau berburu … ke …, kamu lebih suka yang … atau yang …?"
+- "Pernah lihat langsung … atau …-nya di …?"
+
+## Larangan
+- Tidak ada promosi produk, link keranjang, atau "kalau nggak mampu nggak usah diklik".
+- Jangan menyebut angka tanpa satuan.
+- Jangan membuka dengan salam panjang ("Halo guys, balik lagi …"). Langsung masuk ke hook.
+- Jangan pakai istilah yang belum pasti benar. Tandai `[CEK]`.
