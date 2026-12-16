@@ -60,5 +60,6 @@ Durasi menyesuaikan panjang rute: rute 1 pulau ±95–105 dtk, rute lintas pulau
 ## Hitungan biaya
 Bensin = jarak (km) ÷ konsumsi (km/l) × harga BBM/liter, lalu bulatkan ke "puluhan ribu" dan
 tulis "sekitar …ribuan". Sertakan asumsi konsumsi di naskah (mis. "BeAT irit 50 km/liter").
-Total = bensin + tiket feri (motor + orang) + makan + inap. Untuk angka yang belum
-dicek, beri `[CEK]` di bagian "Fakta yang perlu dicek".
+Total = bensin + tiket feri (motor + orang) + tiket masuk/parkir + makan + inap. Semua angka
+harus masuk tabel **Fakta & Sumber** dengan statusnya (lihat `riset-fakta.md`). Jarak dihitung
+dengan OSRM (`produksi/routes.py`), bukan diperkirakan.

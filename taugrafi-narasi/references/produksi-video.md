@@ -1,0 +1,96 @@
+# Produksi Video MP4
+
+Alur dari naskah dan storyboard menjadi MP4 9:16. Semua alat ada di `produksi/`. Contoh lengkap
+yang sudah jadi video adalah **Ciamis–Pantai Drini** (`produksi/contoh_ciamis_drini/`).
+
+## 0. Siapkan folder proyek
+
+```bash
+export PROJECT=/path/proyek-baru; mkdir -p $PROJECT/{ai,photos,vo,sfx}
+SK=/path/taugrafi-narasi/produksi
+bash $SK/fonts.sh                      # Poppins + Playfair (OFL)
+pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
+```
+
+## 1. Data peta
+
+1. Tulis `rute.json` berisi daftar tempat, koordinat manual (untuk yang tidak ketemu), dan
+   daftar jalur. Jalankan `python3 $SK/routes.py rute.json`, yang menghasilkan
+   `places.json` dan `routes.json`. **Pakai jarak OSRM di naskah** (catat di laporan fakta).
+2. Unduh citra satelit (EOX Sentinel-2 cloudless 2016, CC BY 4.0):
+   ```bash
+   cd $PROJECT
+   python3 $SK/tiles.py tiles mosaic_z12.jpg 12 <barat> <utara> <timur> <selatan>   # area rute
+   python3 $SK/tiles.py tiles mosaic_z10.jpg 10 <barat-1.5> <utara+1.5> <timur+1.5> <selatan-1.5>  # overview
+   python3 $SK/tiles.py tiles detail_z15.jpg 15 <area kecil tujuan>                 # opsional, close-up
+   ```
+3. Cek kesejajaran: gambar garis rute dan pin di atas mosaic, lalu lihat hasilnya (lihat contoh
+   di sesi Ciamis–Drini).
+
+## 2. Voice-over
+
+1. `scenes_vo.json` = `[["hook", "teks..."], ["persiapan", "..."], ...]`. Satu entri per beat
+   Tau Grafi, teksnya diambil dari naskah final.
+2. `python3 $SK/tts.py`, yang menghasilkan `vo/{i}_{beat}.wav` dan mencetak kata/detik
+   (target 2,2–2,7).
+3. Transkripsi balik dengan faster-whisper untuk memeriksa pelafalan. Kata yang diketahui
+   bermasalah di gTTS: **"matic" terbaca "mati"**, jadi hapus atau ganti kalimatnya.
+4. Opsional `keywords.json` `{"kuning": [...], "merah": [...]}` untuk mewarnai kata kunci subtitle.
+
+## 3. Gambar AI (Canva) dan foto berlisensi
+
+**Alur Canva yang terbukti berhasil:**
+1. `generate-image` untuk **gambar referensi presenter** terlebih dahulu (9:16). Catat media id-nya.
+2. Semua gambar presenter berikutnya memakai `imageReferences: [<media id presenter>]` supaya
+   wajahnya konsisten.
+3. Hasil `get-generate-image-job` hanya berupa thumbnail kecil. Untuk ukuran penuh:
+   - `create-design` dengan format **"Instagram Reel"**, brief: *"exactly N pages, one page per
+     referenced image… use the referenced images exactly as they are; do not generate, replace
+     or edit any image… solid black background… no text"*, dan `references` berisi daftar media id.
+   - `export-design` PNG 2160×3840, unduh URL-nya, lalu potong tepi hitam (bbox piksel > 18).
+4. **Jebakan yang sudah terjadi** (selalu periksa lembar kontak hasil ekspor):
+   - Format **Presentation 4:3 membuat Canva mengganti gambar** dengan gambar barunya sendiri.
+     Jangan dipakai; gunakan format Reel.
+   - Canva kadang **menambah teks atau grafis** (misalnya "RIDE MORE WORRY LESS", jejak ban).
+     Potong bagian itu atau buat ulang gambarnya.
+   - Kadang gambar **diperbesar menutupi seluruh halaman** sehingga tepinya terpotong.
+5. Potongan presenter: generate di latar `#00FF00`, ekspor, lalu
+   `python3 $SK/chroma.py ai/cut_x.png ai/cut_x_rgba.png`.
+6. Pemakaian Canva **memakai kuota AI di akun user**. Beri tahu jumlah gambar yang akan dibuat,
+   dan buat satu gambar uji terlebih dahulu.
+
+**Foto asli:**
+- Cari di Wikimedia Commons dengan `python3 $SK/commons.py hasil.json "Pantai Drini"`. API-nya
+  membatasi kecepatan (429), jadi beri jeda dan jangan dibombardir.
+- Pakai hanya foto berlisensi CC BY, CC BY-SA, atau PD, dan tulis kredit di layar:
+  "Foto: <nama> / Wikimedia Commons · CC BY-SA 4.0".
+- Hindari foto yang menampilkan wajah orang biasa dengan jelas.
+- **Jangan memakai foto dari Google Images atau Bing.**
+
+## 4. Adegan dan render
+
+1. Salin `produksi/contoh_ciamis_drini/render_lsa.py` ke folder proyek sebagai titik awal.
+   Komponen yang tersedia antara lain `photo_card`, `stamp`, `price_tag`, `starburst`,
+   `road_sign`, `place_presenter`, `rain`, `confetti`, `info_chips`, `map_base`, `title_tg`,
+   `pill_at`, dan `subtitle`.
+2. Ubah fungsi `render(t)` per beat mengikuti **storyboard** (zona dan waktu kata pemicu), dan
+   ubah `sfx_events()` agar SFX jatuh di waktu kemunculan sisipan.
+3. Render beberapa gambar diam dulu untuk diperiksa:
+   ```bash
+   PYTHONPATH=$SK:$PROJECT python3 $PROJECT/render_lsa.py still stills 4 30 60 100
+   ```
+   Periksa tabrakan: kartu terpotong di tepi, judul menimpa pin, presenter menutupi subtitle,
+   chip HUD menimpa bar progres.
+4. `python3 $SK/sfx.py`, lalu `bash $SK/render_all.sh $PROJECT/render_lsa.py hasil.mp4`.
+   Hasilnya versi penuh (untuk diunggah) dan `_ringan` (untuk dilihat di HP).
+   Waktu render sekitar 4–5 menit untuk video 150 detik dengan 4 CPU.
+5. Periksa hasil akhir dengan lembar kontak (1 gambar per 6 detik), lalu kirim ke user.
+
+## 5. Batasan yang diketahui (dan jalan keluarnya)
+
+| Batasan | Jalan keluar |
+|---|---|
+| Suara gTTS terdengar seperti robot; edge-tts tidak bisa lewat proxy (WebSocket) | Pakai VO rekaman sendiri atau layanan TTS lain kalau tersedia; ganti file di `vo/` |
+| Overpass API (jaringan jalan) sering gagal | Coba lagi di lain waktu; tanpa jaringan jalan, peta tetap memakai citra + rute |
+| Peta belum miring 3D, pengendara masih ikon bulat, polaroid belum berselotip | Lihat tanda ⬜/🟡 di `visual-lsa.md`; tambahkan komponen saat dibutuhkan |
+| Fakta bisa basi | Jalankan ulang riset (lihat `riset-fakta.md`) maksimal 7 hari sebelum tayang |

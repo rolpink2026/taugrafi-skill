@@ -1,125 +1,152 @@
 ---
 name: taugrafi-narasi
-description: Menulis naskah voice-over dan storyboard lengkap untuk video vertikal 9:16 gaya Tau Grafi (peta satelit + rute animasi + kartu foto "Ilustrasi AI") yang menarasikan sebuah tempat, rute perjalanan, atau keunikan daerah di Indonesia. Pakai saat user minta "narasikan tempat X", "bikin naskah/storyboard rute A ke B", "video touring", "video keunikan daerah", atau menyebut Tau Grafi.
+description: Membuat video pendek 9:16 (Reels/TikTok/Shorts) yang menarasikan rute perjalanan, tempat wisata, atau keunikan daerah di Indonesia. Narasi dan storyboard memakai standar Tau Grafi (terbukti menaikkan view dan follow); tampilan memakai gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, pop-up, foto AI kocak); didahului riset fakta bersumber. Bisa sampai render MP4. Pakai saat user minta "narasikan tempat X", "naskah/storyboard rute A ke B", "video touring", "video keunikan daerah", "bikin video peta", atau menyebut Tau Grafi / Lewat Sini Ajah.
 ---
 
-# Narasi & Storyboard gaya Tau Grafi
+# Narasi Tau Grafi × Visual Lewat Sini Ajah
 
-Skill ini menghasilkan **naskah VO + storyboard per adegan + caption** untuk video pendek
-(Reels/TikTok/Shorts) dengan pola yang dipelajari dari 6 video @taugrafi.id
-(Jakarta–Bali, Surabaya–Labuan Bajo, Jogja–Karimunjawa, Jogja–Pangandaran,
-Durian Simimang Banjarnegara, Domba Batur Banjarnegara).
+Skill ini menggabungkan kekuatan dua akun:
 
-Inti gayanya: **satu peta, satu cerita, angka konkret di setiap kalimat.**
-Penonton diajak "jalan" di atas peta satelit sambil dijawab tiga pertanyaan yang selalu
-ada di kepala mereka: *lewat mana, aman nggak, habis berapa?* (rute) atau
+| Bagian | Sumber standar | Kenapa |
+|---|---|---|
+| **Narasi, urutan cerita (beat), storyboard: apa yang tampil, di mana, kapan** | **Tau Grafi** (@taugrafi.id, 6 video dipelajari) | Terbukti membuat orang menonton sampai habis dan follow |
+| **Tampilan: peta rute, polaroid, rambu, pop-up, foto AI kocak, presenter** | **Lewat Sini Ajah** (@lewatsiniajah, 2 video dipelajari) | Tampilannya paling menarik, tapi narasi dan faktanya lemah, jadi narasinya tidak dipakai |
+| **Fakta** | Riset bersumber (`references/riset-fakta.md`) | Satu angka salah merusak kepercayaan |
+
+Inti narasinya: **satu peta, satu cerita, angka konkret di setiap kalimat.** Jawab
+pertanyaan yang ada di kepala penonton: *lewat mana, aman nggak, habis berapa?* (rute) atau
 *apa itu, di mana persisnya, kapan waktunya?* (daerah).
 
-> Nama akun untuk ajakan follow (di VO dan di layar) adalah **Lewat Sini Ajah**,
-> bukan Tau Grafi: "Tulis di komentar dan follow Lewat Sini Ajah ya!"
->
-> Tidak ada slot jualan / promosi produk / "keranjang kiri bawah". Bagian itu
-> sengaja dibuang. Tips persiapan tetap ada, tapi tanpa menyebut produk.
+> - Ajakan follow (VO dan layar) memakai nama **Lewat Sini Ajah**: "Tulis di komentar dan
+>   follow Lewat Sini Ajah ya!" Hashtag penutup `#lewatsiniajah`.
+> - **Tidak ada slot jualan** / promosi produk / "keranjang kiri bawah". Tips persiapan tetap
+>   ada, tanpa menyebut produk.
 
 ## Langkah kerja
 
-### 1. Tentukan jenis video
+### 1. Tentukan jenis video dan bulan tayang
 | Jenis | Kapan dipakai | Durasi | Jumlah kata VO |
 |---|---|---|---|
-| **A. Rute Perjalanan** | Ada titik asal → tujuan (touring motor, road trip, nyebrang pulau) | 90–180 dtk | 230–430 kata |
-| **B. Keunikan Daerah** | Satu tempat/komoditas/hewan/kuliner/tradisi di satu wilayah | 55–65 dtk | 120–140 kata |
+| **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 90–180 dtk | 230–430 kata |
+| **B. Keunikan Daerah** | Satu tempat, komoditas, hewan, kuliner, atau tradisi | 55–65 dtk | 120–140 kata |
 
-Kalau user hanya menyebut satu destinasi wisata tanpa asal, pakai **B** (fokus: apa
-istimewanya, di mana persisnya, kapan terbaik ke sana, tips singkat). Kalau user menyebut
-asal + tujuan, pakai **A**. Kalau ragu, tanyakan satu kali.
+Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau ragu, tanyakan sekali.
+Kecepatan VO: **2,2–2,7 kata/detik**.
 
-Kecepatan bicara VO asli: **2,2–2,7 kata/detik**. Pakai angka ini untuk menghitung durasi.
+**Bulan tayang** (default: bulan sekarang) menentukan sorotan, peringatan, dan perlengkapan:
+- **Musim hujan (±Nov–Mar):** hujan sore, kabut, jalan licin, longsor di pegunungan, ombak
+  tinggi, feri bisa batal. Saran: jas hujan, berangkat pagi, cek BMKG dan jadwal kapal.
+- **Musim kemarau (±Apr–Okt):** terik di jalur pantai dan Pantura, debu, dataran tinggi sangat
+  dingin (embun es Dieng biasanya Juli–Agustus). Saran: minum cukup, jaket tebal.
+- **Musim liburan** (Lebaran, Natal–Tahun Baru, libur sekolah): macet, antrean pelabuhan,
+  penginapan penuh. Saran: beli tiket dan pesan penginapan lebih awal.
+- Musim panen dan festival hanya ditonjolkan kalau memang jatuh di sekitar bulan tayang.
+  Kalau tidak, sebut sebagai "waktu terbaik".
 
-### 2. Kumpulkan fakta wajib
-Jangan mengarang angka. Cari/verifikasi (web search bila tersedia); kalau tidak yakin,
-tulis angka perkiraan dengan tanda `[CEK]` agar user memverifikasi.
+Jangan menulis fenomena musiman seolah sedang terjadi kalau tidak cocok dengan bulan tayang.
 
-**Musim saat video tayang.** Tentukan bulan tayang (default: bulan sekarang). Lalu
-sesuaikan sorotan, peringatan "Aman nggak?", dan saran perlengkapan dengan kondisi bulan
-itu:
-- **Musim hujan (±Nov–Mar):** hujan sore, kabut, jalan licin, longsor di jalur
-  pegunungan, ombak tinggi dan jadwal feri bisa batal. Saran: bawa jas hujan, berangkat
-  pagi, cek info cuaca BMKG dan jadwal kapal.
-- **Musim kemarau (±Apr–Okt):** terik dan panas di jalur pantai dan Pantura, debu,
-  serta suhu sangat dingin di dataran tinggi (embun es Dieng biasanya Juli–Agustus).
-  Saran: minum cukup, jaket tebal untuk dataran tinggi.
-- **Musim liburan** (Lebaran, Natal–Tahun Baru, libur sekolah): macet dan antrean
-  pelabuhan panjang. Saran: beli tiket feri lebih awal.
-- Musim panen dan festival (durian, Dieng Culture Festival, dll.) hanya ditonjolkan
-  kalau memang jatuh di sekitar waktu tayang. Kalau tidak, sebut sebagai "waktu terbaik"
-  saja, bukan "sekarang".
+### 2. Riset fakta (wajib, sebelum menulis)
+Ikuti `references/riset-fakta.md`:
+- Urutan sumber: resmi, lalu berita (≤12 bulan), lalu lapangan (Google Maps/ulasan), lalu
+  Google SERP/AI Overview yang **hanya dipakai sebagai petunjuk**.
+- Jarak dihitung sendiri dengan OSRM (`produksi/routes.py`).
+- Beri status ✅/🟡/🔴/⚠️ untuk setiap fakta. Hanya fakta ✅ dan 🟡 yang boleh masuk naskah.
+- Serahkan tabel **Fakta & Sumber**.
 
-Jangan menulis fenomena musiman (embun es, sabana menguning, musim panen) seolah sedang
-terjadi kalau tidak cocok dengan bulan tayang.
+Yang perlu dicari untuk **rute (A)**:
+- kendaraan dan konsumsi BBM
+- 2 pilihan jalur: kota-kota yang dilewati, km, plus dan minusnya
+- titik wajib berhenti
+- penyeberangan (pelabuhan, kapal, lama pelayaran, cara beli tiket)
+- sorotan pemandangan dan spot di tujuan
+- harga bensin, tiket, dan parkir
+- perkiraan makan dan inap
 
-**Rute (A):** kendaraan & konsumsi BBM (km/liter), 2 pilihan jalur + kota-kota yang
-dilewati + jarak km tiap jalur, plus/minus tiap jalur, titik wajib berhenti,
-penyeberangan (pelabuhan, nama kapal/operator, lama pelayaran, cara beli tiket),
-sorotan pemandangan, spot di tujuan, harga bensin & tiket, estimasi makan + inap.
+Yang perlu dicari untuk **daerah (B)**:
+- nama yang benar
+- kabupaten, kecamatan, dan desa
+- mdpl atau ciri geografis
+- 2–3 ciri khas
+- 1–2 fakta "wow"
+- sebaran lokasi dengan penanda arah
+- waktu terbaik dan cara menikmatinya
 
-**Daerah (B):** nama lokal yang benar, kabupaten → kecamatan → desa, ketinggian (mdpl)
-atau ciri geografis, 2–3 ciri khas sensorik/fisik, 1–2 fakta "wow" (harga, juara,
-sejarah/tahun), sebaran lokasi di peta dengan penanda arah (sungai, gunung, perbatasan),
-waktu terbaik (musim/bulan/jadwal acara), cara menikmatinya.
+### 3. Tulis naskah (standar Tau Grafi)
+- Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
+- Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`
+- Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. Kolom "Layar" di contoh itu
+  menggambarkan visual asli Tau Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
 
-### 3. Tulis naskah per beat
-Ikuti struktur di:
-- `references/struktur-rute.md` untuk jenis A
-- `references/struktur-daerah.md` untuk jenis B
+### 4. Susun storyboard: apa, di mana, kapan
+Ikuti `references/storyboard.md`:
+- **Zona layar**: Z1 HUD atas, Z2 kartu, Z3 peta dan pengendara, Z4 judul dan pil, Z5 subtitle,
+  Z6 HUD bawah, presenter di pojok kiri bawah.
+- **Kata pemicu**: sisipan masuk 0,2–0,3 detik sebelum kata itu, tampil minimal 2,5 detik,
+  dan visual berganti setiap 2–4 detik.
+- **Tabel penyisipan penjelasan**: menentukan isi narasi apa diwujudkan sebagai sisipan apa,
+  di zona mana, dan dengan animasi apa (pin, rambu hijau/kuning/biru, polaroid, label harga,
+  struk, clipboard, kartu info tujuan, foto AI kocak, VS, kartu penutup).
+- Komponen dan gaya visualnya: `references/visual-lsa.md`, termasuk template prompt gambar AI
+  dan aturan tokoh pemandu.
 
-Aturan bahasa, rumus kalimat, dan bank frasa ada di `references/gaya-bahasa.md`.
-Contoh naskah asli (sudah dibersihkan dari jualan, dengan label beat) ada di folder `contoh/`.
+### 5. Caption dan hashtag
+`[Hook singkat dengan angka]? [Pertanyaan pilihan / ajakan]`, lalu 4–5 hashtag:
+- `#[asal][tujuan]` atau `#[NamaObjek]`
+- `#[tujuan/daerah]`
+- `#[kategori]`
+- `#[kendaraan/provinsi]`
+- `#lewatsiniajah`
 
-### 4. Buat storyboard
-Setiap beat = satu adegan. Untuk tiap adegan tentukan: tampilan peta (zoom, pin, garis
-rute, penghitung km, sorotan wilayah), kartu foto "Ilustrasi AI" (lengkap dengan prompt
-gambarnya), judul besar, pil keterangan, dan subtitle. Spesifikasi visual lengkap ada di
-`references/storyboard-visual.md`.
+### 6. (Opsional) Produksi MP4
+Kalau user minta videonya, ikuti `references/produksi-video.md` dengan alat-alat di `produksi/`:
+1. Data peta: OSRM dan citra Sentinel-2.
+2. Voice-over: gTTS, lalu cek pelafalannya.
+3. Gambar AI: Canva, dengan presenter yang konsisten.
+4. Foto berlisensi: Wikimedia Commons.
+5. Adegan: `render_lsa.py`.
+6. Efek suara dan musik buatan sendiri, lalu `render_all.sh`.
 
-### 5. Caption & hashtag
-Rumus caption: `[Hook singkat dengan angka]? [Pertanyaan pilihan / ajakan]` lalu
-4–5 hashtag: `#[asal][tujuan]` atau `#[NamaObjek]`, `#[tujuan/daerah]`,
-`#[kategori]` (touringmotor, KulinerJateng, …), `#[kendaraan/provinsi]`, `#lewatsiniajah`.
+Contoh jadi: `produksi/contoh_ciamis_drini/` + `contoh/07-ciamis-drini-storyboard-lsa.md`.
+Beri tahu user sebelum memakai kuota Canva, buat satu gambar uji dulu, dan periksa gambar
+diam sebelum render penuh.
 
-### 6. Cek sebelum diserahkan
-- [ ] Hook ≤ 10 detik, ada angka + pertanyaan "emang bisa?"-style
-- [ ] Setiap beat punya minimal satu angka konkret (km, Rp, jam, mdpl, tahun, bulan)
-- [ ] Rute: ada **2 pilihan jalur** dengan plus & minus, ada "Aman nggak?" dan "Habis berapa?"
-- [ ] Daerah: ada **lokasi di peta dengan penanda arah** dan **waktu terbaik**
-- [ ] Penutup berupa pertanyaan pilihan "A atau B?" + ajakan komentar (+ "follow Lewat Sini Ajah ya!" untuk rute)
-- [ ] Peringatan, sorotan, dan saran perlengkapan sesuai **musim di bulan tayang** (hujan/kemarau/liburan)
-- [ ] Tidak ada promosi produk
-- [ ] Nama tempat ditulis benar (bukan versi salah dengar), angka bertanda `[CEK]` bila belum terverifikasi
+### 7. Cek sebelum diserahkan
+- [ ] Hook ≤ 10 detik, ada angka + pertanyaan ala "emang bisa?"
+- [ ] Setiap beat punya minimal satu angka konkret, **dan setiap angka ada di tabel Fakta & Sumber**
+      dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±")
+- [ ] Rute: **2 pilihan jalur** dengan plus dan minus, ada "Aman nggak?" dan "Habis berapa?"
+- [ ] Daerah: **lokasi di peta dengan penanda arah** dan **waktu terbaik**
+- [ ] Penutup: pertanyaan "A atau B?" + ajakan komentar (+ "follow Lewat Sini Ajah ya!")
+- [ ] Peringatan, sorotan, dan perlengkapan sesuai **musim di bulan tayang**
+- [ ] Storyboard: setiap baris punya kata pemicu, zona, dan sisipan; tidak lebih dari 1 kartu besar +
+      1 stiker + presenter; subtitle dan titik aktif tidak tertutup
+- [ ] Foto asli berlisensi bebas dengan kredit; foto AI berlabel "Ilustrasi AI"; tidak ada foto Google/Bing
+- [ ] Tidak ada promosi produk; nama tempat dieja benar
 - [ ] Total kata sesuai target durasi
 
 ## Format keluaran
 
-Serahkan dalam urutan ini:
-
 ```markdown
-# [Judul Video]  — Jenis: Rute / Daerah — Durasi target: ±XX dtk (YYY kata)
+# [Judul Video] — Jenis: Rute / Daerah — Bulan tayang: [bulan] — Durasi: ±XX dtk (YYY kata)
+
+## Fakta & Sumber
+| # | Fakta | Nilai di naskah | Status | Sumber (penerbit, tanggal) | Catatan |
 
 ## Naskah VO
-[Naskah utuh, satu paragraf per beat, siap dibaca/di-TTS]
+[satu paragraf per beat, siap dibacakan atau di-TTS]
 
 ## Storyboard
-| # | Waktu | Beat | VO (kutipan) | Peta & animasi | Kartu foto (prompt Ilustrasi AI) | Judul besar | Pil | Subtitle (kata kunci **kuning**) |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 0–8 | Hook | ... | ... | ... | ... | ... | ... |
+| # | Waktu | Beat | VO (potongan) | Kata pemicu | Peta & kamera | Sisipan (apa · di mana · masuk/keluar) | Teks layar | Presenter | SFX | Aset |
 
 ## Daftar aset
-- Peta: wilayah, titik pin, jalur (warna), kredit "Citra satelit: Esri | Rute: OpenStreetMap"
-- Kartu foto: daftar prompt gambar berurutan
-- Tokoh: [deskripsi konsisten, mis. pengendara jaket kuning, helm putih, syal pink, motor matic]
+- Peta: wilayah, pin, jalur dan warnanya
+- Gambar AI: daftar prompt berurutan (presenter memakai gambar referensi yang sama)
+- Foto berlisensi: judul file, pemilik, lisensi
+- Potongan presenter: pose yang dibutuhkan
 
 ## Caption
-[Caption + hashtag]
+[caption + hashtag]
 
-## Fakta yang perlu dicek
-- [daftar angka/nama bertanda [CEK]]
+## Yang masih perlu dicek
+[fakta 🔴/⚠️ dan hal yang cepat berubah]
 ```
