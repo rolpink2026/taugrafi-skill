@@ -60,6 +60,11 @@ Selalu pakai "cuma", "sekitar", "ribuan", "jutaan", karena angkanya estimasi.
   "jangan memaksakan diri ngebut tanpa istirahat", "hindari jalan malam di jalur sepi",
   "cek jadwal kapal dan cuaca ombak sebelum berangkat", "pastikan kondisi rem dan ban prima",
   "bawa jas hujan"
+- Musim hujan: "lagi musim hujan, jadi berangkat pagi sebelum hujan sore turun",
+  "siapkan jas hujan dan waspada jalan licin di turunan", "cek info cuaca dan jadwal
+  kapal, karena ombak bisa tinggi"
+- Musim kemarau: "siang di [jalur] lumayan terik, minum yang cukup",
+  "malamnya dingin banget, bawa jaket tebal"
 
 **Penutup**
 - "Kamu tim [A yang …] atau [B yang …] nih? Tulis di komentar dan follow Tau Grafi ya!"

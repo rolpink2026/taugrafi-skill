@@ -36,6 +36,24 @@ Kecepatan bicara VO asli: **2,2–2,7 kata/detik**. Pakai angka ini untuk menghi
 Jangan mengarang angka. Cari/verifikasi (web search bila tersedia); kalau tidak yakin,
 tulis angka perkiraan dengan tanda `[CEK]` agar user memverifikasi.
 
+**Musim saat video tayang.** Tentukan bulan tayang (default: bulan sekarang). Lalu
+sesuaikan sorotan, peringatan "Aman nggak?", dan saran perlengkapan dengan kondisi bulan
+itu:
+- **Musim hujan (±Nov–Mar):** hujan sore, kabut, jalan licin, longsor di jalur
+  pegunungan, ombak tinggi dan jadwal feri bisa batal. Saran: bawa jas hujan, berangkat
+  pagi, cek info cuaca BMKG dan jadwal kapal.
+- **Musim kemarau (±Apr–Okt):** terik dan panas di jalur pantai dan Pantura, debu,
+  serta suhu sangat dingin di dataran tinggi (embun es Dieng biasanya Juli–Agustus).
+  Saran: minum cukup, jaket tebal untuk dataran tinggi.
+- **Musim liburan** (Lebaran, Natal–Tahun Baru, libur sekolah): macet dan antrean
+  pelabuhan panjang. Saran: beli tiket feri lebih awal.
+- Musim panen dan festival (durian, Dieng Culture Festival, dll.) hanya ditonjolkan
+  kalau memang jatuh di sekitar waktu tayang. Kalau tidak, sebut sebagai "waktu terbaik"
+  saja, bukan "sekarang".
+
+Jangan menulis fenomena musiman (embun es, sabana menguning, musim panen) seolah sedang
+terjadi kalau tidak cocok dengan bulan tayang.
+
 **Rute (A):** kendaraan & konsumsi BBM (km/liter), 2 pilihan jalur + kota-kota yang
 dilewati + jarak km tiap jalur, plus/minus tiap jalur, titik wajib berhenti,
 penyeberangan (pelabuhan, nama kapal/operator, lama pelayaran, cara beli tiket),
@@ -71,6 +89,7 @@ Rumus caption: `[Hook singkat dengan angka]? [Pertanyaan pilihan / ajakan]` lalu
 - [ ] Rute: ada **2 pilihan jalur** dengan plus & minus, ada "Aman nggak?" dan "Habis berapa?"
 - [ ] Daerah: ada **lokasi di peta dengan penanda arah** dan **waktu terbaik**
 - [ ] Penutup berupa pertanyaan pilihan "A atau B?" + ajakan komentar (+ follow Tau Grafi untuk rute)
+- [ ] Peringatan, sorotan, dan saran perlengkapan sesuai **musim di bulan tayang** (hujan/kemarau/liburan)
 - [ ] Tidak ada promosi produk
 - [ ] Nama tempat ditulis benar (bukan versi salah dengar), angka bertanda `[CEK]` bila belum terverifikasi
 - [ ] Total kata sesuai target durasi
