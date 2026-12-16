@@ -15,6 +15,9 @@ Penonton diajak "jalan" di atas peta satelit sambil dijawab tiga pertanyaan yang
 ada di kepala mereka: *lewat mana, aman nggak, habis berapa?* (rute) atau
 *apa itu, di mana persisnya, kapan waktunya?* (daerah).
 
+> Nama akun untuk ajakan follow (di VO dan di layar) adalah **Lewat Sini Ajah**,
+> bukan Tau Grafi: "Tulis di komentar dan follow Lewat Sini Ajah ya!"
+>
 > Tidak ada slot jualan / promosi produk / "keranjang kiri bawah". Bagian itu
 > sengaja dibuang. Tips persiapan tetap ada, tapi tanpa menyebut produk.
 
@@ -81,14 +84,14 @@ gambarnya), judul besar, pil keterangan, dan subtitle. Spesifikasi visual lengka
 ### 5. Caption & hashtag
 Rumus caption: `[Hook singkat dengan angka]? [Pertanyaan pilihan / ajakan]` lalu
 4–5 hashtag: `#[asal][tujuan]` atau `#[NamaObjek]`, `#[tujuan/daerah]`,
-`#[kategori]` (touringmotor, KulinerJateng, …), `#[kendaraan/provinsi]`, `#taugrafi`.
+`#[kategori]` (touringmotor, KulinerJateng, …), `#[kendaraan/provinsi]`, `#lewatsiniajah`.
 
 ### 6. Cek sebelum diserahkan
 - [ ] Hook ≤ 10 detik, ada angka + pertanyaan "emang bisa?"-style
 - [ ] Setiap beat punya minimal satu angka konkret (km, Rp, jam, mdpl, tahun, bulan)
 - [ ] Rute: ada **2 pilihan jalur** dengan plus & minus, ada "Aman nggak?" dan "Habis berapa?"
 - [ ] Daerah: ada **lokasi di peta dengan penanda arah** dan **waktu terbaik**
-- [ ] Penutup berupa pertanyaan pilihan "A atau B?" + ajakan komentar (+ follow Tau Grafi untuk rute)
+- [ ] Penutup berupa pertanyaan pilihan "A atau B?" + ajakan komentar (+ "follow Lewat Sini Ajah ya!" untuk rute)
 - [ ] Peringatan, sorotan, dan saran perlengkapan sesuai **musim di bulan tayang** (hujan/kemarau/liburan)
 - [ ] Tidak ada promosi produk
 - [ ] Nama tempat ditulis benar (bukan versi salah dengar), angka bertanda `[CEK]` bila belum terverifikasi

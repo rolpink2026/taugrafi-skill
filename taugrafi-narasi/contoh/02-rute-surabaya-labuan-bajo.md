@@ -12,4 +12,4 @@ Caption: Surabaya ke Labuan Bajo naik motor nyebrang 4 pulau? Berani coba tourin
 | 1:09–1:19 | Penyeberangan terakhir | Dari ujung timur Sumbawa di Pelabuhan Sape, motor kamu naik feri terakhir selama 7–8 jam melintasi lautan menuju Pelabuhan Labuan Bajo di Pulau Flores. | Garis menyeberang laut, pin LABUAN BAJO |
 | 1:19–1:30 | Aman nggak? | Aman buat motor matic besar, asal servis lengkap sebelum berangkat. Cek jadwal kapal Pelabuhan Sape karena hanya berangkat di jam tertentu, dan bawa jas hujan buat menghadapi cuaca pulau timur. | Centang syarat aman |
 | 1:30–1:47 | Habis berapa? | Habis berapa? Untuk jarak darat 1.350 km, bensin sekali jalan sekitar 350 ribuan, ditambah 4 kali tiket feri motor sekitar 650 ribu, makan dan penginapan 4 hari perjalanan, total modal sekali jalan sekitar 2–2,5 jutaan. | Rincian modal + total |
-| 1:47–1:54 | Penutup | Berani coba touring estafet 4 pulau dari Surabaya ke Labuan Bajo? Tulis di komentar dan follow Tau Grafi ya! | "FOLLOW TAU GRAFI" |
+| 1:47–1:54 | Penutup | Berani coba touring estafet 4 pulau dari Surabaya ke Labuan Bajo? Tulis di komentar dan follow Lewat Sini Ajah ya! | "FOLLOW LEWAT SINI AJAH" |

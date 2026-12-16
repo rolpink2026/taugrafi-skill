@@ -17,7 +17,7 @@ Durasi menyesuaikan panjang rute: rute 1 pulau ±95–105 dtk, rute lintas pulau
 | 7 | **Tiba + spot** | 5–8% | "Begitu sampai/turun di …, kamu bisa langsung riding santai keliling …" + 2–3 nama spot |
 | 8 | **Aman nggak?** | 5–8% | Pertanyaan retoris "Aman nggak?" → "Aman banget, asal …" + 2–3 syarat (berangkat pagi, jangan ngebut, cek jadwal kapal & cuaca, hindari jalan malam) |
 | 9 | **Habis berapa?** | 10–15% | "Habis berapa?" → bensin sekali jalan/PP, tiket feri, makan + inap (2H1M / jumlah malam), **total modal** |
-| 10 | **Penutup** | 5 dtk | "Kamu tim [jalur 1 + sifat] atau [jalur 2 + sifat] nih?" + "Tulis di komentar dan follow Tau Grafi ya!" |
+| 10 | **Penutup** | 5 dtk | "Kamu tim [jalur 1 + sifat] atau [jalur 2 + sifat] nih?" + "Tulis di komentar dan follow Lewat Sini Ajah ya!" |
 
 ## Rumus kalimat per beat
 
@@ -54,8 +54,8 @@ Durasi menyesuaikan panjang rute: rute 1 pulau ±95–105 dtk, rute lintas pulau
 - `Habis berapa? Pakai [Honda BeAT] yang irit [50 km/liter], bensin [asal] ke [tujuan] sekali jalan cuma sekitar [Rp X] ribuan, atau pulang-pergi [Rp Y]. Ditambah tiket feri motor [rute] sekitar [Rp Z], makan, ngopi, dan penginapan [N] malam, total modal sekali jalan masih di kisaran [Rp T] jutaan.`
 
 **10. Penutup**
-- `Kamu tim [Pantura yang cepat] atau [jalur selatan yang santai] buat motoran ke [tujuan]? Tulis di komentar dan follow Tau Grafi ya!`
-- `Berani coba touring estafet [N] pulau dari [asal] ke [tujuan]? Tulis di komentar dan follow Tau Grafi ya!`
+- `Kamu tim [Pantura yang cepat] atau [jalur selatan yang santai] buat motoran ke [tujuan]? Tulis di komentar dan follow Lewat Sini Ajah ya!`
+- `Berani coba touring estafet [N] pulau dari [asal] ke [tujuan]? Tulis di komentar dan follow Lewat Sini Ajah ya!`
 
 ## Hitungan biaya
 Bensin = jarak (km) ÷ konsumsi (km/l) × harga BBM/liter, lalu bulatkan ke "puluhan ribu" dan

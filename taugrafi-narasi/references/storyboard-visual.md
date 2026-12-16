@@ -72,7 +72,7 @@ tengah atas dua baris (baris 1 putih, baris 2 kuning lebih besar), mis. `JUARA K
 
 **Adegan penutup**: peta zoom-out penuh dengan kedua jalur berwarna, judul dua baris
 `TIM PANTURA CEPAT` / `ATAU SELATAN SANTAI?` (atau `PILIH JALUR MANA?` /
-`TIMUR ATAU BARAT?`), lalu teks `FOLLOW TAU GRAFI`. Video daerah ditutup judul
+`TIMUR ATAU BARAT?`), lalu teks `FOLLOW LEWAT SINI AJAH`. Video daerah ditutup judul
 pertanyaan (`MANIS ATAU PAHIT?`) + pil biru `TULIS JAWABANMU DI KOMENTAR`, lalu fade.
 
 ## Tokoh (video rute)

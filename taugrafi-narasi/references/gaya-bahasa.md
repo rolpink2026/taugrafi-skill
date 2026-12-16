@@ -67,8 +67,8 @@ Selalu pakai "cuma", "sekitar", "ribuan", "jutaan", karena angkanya estimasi.
   "malamnya dingin banget, bawa jaket tebal"
 
 **Penutup**
-- "Kamu tim [A yang …] atau [B yang …] nih? Tulis di komentar dan follow Tau Grafi ya!"
-- "Berani coba …? Tulis di komentar dan follow Tau Grafi ya!"
+- "Kamu tim [A yang …] atau [B yang …] nih? Tulis di komentar dan follow Lewat Sini Ajah ya!"
+- "Berani coba …? Tulis di komentar dan follow Lewat Sini Ajah ya!"
 - "Kalau berburu … ke …, kamu lebih suka yang … atau yang …?"
 - "Pernah lihat langsung … atau …-nya di …?"
 
