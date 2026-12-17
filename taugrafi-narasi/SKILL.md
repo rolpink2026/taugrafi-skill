@@ -77,6 +77,8 @@ Yang perlu dicari untuk **daerah (B)**:
 ### 3. Tulis naskah (standar Tau Grafi)
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
 - Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`
+- **Tentukan panjang secara otomatis** dengan aturan di `references/kalibrasi.md` (beat inti dulu,
+  4 beat tambahan diuji dengan syarat, lalu jenis panjang), dan tulis alasannya.
 - **Kalibrasi terukur** (anggaran kata per beat, kepadatan angka, panjang kalimat, sudut yang
   sering terlewat, hal yang bukan gaya Tau Grafi): `references/kalibrasi.md`
 - Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca semua contoh yang
@@ -142,6 +144,10 @@ diam sebelum render penuh.
 
 ## Fakta & Sumber
 | # | Fakta | Nilai di naskah | Status | Sumber (penerbit, tanggal) | Catatan |
+
+## Keputusan panjang (rute)
+| Beat tambahan | Lolos? | Bukti |
+Jenis: ringkas / rute1 / etape / epik — target kata — alasan singkat
 
 ## Naskah VO
 [satu paragraf per beat, siap dibacakan atau di-TTS]

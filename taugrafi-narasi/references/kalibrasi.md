@@ -31,20 +31,34 @@ Untuk **daerah** (total ±125):
 Kalau naskah melewati anggaran, **potong fakta, jangan percepat bacaan**. Yang dipotong lebih dulu:
 angka sampingan, tahun yang tidak penting, nama dusun ketiga, dan peringatan generik.
 
-### Beat inti dulu, beat tambahan hanya kalau bahannya kuat
-Uji Jakarta–Surabaya membuktikan: Tau Grafi **tidak selalu memakai 10 beat**. Untuk rute 780 km
-yang sudah terkenal, mereka hanya memakai **beat inti**: Hook, Jalur 1, Jalur 2, Titik berhenti,
-Aman nggak?, Habis berapa?, dan Penutup (±190 kata). Panjang naskah ditentukan oleh
-**banyaknya bahan menarik**, bukan oleh jarak.
+### Penentuan panjang otomatis (wajib ditulis alasannya)
 
-Tambahkan beat berikut **hanya kalau** ada bahan yang benar-benar khas:
-- **Persiapan** (+15–20 kata): kalau ada risiko khusus (tanjakan panjang, musim hujan ekstrem, jalur sepi SPBU).
-- **Sorotan** (+25–45): pemandangan atau tempat yang membuat orang ingin lewat (sabana Baluran).
-- **Penyeberangan** (+25–60): wajib kalau ada feri.
-- **Tiba + spot** (+17–22): kalau tujuannya tempat wisata (pantai, pulau), bukan kota besar.
+**Langkah 1. Mulai dari beat inti** (±190 kata): Hook, Jalur 1, Jalur 2, Titik berhenti,
+Aman nggak?, Habis berapa?, Penutup.
 
-Hasil uji tanpa aturan ini: 269 kata, sedangkan aslinya 194, karena persiapan, sorotan sejarah
-(Daendels 1808), dan spot kota ikut dimasukkan.
+**Langkah 2. Uji setiap beat tambahan dengan syarat ini.** Tulis "lolos" atau "tidak", disertai bukti dari dosir:
+
+| Beat tambahan | Lolos kalau… | Tidak lolos kalau… | + kata |
+|---|---|---|---|
+| **Persiapan** | Ada risiko khusus rute ini yang tidak cukup disebut di "Aman nggak?": tanjakan atau turunan panjang (pegunungan), ruas panjang tanpa SPBU/bengkel, cuaca ekstrem di jalur gunung/pesisir pada bulan tayang | Hanya tips umum (servis, cek ban, jas hujan). Pindahkan satu kalimat ke "Aman nggak?" | 15–20 |
+| **Sorotan** | Ada ruas atau tempat **di rute** yang (a) sangat visual, (b) khas rute ini, dan (c) bisa jadi alasan orang memilih jalur itu (misalnya jalan membelah sabana, jalan di bibir tebing laut) | Hanya sejarah atau trivia, pemandangan biasa, atau tempat di luar rute | 25–45 |
+| **Penyeberangan** | Ada feri atau kapal di rute | Tidak ada | 25–60 per kapal |
+| **Tiba + spot** | Tujuan adalah **tempat wisata** (pantai, pulau, gunung, desa wisata) dan punya 2–3 spot bernama | Tujuan kota besar atau simpul transportasi (penonton sudah tahu isinya) | 17–22 |
+
+**Langkah 3. Tentukan jenis panjang:**
+
+| Hasil | Jenis | Kata |
+|---|---|---|
+| 0 beat tambahan, 1 pulau | **ringkas** | 180–205 |
+| 1–2 beat tambahan, maksimal 1 penyeberangan | **rute1** | 240–270 |
+| Penyeberangan ≥ 2 (estafet kapal) | **etape** | 250–280 |
+| ≥ 3 beat tambahan **dan** jarak > 1.000 km | **epik** | 380–420 |
+
+Jarak saja **tidak** menentukan panjang. Rute yang jauh tapi terkenal dan tanpa feri tetap ringkas.
+
+**Langkah 4. Tulis bagian "## Keputusan panjang"** di keluaran: tabel uji 4 beat tambahan
+(lolos/tidak + bukti), jenis yang dipilih, dan target kata. Jalankan `cek_naskah.py` dengan
+`--jenis` itu.
 
 ## 2. Angka: sedikit, besar, di tempat yang tepat
 
@@ -96,7 +110,16 @@ frasa deskriptif. Hasil uji yang terlalu pendek (8–11 kata) terasa seperti daf
 
 Peran 1 (Pemandu Sudut) di `tim-riset.md` **wajib** mengisi kolom-kolom ini.
 
-## 5. Hal yang bukan gaya Tau Grafi
+## 5. Validasi aturan panjang terhadap video asli
+| Video | Beat tambahan lolos | Jenis | Kata asli |
+|---|---|---|---|
+| Jakarta–Surabaya | – (kota besar, tanpa feri, tanpa sorotan khas) | ringkas | 194 |
+| Jogja–Pangandaran | Persiapan, Tiba (pantai) | rute1 | 247 |
+| Jogja–Karimunjawa | Penyeberangan, Tiba (pulau) | rute1 | 250 |
+| Surabaya–Labuan Bajo | Penyeberangan ×4 | etape | 256 |
+| Jakarta–Bali | Persiapan, Sorotan (Baluran), Penyeberangan, Tiba; >1.000 km | epik | 409 |
+
+## 6. Hal yang bukan gaya Tau Grafi
 - **Peringatan musim di video daerah** ("bawa jas hujan ya"). Musim hanya disebut kalau
   menentukan **kapan** objeknya bisa dinikmati (panen, festival).
 - **Menyebut sumber di VO** ("menurut Kementerian PU"). Sumber cukup ada di dosir.
