@@ -79,8 +79,8 @@ Yang perlu dicari untuk **daerah (B)**:
 - Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`
 - **Kalibrasi terukur** (anggaran kata per beat, kepadatan angka, panjang kalimat, sudut yang
   sering terlewat, hal yang bukan gaya Tau Grafi): `references/kalibrasi.md`
-- Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca minimal 2 contoh yang
-  jenisnya sama** sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
+- Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca semua contoh yang
+  jenisnya sama** (rute: 01–04, daerah: 05–06) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
   Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
 - **Cek otomatis lalu revisi sampai lolos:** `python3 produksi/cek_naskah.py naskah.md --jenis
   rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),

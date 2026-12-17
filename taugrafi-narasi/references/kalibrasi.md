@@ -47,6 +47,14 @@ Aturan:
   pohon, angka statistik yang tidak bisa dibayangkan penonton.
 - Kata pengganti angka: "ratusan", "berjam-jam", "pagi-pagi", "dua kali lipat", "super dingin".
 
+### Kapan pakai "sekitar"
+- **Hook**: angka bensin di hook boleh tanpa "sekitar" ("cuma modal bensin 50 ribu"), asal di
+  "Habis berapa?" angka yang sama diulang dengan "sekitar".
+- **Angka hitungan** (bensin, total): selalu "sekitar … ribuan/jutaan".
+- **Angka resmi** (tarif perda, tahun, jarak OSRM): tanpa "sekitar".
+- **Harga lama** (lebih dari 12 bulan, misalnya harga kontes ternak): boleh dipakai dengan kata
+  lampau: "pernah laku 38 jutaan", bukan "harganya 38 juta".
+
 ## 3. Kalimat: deskriptif dan mengalir
 
 Tau Grafi rata-rata **12–15 kata per kalimat**, karena memakai rangkaian kota dengan koma dan

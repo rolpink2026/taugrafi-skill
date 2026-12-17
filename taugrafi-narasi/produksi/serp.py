@@ -35,6 +35,19 @@ def google(q, num=10, gl="id", hl="id"):
         except Exception as e: d["ai_overview_error"] = str(e)
     return d
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k): return None
+
+def real_url(u):
+    """google.com/goto?... -> alamat sumber asli (baca header Location, tanpa membuka Google)."""
+    if not u or "google.com/goto" not in u: return u
+    try:
+        urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(u, headers={"User-Agent": "fact-team/0.1"}), timeout=15)
+    except urllib.error.HTTPError as e:
+        if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"): return e.headers["Location"]
+    except Exception: pass
+    return u
+
 def text_blocks(blocks, depth=0):
     out = []
     for b in blocks or []:
@@ -51,7 +64,7 @@ def summarize(d):
         L.append("## AI OVERVIEW (petunjuk, wajib cek sumber)")
         L += text_blocks(ao.get("text_blocks")) or [ao.get("markdown", "")[:1500]]
         refs = ao.get("reference_links") or ao.get("references") or []
-        for r in refs[:8]: L.append(f"  [sumber] {r.get('title','')} — {r.get('link') or r.get('url','')}")
+        for r in refs[:8]: L.append(f"  [sumber] {r.get('title','')} ({r.get('source','')}) — {real_url(r.get('link') or r.get('url',''))}")
     ab = d.get("answer_box")
     if ab: L += ["## ANSWER BOX", f"- {ab.get('title','')}: {ab.get('answer') or ab.get('snippet','')} ({ab.get('link','')})"]
     kg = d.get("knowledge_graph")
@@ -65,7 +78,8 @@ def summarize(d):
         for q in paa[:8]: L.append(f"- {q.get('question')} → {(q.get('answer') or q.get('snippet') or '')[:200]}")
     L.append("## HASIL ORGANIK")
     for r in (d.get("organic_results") or [])[:10]:
-        L.append(f"- [{r.get('date','?')}] {r.get('title')} ({r.get('domain') or urllib.parse.urlparse(r.get('link','')).netloc})\n    {r.get('snippet','')}\n    {r.get('link')}")
+        when = r.get('date') or (r.get('displayed_link','') if 'lalu' in r.get('displayed_link','') else '?')
+        L.append(f"- [{when}] {r.get('title')} ({r.get('source') or r.get('domain','')})\n    {r.get('snippet','')}\n    {real_url(r.get('link'))}")
     return "\n".join(L)
 
 if __name__ == "__main__":

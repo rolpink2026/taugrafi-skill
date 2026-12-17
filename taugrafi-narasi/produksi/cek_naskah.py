@@ -8,6 +8,8 @@ serta peringatan bila keluar dari kalibrasi.
 """
 import re, sys
 BUD = {"rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5)}
+BEAT = [(r"^hook", 30), (r"persiapan", 20), (r"jalur 1|start", 62), (r"jalur 2", 36), (r"berhenti", 30), (r"sorotan|penyeberangan|etape", 45),
+        (r"tiba|spot", 26), (r"aman", 32), (r"habis|biaya|modal", 38), (r"penutup", 24)]
 TOT = {"rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5)}
 p = sys.argv[1]; jenis = sys.argv[sys.argv.index("--jenis") + 1] if "--jenis" in sys.argv else None
 s = open(p).read()
@@ -32,7 +34,11 @@ for name, t in beats:
     k = len(re.findall(NUM, t)); kw = len(t.split())
     flag = ""
     if k > 2 and not re.search(r"habis|biaya|modal|etape|penyeberangan", name, re.I): flag = "  <- terlalu banyak angka untuk beat ini"
-    print(f"  [{name}] {kw} kata, {k} angka{flag}")
+    for pat, mx in BEAT:
+        if jenis == "rute1" and re.search(pat, name, re.I) and kw > mx:
+            warn.append(f"beat '{name}' {kw} kata (anggaran maks {mx})"); break
+    try: print(f"  [{name}] {kw} kata, {k} angka{flag}")
+    except BrokenPipeError: pass
     if flag: warn.append(f"beat '{name}' punya {k} angka")
     for sent in re.split(r"(?<=[.?!])\s+", t):
         if len(re.findall(NUM, sent)) >= 3 and not re.search(r"habis|biaya|modal", name, re.I):

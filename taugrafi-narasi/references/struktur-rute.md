@@ -11,6 +11,9 @@ rute etape lintas pulau 250–280 kata, rute epik >1.000 km 380–420 kata. Angk
 berada (sebelum atau sesudah Jalur 2), seperti di contoh Jakarta–Bali. Kalau rute tanpa feri,
 angka tiket di "Habis berapa?" diganti tiket masuk atau parkir tujuan.
 
+**Beat opsional:** "Sorotan" hanya dipakai kalau ada pemandangan atau tempat yang benar-benar
+khas di tengah jalan; kalau tidak ada, hapus dan berikan kata-katanya ke "Tiba + spot".
+
 **Pilih varian:**
 - **Dua jalur** (default): ada 2 jalan darat yang masuk akal ke tujuan.
 - **Etape** (wajib menyeberang ≥ 2 kapal, atau hanya ada satu jalur masuk akal): beat 3–4
