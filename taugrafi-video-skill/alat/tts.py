@@ -11,6 +11,9 @@ Cartesia (sonic-3, bahasa Indonesia):
   CARTESIA_VOICE=Citra            nama (dicari di pustaka suara) atau id suara; bawaan "Citra - Interactive Agent" (pilihan user)
   CARTESIA_MODEL=sonic-3          sonic-2 TIDAK mendukung bahasa Indonesia
   CARTESIA_SPEED=1.0              tempo (opsional)
+  CARTESIA_EMOSI=excited          emosi sonic-3 (opsional; dramatis/menggebu: excited)
+  TTS_JEDA=0.32 TTS_JEDA_MAKS=0.4 jeda tengah dirapatkan; gaya bercerita/dramatis: TTS_JEDA=0.5 TTS_JEDA_MAKS=0.7
+  Suara laki-laki: CARTESIA_VOICE=Andi ("Andi - Dynamic Presenter", ekspresif) atau Galang (kalem)
   TTS=gtts                        paksa gTTS
 Angka ditulis jadi kata ("1867" -> "seribu delapan ratus enam puluh tujuh") agar tidak dibaca ala Inggris.
 Kamus ucapan opsional: ucapan.json {"De Witte Paal": "De Wite Pal"} (hanya untuk suara, subtitle tetap asli).
@@ -92,7 +95,10 @@ def cartesia_voice(key, v):
 def cartesia(key, vid, teks, out):
     body = {"model_id": os.environ.get("CARTESIA_MODEL", "sonic-3"), "transcript": teks, "language": "id",
             "voice": {"mode": "id", "id": vid}, "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": 48000}}
-    if os.environ.get("CARTESIA_SPEED"): body["generation_config"] = {"speed": float(os.environ["CARTESIA_SPEED"])}
+    gc = {}
+    if os.environ.get("CARTESIA_SPEED"): gc["speed"] = float(os.environ["CARTESIA_SPEED"])
+    if os.environ.get("CARTESIA_EMOSI"): gc["emotion"] = os.environ["CARTESIA_EMOSI"]     # mis. excited, curious, content
+    if gc: body["generation_config"] = gc
     req = urllib.request.Request("https://api.cartesia.ai/tts/bytes", data=json.dumps(body).encode(), method="POST",
                                  headers={"X-API-Key": key, "Cartesia-Version": "2025-04-16", "Content-Type": "application/json"})
     for coba in range(3):
@@ -114,7 +120,7 @@ def main():
         raw = os.path.join(P, f"vo/{i}_{k}_raw." + ("wav" if pakai_cartesia else "mp3")); out = os.path.join(P, f"vo/{i}_{k}.wav")
         if pakai_cartesia:
             cartesia(key, vid, ucap(t, kamus), raw)
-            rapatkan(raw, out); af = None
+            rapatkan(raw, out, maks=float(os.environ.get("TTS_JEDA_MAKS", 0.40)), sisa=float(os.environ.get("TTS_JEDA", 0.32))); af = None
         else:
             from gtts import gTTS
             gTTS(ucap(t, kamus), lang="id").save(raw); time.sleep(1); af = TRIM + f",atempo={tempo},aresample=48000"

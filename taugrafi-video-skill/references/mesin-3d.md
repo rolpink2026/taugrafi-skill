@@ -83,6 +83,7 @@ Per adegan:
 | `gempa_pemicu` (+`gempa_kuat`, `gempa_durasi`) | `"gempa"` | kamera + layar berguncang hebat ±1,8 dtk, suara gemuruh |
 | `suasana` | `"siang"`/`"senja"`/`"petang"`/`"malam"` atau `{"malam":0.3,"neon":0.85}` | timpa suasana adegan ini |
 | `radar` | `false` | adegan peta tanpa gelombang radar ulang |
+| `kembang_api_pemicu` | `"pilih"` | 7 ledakan cahaya bergiliran ±3,5 dtk + suara roket/dentuman (ornamen perayaan; jangan klaim ada pesta kembang api resmi) |
 | `kamera3d` | `{"pemicu":"Dulu,", "penanda":"TUGU", "jarak_km":2.36, "miring":83, "arah":7.5, "fov":30}` | target bisa nama penanda; `jarak_km` untuk jarak pasti; `miring` 83 = bidikan rendah hampir mendatar |
 
 Di `peta`:
@@ -113,6 +114,9 @@ Beri `kartu_label: "ILUSTRASI REKONSTRUKSI 3D"`. Tidak memakai kuota Canva.
 ## Suara
 VO final: Cartesia sonic-3, suara "Citra - Interactive Agent" (alternatif Safira) (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
 Angka dieja otomatis, jeda > 0,4 dtk dirapatkan jadi 0,32 dtk (tempo Tau Grafi ±2,6 kata/dtk). gTTS hanya cadangan.
+Gaya bercerita/dramatis: `TTS_JEDA=0.5 TTS_JEDA_MAKS=0.7` (jeda dramatis dipertahankan), `CARTESIA_EMOSI=excited`,
+`CARTESIA_SPEED=0.86`. Suara laki-laki: `CARTESIA_VOICE=Andi` (ekspresif, cocok sejarah/acara) atau `Galang` (kalem).
+Naskah dramatis: kalimat pendek, pertanyaan retoris ("Tapi tahukah kamu?"), jeda "...", seruan di akhir beat — tetap patuh fakta.
 
 ## Gerak kamera otomatis
 - Adegan 0: menukik dari ±14× jari-jari wilayah (awan tersibak, HUD ketinggian menghitung mundur) → tiba

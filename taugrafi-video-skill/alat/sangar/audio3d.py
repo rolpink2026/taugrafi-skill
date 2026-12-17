@@ -71,6 +71,14 @@ def sfx_bank():
     B['gempa'] = norm(rumble * env + crk * env * 0.6 + 0.5 * sweep(48, 30, 2.2) * env, 0.95)
     # garis: sinar digambar (naik, berkilau)
     t = tt(1.4); B['garis'] = norm(0.5 * sweep(500, 1900, 1.4) * np.sin(np.pi * t / 1.4) ** 2 + 0.3 * bp(rng.standard_normal(len(t)), 3000, 9000) * (t / 1.4) * np.exp(-np.maximum(0, t - 1.1) * 8), 0.5)
+    # kembang api: roket mendesing naik + ledakan dengan derak
+    t = tt(0.4); B['roket'] = norm(bp(rng.standard_normal(len(t)), 2500, 7000) * (t / 0.4) * np.exp(-np.maximum(0, t - 0.33) * 40) + 0.3 * sweep(900, 2600, 0.4) * (t / 0.4), 0.4)
+    t = tt(1.8); boom = lp(rng.standard_normal(len(t)), 300, 4) * 4 * np.exp(-t * 4) + 0.6 * sweep(90, 35, 1.8) * np.exp(-t * 3)
+    crk = np.zeros(len(t))
+    for k in range(70):
+        st = rng.uniform(0.15, 1.5); i = int(st * SR); u = tt(rng.uniform(0.004, 0.015))
+        crk[i:i + len(u)] += hp(rng.standard_normal(len(u)), 3000) * rng.uniform(0.2, 0.7) * np.exp(-st * 1.2)
+    B['ledak'] = norm(boom + crk, 0.95)
     t = tt(0.05); B['klik'] = norm(hp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 160) + 0.5 * np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 120), 0.8)
     return B
 
@@ -160,7 +168,7 @@ def main():
     mus *= (0.5 * (1 - 0.62 * np.clip(g * 1.6, 0, 1)))[None, :]
     sfx = np.zeros((2, N)); B = sfx_bank()
     vol = {'menukik': .55, 'dentum': .7, 'kilau': .3, 'radar': .38, 'whoosh': .42, 'kibas': .32, 'hantam': .6, 'pop': .42, 'ding': .32,
-           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4}
+           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6}
     cues = json.load(open(os.path.join(PROJ, 'sfx3d.json')))
     for c in cues:
         s = B.get(c['j']);

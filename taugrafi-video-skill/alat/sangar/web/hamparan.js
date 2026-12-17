@@ -121,6 +121,7 @@ export class Hamparan {
     }
     this.subtitle(t);
     this.transisi(t);
+    this.kembangApi(t);
     this.cta(t, F);
     this.kredit(t, F);
     const fade = Math.min(clamp(t / 0.3), clamp((D.T - t) / 0.45));
@@ -338,6 +339,35 @@ export class Hamparan {
         g.fillStyle = aktif ? '#151515' : (o.kunci ? '#ffd84a' : '#ffffff');
         g.fillText(o.w, o.x, 0);
       });
+      g.restore();
+    }
+  }
+
+  kembangApi(t) {   // ledakan cahaya (ornamen perayaan): adegan dengan kembang_api_t -> 7 ledakan bergiliran ±3,5 dtk
+    const g = this.g, PAL = ['#ffd23f', '#ff4fa3', '#38e8ff', '#ffffff', '#7cff6b', '#ff8a3d'];
+    for (const a of this.D.adegan) {
+      const t0 = a.kembang_api_t; if (t0 == null || t < t0 || t > t0 + 6) continue;
+      g.save(); g.globalCompositeOperation = 'lighter';
+      for (let b = 0; b < 7; b++) {
+        const tb = t0 + b * 0.5, lt = t - tb; if (lt < 0 || lt > 2.2) continue;
+        const cx = 160 + hash(b * 3.1 + t0) * 760, cy = 260 + hash(b * 7.7 + t0) * 520, col = PAL[b % PAL.length];
+        if (lt < 0.35) {        // roket naik
+          const k = lt / 0.35, y = lerp(1500, cy, E.outCubic(k));
+          g.globalAlpha = 0.9; g.fillStyle = '#fff6d0'; g.beginPath(); g.arc(cx, y, 5, 0, 7); g.fill();
+          g.globalAlpha = 0.35; g.fillRect(cx - 1.5, y, 3, 120 * (1 - k)); continue;
+        }
+        const u = lt - 0.35, fade = Math.max(0, 1 - u / 1.85);
+        if (u < 0.12) { const fl = g.createRadialGradient(cx, cy, 0, cx, cy, 260); fl.addColorStop(0, `rgba(255,255,255,${0.7 * (1 - u / 0.12)})`); fl.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = 1; g.fillStyle = fl; g.fillRect(cx - 260, cy - 260, 520, 520); }
+        g.shadowColor = col; g.shadowBlur = 18;
+        for (let i = 0; i < 56; i++) {
+          const an = i / 56 * Math.PI * 2 + hash(i + b * 13) * 0.15, sp = (560 + hash(i * 5.3 + b) * 260) * (b % 2 ? 1 : 0.85);
+          const pos = uu => { const r = sp * (1 - Math.exp(-uu * 2.4)) / 2.4; return [cx + Math.cos(an) * r, cy + Math.sin(an) * r + 90 * uu * uu]; };
+          const [x, y] = pos(u), [x0, y0] = pos(Math.max(0, u - 0.22));
+          g.globalAlpha = fade * (0.7 + 0.3 * Math.sin(u * 28 + i)); g.strokeStyle = i % 4 ? col : '#ffffff'; g.lineWidth = 5;
+          g.beginPath(); g.moveTo(x0, y0); g.lineTo(x, y); g.stroke();
+          g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.fill();
+        }
+      }
       g.restore();
     }
   }

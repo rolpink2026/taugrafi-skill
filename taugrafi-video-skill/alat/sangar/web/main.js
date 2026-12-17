@@ -72,6 +72,7 @@ async function mulai() {
     if (a.judul && a.judul_t != null) { sfx(a.judul_t + 0.08, 'hantam'); sfx(a.judul_t + 0.5, 'kilau', 0.7); }
     for (const p of a.pils) { sfx(p.t, 'pop'); sfx(p.t + 0.06, 'ding', 0.6); }
     if (a.gempa_t != null) sfx(a.gempa_t - 0.05, 'gempa');
+    if (a.kembang_api_t != null) for (let b = 0; b < 7; b++) { sfx(a.kembang_api_t + b * 0.5, 'roket', 0.6); sfx(a.kembang_api_t + b * 0.5 + 0.35, 'ledak', 0.8); }
     for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { sfx(g.t - 0.45, 'jatuh', 0.7); sfx(g.t, 'dug'); if (g.label !== false) sfx(g.t + 0.42, 'pop', 0.7); }
     if (a.sungai_t != null) sfx(a.sungai_t, 'air', 0.8);
   });

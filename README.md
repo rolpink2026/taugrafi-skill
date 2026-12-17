@@ -26,13 +26,13 @@ Alurnya: `taugrafi-skill` (riset → naskah → storyboard) → serah-terima
 taugrafi-skill/
 ├── SKILL.md
 ├── references/  tim-riset, riset-fakta, kalibrasi, struktur-rute, struktur-daerah, gaya-bahasa, storyboard
-├── contoh/      01–06 & 08 naskah asli Tau Grafi berlabel beat; 07 contoh lengkap Ciamis–Drini; 09 Sumbu Filosofi Jogja (sejarah)
+├── contoh/      01–06 & 08 naskah asli Tau Grafi berlabel beat; 07 contoh lengkap Ciamis–Drini; 09 Sumbu Filosofi Jogja (sejarah), 10 rute Jogja–Sukomakmur, 11 malam tahun baru Jogja (dramatis)
 └── alat/        serp.py (SERP + cadangan Bing), routes.py (motor tanpa tol / mobil + laporan tol), cek_naskah.py
 taugrafi-video-skill/
 ├── SKILL.md
 ├── references/  produksi-video (alur + spesifikasi animasi), visual-lsa (komponen + prompt AI), format-masukan,
 │                mesin-3d (mesin three.js)
-├── contoh/      ciamis_drini (rute, render_lsa.py), durian_tg (daerah, storyboard.json), jogja_sumbu (3D kota + sejarah)
+├── contoh/      ciamis_drini (rute, render_lsa.py), durian_tg (daerah, storyboard.json), jogja_sumbu (3D kota + sejarah), jogja_tahun_baru (3D, dramatis)
 └── alat/        render_base.py, render_daerah.py, tiles.py, tts.py, sfx.py, mix.py, chroma.py, commons.py,
                  render_all.sh, fonts.sh, routes.py
                  sangar/ siapkan3d.py, render3d.mjs, audio3d.py, web/ (peta, lapisan, kamera, kartu, efek, hamparan, model3d, ilustrasi)

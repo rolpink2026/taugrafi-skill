@@ -269,6 +269,7 @@ for s in SC:
     for k in ("kartu_label", "suasana", "radar", "gempa_durasi", "gempa_kuat"):
         if s.get(k) is not None: a[k] = s[k]
     if s.get("gempa_pemicu") is not None: a["gempa_t"] = waktu(s, s["gempa_pemicu"])
+    if s.get("kembang_api_pemicu") is not None: a["kembang_api_t"] = waktu(s, s["kembang_api_pemicu"])
     m = s.get("peta") or {}
     a["gumpalan"] = [dict(g, t=waktu(s, g.get("pemicu"))) for g in m.get("gumpalan", [])]
     if m.get("sungai"): a["sungai_t"] = waktu(s, m.get("sungai_pemicu"))

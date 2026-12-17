@@ -1,0 +1,495 @@
+{
+ "judul_video": "Malam Tahun Baru di Jogja",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap · Data: Polda DIY (31-12-2025)",
+ "label_wilayah": "KOTA YOGYAKARTA",
+ "kata_kunci": [
+  "450 ribu orang",
+  "tahun baru",
+  "garis",
+  "Sultan",
+  "270 tahun",
+  "Sumbu Filosofi",
+  "Tugu",
+  "Malioboro",
+  "Titik Nol",
+  "Keraton",
+  "dua titik utama",
+  "tengah malam",
+  "jam 6 sore",
+  "lautan manusia",
+  "Alun-Alun Kidul",
+  "Bukit Bintang",
+  "Patuk",
+  "lampu kota"
+ ],
+ "peta": {
+  "mosaic": [
+   "mosaic_esri_z13.jpg",
+   "mosaic_esri_z16.jpg"
+  ],
+  "wilayah": "data/kota.json",
+  "kamera": {
+   "lon": 110.375,
+   "lat": -7.8,
+   "zoom": 14
+  },
+  "penanda": {
+   "TUGU": {
+    "lonlat": [
+     110.36707,
+     -7.78291
+    ],
+    "warna": "emas",
+    "angkat_km": 0.15,
+    "gumpal": 0.45
+   },
+   "MALIOBORO": {
+    "lonlat": [
+     110.36578,
+     -7.79325
+    ],
+    "warna": "merah",
+    "gumpal": 0.55
+   },
+   "TITIK NOL": {
+    "lonlat": [
+     110.36475,
+     -7.80137
+    ],
+    "warna": "pink",
+    "gumpal": 0.55
+   },
+   "KERATON": {
+    "lonlat": [
+     110.36387,
+     -7.8076
+    ],
+    "warna": "ungu",
+    "gumpal": 0.45
+   },
+   "ALUN-ALUN KIDUL": {
+    "lonlat": [
+     110.3632,
+     -7.81184
+    ],
+    "warna": "tosca",
+    "gumpal": 0.45
+   },
+   "BUKIT BINTANG": {
+    "lonlat": [
+     110.4797,
+     -7.84608
+    ],
+    "warna": "biru",
+    "gumpal": 3
+   }
+  },
+  "rute": [
+   {
+    "nama": "sumbu",
+    "titik": [
+     [
+      110.36707,
+      -7.78291
+     ],
+     [
+      110.36578,
+      -7.79325
+     ],
+     [
+      110.36475,
+      -7.80137
+     ],
+     [
+      110.36387,
+      -7.8076
+     ]
+    ],
+    "warna": "#ffd23f",
+    "terang": 3.2,
+    "lebar": 7,
+    "adegan": 1,
+    "pemicu": "Tugu,",
+    "durasi": 4.2
+   }
+  ],
+  "model": [
+   {
+    "jenis": "tugu_pal_putih",
+    "lonlat": [
+     110.36707,
+     -7.78291
+    ],
+    "skala": 11,
+    "adegan": 0,
+    "pemicu": "tumpah"
+   }
+  ]
+ },
+ "adegan": [
+  {
+   "vo": "Tiap malam tahun baru, lebih dari 450 ribu orang tumpah ke pusat Jogja. Tapi tahukah kamu? Mereka berdiri di atas satu garis... garis Sultan, lebih dari 270 tahun lalu!",
+   "wav": "vo/0_hook.wav",
+   "kartu": null,
+   "wilayah_pemicu": "pusat",
+   "label_wilayah_pemicu": "pusat",
+   "judul": "450 RIBU ORANG!",
+   "judul_pemicu": "450",
+   "pil": [
+    {
+     "teks": "MALAM TAHUN BARU 2026 · DATA POLDA DIY",
+     "warna": "oranye",
+     "pemicu": "tumpah"
+    },
+    {
+     "teks": "BERDIRI DI ATAS GARIS SULTAN",
+     "warna": "emas",
+     "pemicu": "garis"
+    }
+   ],
+   "peta": {
+    "lon": 110.36578,
+    "lat": -7.79325,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "MALIOBORO",
+      "pemicu": "tumpah",
+      "label": false
+     },
+     {
+      "penanda": "TITIK NOL",
+      "pemicu": "pusat",
+      "label": false
+     },
+     {
+      "penanda": "TUGU",
+      "pemicu": "Jogja.",
+      "label": false
+     }
+    ]
+   }
+  },
+  {
+   "vo": "Itulah Sumbu Filosofi. Dari Tugu, lurus ke selatan, menyusuri Malioboro, menembus Titik Nol, sampai ke gerbang Keraton.",
+   "wav": "vo/1_garis.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "SUMBU FILOSOFI",
+   "judul_pemicu": "Sumbu",
+   "peta": {
+    "lon": 110.36475,
+    "lat": -7.80137,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "TUGU",
+      "pemicu": "Tugu,"
+     },
+     {
+      "penanda": "MALIOBORO",
+      "pemicu": "Malioboro,"
+     },
+     {
+      "penanda": "TITIK NOL",
+      "pemicu": "Titik"
+     },
+     {
+      "penanda": "KERATON",
+      "pemicu": "Keraton."
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0,
+     "penanda": "TUGU",
+     "jarak_km": 4.5,
+     "miring": 50,
+     "arah": 182,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Malioboro,",
+     "penanda": "MALIOBORO",
+     "jarak_km": 3.4,
+     "miring": 60,
+     "arah": 185
+    },
+    {
+     "pemicu": "Titik",
+     "penanda": "TITIK NOL",
+     "jarak_km": 3.2,
+     "miring": 62,
+     "arah": 188
+    },
+    {
+     "pemicu": "Keraton.",
+     "penanda": "KERATON",
+     "jarak_km": 3.6,
+     "miring": 58,
+     "arah": 195
+    },
+    {
+     "pemicu": 7.9,
+     "penanda": "TITIK NOL",
+     "jarak_km": 5.5,
+     "miring": 48,
+     "arah": 205,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Titik pertama: Tugu! Tahun lalu, polisi menjadikannya satu dari dua titik utama. Menjelang tengah malam, warga duduk memenuhi jalan, sampai kendaraan tak bisa lewat.",
+   "wav": "vo/2_tugu.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "TUGU JOGJA",
+   "judul_pemicu": "Tugu!",
+   "pil": [
+    {
+     "teks": "TITIK UTAMA #1 (POLDA DIY)",
+     "warna": "emas",
+     "pemicu": "polisi"
+    },
+    {
+     "teks": "WARGA DUDUK MEMENUHI JALAN",
+     "warna": "merah",
+     "pemicu": "warga"
+    }
+   ],
+   "peta": {
+    "lon": 110.36707,
+    "lat": -7.78291,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "TUGU",
+      "pemicu": "Tugu!"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.4,
+     "penanda": "TUGU",
+     "jarak_km": 2.2,
+     "miring": 70,
+     "arah": 12,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "polisi",
+     "penanda": "TUGU",
+     "jarak_km": 1.4,
+     "miring": 79,
+     "arah": 22,
+     "fov": 32
+    },
+    {
+     "pemicu": "warga",
+     "penanda": "TUGU",
+     "jarak_km": 1.0,
+     "miring": 81,
+     "arah": 48,
+     "fov": 28,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 10.8,
+     "penanda": "TUGU",
+     "jarak_km": 0.95,
+     "miring": 81,
+     "arah": 70,
+     "fov": 28,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Dan inilah jantungnya: Malioboro sampai Titik Nol. Sejak jam 6 sore, kendaraan disingkirkan. Yang tersisa... lautan manusia, menunggu detik pergantian tahun!",
+   "wav": "vo/3_malioboro.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "JANTUNG KOTA",
+   "judul_pemicu": "jantungnya",
+   "pil": [
+    {
+     "teks": "STERIL KENDARAAN SEJAK 18.00 (TAHUN LALU)",
+     "warna": "oranye",
+     "pemicu": "Sejak"
+    },
+    {
+     "teks": "LAUTAN MANUSIA",
+     "warna": "merah",
+     "pemicu": "lautan"
+    }
+   ],
+   "peta": {
+    "lon": 110.36475,
+    "lat": -7.80137,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "MALIOBORO",
+      "pemicu": "Malioboro"
+     },
+     {
+      "penanda": "TITIK NOL",
+      "pemicu": "Titik"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.4,
+     "penanda": "MALIOBORO",
+     "jarak_km": 1.8,
+     "miring": 78,
+     "arah": 186,
+     "fov": 34,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Titik",
+     "penanda": "TITIK NOL",
+     "jarak_km": 1.5,
+     "miring": 80,
+     "arah": 188,
+     "fov": 32
+    },
+    {
+     "pemicu": "lautan",
+     "penanda": "TITIK NOL",
+     "jarak_km": 2.4,
+     "miring": 66,
+     "arah": 215,
+     "fov": 36
+    },
+    {
+     "pemicu": 10.3,
+     "penanda": "TITIK NOL",
+     "jarak_km": 3.0,
+     "miring": 60,
+     "arah": 235,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Mau lebih lega? Geser ke Alun-Alun Kidul. Atau naik ke Bukit Bintang di Patuk, dan saksikan lampu kota Jogja berkelip dari ketinggian.",
+   "wav": "vo/4_alternatif.wav",
+   "kartu": null,
+   "radar": false,
+   "pil": {
+    "teks": "LAMPU KOTA DARI KETINGGIAN",
+    "warna": "biru",
+    "pemicu": "saksikan"
+   },
+   "peta": {
+    "lon": 110.4797,
+    "lat": -7.84608,
+    "zoom": 12,
+    "gumpalan": [
+     {
+      "penanda": "ALUN-ALUN KIDUL",
+      "pemicu": "Alun-Alun"
+     },
+     {
+      "penanda": "BUKIT BINTANG",
+      "pemicu": "Bukit"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": "Alun-Alun",
+     "penanda": "ALUN-ALUN KIDUL",
+     "jarak_km": 2.6,
+     "miring": 55,
+     "arah": 175,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Bukit",
+     "lon": 110.43,
+     "lat": -7.83,
+     "jarak_km": 22,
+     "miring": 50,
+     "arah": 80,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "saksikan",
+     "penanda": "KERATON",
+     "jarak_km": 13.4,
+     "miring": 82,
+     "arah": 288,
+     "fov": 34,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": 8.4,
+     "penanda": "KERATON",
+     "jarak_km": 12.4,
+     "miring": 82,
+     "arah": 292,
+     "fov": 32,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Jadi, malam ini kamu pilih larut di lautan manusia Malioboro, atau menyepi di Bukit Bintang?",
+   "wav": "vo/5_penutup.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "MALIOBORO ATAU BUKIT BINTANG?",
+   "judul_pemicu": "Jadi,",
+   "kembang_api_pemicu": "pilih",
+   "pil": {
+    "teks": "TULIS JAWABANMU DI KOMENTAR",
+    "warna": "biru",
+    "pemicu": "atau"
+   },
+   "peta": {
+    "lon": 110.36475,
+    "lat": -7.80137,
+    "zoom": 14
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "penanda": "TITIK NOL",
+     "jarak_km": 7,
+     "miring": 45,
+     "arah": 200,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": 8.5,
+     "penanda": "TITIK NOL",
+     "jarak_km": 16,
+     "miring": 30,
+     "arah": 230,
+     "ease": "inOutSine"
+    }
+   ]
+  }
+ ],
+ "3d": {
+  "mode": "neon",
+  "relief": 1.7,
+  "osm_zoom": 14,
+  "neon": true,
+  "warna_batas": "#5fe8ff",
+  "warna_batas_halo": "#1aa8ff",
+  "warna_tirai": "#3fc8ff",
+  "redup": 0.75,
+  "puncak_min": 99999,
+  "kota_maks": 0,
+  "sederhana": 0.0004,
+  "cta_durasi": 3.4
+ }
+}
