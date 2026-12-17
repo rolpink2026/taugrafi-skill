@@ -7,6 +7,10 @@ Panjang naskah **mengikuti anggaran kata di `kalibrasi.md`**: rute 1 pulau 240�
 rute etape lintas pulau 250–280 kata, rute epik >1.000 km 380–420 kata. Angka menumpuk di
 "Habis berapa?"; beat lain 0–2 angka. Cek dengan `produksi/cek_naskah.py`.
 
+**Urutan fleksibel:** beat "Titik wajib berhenti" boleh diletakkan di jalur tempat titik itu
+berada (sebelum atau sesudah Jalur 2), seperti di contoh Jakarta–Bali. Kalau rute tanpa feri,
+angka tiket di "Habis berapa?" diganti tiket masuk atau parkir tujuan.
+
 **Pilih varian:**
 - **Dua jalur** (default): ada 2 jalan darat yang masuk akal ke tujuan.
 - **Etape** (wajib menyeberang ≥ 2 kapal, atau hanya ada satu jalur masuk akal): beat 3–4

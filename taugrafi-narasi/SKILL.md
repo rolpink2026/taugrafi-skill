@@ -121,9 +121,9 @@ Beri tahu user sebelum memakai kuota Canva, buat satu gambar uji dulu, dan perik
 diam sebelum render penuh.
 
 ### 7. Cek sebelum diserahkan
-- [ ] Hook ≤ 10 detik, ada angka + pertanyaan ala "emang bisa?"
+- [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib)
 - [ ] Setiap beat punya minimal satu angka konkret, **dan setiap angka ada di tabel Fakta & Sumber**
-      dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±")
+      dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±"); 🔵 asumsi hanya untuk makan/inap di "Habis berapa?"
 - [ ] Rute: **2 pilihan jalur** dengan plus dan minus, ada "Aman nggak?" dan "Habis berapa?"
 - [ ] Daerah: **lokasi di peta dengan penanda arah** dan **waktu terbaik**
 - [ ] Penutup: pertanyaan "A atau B?" + ajakan komentar; **rute**: + "follow Lewat Sini Ajah ya!" di VO;

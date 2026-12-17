@@ -8,6 +8,7 @@ serta peringatan bila keluar dari kalibrasi.
 """
 import re, sys
 BUD = {"rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5)}
+TOT = {"rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5)}
 p = sys.argv[1]; jenis = sys.argv[sys.argv.index("--jenis") + 1] if "--jenis" in sys.argv else None
 s = open(p).read()
 m = re.search(r"## Naskah VO(.*?)(\n## |\Z)", s, re.S); body = m.group(1) if m else s
@@ -23,6 +24,7 @@ print(f"jenis={jenis}  kata={len(w)} (target {lo}-{hi})  angka={n}  angka/100kat
 warn = []
 if not lo <= len(w) <= hi: warn.append(f"panjang di luar anggaran: {len(w)} kata")
 if not dlo <= dens <= dhi: warn.append(f"kepadatan angka {dens:.1f}/100 kata di luar {dlo}-{dhi}")
+if not TOT[jenis][0] <= n <= TOT[jenis][1]: warn.append(f"total angka {n} di luar {TOT[jenis][0]}-{TOT[jenis][1]}")
 if beats:
     hk = len(beats[0][1].split())
     if hk > 30: warn.append(f"hook {hk} kata (> 30)")

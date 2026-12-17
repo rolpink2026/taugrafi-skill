@@ -6,8 +6,12 @@ rute.json:
 {
   "places": {"CIAMIS": "Alun-alun Ciamis", "PANTAI DRINI": "Pantai Drini", ...},
   "manual": {"CONGOT": [110.0533, -7.8975]},          # koordinat isi sendiri bila tidak ketemu
-  "routes": {"tengah": ["CIAMIS", "BANJAR", ...], "pansela": [...]}
+  "routes": {"tengah": ["CIAMIS", "BANJAR", ...], "pansela": [...]},
+  "bbox": [108.0, -7.0, 111.0, -8.4]                  # opsional: barat, utara, timur, selatan
 }
+Hasil geocoding SELALU dicek: nama mirip bisa nyasar (mis. "Kota Banjar" -> Banjarmasin,
+"Cilacap" -> tengah kabupaten). Tulis nama lengkap ("Kota Banjar, Jawa Barat",
+"Alun-alun Cilacap") atau isi koordinat di "manual".
 Hormati batas pemakaian: Nominatim 1 permintaan/detik, OSRM publik secukupnya.
 """
 import json, os, sys, time, urllib.parse, urllib.request
@@ -16,7 +20,9 @@ P = os.environ.get("PROJECT", os.getcwd())
 cfg = json.load(open(sys.argv[1]))
 places = {}
 for k, q in cfg.get("places", {}).items():
-    u = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(dict(q=q, format="json", limit=1, countrycodes="id"))
+    prm = dict(q=q, format="json", limit=1, countrycodes="id")
+    if cfg.get("bbox"): b = cfg["bbox"]; prm.update(viewbox=f"{b[0]},{b[1]},{b[2]},{b[3]}", bounded=1)
+    u = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(prm)
     r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30))
     places[k] = [float(r[0]["lon"]), float(r[0]["lat"])] if r else None
     print(f"{k:22s}", places[k], (r[0]["display_name"][:70] if r else "TIDAK KETEMU -> isi di 'manual'"))
