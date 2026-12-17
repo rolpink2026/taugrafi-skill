@@ -14,8 +14,10 @@ pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 
 ## 1. Data peta
 
-1. Tulis `rute.json` berisi daftar tempat, koordinat manual (untuk yang tidak ketemu), dan
-   daftar jalur. Jalankan `python3 $SK/routes.py rute.json`, yang menghasilkan
+1. Tulis `rute.json` berisi daftar tempat, koordinat manual (untuk yang tidak ketemu), `bbox`, dan
+   daftar jalur. Mesin bawaan **motor** (Valhalla, profil motor_scooter, tanpa tol; contoh uji:
+   Jakarta–Surabaya Pantura 816 km, Selatan 924 km, keduanya 0 km tol). `--mesin mobil` memakai OSRM
+   dan melaporkan setiap potongan tol (km, nama jalan, kota terdekat). Jalankan `python3 $SK/routes.py rute.json`, yang menghasilkan
    `places.json` dan `routes.json`. **Pakai jarak OSRM di naskah** (catat di laporan fakta).
 2. Unduh citra satelit (EOX Sentinel-2 cloudless 2016, CC BY 4.0):
    ```bash

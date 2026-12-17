@@ -21,6 +21,12 @@ Semua peran menulis ke **dosir riset** yang sama (format di bagian akhir).
    topik, lalu buka sumbernya dengan web-fetch.
    Google punya indeks terlengkap, ditambah *People Also Ask* (pertanyaan yang benar-benar dicari
    orang = bahan hook) dan *Knowledge Graph* (jam buka, alamat, rating).
+   **Cadangan otomatis Bing**: kalau kuota SearchApi habis atau kunci ditolak, `serp.py` beralih ke
+   Bing (`--mesin bing` untuk memaksa). Hasil Bing dicek relevansinya; dari server cloud Bing sering
+   memberi hasil kosong/acak (dikenali sebagai bot) dan skrip akan berkata "JANGAN dipakai". Dari
+   komputer atau server sendiri, Bing biasanya normal.
+   **Gambar**: `serp.py "<tempat>" --gambar` (Google Images, cadangan Bing `images/async`) hanya untuk
+   **referensi** (melihat rupa tempat, bahan prompt AI). Jangan pasang gambar hasil pencarian di video.
 2. **Browser** (Claude in Chrome, browser bawaan, computer use): buka
    `google.com/search?q=…&hl=id&gl=id`, lalu Google Maps untuk tempat (jam buka, foto papan
    tarif, ulasan terbaru).
