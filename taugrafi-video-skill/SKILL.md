@@ -27,7 +27,7 @@ Kalau user minta video tapi **belum ada naskah**:
 2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
    menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
-3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3, "Safira - Digital Host"**
+3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
    Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
 4. **Gambar**: foto berlisensi bebas lewat `alat/commons.py` (catat lisensi + pemotret untuk `kartu_label`), kartu

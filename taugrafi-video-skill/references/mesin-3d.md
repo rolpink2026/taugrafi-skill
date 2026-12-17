@@ -111,7 +111,7 @@ merender kartu 1520×1120 dari model 3D (`web/model3d.js`) dengan langit, plaza,
 Beri `kartu_label: "ILUSTRASI REKONSTRUKSI 3D"`. Tidak memakai kuota Canva.
 
 ## Suara
-VO final: Cartesia sonic-3, suara "Safira - Digital Host" (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
+VO final: Cartesia sonic-3, suara "Citra - Interactive Agent" (alternatif Safira) (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
 Angka dieja otomatis, jeda > 0,4 dtk dirapatkan jadi 0,32 dtk (tempo Tau Grafi ±2,6 kata/dtk). gTTS hanya cadangan.
 
 ## Gerak kamera otomatis

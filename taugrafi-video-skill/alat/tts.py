@@ -8,7 +8,7 @@ Cartesia (sonic-3, bahasa Indonesia):
   CARTESIA_API_KEY=...            kunci API (JANGAN ditulis di file/commit). Di sesi cloud bisa disimpan sebagai
                                   network secret untuk host api.cartesia.ai (header X-API-Key); isi variabel ini
                                   dengan placeholder apa saja, proxy yang menyisipkan kunci asli.
-  CARTESIA_VOICE=Safira           nama (dicari di pustaka suara) atau id suara; bawaan "Safira - Digital Host"
+  CARTESIA_VOICE=Citra            nama (dicari di pustaka suara) atau id suara; bawaan "Citra - Interactive Agent" (pilihan user)
   CARTESIA_MODEL=sonic-3          sonic-2 TIDAK mendukung bahasa Indonesia
   CARTESIA_SPEED=1.0              tempo (opsional)
   TTS=gtts                        paksa gTTS
@@ -108,7 +108,7 @@ def main():
     kf = os.path.join(P, "ucapan.json"); kamus = json.load(open(kf)) if os.path.exists(kf) else {}
     key = os.environ.get("CARTESIA_API_KEY")
     pakai_cartesia = key and os.environ.get("TTS", "cartesia") != "gtts"
-    if pakai_cartesia: vid = cartesia_voice(key, os.environ.get("CARTESIA_VOICE", "Safira"))
+    if pakai_cartesia: vid = cartesia_voice(key, os.environ.get("CARTESIA_VOICE", "Citra"))
     else: print("TTS: gTTS (cadangan; set CARTESIA_API_KEY untuk suara final Cartesia)")
     for i, (k, t) in enumerate(scenes):
         raw = os.path.join(P, f"vo/{i}_{k}_raw." + ("wav" if pakai_cartesia else "mp3")); out = os.path.join(P, f"vo/{i}_{k}.wav")
