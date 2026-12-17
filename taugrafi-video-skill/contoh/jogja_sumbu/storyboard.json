@@ -1,0 +1,482 @@
+{
+ "judul_video": "Rahasia Tugu Jogja & Sumbu Filosofi",
+ "kredit": "Citra satelit: Esri · Relief: AWS Terrain Tiles · Peta: © OpenStreetMap",
+ "label_wilayah": "KOTA YOGYAKARTA",
+ "kata_kunci": [
+  "Tugu Jogja",
+  "Golong Gilig",
+  "25 meter",
+  "1867",
+  "Belanda",
+  "De Witte Paal",
+  "Tugu Pal Putih",
+  "raja dan rakyat",
+  "taktik Belanda",
+  "Keraton",
+  "Panggung Krapyak",
+  "5 kilometer",
+  "Siti Hinggil",
+  "Sultan",
+  "Merapi",
+  "Laut Selatan",
+  "melenceng ke timur",
+  "Sumbu Filosofi",
+  "Warisan Dunia UNESCO"
+ ],
+ "peta": {
+  "mosaic": [
+   "mosaic_esri_z13.jpg",
+   "mosaic_esri_z16.jpg"
+  ],
+  "wilayah": "data/kota.json",
+  "kamera": {
+   "lon": 110.375,
+   "lat": -7.8,
+   "zoom": 14
+  },
+  "penanda": {
+   "TUGU": {
+    "lonlat": [
+     110.36707,
+     -7.78291
+    ],
+    "warna": "emas",
+    "angkat_km": 0.23
+   },
+   "KERATON": {
+    "lonlat": [
+     110.36387,
+     -7.8076
+    ],
+    "warna": "merah"
+   },
+   "PANGGUNG KRAPYAK": {
+    "lonlat": [
+     110.36058,
+     -7.82764
+    ],
+    "warna": "hijau"
+   },
+   "GUNUNG MERAPI": {
+    "lonlat": [
+     110.4462,
+     -7.54129
+    ],
+    "warna": "oranye",
+    "gumpal": 3
+   },
+   "LAUT SELATAN": {
+    "lonlat": [
+     110.3225,
+     -8.036
+    ],
+    "warna": "biru",
+    "gumpal": 3
+   }
+  },
+  "rute": [
+   {
+    "nama": "sumbu",
+    "titik": [
+     [
+      110.36707,
+      -7.78291
+     ],
+     [
+      110.36387,
+      -7.8076
+     ],
+     [
+      110.36058,
+      -7.82764
+     ]
+    ],
+    "warna": "#ffd23f",
+    "terang": 3.2,
+    "lebar": 7,
+    "adegan": 3,
+    "pemicu": "segaris",
+    "durasi": 1.6
+   },
+   {
+    "nama": "imajiner utara",
+    "titik": [
+     [
+      110.36707,
+      -7.78291
+     ],
+     [
+      110.40213,
+      -7.54129
+     ]
+    ],
+    "warna": "#e8f6ff",
+    "terang": 2.2,
+    "lebar": 5,
+    "putus": [
+     0.3,
+     0.22
+    ],
+    "alir": 0.6,
+    "halo": false,
+    "adegan": 4,
+    "pemicu": "menyambung",
+    "durasi": 1.6
+   },
+   {
+    "nama": "imajiner selatan",
+    "titik": [
+     [
+      110.36058,
+      -7.82764
+     ],
+     [
+      110.33225,
+      -8.02289
+     ]
+    ],
+    "warna": "#e8f6ff",
+    "terang": 2.2,
+    "lebar": 5,
+    "putus": [
+     0.3,
+     0.22
+    ],
+    "alir": 0.6,
+    "halo": false,
+    "adegan": 4,
+    "pemicu": "Laut",
+    "durasi": 1.3
+   },
+   {
+    "nama": "meleset",
+    "titik": [
+     [
+      110.40213,
+      -7.54129
+     ],
+     [
+      110.4462,
+      -7.54129
+     ]
+    ],
+    "warna": "#ff3b4e",
+    "terang": 3.0,
+    "lebar": 6,
+    "adegan": 4,
+    "pemicu": "melenceng",
+    "durasi": 0.7
+   }
+  ],
+  "model": [
+   {
+    "jenis": "tugu_pal_putih",
+    "lonlat": [
+     110.36707,
+     -7.78291
+    ],
+    "skala": 11,
+    "adegan": 0,
+    "pemicu": "Tugu",
+    "hilang_adegan": 3,
+    "hilang_pemicu": "Dulu,"
+   },
+   {
+    "jenis": "hologram_golong_gilig",
+    "lonlat": [
+     110.36707,
+     -7.78291
+    ],
+    "skala": 11,
+    "adegan": 3,
+    "pemicu": "Dulu,",
+    "hilang_adegan": 4,
+    "hilang_pemicu": 0.5
+   },
+   {
+    "jenis": "tugu_pal_putih",
+    "lonlat": [
+     110.36707,
+     -7.78291
+    ],
+    "skala": 11,
+    "adegan": 4,
+    "pemicu": 0.6
+   }
+  ]
+ },
+ "adegan": [
+  {
+   "vo": "Banyak yang foto di Tugu Jogja, tapi jarang yang tahu, bentuk aslinya beda. Dulu namanya Tugu Golong Gilig, tiang silinder setinggi 25 meter dengan puncak bulat.",
+   "wav": "vo/0_hook.wav",
+   "kartu": "kartu/k0_dulu_sekarang.png",
+   "kartu_label": "ILUSTRASI REKONSTRUKSI 3D",
+   "judul": "TUGU GOLONG GILIG",
+   "judul_pemicu": "Golong",
+   "wilayah_pemicu": "jarang",
+   "label_wilayah_pemicu": "jarang",
+   "pil": {
+    "teks": "TINGGI ±25 METER · PUNCAK BULAT",
+    "warna": "oranye",
+    "pemicu": "25"
+   },
+   "peta": {
+    "gumpalan": [
+     {
+      "penanda": "TUGU",
+      "pemicu": "Tugu"
+     }
+    ]
+   }
+  },
+  {
+   "vo": "Tahun 1867, gempa besar mematahkannya. Belanda lalu membangunnya ulang: lebih pendek, puncaknya runcing, dan dinamai De Witte Paal, atau Tugu Pal Putih.",
+   "wav": "vo/1_gempa.wav",
+   "kartu": "kartu/k1_pal_putih.png",
+   "kartu_label": "ILUSTRASI REKONSTRUKSI 3D",
+   "judul": "DE WITTE PAAL",
+   "judul_pemicu": "De Witte",
+   "gempa_pemicu": "gempa",
+   "pil": [
+    {
+     "teks": "PATAH DIGUNCANG GEMPA 1867",
+     "warna": "merah",
+     "pemicu": "gempa"
+    },
+    {
+     "teks": "LEBIH PENDEK · PUNCAK RUNCING",
+     "warna": "oranye",
+     "pemicu": "lebih pendek"
+    }
+   ]
+  },
+  {
+   "vo": "Padahal golong gilig melambangkan bersatunya raja dan rakyat. Konon, perubahan ini taktik Belanda untuk memudarkan simbol itu.",
+   "wav": "vo/2_makna.wav",
+   "kartu": "kartu/k2_garebeg1910.jpg",
+   "kartu_label": "FOTO: KASSIAN CÉPHAS ±1910 · KITLV (CC BY 4.0)",
+   "judul": "MANUNGGALING KAWULA GUSTI",
+   "judul_pemicu": "melambangkan",
+   "pil": {
+    "teks": "KONON TAKTIK BELANDA",
+    "warna": "merah",
+    "pemicu": "taktik"
+   }
+  },
+  {
+   "vo": "Di peta, Tugu segaris lurus dengan Keraton dan Panggung Krapyak, sejauh sekitar 5 kilometer. Dulu, Sultan bermeditasi di Siti Hinggil sambil menatap puncak tugu.",
+   "wav": "vo/3_peta.wav",
+   "kartu": null,
+   "pil": [
+    {
+     "teks": "SEGARIS LURUS ±5 KM",
+     "warna": "oranye",
+     "pemicu": "segaris"
+    },
+    {
+     "teks": "TITIK PANDANG MEDITASI SULTAN",
+     "warna": "ungu",
+     "pemicu": "Sultan"
+    }
+   ],
+   "peta": {
+    "lon": 110.36387,
+    "lat": -7.8076,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "TUGU",
+      "pemicu": "Tugu"
+     },
+     {
+      "penanda": "KERATON",
+      "pemicu": "Keraton"
+     },
+     {
+      "penanda": "PANGGUNG KRAPYAK",
+      "pemicu": "Panggung Krapyak"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0,
+     "penanda": "KERATON",
+     "jarak": 3.3,
+     "miring": 30,
+     "arah": -12,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Keraton",
+     "penanda": "KERATON",
+     "jarak": 2.1,
+     "miring": 44,
+     "arah": 0
+    },
+    {
+     "pemicu": "sejauh",
+     "penanda": "KERATON",
+     "jarak": 1.9,
+     "miring": 52,
+     "arah": 10,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "Dulu,",
+     "penanda": "TUGU",
+     "jarak_km": 2.36,
+     "miring": 83,
+     "arah": 7.5,
+     "fov": 30,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "puncak",
+     "penanda": "TUGU",
+     "jarak_km": 1.7,
+     "miring": 82,
+     "arah": 7.5,
+     "fov": 26,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 9.6,
+     "penanda": "TUGU",
+     "jarak_km": 1.35,
+     "miring": 81,
+     "arah": 9,
+     "fov": 24,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Garis ini dipercaya menyambung ke Merapi dan Laut Selatan, padahal puncak Merapi melenceng ke timur. Kini, Sumbu Filosofi ini jadi Warisan Dunia UNESCO.",
+   "wav": "vo/4_merapi.wav",
+   "kartu": null,
+   "suasana": {
+    "malam": 0.3,
+    "malam_dalam": 0.32,
+    "neon": 0.85,
+    "neon_luar": 0.3
+   },
+   "radar": false,
+   "judul": "SUMBU FILOSOFI",
+   "judul_pemicu": "Sumbu",
+   "pil": [
+    {
+     "teks": "MERAPI MELENCENG ±5 KM KE TIMUR",
+     "warna": "merah",
+     "pemicu": "melenceng"
+    },
+    {
+     "teks": "WARISAN DUNIA UNESCO",
+     "warna": "hijau",
+     "pemicu": "UNESCO"
+    }
+   ],
+   "peta": {
+    "lon": 110.39,
+    "lat": -7.76,
+    "zoom": 11,
+    "gumpalan": [
+     {
+      "penanda": "GUNUNG MERAPI",
+      "pemicu": "Merapi"
+     },
+     {
+      "penanda": "LAUT SELATAN",
+      "pemicu": "Laut"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0,
+     "penanda": "KERATON",
+     "jarak_km": 16,
+     "miring": 40,
+     "arah": 6,
+     "fov": 40,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Merapi",
+     "lon": 110.385,
+     "lat": -7.7,
+     "jarak_km": 58,
+     "miring": 36,
+     "arah": 3,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Laut",
+     "lon": 110.375,
+     "lat": -7.78,
+     "jarak_km": 78,
+     "miring": 26,
+     "arah": 2,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "melenceng",
+     "penanda": "GUNUNG MERAPI",
+     "jarak_km": 26,
+     "miring": 48,
+     "arah": 18,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": "Sumbu",
+     "lon": 110.37,
+     "lat": -7.76,
+     "jarak_km": 62,
+     "miring": 32,
+     "arah": 6,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": 8.3,
+     "lon": 110.37,
+     "lat": -7.77,
+     "jarak_km": 58,
+     "miring": 34,
+     "arah": 14,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Kalau ke Jogja, kamu tim foto di Tugu, atau tim nyusurin sumbunya sampai Panggung Krapyak?",
+   "wav": "vo/5_penutup.wav",
+   "kartu": "kartu/k5_tugu_vs_krapyak.png",
+   "kartu_label": "ILUSTRASI REKONSTRUKSI 3D",
+   "judul": "TUGU ATAU KRAPYAK?",
+   "judul_pemicu": "tim",
+   "pil": {
+    "teks": "TULIS JAWABANMU DI KOMENTAR",
+    "warna": "biru",
+    "pemicu": "nyusurin"
+   },
+   "peta": {
+    "lon": 110.36387,
+    "lat": -7.8076,
+    "zoom": 14
+   }
+  }
+ ],
+ "3d": {
+  "mode": "campur",
+  "relief": 1.7,
+  "osm_zoom": 14,
+  "neon": true,
+  "warna_batas": "#5fe8ff",
+  "warna_batas_halo": "#1aa8ff",
+  "warna_tirai": "#3fc8ff",
+  "redup": 0.75,
+  "puncak_min": 99999,
+  "kota_maks": 4,
+  "sederhana": 0.0004
+ }
+}

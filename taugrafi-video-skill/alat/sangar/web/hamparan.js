@@ -97,16 +97,28 @@ export class Hamparan {
   draw(t, src, F) {
     const g = this.g, D = this.D;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    g.drawImage(src, 0, 0, W, H);
+    const gc = F.guncang || 0;
+    if (gc > 0.002) {
+      const dx = 46 * gc * Math.sin(t * 61.3) * Math.cos(t * 17.1), dy = 38 * gc * Math.sin(t * 53.7 + 1.3), rot = 0.018 * gc * Math.sin(t * 41.9);
+      g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      g.save(); g.translate(W / 2 + dx, H / 2 + dy); g.rotate(rot); g.scale(1.06, 1.06); g.drawImage(src, -W / 2, -H / 2, W, H); g.restore();
+    } else g.drawImage(src, 0, 0, W, H);
     this.awanPembuka(t);
     this.hud(t, F);
     this.labelPeta(t, F);
     this.labelWilayah(t, F);
     if (F.kartu) {
       g.save(); g.globalAlpha = 0.75 * F.kartu.alpha; rrect(g, F.kartu.x - 92, F.kartu.y - 17, 184, 34, 17); g.fillStyle = 'rgba(8,12,20,0.75)'; g.fill(); g.restore();
-      this.teks('ILUSTRASI AI', F.kartu.x, F.kartu.y + 1, { font: '19px "TG Semi"', ls: 3, alpha: F.kartu.alpha, fill: '#f2f5f8', shadow: false });
+      const lab = (F.kartu.a && F.kartu.a.kartu_label) || 'ILUSTRASI AI';
+      g.save(); g.font = '19px "TG Semi"'; g.letterSpacing = '3px'; const lw = g.measureText(lab).width + 44; g.restore();
+      if (lw > 184) { g.save(); g.globalAlpha = 0.75 * F.kartu.alpha; rrect(g, F.kartu.x - lw / 2, F.kartu.y - 17, lw, 34, 17); g.fillStyle = 'rgba(8,12,20,0.75)'; g.fill(); g.restore(); }
+      this.teks(lab, F.kartu.x, F.kartu.y + 1, { font: '19px "TG Semi"', ls: 3, alpha: F.kartu.alpha, fill: '#f2f5f8', shadow: false });
     }
-    for (const a of D.adegan) if (t >= a.t0 - 0.05 && t < a.t1 + 0.05) { this.judul(t, a); this.pil(t, a); }
+    for (const a of D.adegan) if (t >= a.t0 - 0.05 && t < a.t1 + 0.05) {
+      this.judul(t, a);
+      const ps = a.pils || (a.pil ? [a.pil] : []);
+      ps.forEach((p, i) => this.pil(t, a, p, ps[i + 1] ? ps[i + 1].t : null));
+    }
     this.subtitle(t);
     this.transisi(t);
     this.cta(t, F);
@@ -158,9 +170,11 @@ export class Hamparan {
   labelPeta(t, F) {
     const g = this.g;
     // pin: label kotak putih di atas kepala pin
+    const KR = F.kartu && F.kartu.alpha > 0.05 ? [130, 280, 950, 910] : null;   // label pin tidak boleh menimpa kartu
     for (const P of F.pins) {
       if (!(P.labelA > 0) || !P.head) continue;
       const q = F.proj(P.head); if (!q.on) continue;
+      if (KR && q.x > KR[0] && q.x < KR[2] && q.y - 44 > KR[1] && q.y - 100 < KR[3]) continue;
       const s = E.outBack(clamp(P.labelA)), a = clamp(P.labelA * 2) * F.petaA;
       g.save(); g.translate(q.x, q.y - 44); g.scale(s, s); g.globalAlpha = a;
       g.font = '32px "TG Tebal"'; const tw = g.measureText(P.nama).width, w = tw + 44, h = 58;
@@ -275,9 +289,9 @@ export class Hamparan {
     this.g.drawImage(oc, 0, y - 150 + fl);
   }
 
-  pil(t, a) {
-    const p = a.pil; if (!p || p.t == null || t < p.t) return;
-    const out = prog(t, this.akhir(a) - 0.26, 0.24, E.inCubic); if (out >= 1) return;
+  pil(t, a, p, tNext) {   // tNext: pil berikutnya di adegan yang sama -> pil ini keluar lebih dulu
+    if (!p || p.t == null || t < p.t) return;
+    const out = prog(t, tNext != null ? tNext - 0.2 : this.akhir(a) - 0.26, tNext != null ? 0.18 : 0.24, E.inCubic); if (out >= 1) return;
     const g = this.g, lt = t - p.t, col = warna(p.warna), y = p.y || (a.kartu ? 1150 : 1300);
     g.save(); g.font = '36px "TG Tebal"'; g.letterSpacing = '1px';
     const tw = g.measureText(p.teks).width, w = Math.min(W - 60, tw + 84), h = 80, k = Math.min(1, (W - 120) / tw);

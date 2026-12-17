@@ -15,6 +15,13 @@ export class Peta {
     [this.Xc, this.Yc] = merc(lon, lat);
     this.K = KM_EQ * Math.cos(lat * Math.PI / 180);     // km per satuan dunia (zoom 0)
     this.EX = (D.gaya && D.gaya.relief) || 1.7;          // pembesaran relief
+    // pusat & jari-jari wilayah (km): dasar skala semua efek (kabupaten ±19 km, kota ±4 km)
+    const W = D.wilayah || []; this.C = [0, 0]; this.R = 20;
+    if (W.length > 2) {
+      const P = W.map(([lo, la]) => this.xz(lo, la));
+      this.C = [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length];
+      this.R = Math.max(...P.map(p => Math.hypot(p[0] - this.C[0], p[1] - this.C[1]))) * 0.85;
+    }
   }
   // lon/lat -> koordinat lokal km (x timur, z selatan)
   xz(lon, lat) { const [X, Y] = merc(lon, lat); return [(X - this.Xc) * this.K, (Y - this.Yc) * this.K]; }
@@ -68,7 +75,8 @@ export class Peta {
   neonTex() {
     if (!this.osm) return null;
     const L = this.near, ar = L.gh / L.gw;
-    const lebar = this.neonKanvas(L.X0, L.Y0, L.X1, L.Y1, ar > 1 ? Math.round(4096 / ar) : 4096, ar > 1 ? 4096 : Math.round(4096 * ar), 0.75);
+    const lw = ar > 1 ? Math.round(4096 / ar) : 4096, pxL = lw / ((L.X1 - L.X0) * this.K);
+    const lebar = this.neonKanvas(L.X0, L.Y0, L.X1, L.Y1, lw, ar > 1 ? 4096 : Math.round(4096 * ar), Math.min(4, Math.max(0.5, pxL * this.R / 1013)));
     // kotak rinci: batas wilayah + margin 14%
     const ring = this.D.wilayah || [];
     let X0 = L.X0, Y0 = L.Y0, X1 = L.X1, Y1 = L.Y1;
@@ -80,8 +88,8 @@ export class Peta {
     }
     const r2 = (Y1 - Y0) / (X1 - X0), S = (this.D.gaya && this.D.gaya.neon_px) || 4096;
     const w = r2 > 1 ? Math.round(S / r2) : S, h = r2 > 1 ? S : Math.round(S * r2);
-    const kpx = w / ((X1 - X0) * this.K) / 40;     // tebal garis menyesuaikan piksel per km (acuan 40 px/km)
-    const rinci = this.neonKanvas(X0, Y0, X1, Y1, w, h, Math.max(0.8, kpx));
+    const kpx = w / ((X1 - X0) * this.K) * this.R / 760;   // tebal garis ∝ px/km × skala wilayah (tetap tipis di layar)
+    const rinci = this.neonKanvas(X0, Y0, X1, Y1, w, h, Math.min(5, Math.max(0.6, kpx)));
     this.detBox = new THREE.Vector4((X0 - this.Xc) * this.K, (Y0 - this.Yc) * this.K, (X1 - this.Xc) * this.K, (Y1 - this.Yc) * this.K);
     return { lebar, rinci };
   }
@@ -117,6 +125,7 @@ export class Peta {
       uCloud: { value: 1 }, uExpo: { value: G.terang || 1.18 }, uSat: { value: 1.1 },
       uNightIn: { value: 0 }, uNightOut: { value: 0 }, uNeonIn: { value: 0 }, uNeonOut: { value: 0 },
       uRevC: { value: new THREE.Vector2() }, uRevR: { value: 1e5 }, uRevBase: { value: 1 },
+      uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: 0.0085 * this.R },
     };
     this.dayFog = this.fogCol.clone(); this.nightFog = lin(G.kabut_malam || '#0e1a30');
     this.daySky = lin(G.langit || '#163a66'); this.nightSky = lin('#03070f');
@@ -156,7 +165,7 @@ export class Peta {
       if (far) {      // relief jauh diturunkan di bawah area dekat supaya tidak tembus
         const a = (X - nr.X0) / (nr.X1 - nr.X0), b = (Y - nr.Y0) / (nr.Y1 - nr.Y0);
         const e = Math.min(a, 1 - a, b, 1 - b);
-        if (e > 0.04) y -= 0.6 * Math.min(1, (e - 0.04) / 0.03);
+        if (e > 0.04) y -= Math.max(0.05, 0.03 * this.R) * Math.min(1, (e - 0.04) / 0.03);
       }
       pos[k * 3] = (X - this.Xc) * this.K; pos[k * 3 + 1] = y; pos[k * 3 + 2] = (Y - this.Yc) * this.K;
       uv[k * 2] = u; uv[k * 2 + 1] = 1 - v;
@@ -211,8 +220,8 @@ export class Peta {
     g.setAttribute('aS', new THREE.BufferAttribute(sz, 1));
     this.dust = new THREE.Points(g, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { uScale: { value: 1000 }, uA: { value: 0.0 }, uCol: { value: new THREE.Color(2.2, 1.6, 0.8) } },
-      vertexShader: 'attribute float aS; uniform float uScale; varying float vF; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv; float d = -mv.z; gl_PointSize = clamp(aS*0.03*uScale/d, 1.0, 90.0); vF = smoothstep(0.4, 1.5, d) * (1.0 - smoothstep(4.0, 7.0, d)); }',
+      uniforms: { uScale: { value: 1000 }, uA: { value: 0.0 }, uK: { value: Math.max(1.5, 0.42 * this.R) / 8 }, uCol: { value: new THREE.Color(2.2, 1.6, 0.8) } },
+      vertexShader: 'attribute float aS; uniform float uScale, uK; varying float vF; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv; float d = -mv.z; gl_PointSize = clamp(aS*0.03*uK*uScale/d, 1.0, 90.0); vF = smoothstep(0.4*uK, 1.5*uK, d) * (1.0 - smoothstep(4.0*uK, 7.0*uK, d)); }',
       fragmentShader: 'uniform float uA; uniform vec3 uCol; varying float vF; void main(){ float r = length(gl_PointCoord-0.5)*2.0; float a = smoothstep(1.0,0.0,r); a = a*a*uA*vF; gl_FragColor = vec4(uCol*a, a); }',
     }));
     this.dust.frustumCulled = false; this.dust.renderOrder = 9; scene.add(this.dust);
@@ -221,7 +230,7 @@ export class Peta {
   tick(t, cam, opt) {
     const U = this.uni;
     U.uTime.value = t;
-    this.sky.position.copy(cam.position);
+    this.sky.position.copy(cam.position); this.sky.scale.setScalar(Math.min(1, cam.far * 0.8 / 2500));
     // suasana: siang -> senja -> malam neon
     const nt = opt.malam || 0;
     U.uNightOut.value = nt; U.uNightIn.value = opt.malamDalam ?? nt;
@@ -238,7 +247,7 @@ export class Peta {
       s.material.color.setRGB(1 - 0.75 * nt, 1 - 0.68 * nt, 1 - 0.5 * nt);
     }
     // debu cahaya di sekitar kamera (dibungkus dalam kotak 8 km)
-    const P = this.dust.geometry.attributes.position, B = 8, c = cam.position;
+    const P = this.dust.geometry.attributes.position, B = Math.max(1.5, 0.42 * this.R), c = cam.position;
     for (let i = 0; i < this.dustN; i++) {
       const ox = hash(i * 1.7) * B + t * 0.06 * (hash(i * 9.1) - 0.5), oy = hash(i * 2.9) * B + t * 0.03, oz = hash(i * 5.3) * B + t * 0.05;
       const w = (o, cc) => ((o - cc) % B + B) % B - B / 2 + cc;
@@ -255,7 +264,7 @@ void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN
   vec4 mv = viewMatrix * w; vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
 
 const FS = `uniform sampler2D map; uniform sampler2D uMask; uniform sampler2D uNeonTex; uniform sampler2D uNeonDet; uniform vec4 uDetBox; uniform float uMaskOn, uNeonOn, uTime, uDim, uTintAmt, uFogDen, uCloud, uEdge, uExpo, uSat;
-uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase; uniform vec2 uRevC;
+uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase, uRevW, uRevRamp, uRingW; uniform vec2 uRevC;
 uniform vec3 uSun, uTint, uFogCol; uniform vec4 uBlob[6]; uniform vec3 uBlobCol[6]; uniform vec4 uRing[6]; uniform vec3 uRingCol[6];
 varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vDepth;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -288,8 +297,8 @@ void main(){
     if (de > 0.0) ne = mix(ne, texture2D(uNeonDet, vec2(dq.x, 1.0-dq.y)).rgb, smoothstep(0.0, 0.025, de));
     float amt = mix(uNeonOut, uNeonIn, m);
     float dist = length(vW.xz - uRevC);
-    float rev = max(uRevBase, smoothstep(uRevR, uRevR - 1.5, dist));
-    float front = exp(-pow((dist - uRevR)/0.55, 2.0));
+    float rev = max(uRevBase, smoothstep(uRevR, uRevR - uRevRamp, dist));
+    float front = exp(-pow((dist - uRevR)/uRevW, 2.0));
     float shim = 0.82 + 0.18*sin(uTime*2.3 + vW.x*0.9 - vW.z*0.6);
     c += ne * amt * (rev*shim*1.9 + front*6.0);
     c += vec3(0.20,0.70,1.0) * front * amt * 0.22;
@@ -307,7 +316,7 @@ void main(){
   for(int i=0;i<6;i++){
     vec4 g = uRing[i]; if(g.w <= 0.001) continue;
     float dist = length(vW.xz - g.xy);
-    float band = exp(-pow((dist - g.z)/(0.16+0.05*g.z), 2.0));
+    float band = exp(-pow((dist - g.z)/(uRingW+0.05*g.z), 2.0));
     c += uRingCol[i]*band*g.w*2.4;
   }
   c *= uExpo;

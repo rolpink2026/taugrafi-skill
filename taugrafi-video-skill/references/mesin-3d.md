@@ -5,7 +5,8 @@ ketinggian, citra satelit, jaringan jalan OpenStreetMap yang menyala neon, kamer
 menukik/terbang/mengorbit, kartu foto 3D, dan efek pasca-proses. Masukannya **storyboard.json yang
 sama** dengan mesin 2D (lihat `format-masukan.md`), ditambah blok opsional `"3d"`.
 
-Contoh jadi: Durian Simimang (54 dtk, 1080×1920, 30 fps) — dirender ±15 menit di mesin 4 CPU tanpa GPU.
+Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu Filosofi (54 dtk, kota; `contoh/jogja_sumbu/`)
+— masing-masing dirender ±14 menit di mesin 4 CPU tanpa GPU (1080×1920, 30 fps).
 
 ## Isi folder `alat/sangar/`
 | File | Tugas |
@@ -65,6 +66,53 @@ tergambar), `wilayah_pemicu` + `label_wilayah_pemicu` (adegan 0), dan `kamera3d`
 "kamera3d": [{"pemicu": "Sigaluh", "lon": 109.78, "lat": -7.42, "jarak": 1.2, "miring": 55, "arah": 30, "ease": "inOutCubic"}]
 ```
 `jarak` ≤10 = kelipatan jari-jari wilayah, >10 = km. `miring` 0 = tegak lurus, 70 = hampir mendatar. `arah` derajat.
+
+## Skala otomatis (kabupaten ↔ kota)
+Semua ukuran efek dihitung dari **jari-jari wilayah R** (0,85 × jarak terjauh batas ke pusat): gumpalan 0,16R,
+riak sonar sampai 0,4R, tirai cahaya 0,14R, tebal garis neon, denyut lalu lintas, gelombang radar, jarak aman kamera,
+bidang dekat/jauh kamera. Jadi storyboard yang sama bekerja untuk kabupaten (R ±19 km, contoh Durian) maupun kota
+(R ±4 km, contoh Jogja). Untuk kota pakai citra z16 (`tiles.py ... 16 ...`, maks 8192 px per sisi), `"osm_zoom": 14`,
+dan citra jauh z13 untuk gunung/pantai di sekitarnya.
+
+## Fitur storyboard tambahan
+Per adegan:
+| Kunci | Contoh | Arti |
+|---|---|---|
+| `pil` daftar | `[{"teks": "...", "pemicu": "gempa"}, {"teks": "...", "pemicu": "lebih pendek"}]` | beberapa pil bergantian dalam satu adegan |
+| `kartu_label` | `"FOTO: KASSIAN CÉPHAS ±1910 · KITLV (CC BY 4.0)"` | label di bawah kartu (bawaan "ILUSTRASI AI") — wajib kredit foto berlisensi |
+| `gempa_pemicu` (+`gempa_kuat`, `gempa_durasi`) | `"gempa"` | kamera + layar berguncang hebat ±1,8 dtk, suara gemuruh |
+| `suasana` | `"siang"`/`"senja"`/`"petang"`/`"malam"` atau `{"malam":0.3,"neon":0.85}` | timpa suasana adegan ini |
+| `radar` | `false` | adegan peta tanpa gelombang radar ulang |
+| `kamera3d` | `{"pemicu":"Dulu,", "penanda":"TUGU", "jarak_km":2.36, "miring":83, "arah":7.5, "fov":30}` | target bisa nama penanda; `jarak_km` untuk jarak pasti; `miring` 83 = bidikan rendah hampir mendatar |
+
+Di `peta`:
+- `penanda.<NAMA>`: `gumpal` (pengali besar gumpalan, mis. 3 untuk gunung di bidikan luas), `angkat_km` (pin melayang di atas model).
+- `rute`: `[{"titik": [[lon,lat],...], "warna": "#ffd23f", "terang": 3.2, "lebar": 7, "adegan": 3, "pemicu": "segaris", "durasi": 1.6,
+  "putus": [0.3, 0.22], "alir": 0.6, "halo": false}]` — garis digambar progresif mulai kata pemicu; `putus` = garis putus-putus
+  (panjang garis & celah × R), `alir` = kecepatan putus-putus mengalir. Contoh Jogja: sumbu emas Tugu→Keraton→Krapyak,
+  perpanjangan imajiner putih ke utara/selatan, garis merah dari perpanjangan ke puncak Merapi (bukti "melenceng").
+- `model`: ikon landmark 3D di lokasi asli (skala dibesarkan): `[{"jenis": "tugu_pal_putih", "lonlat": [...], "skala": 11,
+  "adegan": 0, "pemicu": "Tugu", "hilang_adegan": 3, "hilang_pemicu": "Dulu,"}]`. Jenis: `tugu_pal_putih`, `tugu_golong_gilig`,
+  `hologram_golong_gilig`, `puing_tugu`, `panggung_krapyak` (tambah model baru di `web/model3d.js`).
+  Saat kamera mendatar, pin/sorot/gumpalan diredam otomatis dan model 3D jadi penandanya.
+
+Di `"3d"`: `warna_batas`, `warna_batas_halo`, `warna_tirai` (mis. batas cyan supaya garis emas menonjol), `redup` (0–1, peredupan
+luar wilayah), `pin_skala`, `sederhana` (penyederhanaan batas, derajat; kota 0,0004).
+
+## Kartu ilustrasi rekonstruksi 3D (tanpa AI, tanpa hak cipta)
+Untuk sejarah/bangunan yang fotonya tidak ada atau tidak bebas: `node render3d.mjs <proyek> --ilustrasi ilustrasi.json`
+merender kartu 1520×1120 dari model 3D (`web/model3d.js`) dengan langit, plaza, bayangan, label, penggaris tinggi, dan lencana VS:
+```json
+[{"keluar": "kartu/k0.png", "suasana": "senja", "objek": [{"jenis": "tugu_pal_putih", "pos": [-5.5,0,0]}, {"jenis": "hologram_golong_gilig", "pos": [6.5,0,0]}],
+  "kamera": {"pos": [2,7.5,50], "lihat": [0.5,12.8,0], "fov": 40},
+  "penggaris": [{"dari": [11.8,0,0], "ke": [11.8,24.9,0], "gaya": "cyan"}],
+  "label": [{"teks": "DULU ±25 M", "pos": [6.5,27.4,0], "gaya": "cyan", "ukuran": 58}], "vs": [760,600]}]
+```
+Beri `kartu_label: "ILUSTRASI REKONSTRUKSI 3D"`. Tidak memakai kuota Canva.
+
+## Suara
+VO final: Cartesia sonic-3, suara "Safira - Digital Host" (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
+Angka dieja otomatis, jeda > 0,4 dtk dirapatkan jadi 0,32 dtk (tempo Tau Grafi ±2,6 kata/dtk). gTTS hanya cadangan.
 
 ## Gerak kamera otomatis
 - Adegan 0: menukik dari ±14× jari-jari wilayah (awan tersibak, HUD ketinggian menghitung mundur) → tiba

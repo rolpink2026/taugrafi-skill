@@ -6,14 +6,7 @@ import { E, clamp, lerp, fbm1, pulse, deg } from './util.js';
 export class Kamera {
   constructor(D, peta, lap) {
     this.D = D; this.peta = peta; this.lap = lap;
-    const W = D.wilayah || [];
-    let C = [0, 0], R = 20;
-    if (W.length > 2) {
-      const P = W.map(([lo, la]) => peta.xz(lo, la));
-      C = [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
-      R = Math.max(...P.map(p => Math.hypot(p[0] - C[0], p[1] - C[1]))) * 0.85;
-    }
-    this.C = C; this.R = R; this.keys = this.auto();
+    this.C = peta.C; this.R = peta.R; this.keys = this.auto();
     this.cam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.3, 5000);
   }
   at(lon, lat) { return this.peta.xz(lon, lat); }
@@ -27,10 +20,12 @@ export class Kamera {
     let bear = -14, pi = 0;
     A.forEach((a, i) => {
       const card = !!a.kartu, off = card ? 0.1 : 0.0, tw = Math.min(0.5, (a.t1 - a.t0) * 0.2);
-      if (a.kamera3d) {      // ditimpa manual dari storyboard
+      if (a.kamera3d) {      // ditimpa manual dari storyboard: target lon/lat atau nama penanda; jarak ×R (≤10) / km (>10) / jarak_km
         for (const k of a.kamera3d) {
-          const [x, z] = k.lon !== undefined ? this.at(k.lon, k.lat) : fok(a);
-          push(k.t, { x, z, d: (k.jarak || 3) * (k.jarak > 10 ? 1 : R), tilt: k.miring ?? 50, bear: k.arah ?? bear, fov: k.fov || 40, off: k.off ?? off, ease: k.ease || 'inOutCubic' });
+          const pn = k.penanda && D.peta.penanda[k.penanda];
+          const [x, z] = pn ? this.at(...pn.lonlat) : k.lon !== undefined ? this.at(k.lon, k.lat) : fok(a);
+          const d = k.jarak_km ?? (k.jarak || 3) * (k.jarak > 10 ? 1 : R);
+          push(k.t, { x: x + (k.geser_x || 0), z: z + (k.geser_z || 0), d, tilt: k.miring ?? 50, bear: k.arah ?? bear, fov: k.fov || 40, off: k.off ?? off, ease: k.ease || 'inOutCubic' });
         }
         bear = K[K.length - 1].bear; return;
       }
@@ -83,17 +78,25 @@ export class Kamera {
              tilt: lerp(a.tilt, b.tilt, u), bear: lerp(a.bear, b.bear, u), fov: lerp(a.fov, b.fov, u), off: lerp(a.off, b.off, u) };
   }
   // pasang kamera pada waktu t; hentak = daftar waktu hentakan zoom
-  pose(t, hentak = [], guncang = []) {
+  pose(t, hentak = [], guncang = [], gempa = []) {
     const p = this.param(t), cam = this.cam, s = p.d / 40;
     let fov = p.fov; for (const h of hentak) fov -= 3.2 * pulse(t - h, 0.75);
     let jy = 0; for (const g of guncang) { const lt = t - g; if (lt > 0 && lt < 0.6) jy += 0.012 * p.d * Math.exp(-lt * 9) * Math.sin(lt * 46); }
-    const x = p.x + fbm1(t * 0.31) * 0.3 * s, z = p.z + fbm1(t * 0.27 + 5) * 0.3 * s;
+    let gx = 0, gz = 0, roll = 0;
+    for (const g of gempa) {   // gempa: guncangan besar meluruh (x, z, y + putar)
+      const lt = t - g.t; if (lt < 0 || lt > (g.d || 1.8)) continue;
+      const a = (g.kuat || 1) * Math.exp(-lt * 1.9) * clamp(lt / 0.05);
+      gx += 0.05 * p.d * a * fbm1(t * 21 + 1.3); gz += 0.05 * p.d * a * fbm1(t * 19 + 7.1);
+      jy += 0.035 * p.d * a * fbm1(t * 27 + 3.7); roll += 0.045 * a * fbm1(t * 15 + 5.5);
+    }
+    const x = p.x + fbm1(t * 0.31) * 0.3 * s + gx, z = p.z + fbm1(t * 0.27 + 5) * 0.3 * s + gz;
     const tilt = deg(clamp(p.tilt + fbm1(t * 0.23 + 9) * 0.6, 0.01, 84)), bear = deg(p.bear + fbm1(t * 0.2 + 3) * 0.7);
     const ty = this.peta.h(x, z);
     const f = new THREE.Vector3(Math.sin(tilt) * Math.sin(bear), -Math.cos(tilt), -Math.sin(tilt) * Math.cos(bear));
     const pos = new THREE.Vector3(x, ty, z).addScaledVector(f, -p.d); pos.y += jy;
-    const g = this.peta.h(pos.x, pos.z) + 1.2; if (pos.y < g) pos.y = g;
-    cam.position.copy(pos); cam.rotation.set(-(Math.PI / 2 - tilt), -bear, 0, 'YXZ');
+    const g = this.peta.h(pos.x, pos.z) + Math.max(0.06, 0.05 * this.R); if (pos.y < g) pos.y = g;
+    cam.position.copy(pos); cam.rotation.set(-(Math.PI / 2 - tilt), -bear, roll, 'YXZ');
+    cam.near = clamp(p.d * 0.01, 0.008, 0.3); cam.far = Math.max(300, p.d * 60);
     cam.fov = fov; cam.setViewOffset(1080, 1920, 0, -p.off * 1920, 1080, 1920);
     cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
     return { p, bear: p.bear, target: [p.x, p.z], tilt: p.tilt };

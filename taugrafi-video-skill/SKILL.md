@@ -19,7 +19,7 @@ Kalau user minta video tapi **belum ada naskah**:
 |---|---|---|
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
-| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | `contoh/durian_tg/` + `references/mesin-3d.md` (54 dtk, ±15 mnt render) |
+| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
 
 ## Langkah
 1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,
@@ -27,9 +27,12 @@ Kalau user minta video tapi **belum ada naskah**:
 2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
    menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
-3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`, lalu cek pelafalan.
-4. **Gambar**: gambar AI lewat Canva (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1
-   gambar uji), foto berlisensi bebas lewat `alat/commons.py`. **Tidak memakai foto Google/Bing.**
+3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3, "Safira - Digital Host"**
+   (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
+   Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
+4. **Gambar**: foto berlisensi bebas lewat `alat/commons.py` (catat lisensi + pemotret untuk `kartu_label`), kartu
+   **ilustrasi rekonstruksi 3D** (`render3d.mjs --ilustrasi`, gratis, cocok untuk sejarah/bangunan), atau gambar AI lewat Canva
+   (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1 gambar uji). **Tidak memakai foto Google/Bing.**
 5. **Adegan**: rute → salin `contoh/ciamis_drini/render_lsa.py`, sesuaikan per beat storyboard;
    daerah → isi `storyboard.json` (kata pemicu tiap elemen).
 6. **Cek gambar diam dulu** (mode `still`), perbaiki tabrakan, baru render penuh (`render_all.sh`

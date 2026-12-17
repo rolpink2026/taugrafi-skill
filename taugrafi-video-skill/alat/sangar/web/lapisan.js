@@ -6,6 +6,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { E, clamp, prog, spring, hash, warna, hexRGB, smooth } from './util.js';
+import { MODEL, bahan } from './model3d.js';
 
 const linC = (h, k = 1) => { const c = new THREE.Color().setRGB(...hexRGB(warna(h)), THREE.SRGBColorSpace); return c.multiplyScalar(k); };
 
@@ -37,21 +38,24 @@ function garis(pts3, col, width, opt = {}) {
 export class Lapisan {
   constructor(D, peta, scene) {
     this.D = D; this.peta = peta; this.scene = scene; this.fx = [];
-    this.buildWilayah(); this.buildSungai(); this.buildPin(); this.buildRute(); this.buildArus();
+    this.R = peta.R; this.up = Math.max(0.012, 0.0065 * peta.R);   // skala: semua ukuran km relatif jari-jari wilayah
+    this.G = D.gaya || {};
+    this.buildWilayah(); this.buildSungai(); this.buildPin(); this.buildRute(); this.buildArus(); this.buildModel();
   }
   buildWilayah() {
     const W = this.D.wilayah || []; if (W.length < 3) return;
     const pts = W.map(([lo, la]) => this.peta.xz(lo, la)); pts.push(pts[0]);
-    const p3 = rapat(this.peta, pts, 0.3, 0.14);
-    this.batas = garis(p3, linC('#ffcf4a', 1.7), 3.0); this.scene.add(this.batas);
-    this.batasHalo = garis(p3, linC('#ff9d1a', 0.6), 7, { order: 5 }); this.scene.add(this.batasHalo);
+    const R = this.R, p3 = rapat(this.peta, pts, Math.min(0.3, 0.016 * R), this.up * 1.1);
+    const wb = this.G.warna_batas || '#ffcf4a', wh = this.G.warna_batas_halo || '#ff9d1a';
+    this.batas = garis(p3, linC(wb, 1.7), 3.0); this.scene.add(this.batas);
+    this.batasHalo = garis(p3, linC(wh, 0.6), 7, { order: 5 }); this.scene.add(this.batasHalo);
     // kilatan cahaya yang berlari mengelilingi batas
-    this.batasArus = garis(p3, linC('#fff1c2', 4.5), 4.6, { dashed: true, dash: 1.4, gap: 11, order: 7 }); this.scene.add(this.batasArus);
+    this.batasArus = garis(p3, linC('#fff1c2', 4.5), 4.6, { dashed: true, dash: 0.074 * R, gap: 0.58 * R, order: 7 }); this.scene.add(this.batasArus);
     // tirai cahaya sepanjang batas
     const n = p3.length, pos = new Float32Array(n * 2 * 3), top = new Float32Array(n * 2), s = new Float32Array(n * 2); let acc = 0;
     for (let i = 0; i < n; i++) {
       if (i) acc += Math.hypot(p3[i][0] - p3[i - 1][0], p3[i][2] - p3[i - 1][2]);
-      for (let k = 0; k < 2; k++) { const q = i * 2 + k; pos.set([p3[i][0], p3[i][1] - 0.1, p3[i][2]], q * 3); top[q] = k; s[q] = acc; }
+      for (let k = 0; k < 2; k++) { const q = i * 2 + k; pos.set([p3[i][0], p3[i][1] - 0.005 * R, p3[i][2]], q * 3); top[q] = k; s[q] = acc; }
     }
     const idx = []; for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -59,13 +63,13 @@ export class Lapisan {
     this.tiraiLen = acc;
     this.tirai = new THREE.Mesh(g, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-      uniforms: { uH: { value: 0 }, uT: { value: 0 }, uA: { value: 0 }, uP: { value: 0 }, uLen: { value: acc }, uCol: { value: linC('#ffb02e', 1.0) } },
+      uniforms: { uH: { value: 0 }, uT: { value: 0 }, uA: { value: 0 }, uP: { value: 0 }, uLen: { value: acc }, uS: { value: 1 / (0.053 * R) }, uCol: { value: linC(this.G.warna_tirai || '#ffb02e', 1.0) } },
       vertexShader: 'attribute float aTop, aS; uniform float uH; varying float vH, vS; void main(){ vH = aTop; vS = aS; vec3 p = position; p.y += aTop*uH; gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.0); }',
-      fragmentShader: `uniform float uT, uA, uP, uLen; uniform vec3 uCol; varying float vH, vS;
-        void main(){ if (vS > uP*uLen) discard; float a = pow(1.0-vH, 1.7);
-          float scan = exp(-pow((vH - fract(uT*0.45 + vS*0.004))*7.0, 2.0))*0.6;
-          float stripe = 0.75 + 0.25*sin(vS*1.3 - uT*4.0);
-          float head = smoothstep(uP*uLen - 6.0, uP*uLen, vS) * (1.0 - step(0.999, uP));
+      fragmentShader: `uniform float uT, uA, uP, uLen, uS; uniform vec3 uCol; varying float vH, vS;
+        void main(){ if (vS > uP*uLen) discard; float a = pow(1.0-vH, 1.7); float sv = vS*uS;
+          float scan = exp(-pow((vH - fract(uT*0.45 + sv*0.004))*7.0, 2.0))*0.6;
+          float stripe = 0.75 + 0.25*sin(sv*1.3 - uT*4.0);
+          float head = smoothstep(uP*uLen - 5.96/uS, uP*uLen, vS) * (1.0 - step(0.999, uP));
           float k = (a*stripe + scan*(1.0-vH) + head*1.5*(1.0-vH)) * uA;
           gl_FragColor = vec4(uCol*k, k); }`,
     }));
@@ -77,8 +81,8 @@ export class Lapisan {
   buildSungai() {
     this.sungai = (this.D.peta.sungai || []).map(s => {
       const pts = catmull(s.titik.map(([lo, la]) => this.peta.xz(lo, la)), 10);
-      const p3 = rapat(this.peta, pts, 0.25, 0.1);
-      const a = garis(p3, linC('#2fe6ff', 1.6), 6), b = garis(p3, linC('#d8ffff', 3.5), 4, { dashed: true, dash: 0.35, gap: 1.6, order: 7 });
+      const p3 = rapat(this.peta, pts, Math.min(0.25, 0.013 * this.R), this.up * 0.8);
+      const a = garis(p3, linC('#2fe6ff', 1.6), 6), b = garis(p3, linC('#d8ffff', 3.5), 4, { dashed: true, dash: 0.018 * this.R, gap: 0.084 * this.R, order: 7 });
       this.scene.add(a); this.scene.add(b);
       return { s, a, b, p3 };
     });
@@ -103,13 +107,25 @@ export class Lapisan {
       grp.add(pin); this.scene.add(grp); this.scene.add(beam); this.scene.add(dot); this.scene.add(glow);
       pin.renderOrder = 8; dot.renderOrder = 9; beam.renderOrder = 7; glow.renderOrder = 7;
       const base = this.peta.v3(p.lonlat[0], p.lonlat[1], 0);
-      this.pins[nama] = { nama, col, grp, pin, dot, beam, glow, base, t: null, label: [] };
+      this.pins[nama] = { nama, col, grp, pin, dot, beam, glow, base, t: null, label: [], gumpal: p.gumpal, angkat: p.angkat_km || 0 };
     }
     // waktu muncul & jendela label dari semua adegan
     for (const a of this.D.adegan) for (const g of a.gumpalan || []) {
       const P = this.pins[g.penanda]; if (!P) continue;
       if (P.t === null || g.t < P.t) P.t = g.t;
       P.label.push([a.t0, a.t1, g.label !== false, g.t]);
+    }
+  }
+  buildModel() {   // ikon landmark 3D (skala dibesarkan) di lokasi asli: peta.model = [{jenis, lonlat, skala, t, hilang_t}]
+    const L = this.D.peta.model || []; this.model = [];
+    if (!L.length) return;
+    bahan();
+    for (const m of L) {
+      const g = (MODEL[m.jenis] || (() => new THREE.Group()))(), k = (m.skala || 8) / 1000;
+      const base = this.peta.v3(m.lonlat[0], m.lonlat[1], 0);
+      g.position.copy(base); g.rotation.y = (m.putar || 0) * Math.PI / 180; g.visible = false;
+      g.traverse(o => { if (o.isMesh || o.isLine) { o.renderOrder = 8; o.frustumCulled = false; } });
+      this.scene.add(g); this.model.push({ m, g, k });
     }
   }
   buildArus() {   // denyut cahaya "lalu lintas" di jalan utama/kedua dalam kotak wilayah (mode neon)
@@ -121,69 +137,82 @@ export class Lapisan {
       if (!P.some(([x, z]) => x > B.x && x < B.z && z > B.y && z < B.w)) continue;
       for (let i = 0; i < P.length - 1; i++) {
         const [ax, az] = P[i], [bx, bz] = P[i + 1];
-        pos.push(ax, this.peta.h(ax, az) + 0.08, az, bx, this.peta.h(bx, bz) + 0.08, bz); col.push(...CL[kl], ...CL[kl]);
+        const u = this.up * 0.7; pos.push(ax, this.peta.h(ax, az) + u, az, bx, this.peta.h(bx, bz) + u, bz); col.push(...CL[kl], ...CL[kl]);
       }
     }
     if (!pos.length) return;
     const g = new LineSegmentsGeometry(); g.setPositions(pos); g.setColors(col);
     const m = new LineMaterial({ vertexColors: true, linewidth: 2.4, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      dashed: true, dashSize: 0.22, gapSize: 1.9, worldUnits: false });
+      dashed: true, dashSize: 0.0116 * this.R, gapSize: 0.1 * this.R, worldUnits: false });
     m.resolution.set(1080, 1920);
     this.arus = new LineSegments2(g, m); this.arus.computeLineDistances(); this.arus.renderOrder = 6; this.arus.frustumCulled = false;
     this.scene.add(this.arus);
   }
-  buildRute() {   // opsional: peta.rute = [{titik:[[lon,lat],..], warna, t, durasi}]
+  buildRute() {   // opsional: peta.rute = [{titik:[[lon,lat],..], warna, t, durasi, putus, lebar, kepala}]
     this.rute = (this.D.peta.rute || []).map(r => {
-      const pts = r.titik.map(([lo, la]) => this.peta.xz(lo, la));
-      const p3 = rapat(this.peta, pts, 0.3, 0.18);
-      const a = garis(p3, linC(r.warna || 'oranye', 2.6), 7), h = garis(p3, linC(r.warna || 'oranye', 1.2), 18, { order: 5 });
+      const pts = r.titik.map(([lo, la]) => this.peta.xz(lo, la)), R = this.R;
+      const p3 = rapat(this.peta, pts, Math.min(0.3, 0.016 * R), this.up * (r.naik || 1.4));
+      const lb = r.lebar || 7, op = r.putus ? { dashed: true, dash: (r.putus[0] ?? 0.04) * R, gap: (r.putus[1] ?? 0.03) * R } : {};
+      const a = garis(p3, linC(r.warna || 'oranye', r.terang || 2.6), lb, op), h = garis(p3, linC(r.warna || 'oranye', 1.2), lb * 2.5, { order: 5 });
+      if (r.halo === false) h.visible = false;
+      if (r.putus) a.computeLineDistances();
       this.scene.add(a); this.scene.add(h);
       const ikon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC('#ffffff', 4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       this.scene.add(ikon);
-      return { r, a, h, p3, ikon };
+      return { r, a, h, p3, ikon, c0: a.material.color.clone() };
     });
   }
 
   // ------------------------------------------------------------ per frame
   tick(t, cam, S) {
     const U = this.peta.uni;
+    // kamera mendatar (bidikan rendah): sorot, gumpalan, riak, garis diredam supaya tidak silau
+    const dv = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), tiltDeg = Math.acos(clamp(-dv.y, -1, 1)) * 180 / Math.PI;
+    const rendah = 1 - smooth(64, 78, tiltDeg); this.rendah = rendah;
+    for (const M of this.model || []) {
+      const t0 = M.m.t ?? 0, t1 = M.m.hilang_t ?? 1e9, on = t >= t0 && t < t1 + 0.4;
+      M.g.visible = on; if (!on) continue;
+      const k = E.outBack(clamp((t - t0) / 0.8)) * (1 - prog(t, t1, 0.4, E.inCubic));
+      M.g.scale.set(M.k * Math.max(0.01, k), M.k * Math.max(0.01, k), M.k * Math.max(0.01, k));
+    }
     // wilayah: garis digambar, tirai naik, luar meredup, dalam berpendar
     if (this.batas) {
-      const t0 = S.wilayahT, p = prog(t, t0, 2.0, E.inOutCubic);
+      const t0 = S.wilayahT, p = prog(t, t0, 2.0, E.inOutCubic), R = this.R;
       const n = this.batas.userData.n, k = Math.max(0, Math.floor(n * p));
       this.batas.geometry.instanceCount = k; this.batasHalo.geometry.instanceCount = k;
       const vis = t >= t0 ? 1 : 0;
       this.batas.material.opacity = vis; this.batasHalo.material.opacity = 0.55 * vis;
       this.batasArus.geometry.instanceCount = k; this.batasArus.material.opacity = 0.95 * prog(t, t0 + 1.9, 0.5);
-      this.batasArus.material.dashOffset = -t * 7;
+      this.batasArus.material.dashOffset = -t * 0.37 * R;
       const tip = this.batasPts[Math.min(this.batasPts.length - 1, k)];
       this.kepala.visible = p > 0 && p < 1; if (tip) this.kepala.position.set(tip[0], tip[1] + 0.05, tip[2]);
       const d = cam.position.distanceTo(this.kepala.position); this.kepala.scale.setScalar(0.05 * d);
       const rise = prog(t, t0 + 0.2, 1.6, E.outCubic), settle = prog(t, t0 + 2.2, 1.5, E.inOutSine);
-      this.tirai.material.uniforms.uH.value = (2.6 * rise - 1.5 * settle) * S.tiraiK;
+      this.tirai.material.uniforms.uH.value = (0.137 * R * rise - 0.079 * R * settle) * S.tiraiK;
       this.tirai.material.uniforms.uA.value = rise * (0.85 - 0.25 * settle);
       this.tirai.material.uniforms.uP.value = p; this.tirai.material.uniforms.uT.value = t;
       U.uDim.value = 0.62 * prog(t, t0 + 0.3, 1.2, E.inOutSine) * S.redup;
       U.uTintAmt.value = 0.10 * prog(t, t0 + 0.3, 1.2) * (1 + 1.6 * Math.exp(-Math.max(0, t - t0 - 1.5) * 1.2));
     }
-    if (this.arus) { this.arus.material.opacity = clamp(S.neonDalam ?? 0) * 0.95; this.arus.material.dashOffset = -t * 1.6; this.arus.visible = this.arus.material.opacity > 0.01; }
+    if (this.arus) { this.arus.material.opacity = clamp(S.neonDalam ?? 0) * 0.95; this.arus.material.dashOffset = -t * 0.084 * this.R; this.arus.visible = this.arus.material.opacity > 0.01; }
     // sungai: digambar lalu mengalir
     for (const s of this.sungai) {
       const t0 = S.sungaiT ?? 1e9, p = prog(t, t0, 1.8, E.inOutCubic), k = Math.floor(s.a.userData.n * p);
       s.a.geometry.instanceCount = k; s.b.geometry.instanceCount = k;
       s.a.material.opacity = t >= t0 ? 0.95 * S.sungaiA : 0; s.b.material.opacity = t >= t0 ? 0.9 * S.sungaiA : 0;
-      s.b.material.dashOffset = -t * 1.1;
+      s.b.material.dashOffset = -t * 0.058 * this.R;
     }
     // pin + gumpalan + riak
     let bi = 0;
     for (const P of Object.values(this.pins)) {
       if (P.t === null || t < P.t - 0.6) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; P.labelA = 0; continue; }
-      P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = true;
-      const lt = t - P.t, dist = cam.position.distanceTo(P.base), sc = clamp(dist / 19, 0.9, 4.5);
+      const tampak = this.rendah > 0.04;   // bidikan rendah: pin disembunyikan, landmark 3D jadi penanda
+      P.grp.visible = P.dot.visible = P.glow.visible = tampak; P.beam.visible = tampak;
+      const lt = t - P.t, dist = cam.position.distanceTo(P.base), sc = clamp(dist / 19, 0.02 * this.R, 6) * (this.G.pin_skala || 1);
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
       const bounce = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 14)) * 0.9 : 0;
-      const hover = 0.9 * sc + 0.08 * sc * Math.sin(t * 2.2 + P.base.x);
+      const hover = 0.9 * sc + P.angkat + 0.08 * sc * Math.sin(t * 2.2 + P.base.x);
       P.grp.position.set(P.base.x, P.base.y + hover + (drop * 14 + bounce) * sc, P.base.z);
       const sq = lt > 0 ? 1 + 0.35 * Math.exp(-lt * 9) * Math.sin(lt * 30) : 1;
       P.grp.scale.set(sc / Math.sqrt(sq), sc * sq, sc / Math.sqrt(sq));
@@ -193,21 +222,21 @@ export class Lapisan {
       P.dot.quaternion.copy(cam.quaternion); P.dot.scale.setScalar(sc);
       const beamA = prog(t, P.t + 0.1, 0.5, E.outCubic);
       P.beam.position.copy(P.base); P.beam.scale.set(sc * 1.4, (3 + 7 * beamA) * sc, sc * 1.4);
-      P.beam.material.uniforms.uA.value = beamA * S.sorot; P.beam.material.uniforms.uT.value = t;
-      P.glow.position.copy(P.base).add(new THREE.Vector3(0, 0.15, 0));
-      P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = 0.8 * beamA;
+      P.beam.material.uniforms.uA.value = beamA * S.sorot * rendah; P.beam.material.uniforms.uT.value = t;
+      P.glow.position.copy(P.base).add(new THREE.Vector3(0, 0.008 * this.R, 0));
+      P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = 0.8 * beamA * (0.3 + 0.7 * rendah);
       P.head = head; P.sc = sc;
       // gumpalan warna (gaya Tau Grafi) + riak sonar di relief
       if (bi < 6) {
-        const r = 3.1 * E.outBack(clamp(lt / 0.55));
-        U.uBlob.value[bi].set(P.base.x, P.base.z, Math.max(0, r), lt > 0 ? 1 : 0); U.uBlobCol.value[bi].copy(linC(P.col, 1));
+        const r = 0.163 * this.R * (P.gumpal ?? 1) * E.outBack(clamp(lt / 0.55));
+        U.uBlob.value[bi].set(P.base.x, P.base.z, Math.max(0, r), lt > 0 ? 0.25 + 0.75 * rendah : 0); U.uBlobCol.value[bi].copy(linC(P.col, 1));
         const rp = ((lt % 2.6) + 2.6) % 2.6, first = lt < 1.4 ? lt : rp;
-        U.uRing.value[bi].set(P.base.x, P.base.z, 0.4 + 7 * E.outCubic(clamp(first / 1.4)), lt > 0 ? (1 - clamp(first / 1.4)) * (lt < 1.4 ? 1.3 : 0.45) : 0);
+        U.uRing.value[bi].set(P.base.x, P.base.z, 0.021 * this.R + 0.37 * this.R * E.outCubic(clamp(first / 1.4)), lt > 0 ? (1 - clamp(first / 1.4)) * (lt < 1.4 ? 1.3 : 0.45) * rendah : 0);
         U.uRingCol.value[bi].copy(linC(P.col, 1.2)); bi++;
       }
       // label muncul +0,45 dtk sesudah mendarat (dalam jendela adegan yang memakainya)
       let la = 0; for (const [a0, a1, on, tg] of P.label) if (on && t >= a0 && t < a1) la = prog(t, Math.max(tg, a0) + 0.4, 0.35);
-      P.labelA = la;
+      P.labelA = la * clamp(this.rendah * 2);
     }
     for (; bi < 6; bi++) { U.uBlob.value[bi].w = 0; U.uRing.value[bi].w = 0; }
     // percikan cahaya saat pin mendarat
@@ -218,7 +247,9 @@ export class Lapisan {
       const p = prog(t, R.r.t || 0, R.r.durasi || 3, E.inOutSine), k = Math.floor(R.a.userData.n * p);
       R.a.geometry.instanceCount = k; R.h.geometry.instanceCount = k;
       R.a.material.opacity = t >= (R.r.t || 0) ? 1 : 0; R.h.material.opacity = 0.45 * R.a.material.opacity;
-      const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0); R.ikon.position.set(q[0], q[1] + 0.2, q[2]);
+      if (R.r.putus) R.a.material.dashOffset = -t * (R.r.alir ?? 0) * this.R;
+      R.a.material.color.copy(R.c0).multiplyScalar(0.45 + 0.55 * this.rendah); R.h.material.opacity *= 0.3 + 0.7 * this.rendah;
+      const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0) && (R.r.kepala !== false) && p < 1; R.ikon.position.set(q[0], q[1] + this.up, q[2]);
       R.ikon.scale.setScalar(0.06 * cam.position.distanceTo(R.ikon.position));
     }
   }

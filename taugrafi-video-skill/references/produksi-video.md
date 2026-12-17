@@ -92,7 +92,8 @@ pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 
 | Batasan | Jalan keluar |
 |---|---|
-| Suara gTTS terdengar seperti robot; edge-tts tidak bisa lewat proxy (WebSocket) | Pakai VO rekaman sendiri atau layanan TTS lain kalau tersedia; ganti file di `vo/` |
+| Suara gTTS terdengar seperti robot; edge-tts tidak bisa lewat proxy (WebSocket) | Suara final pakai Cartesia (`tts.py`, `CARTESIA_API_KEY`, suara Safira, model sonic-3; sonic-2 menolak bahasa Indonesia) atau VO rekaman sendiri di `vo/` |
+| API Wikimedia Commons membalas HTTP 429 dari server cloud | Jangan diakali (ganti UA/referer); unduh dari komputer sendiri, pakai foto yang sudah ada, atau kartu ilustrasi 3D |
 | Overpass API (jaringan jalan) sering gagal | Coba lagi di lain waktu; tanpa jaringan jalan, peta tetap memakai citra + rute |
 | Peta belum miring 3D (mesin 2D), pengendara masih ikon bulat, polaroid belum berselotip | Video daerah: pakai mesin 3D `alat/sangar/` (`mesin-3d.md`). Rute 3D: belum; lihat tanda ⬜/🟡 di `visual-lsa.md` |
 | Fakta bisa basi | Jalankan ulang riset (lihat `riset-fakta.md`) maksimal 7 hari sebelum tayang |

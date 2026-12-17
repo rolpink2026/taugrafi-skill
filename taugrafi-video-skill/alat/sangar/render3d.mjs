@@ -22,7 +22,7 @@ const argv = process.argv.slice(2);
 const PROJ = path.resolve(argv[0] || '.');
 const opt = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : undefined; };
 const has = k => argv.includes('--' + k);
-if (!fs.existsSync(path.join(PROJ, 'proyek3d.json'))) { console.error('proyek3d.json tidak ada di ' + PROJ + ' (jalankan siapkan3d.py dulu)'); process.exit(1); }
+if (!opt('ilustrasi') && !fs.existsSync(path.join(PROJ, 'proyek3d.json'))) { console.error('proyek3d.json tidak ada di ' + PROJ + ' (jalankan siapkan3d.py dulu)'); process.exit(1); }
 
 let THREE_DIR = path.join(HERE, 'node_modules', 'three');
 if (!fs.existsSync(THREE_DIR)) { try { THREE_DIR = path.dirname(require.resolve('three/package.json')); } catch { console.error('three belum terpasang: cd ' + HERE + ' && npm install'); process.exit(1); } }
@@ -60,8 +60,24 @@ async function buka(tag) {
 const frameJPG = async (page, t, q = 0.92) => Buffer.from((await page.evaluate(([t, q]) => window.renderAt(t, q), [t, q])).split(',')[1], 'base64');
 
 // ---------------------------------------------------------------- mode
-const D = JSON.parse(fs.readFileSync(path.join(PROJ, 'proyek3d.json'), 'utf8'));
+const D = fs.existsSync(path.join(PROJ, 'proyek3d.json')) ? JSON.parse(fs.readFileSync(path.join(PROJ, 'proyek3d.json'), 'utf8')) : {};
 const FPS = D.FPS || 30;
+
+if (opt('ilustrasi')) {   // kartu ilustrasi 3D dari spek JSON: [{keluar, objek, kamera, label, ...}]
+  const specs = JSON.parse(fs.readFileSync(path.resolve(PROJ, opt('ilustrasi')), 'utf8'));
+  const browser = await chromium.launch({ args: ARGS });
+  const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
+  page.on('console', m => { const s = m.text(); if (s.startsWith('[ilustrasi]')) console.log(s); });
+  page.on('pageerror', e => console.log('ERROR ' + e.message));
+  await page.goto(URL0.replace('index.html', 'ilustrasi.html'));
+  await page.waitForFunction(() => window.SIAP_ILUS === true || window.GAGAL, null, { timeout: 120000 });
+  for (const sp of specs) {
+    const a = Date.now(), url = await page.evaluate(s => window.renderIlustrasi(s), sp);
+    const f = path.resolve(PROJ, sp.keluar); fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'base64')); console.log(`${sp.keluar}  ${Date.now() - a} ms`);
+  }
+  await browser.close(); server.close(); process.exit(0);
+}
 
 if (opt('still')) {
   const { browser, page } = await buka('[w0]');

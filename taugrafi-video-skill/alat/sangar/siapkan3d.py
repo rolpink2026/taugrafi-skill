@@ -264,7 +264,11 @@ for s in SC:
              kartu=s.get("kartu"), judul=s.get("judul"), wav=os.path.relpath(s["wav"], PROJ))
     if s.get("kartu_pemicu") is not None: a["kartu_t"] = waktu(s, s["kartu_pemicu"])
     if s.get("judul"): a["judul_t"] = waktu(s, s.get("judul_pemicu"))
-    if s.get("pil"): a["pil"] = dict(s["pil"], t=waktu(s, s["pil"].get("pemicu")))
+    if isinstance(s.get("pil"), list): a["pil"] = [dict(q, t=waktu(s, q.get("pemicu"))) for q in s["pil"]]
+    elif s.get("pil"): a["pil"] = dict(s["pil"], t=waktu(s, s["pil"].get("pemicu")))
+    for k in ("kartu_label", "suasana", "radar", "gempa_durasi", "gempa_kuat"):
+        if s.get(k) is not None: a[k] = s[k]
+    if s.get("gempa_pemicu") is not None: a["gempa_t"] = waktu(s, s["gempa_pemicu"])
     m = s.get("peta") or {}
     a["gumpalan"] = [dict(g, t=waktu(s, g.get("pemicu"))) for g in m.get("gumpalan", [])]
     if m.get("sungai"): a["sungai_t"] = waktu(s, m.get("sungai_pemicu"))
@@ -274,11 +278,25 @@ for s in SC:
         if s.get(k) is not None: a[k.replace("_pemicu", "_t")] = waktu(s, s[k])
     ad.append(a)
 
+# garis/rute: waktu mulai dari kata pemicu di adegan tertentu ("adegan": indeks)
+rute = []
+for r in pk.get("rute", []):
+    r = dict(r)
+    if r.get("adegan") is not None:
+        s = SC[int(r["adegan"])]; r["t"] = waktu(s, r.get("pemicu"))
+    rute.append(r)
+model = []     # ikon landmark 3D: [{jenis, lonlat, skala, adegan, pemicu, hilang_adegan, hilang_pemicu}]
+for m in pk.get("model", []):
+    m = dict(m)
+    if m.get("adegan") is not None: m["t"] = waktu(SC[int(m["adegan"])], m.get("pemicu"))
+    if m.get("hilang_adegan") is not None: m["hilang_t"] = waktu(SC[int(m["hilang_adegan"])], m.get("hilang_pemicu"))
+    model.append(m)
+
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
            peta=dict(dekat=near, jauh=far if far is not near else None, pusat=[clon, clat], osm=osm,
-                     penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=pk.get("rute", [])),
+                     penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)
 print(f"proyek3d.json siap: {len(ad)} adegan, {TOTAL:.2f} detik")

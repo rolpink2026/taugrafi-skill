@@ -1,0 +1,19 @@
+[
+ {"keluar": "kartu/k0_dulu_sekarang.png", "suasana": "senja",
+  "objek": [{"jenis": "tugu_pal_putih", "pos": [-5.5, 0, 0]}, {"jenis": "hologram_golong_gilig", "pos": [6.5, 0, 0]}],
+  "kamera": {"pos": [2, 7.5, 50], "lihat": [0.5, 12.8, 0], "fov": 40},
+  "penggaris": [{"dari": [11.8, 0, 0], "ke": [11.8, 24.9, 0], "gaya": "cyan"}],
+  "label": [{"teks": "DULU ±25 M", "pos": [6.5, 27.4, 0], "gaya": "cyan", "ukuran": 58},
+            {"teks": "SEKARANG", "pos": [-5.5, 17.8, 0], "gaya": "putih", "ukuran": 54}]},
+ {"keluar": "kartu/k1_pal_putih.png", "suasana": "siang",
+  "objek": [{"jenis": "tugu_pal_putih", "pos": [-3, 0, -2]}, {"jenis": "puing_tugu", "pos": [5, 0, 7]}],
+  "kamera": {"pos": [16, 7.5, 30], "lihat": [1, 6, 0], "fov": 42},
+  "label": [{"teks": "TUGU PAL PUTIH 1889", "pos": [-3, 17.2, -2], "gaya": "putih", "ukuran": 52},
+            {"teks": "PATAH 1867", "pos": [6, 3.6, 8], "gaya": "merah", "ukuran": 50}]},
+ {"keluar": "kartu/k5_tugu_vs_krapyak.png", "suasana": "senja",
+  "objek": [{"jenis": "tugu_pal_putih", "pos": [-12, 0, 2]}, {"jenis": "panggung_krapyak", "pos": [13, 0, -2], "putar": -32}],
+  "kamera": {"pos": [0, 11, 58], "lihat": [0.5, 7, 0], "fov": 38},
+  "vs": [760, 600],
+  "label": [{"teks": "TUGU", "pos": [-12, 18, 2], "gaya": "putih", "ukuran": 56},
+            {"teks": "PANGGUNG KRAPYAK", "pos": [13, 11.5, -2], "gaya": "emas", "ukuran": 50}]}
+]
