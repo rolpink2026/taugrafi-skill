@@ -10,6 +10,7 @@ memuat fakta sampingan. Aturan di bawah menutup celah itu. Periksa setiap naskah
 
 | Jenis | Contoh asli | Total kata | Durasi |
 |---|---|---|---|
+| **Rute ringkas** (rute terkenal, 1 pulau, tanpa feri; hanya beat inti) | Jakarta–Surabaya 194 | **180–200** | ±80 dtk |
 | Rute 1 pulau, ≤ 400 km | Jogja–Pangandaran 247, Jogja–Karimunjawa 250 | **240–270** | ±100 dtk |
 | Rute lintas pulau berantai (etape) | Surabaya–Labuan Bajo 256 | **250–280** | ±110 dtk |
 | Rute epik > 1.000 km | Jakarta–Bali 409 | **380–420** | ±170 dtk |
@@ -29,6 +30,21 @@ Untuk **daerah** (total ±125):
 
 Kalau naskah melewati anggaran, **potong fakta, jangan percepat bacaan**. Yang dipotong lebih dulu:
 angka sampingan, tahun yang tidak penting, nama dusun ketiga, dan peringatan generik.
+
+### Beat inti dulu, beat tambahan hanya kalau bahannya kuat
+Uji Jakarta–Surabaya membuktikan: Tau Grafi **tidak selalu memakai 10 beat**. Untuk rute 780 km
+yang sudah terkenal, mereka hanya memakai **beat inti**: Hook, Jalur 1, Jalur 2, Titik berhenti,
+Aman nggak?, Habis berapa?, dan Penutup (±190 kata). Panjang naskah ditentukan oleh
+**banyaknya bahan menarik**, bukan oleh jarak.
+
+Tambahkan beat berikut **hanya kalau** ada bahan yang benar-benar khas:
+- **Persiapan** (+15–20 kata): kalau ada risiko khusus (tanjakan panjang, musim hujan ekstrem, jalur sepi SPBU).
+- **Sorotan** (+25–45): pemandangan atau tempat yang membuat orang ingin lewat (sabana Baluran).
+- **Penyeberangan** (+25–60): wajib kalau ada feri.
+- **Tiba + spot** (+17–22): kalau tujuannya tempat wisata (pantai, pulau), bukan kota besar.
+
+Hasil uji tanpa aturan ini: 269 kata, sedangkan aslinya 194, karena persiapan, sorotan sejarah
+(Daendels 1808), dan spot kota ikut dimasukkan.
 
 ## 2. Angka: sedikit, besar, di tempat yang tepat
 

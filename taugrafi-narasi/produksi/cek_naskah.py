@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Cek naskah VO terhadap kalibrasi Tau Grafi (references/kalibrasi.md).
 
-Pakai:  python3 cek_naskah.py naskah.md [--jenis rute1|etape|epik|daerah]
+Pakai:  python3 cek_naskah.py naskah.md [--jenis ringkas|rute1|etape|epik|daerah]
 Naskah: bagian "## Naskah VO", satu paragraf per beat diawali [Nama Beat].
 Mencetak total kata, angka per 100 kata, kata per kalimat, panjang hook, angka per beat,
 serta peringatan bila keluar dari kalibrasi.
 """
 import re, sys
-BUD = {"rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5)}
+BUD = {"ringkas": (180, 205, 3, 6.5), "rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5)}
 BEAT = [(r"^hook", 30), (r"persiapan", 20), (r"jalur 1|start", 62), (r"jalur 2", 36), (r"berhenti", 30), (r"sorotan|penyeberangan|etape", 45),
         (r"tiba|spot", 26), (r"aman", 32), (r"habis|biaya|modal", 38), (r"penutup", 24)]
-TOT = {"rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5)}
+TOT = {"ringkas": (6, 13), "rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5)}
 p = sys.argv[1]; jenis = sys.argv[sys.argv.index("--jenis") + 1] if "--jenis" in sys.argv else None
 s = open(p).read()
 m = re.search(r"## Naskah VO(.*?)(\n## |\Z)", s, re.S); body = m.group(1) if m else s

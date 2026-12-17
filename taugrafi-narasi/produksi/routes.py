@@ -34,8 +34,12 @@ json.dump(places, open(os.path.join(P, "places.json"), "w"), indent=1)
 out = {}
 for name, wps in cfg.get("routes", {}).items():
     coords = ";".join(f"{places[w][0]:.5f},{places[w][1]:.5f}" for w in wps)
-    u = f"https://router.project-osrm.org/route/v1/driving/{coords}?overview=full&geometries=geojson"
+    u = f"https://router.project-osrm.org/route/v1/driving/{coords}?overview=full&geometries=geojson&steps=true"
     r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))["routes"][0]
     out[name] = dict(coords=r["geometry"]["coordinates"], km=r["distance"] / 1000, legs=[round(l["distance"] / 1000, 1) for l in r["legs"]], wps=wps)
     print(f"rute {name}: {r['distance']/1000:.1f} km, per ruas {out[name]['legs']}")
+    tol = sum(st["distance"] for lg in r["legs"] for st in lg.get("steps", []) if "tol" in (st.get("name") or "").lower() or "toll" in (st.get("name") or "").lower())
+    if tol > 1000:
+        print(f"  PERINGATAN: ±{tol/1000:.0f} km lewat jalan TOL (profil OSRM = mobil). Motor dilarang lewat tol:\n"
+              f"  tambahkan titik antara di jalan arteri (mis. kota-kota Pantura/jalan nasional) lalu jalankan lagi.")
 json.dump(out, open(os.path.join(P, "routes.json"), "w"))

@@ -27,7 +27,7 @@ pertanyaan yang ada di kepala penonton: *lewat mana, aman nggak, habis berapa?* 
 ### 1. Tentukan jenis video dan bulan tayang
 | Jenis | Kapan dipakai | Durasi | Jumlah kata VO |
 |---|---|---|---|
-| **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 100–170 dtk | 1 pulau 240–270 · etape 250–280 · epik >1.000 km 380–420 kata |
+| **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 100–170 dtk | ringkas 180–200 · 1 pulau 240–270 · etape 250–280 · epik >1.000 km 380–420 kata |
 | **B. Keunikan Daerah** | Satu tempat, komoditas, hewan, kuliner, atau tradisi | ±55 dtk | 115–135 kata |
 
 Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau ragu, tanyakan sekali.
@@ -80,10 +80,10 @@ Yang perlu dicari untuk **daerah (B)**:
 - **Kalibrasi terukur** (anggaran kata per beat, kepadatan angka, panjang kalimat, sudut yang
   sering terlewat, hal yang bukan gaya Tau Grafi): `references/kalibrasi.md`
 - Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca semua contoh yang
-  jenisnya sama** (rute: 01–04, daerah: 05–06) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
+  jenisnya sama** (rute: 01–04 dan 08 ringkas, daerah: 05–06) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
   Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
 - **Cek otomatis lalu revisi sampai lolos:** `python3 produksi/cek_naskah.py naskah.md --jenis
-  rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
+  ringkas|rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
   pindahkan angka ke "Habis berapa?", dan buang peringatan generik. Alat ini sudah diuji: keenam
   naskah asli Tau Grafi lolos.
 
@@ -122,7 +122,7 @@ diam sebelum render penuh.
 
 ### 7. Cek sebelum diserahkan
 - [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib)
-- [ ] Setiap beat punya minimal satu angka konkret, **dan setiap angka ada di tabel Fakta & Sumber**
+- [ ] Angka konkret di hook, jalur, dan "Habis berapa?" (beat lain boleh tanpa angka), **dan setiap angka ada di tabel Fakta & Sumber**
       dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±"); 🔵 asumsi hanya untuk makan/inap di "Habis berapa?"
 - [ ] Rute: **2 pilihan jalur** dengan plus dan minus, ada "Aman nggak?" dan "Habis berapa?"
 - [ ] Daerah: **lokasi di peta dengan penanda arah** dan **waktu terbaik**
