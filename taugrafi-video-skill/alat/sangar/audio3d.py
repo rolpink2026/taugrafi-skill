@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Trek audio untuk video 3D: VO + musik latar sintetis (bebas hak cipta) + efek suara sesuai isyarat render.
 
-Pakai:  python3 audio3d.py <folder_proyek> [--bpm 110] [--tanpa-musik]
+Pakai:  python3 audio3d.py <folder_proyek> [--bpm 110] [--tanpa-musik] [--tanpa-efek] [--hanya-vo]
+        --hanya-vo = suara narator saja (100%, tanpa musik/backsound dan tanpa efek suara)
 Butuh:  proyek3d.json (siapkan3d.py) dan sfx3d.json (ditulis render3d.mjs saat --still/--render).
 Hasil:  audio3d.wav (48 kHz stereo, loudness -14 LUFS) -> otomatis digabung oleh render3d.mjs --render.
 
@@ -176,6 +177,9 @@ def main():
         i = int(c['t'] * SR); j = min(N, i + len(s)); pan = (hash(c['j'] + str(c['t'])) % 100 / 100 - 0.5) * 0.5
         g_ = vol[c['j']] * c.get('v', 1)
         sfx[0, i:j] += s[:j - i] * g_ * np.sqrt(0.5 * (1 - pan)); sfx[1, i:j] += s[:j - i] * g_ * np.sqrt(0.5 * (1 + pan))
+    if '--hanya-vo' in sys.argv:          # suara narator 100%, tanpa musik & efek
+        mus *= 0; sfx *= 0
+    elif '--tanpa-efek' in sys.argv: sfx *= 0
     mix = mus + sfx * 0.8 + np.stack([vo, vo]) * 1.0
     mix = mix[:, :int(T * SR)]
     fo = int(0.5 * SR); mix[:, -fo:] *= np.linspace(1, 0, fo)[None, :]
@@ -185,7 +189,8 @@ def main():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', tmp,
                     '-af', 'alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), out], check=True)
     os.remove(tmp)
-    print('audio3d.wav siap:', out, f'{T:.1f} dtk, {len(cues)} efek')
+    mode = 'hanya suara narator' if '--hanya-vo' in sys.argv else f'{len(cues)} efek' + (', tanpa musik' if '--tanpa-musik' in sys.argv else '')
+    print('audio3d.wav siap:', out, f'{T:.1f} dtk, {mode}')
 
 if __name__ == '__main__':
     main()

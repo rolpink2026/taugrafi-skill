@@ -194,24 +194,55 @@ export class Peta {
     const t = new THREE.CanvasTexture(c); t.flipY = true; t.needsUpdate = true; return t;
   }
 
-  buildClouds(scene) {
-    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
-    const r = rng(7);
-    for (let i = 0; i < 26; i++) {
-      const x = 128 + (r() - 0.5) * 120, y = 128 + (r() - 0.5) * 70, rad = 30 + r() * 52;
-      const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  // awan: gugus gumpalan bertekstur (4 varian) di ketinggian ±1,2-2 km nyata; area cerita (penanda) dibiarkan bersih.
+  // Malam: abu-biru gelap, bagian yang dekat kota disinari jingga (polusi cahaya). Memudar bila kamera terlalu dekat.
+  awanTex(seed) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 320; const g = c.getContext('2d'), r = rng(seed);
+    for (let i = 0; i < 60; i++) {
+      const t = i / 60, x = 256 + (r() - 0.5) * 330 * (0.4 + 0.6 * Math.sin(t * Math.PI)), y = 190 - r() * 120 * Math.sin(t * Math.PI) - r() * 30, rad = 34 + r() * 70 * Math.sin(t * Math.PI + 0.3);
+      const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+      gr.addColorStop(0, 'rgba(255,255,255,0.78)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.38)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
     }
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-    this.clouds = [];
-    const R = rng(21), span = 120;
-    for (let i = 0; i < 34; i++) {
-      const m = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.0, fog: true, color: 0xffffff });
-      const s = new THREE.Sprite(m); const sz = 7 + R() * 12;
-      s.scale.set(sz * 1.6, sz, 1);
-      s.userData = { x: (R() - 0.5) * span, z: (R() - 0.5) * span, y: 7.5 + R() * 3.5, v: 0.25 + R() * 0.25, o: 0.35 + R() * 0.35 };
-      s.renderOrder = 5; scene.add(s); this.clouds.push(s);
+    g.globalCompositeOperation = 'source-atop';        // bayangan bawah awan
+    const sh = g.createLinearGradient(0, 60, 0, 300); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.55, 'rgba(150,160,182,0.45)'); sh.addColorStop(1, 'rgba(95,105,128,0.85)');
+    g.fillStyle = sh; g.fillRect(0, 0, 512, 320);
+    g.globalCompositeOperation = 'destination-out';    // tepi berserabut
+    for (let i = 0; i < 900; i++) { const x = r() * 512, y = r() * 320, rr = 2 + r() * 9; g.fillStyle = `rgba(0,0,0,${0.05 + r() * 0.12})`; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  buildClouds(scene) {
+    const G = this.D.gaya || {}, R = this.R, C = this.C, TX = [3, 11, 19, 27].map(k => this.awanTex(k));
+    const bersih = Object.values(this.D.peta.penanda || {}).map(p => this.xz(...p.lonlat));
+    const jarakBersih = G.awan_bersih_km ?? Math.max(1.2, 0.45 * R);
+    this.clouds = []; const r = rng(41), span = Math.max(36, 9 * R), N = G.awan_jumlah ?? 70;
+    let tries = 0;
+    while (this.clouds.length < N * 6 && tries++ < N * 12) {
+      const cx = C[0] + (r() - 0.5) * span, cz = C[1] + (r() - 0.5) * span;
+      if (bersih.some(([x, z]) => Math.hypot(x - cx, z - cz) < jarakBersih)) continue;
+      const alt = (G.awan_tinggi ?? 1.5) * this.EX * (0.85 + 0.35 * r()), sz = (G.awan_ukuran ?? 1.6) * (0.7 + 0.9 * r()), np = 4 + Math.floor(r() * 4);
+      for (let k = 0; k < np; k++) {
+        const m = new THREE.SpriteMaterial({ map: TX[Math.floor(r() * 4)], transparent: true, depthWrite: false, opacity: 0, fog: true });
+        const s = new THREE.Sprite(m), w = sz * (0.7 + 0.6 * r());
+        s.scale.set(w * 1.6, w, 1); m.rotation = (r() - 0.5) * 0.3;
+        s.userData = { x: cx + (r() - 0.5) * sz * 1.6, z: cz + (r() - 0.5) * sz * 1.2, y: alt + (r() - 0.3) * sz * 0.25, o: 0.55 + 0.35 * r(), w,
+                       kota: Math.exp(-Math.hypot(cx - C[0], cz - C[1]) / (1.4 * R)) };
+        s.renderOrder = 5; scene.add(s); this.clouds.push(s);
+      }
     }
+    this.awanSpan = span;
+    // bintang di kubah langit (ikut skala langit)
+    const NS = 1800, pos = new Float32Array(NS * 3), sz = new Float32Array(NS), rs = rng(5);
+    for (let i = 0; i < NS; i++) {
+      const u = rs(), v = 0.04 + rs() * 0.96, th = u * Math.PI * 2, ph = Math.asin(v);
+      pos.set([Math.cos(th) * Math.cos(ph) * 2350, Math.sin(ph) * 2350, Math.sin(th) * Math.cos(ph) * 2350], i * 3); sz[i] = 1 + rs() * rs() * 3.2;
+    }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sg.setAttribute('aS', new THREE.BufferAttribute(sz, 1));
+    this.bintang = new THREE.Points(sg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending,
+      uniforms: { uA: { value: 0 } },
+      vertexShader: 'attribute float aS; varying float vS; void main(){ vS = aS; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); gl_PointSize = aS; }',
+      fragmentShader: 'uniform float uA; varying float vS; void main(){ float r = length(gl_PointCoord-0.5)*2.0; float a = smoothstep(1.0, 0.0, r)*uA*min(1.0, vS*0.5); gl_FragColor = vec4(vec3(0.85,0.9,1.0)*a, a); }' }));
+    this.bintang.frustumCulled = false; this.bintang.renderOrder = -1; this.sky.add(this.bintang);
   }
   buildDust(scene) {
     const N = 240; this.dustN = N;
@@ -241,11 +272,16 @@ export class Peta {
     this.sky.material.uniforms.top.value.copy(this.daySky).lerp(this.nightSky, nt);
     U.uCloud.value = 1 - 0.8 * nt; U.uSat.value = 1.1 - 0.2 * nt;
     // awan melayang pelan; opasitas per adegan
+    const sp = this.awanSpan, ang = (this.D.gaya || {}).awan_angin ?? 0.012 * this.R;
     for (const s of this.clouds) {
-      const u = s.userData, x = ((u.x + t * u.v + 60) % 120 + 120) % 120 - 60;
-      s.position.set(x, u.y * 1.0, u.z); s.material.opacity = u.o * opt.awan * (1 - 0.6 * nt);
-      s.material.color.setRGB(1 - 0.75 * nt, 1 - 0.68 * nt, 1 - 0.5 * nt);
+      const u = s.userData, x = this.C[0] + (((u.x - this.C[0] + t * ang + sp / 2) % sp) + sp) % sp - sp / 2;
+      s.position.set(x, u.y, u.z);
+      const d = cam.position.distanceTo(s.position), dekat = Math.min(1, Math.max(0, (d - 0.35 * u.w) / (0.9 * u.w)));
+      s.material.opacity = u.o * opt.awan * dekat * (1 - 0.25 * nt);
+      const kota = u.kota * nt;      // malam: biru gelap + jingga dari lampu kota
+      s.material.color.setRGB(1 - 0.78 * nt + 0.55 * kota, 1 - 0.76 * nt + 0.30 * kota, 1 - 0.62 * nt + 0.12 * kota);
     }
+    if (this.bintang) this.bintang.material.uniforms.uA.value = Math.max(0, nt - 0.25) / 0.75;
     // debu cahaya di sekitar kamera (dibungkus dalam kotak 8 km)
     const P = this.dust.geometry.attributes.position, B = Math.max(1.5, 0.42 * this.R), c = cam.position;
     for (let i = 0; i < this.dustN; i++) {

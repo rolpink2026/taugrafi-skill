@@ -256,6 +256,69 @@ def osm_neon(ext, z=12):
 
 osm = osm_neon(near, cfg3.get("osm_zoom", 12)) if cfg3.get("neon", True) else None
 
+def bangunan_osm(ext, pusat_lonlat, cfg):
+    """gedung OSM (OpenFreeMap z14) di sekitar titik fokus -> bangunan.bin (Float32: [n, tinggi_m, x0, z0, ...] km lokal).
+    Detail penuh dalam r_dalam km (luas >= 30 m2), gedung besar (>= 200 m2) sampai r_luar km."""
+    import mapbox_vector_tile
+    z = 14; d = P("osm_tiles"); os.makedirs(d, exist_ok=True)
+    try:
+        url = json.load(urllib.request.urlopen(urllib.request.Request("https://tiles.openfreemap.org/planet", headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30))["tiles"][0]
+    except Exception as e:
+        print("[info] OpenFreeMap tidak bisa diakses, gedung 3D dilewati:", e); return None
+    KM = 40075.016686 * math.cos(math.radians(clat))
+    def merc(lon, lat):
+        r = math.radians(lat); return (lon + 180) / 360, (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2
+    Xc, Yc = merc(clon, clat)
+    fx, fz = [(v - c) * KM for v, c in zip(merc(*pusat_lonlat), (Xc, Yc))]
+    r_in, r_out = cfg.get("bangunan_radius_km", 2.6), cfg.get("bangunan_luar_km", 4.5)
+    tinggi_min = cfg.get("bangunan_tinggi_min", 4.0)
+    k = 2 ** (z - ext["z"]); X0, Y0, X1, Y1 = ext["x0"] * k, ext["y0"] * k, ext["x1"] * k, ext["y1"] * k
+    data, n_in, n_out = [], 0, 0
+    for x in range(int(X0), int(math.ceil(X1))):
+        for y in range(int(Y0), int(math.ceil(Y1))):
+            # lewati tile yang seluruhnya di luar r_luar
+            cxk = ((x + 0.5) / 2 ** z - Xc) * KM; czk = ((y + 0.5) / 2 ** z - Yc) * KM
+            if math.hypot(cxk - fx, czk - fz) > r_out + 2.5: continue
+            p = f"{d}/{z}_{x}_{y}.pbf"
+            if not os.path.exists(p):
+                for a in range(3):
+                    try:
+                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30).read()); break
+                    except Exception: time.sleep(1.5 * (a + 1))
+            try: T = mapbox_vector_tile.decode(open(p, "rb").read(), default_options={"y_coord_down": True})
+            except Exception: continue
+            L = T.get("building", {}); ex = L.get("extent", 4096); mpx = KM * 1000 / 2 ** z / ex   # meter per unit tile
+            for f in L.get("features", []):
+                pr = f["properties"]
+                if pr.get("hide_3d"): continue
+                h = max(float(pr.get("render_height") or 5), tinggi_min) - float(pr.get("render_min_height") or 0)
+                g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"] if g["type"] == "MultiPolygon" else []
+                for pg in polys:
+                    ring = pg[0]
+                    if len(ring) < 4: continue
+                    a2 = sum(ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1] for i in range(len(ring) - 1))
+                    area = abs(a2) / 2 * mpx * mpx
+                    if area < 30: continue
+                    gx = sum(q[0] for q in ring) / len(ring); gy = sum(q[1] for q in ring) / len(ring)
+                    bx = ((x + gx / ex) / 2 ** z - Xc) * KM; bz = ((y + gy / ex) / 2 ** z - Yc) * KM
+                    dd = math.hypot(bx - fx, bz - fz)
+                    if dd > r_out or (dd > r_in and area < 200): continue
+                    pts = dp([tuple(q) for q in ring[:-1]] + [tuple(ring[0])], 0.6 / mpx)
+                    pts = pts[:-1] if len(pts) > 1 and pts[0] == pts[-1] else pts
+                    if len(pts) < 3: continue
+                    data += [len(pts), round(h, 1)]
+                    for gx_, gy_ in pts: data += [((x + gx_ / ex) / 2 ** z - Xc) * KM, ((y + gy_ / ex) / 2 ** z - Yc) * KM]
+                    if dd <= r_in: n_in += 1
+                    else: n_out += 1
+    np.array(data, dtype=np.float32).tofile(P("bangunan.bin"))
+    print(f"gedung 3D: {n_in} dalam {r_in} km + {n_out} besar sampai {r_out} km -> bangunan.bin ({len(data) * 4 / 1e6:.1f} MB)")
+    return "bangunan.bin"
+
+bangunan = None
+if cfg3.get("bangunan"):
+    fk = cfg3.get("bangunan_pusat") or [clon, clat]
+    bangunan = bangunan_osm(near, fk, cfg3)
+
 # ------------------------------------------------------------------ keluaran
 ad = []
 for s in SC:
@@ -296,7 +359,7 @@ for m in pk.get("model", []):
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
-           peta=dict(dekat=near, jauh=far if far is not near else None, pusat=[clon, clat], osm=osm,
+           peta=dict(dekat=near, jauh=far if far is not near else None, pusat=[clon, clat], osm=osm, bangunan=bangunan,
                      penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)

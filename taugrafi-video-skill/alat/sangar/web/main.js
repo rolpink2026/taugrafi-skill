@@ -10,6 +10,7 @@ import { Lapisan } from './lapisan.js';
 import { Kartu } from './kartu.js';
 import { Kamera } from './kamera.js';
 import { Hamparan } from './hamparan.js';
+import { Bangunan } from './bangunan.js';
 import { motionBlurPass, tiltShiftPass, gradePass } from './efek.js';
 import { E, clamp, lerp, smooth } from './util.js';
 
@@ -35,6 +36,7 @@ async function mulai() {
   const peta = new Peta(D, BASE); await peta.load(); peta.build(scene);
   scene.add(new THREE.HemisphereLight(0xdfeaff, 0x40402c, 1.3));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(30, 60, 20); scene.add(sun);
+  const bangunan = new Bangunan(D, BASE, peta); await bangunan.load(scene);
   const lap = new Lapisan(D, peta, scene);
   const kam = new Kamera(D, peta, lap);
   const kartu = new Kartu(D, BASE); await kartu.load();
@@ -103,7 +105,7 @@ async function mulai() {
     const peta01 = transisi(t, i => iPeta[i] ? 1 : 0);
     return {
       malam: lv[0], malamDalam: lv[1], neonDalam: lv[2], neonLuar: lv[3], radar, peta01,
-      awan: G.awan3d ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6), redup: G.redup ?? 1, tiraiK: 1, sungaiA: 1, sorot: 1,
+      awan: (G.awan3d ?? true) ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6), redup: G.redup ?? 1, tiraiK: 1, sungaiA: 1, sorot: 1,
       wilayahT: wt, sungaiT: sungaiT ?? 1e9,
     };
   }

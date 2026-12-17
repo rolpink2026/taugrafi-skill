@@ -100,6 +100,20 @@ Di `peta`:
 Di `"3d"`: `warna_batas`, `warna_batas_halo`, `warna_tirai` (mis. batas cyan supaya garis emas menonjol), `redup` (0–1, peredupan
 luar wilayah), `pin_skala`, `sederhana` (penyederhanaan batas, derajat; kota 0,0004).
 
+## Kota detail: gedung 3D, awan, bintang
+- `"bangunan": true` (+ `bangunan_pusat` [lon,lat], `bangunan_radius_km` 2,6, `bangunan_luar_km` 4,5, `bangunan_tinggi` 1,6):
+  tapak gedung OSM (OpenFreeMap z14) diekstrusi jadi gedung 3D — tembok krem/putih, atap genteng terakota
+  (gedung tinggi beton/kaca), kaki tembok lebih gelap, **jendela menyala** acak saat malam. Semua gedung ≥30 m² dalam
+  radius dalam + gedung ≥200 m² sampai radius luar. Jogja: 87.530 gedung (±1 juta segitiga), render tetap ±1–1,5 dtk/frame.
+- Awan (`awan3d`, bawaan aktif): gugus gumpalan bertekstur di ketinggian ±1,5 km (`awan_tinggi`), `awan_jumlah` 70,
+  `awan_ukuran` 1,6 km; area sekitar penanda dibiarkan bersih (`awan_bersih_km`); malam: biru gelap dengan bawah
+  jingga dekat kota; memudar bila kamera menembusnya.
+- Bintang otomatis muncul saat suasana malam.
+
+## Audio
+`python3 audio3d.py <proyek>` = VO + musik + efek. `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
+pakai ini kalau user bilang suara tertutup musik. `--tanpa-musik` (efek tetap), `--tanpa-efek` (musik tetap).
+
 ## Kartu ilustrasi rekonstruksi 3D (tanpa AI, tanpa hak cipta)
 Untuk sejarah/bangunan yang fotonya tidak ada atau tidak bebas: `node render3d.mjs <proyek> --ilustrasi ilustrasi.json`
 merender kartu 1520×1120 dari model 3D (`web/model3d.js`) dengan langit, plaza, bayangan, label, penggaris tinggi, dan lencana VS:
