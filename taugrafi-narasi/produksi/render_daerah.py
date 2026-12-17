@@ -183,9 +183,13 @@ def paste_c(dst, im, cx, cy, a=1.0, sc=1.0, clip=1.0):
     if a < 1.0: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
     dst.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 
-def subtitle(dst, t, s, y):
+def subtitle(dst, t, s, y, mul=1.0):
+    """potongan subtitle: memudar keluar 0,1 dtk, jeda singkat, potongan baru memudar masuk 0,12 dtk."""
     for a, b, c in s["subs"]:
-        if a <= t < b + 0.05:
+        al = min(ease((t - a) / 0.12), ease((b - 0.02 - t) / 0.1)) * mul
+        if al <= 0.01: continue
+        k = ("sub", c)
+        if k not in _c:
             f = font(F_SEMI, SB.get("subtitle_ukuran", 38)); parts = []; low = c.lower(); spans = []
             for kw in sorted(KW, key=len, reverse=True):
                 for m in re.finditer(re.escape(kw), low):
@@ -195,10 +199,26 @@ def subtitle(dst, t, s, y):
                 if x > i0: parts.append((c[i0:x], (255, 255, 255)))
                 parts.append((c[x:y_], (255, 214, 74))); i0 = y_
             if i0 < len(c): parts.append((c[i0:], (255, 255, 255)))
-            tw = sum(f.getlength(p) for p, _ in parts); im = Image.new("RGBA", (int(tw) + 50, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 25
-            for p, col in parts: d.text((x, 18), p, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 10, 10, 255)); x += f.getlength(p)
+            tw = sum(f.getlength(p_) for p_, _ in parts); im = Image.new("RGBA", (int(tw) + 50, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 25
+            for p_, col in parts: d.text((x, 18), p_, font=f, fill=col + (255,), stroke_width=4, stroke_fill=(10, 10, 10, 255)); x += f.getlength(p_)
             if im.width > W - 40: im = im.resize((W - 40, int(im.height * (W - 40) / im.width)), Image.BILINEAR)
-            paste_c(dst, im, W / 2, y); return
+            _c[k] = im
+        paste_c(dst, _c[k], W / 2, y, a=al)
+
+def title_typed(dst, txt, n, y, size, alpha):
+    """judul diketik huruf demi huruf; huruf muncul di posisi akhirnya (rata kiri terhadap posisi akhir)."""
+    full = text_img(txt, F_TITLE, size, (255, 206, 58), stroke=1)
+    x0 = int(W / 2 - full.width / 2)
+    part = text_img(txt[:n], F_TITLE, size, (255, 206, 58), stroke=1) if n < len(txt) else full
+    if alpha < 1: part = part.copy(); part.putalpha(part.getchannel("A").point(lambda v: int(v * alpha)))
+    dst.alpha_composite(part, (x0, int(y - full.height / 2)))
+
+def pill_grow(dst, im, cx, cy, sx, alpha):
+    """pil melebar dari tengah (skala horizontal), sedikit memantul."""
+    if sx <= 0.02 or alpha <= 0.01: return
+    w = max(2, int(im.width * sx)); im2 = im.resize((w, im.height), Image.BILINEAR)
+    if alpha < 1: im2.putalpha(im2.getchannel("A").point(lambda v: int(v * alpha)))
+    dst.alpha_composite(im2, (int(cx - w / 2), int(cy - im.height / 2)))
 
 # ------------------------------------------------------------------ frame
 def blob_path(c, x, y, rx, ry, seed):
@@ -210,68 +230,86 @@ def blob_path(c, x, y, rx, ry, seed):
     for i in range(n): c.curve_to(pts[i][0], pts[i][1], pts[i][0], pts[i][1], m[i][0], m[i][1])
     c.close_path()
 
+OUT, CAM = 0.2, 0.3   # lama memudar keluar di akhir adegan, lama kamera pindah di awal adegan
+
 def frame(t):
-    s = next((x for x in SC if t < x["t1"]), SC[-1]); lt = t - s["t0"]; sd = s["t1"] - s["t0"]
-    prev = SC[s["i"] - 1] if s["i"] > 0 else s
-    c0, c1 = cam_for(prev), cam_for(s); e = ease(lt / 1.2)
-    cam = (lerp(c0[0], c1[0], e), lerp(c0[1], c1[1], e), lerp(c0[2], c1[2], e) + 0.04 * clamp(lt / sd))
+    s = next((x for x in SC if t < x["t1"]), SC[-1]); lt = t - s["t0"]; sd = s["t1"] - s["t0"]; i = s["i"]
+    prev = SC[i - 1] if i > 0 else None; nxt = SC[i + 1] if i + 1 < len(SC) else None
+    fo = clamp((s["t1"] - t) / OUT) if nxt else 1.0                     # elemen adegan memudar keluar
+    c1 = cam_for(s); c0 = cam_for(prev) if prev else c1
+    cam_moves_in = prev is not None and c0 != c1
+    cam_moves_out = nxt is not None and cam_for(nxt) != c1
+    e = ease(lt / CAM)
+    cam = (lerp(c0[0], c1[0], e), lerp(c0[1], c1[1], e), lerp(c0[2], c1[2], e) + 0.03 * clamp(lt / sd))
     img = sample(*cam)
-    # vignette
     if "vig" not in _c:
         y = np.linspace(-1, 1, H)[:, None]; x = np.linspace(-1, 1, W)[None, :]
         a = np.clip((x ** 2 * .5 + y ** 2) * .5, 0, 1) ** 1.6 * SB.get("vinyet", 70) + np.clip((np.linspace(0, 1, H)[:, None] - .80) / .2, 0, 1) * SB.get("vinyet_bawah", 90)
         v = np.zeros((H, W, 4), np.uint8); v[..., 3] = np.clip(np.broadcast_to(a, (H, W)), 0, 220); v[..., :3] = (6, 14, 22)
         _c["vig"] = Image.fromarray(v, "RGBA")
     img.alpha_composite(_c["vig"])
+    # lapisan peta (wilayah, sungai, gumpalan): muncul ulang setelah kamera pindah
+    if prev is None: ov = ease((t - 0.3) / 0.25)
+    else: ov = ease((lt - 0.08) / 0.22) if cam_moves_in else 1.0
+    if cam_moves_out: ov *= fo
     m = s.get("peta", {})
     def draw(c):
         c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
-        if m.get("wilayah", True) and REGION:
-            ra = ease((t - SC[0]["t0"] - 0.2) / 0.8)
+        if m.get("wilayah", True) and REGION and ov > 0:
             for ring in REGION:
                 pts = [proj(lon, lat, cam) for lon, lat in ring]
-                c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.close_path()
-                c.set_source_rgba(.80, .62, .22, .55 * ra); c.fill_preserve(); c.set_source_rgba(1, 1, 1, .9 * ra); c.set_line_width(4); c.stroke()
-        for rv in RIVERS:
-            if not m.get("sungai"): continue
-            ra = ease((t - s["t0"]) / 0.8)
-            pts = [proj(lon, lat, cam) for lon, lat in rv["titik"]]
-            for wdt, a in ((18, .15), (8, .9)):
-                c.set_source_rgba(.25, .82, .75, a * ra); c.set_line_width(wdt); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.stroke()
+                c.move_to(*pts[0]); [c.line_to(*p_) for p_ in pts[1:]]; c.close_path()
+                c.set_source_rgba(*SB.get("warna_wilayah", [.72, .60, .26]), SB.get("alpha_wilayah", .46) * ov); c.fill_preserve(); c.set_source_rgba(1, 1, 1, .9 * ov); c.set_line_width(4); c.stroke()
+        if m.get("sungai"):
+            tr = word_time(s, m.get("sungai_pemicu")) if m.get("sungai_pemicu") is not None else s["t0"]
+            pr = ease((t - tr) / 0.9)
+            for rv in RIVERS:
+                pts = [proj(lon, lat, cam) for lon, lat in rv["titik"]]
+                if pr <= 0 or len(pts) < 2: continue
+                seg = [math.dist(pts[k], pts[k + 1]) for k in range(len(pts) - 1)]; L = sum(seg) * pr; acc = 0; path = [pts[0]]
+                for k, d_ in enumerate(seg):
+                    if acc + d_ >= L: f_ = (L - acc) / d_ if d_ else 0; path.append((lerp(pts[k][0], pts[k + 1][0], f_), lerp(pts[k][1], pts[k + 1][1], f_))); break
+                    path.append(pts[k + 1]); acc += d_
+                for wdt, a_ in ((18, .15), (8, .9)):
+                    c.set_source_rgba(.25, .82, .75, a_ * ov); c.set_line_width(wdt); c.move_to(*path[0]); [c.line_to(*p_) for p_ in path[1:]]; c.stroke()
         for j, b in enumerate(m.get("gumpalan", [])):
-            mk = MARK[b["penanda"]]; x, y = proj(*mk["lonlat"], cam); ta = word_time(s, b.get("pemicu")); sc = back_out((t - ta) / 0.4)
+            mk = MARK[b["penanda"]]; x, y = proj(*mk["lonlat"], cam); ta = word_time(s, b.get("pemicu"))
+            sc = ease_out((t - ta - 0.05) / 0.25)
             if sc <= 0: continue
             col = BLOB[mk.get("warna", "hijau")]; rx = mk.get("rx", SB.get("gumpalan_rx", 120)) * sc; ry = mk.get("ry", SB.get("gumpalan_ry", 95)) * sc
-            blob_path(c, x, y, rx, ry, j + 3); c.set_source_rgba(*[v / 255 for v in col], .55); c.fill_preserve(); c.set_source_rgba(1, 1, 1, .9); c.set_line_width(3); c.stroke()
+            blob_path(c, x, y, rx, ry, j + 3); c.set_source_rgba(*[v_ / 255 for v_ in col], .55 * ov); c.fill_preserve(); c.set_source_rgba(1, 1, 1, .9 * ov); c.set_line_width(3); c.stroke()
     img.alpha_composite(cairo_img(W, H, draw))
-    for rv in RIVERS:
-        if m.get("sungai"):
-            x, y = proj(*rv.get("label_di", rv["titik"][0]), cam); paste_c(img, text_img(rv["nama"], F_SEMI, 26, (225, 240, 240)), x, y - 26, a=ease((t - s["t0"]) / 0.8))
+    if m.get("sungai"):
+        for rv in RIVERS:
+            x, y = proj(*rv.get("label_di", rv["titik"][0]), cam); paste_c(img, text_img(rv["nama"], F_SEMI, 26, (225, 240, 240)), x, y - 26, a=ov)
     for b in m.get("gumpalan", []):
-        mk = MARK[b["penanda"]]; x, y = proj(*mk["lonlat"], cam); ta = word_time(s, b.get("pemicu")); a = ease((t - ta - 0.15) / 0.3)
-        if a > 0 and b.get("label", True) is not False:
-            paste_c(img, small_label((b.get("label") if isinstance(b.get("label"), str) else b["penanda"]).upper()), x, y - 44, a=a)
-            dd = ImageDraw.Draw(img); dd.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(40, 120, 220, int(255 * a)), outline=(255, 255, 255, int(255 * a)), width=3)
-        if a > 0 and b.get("label", True) is False: pass
-    # card
+        mk = MARK[b["penanda"]]; x, y = proj(*mk["lonlat"], cam); ta = word_time(s, b.get("pemicu"))
+        dot = ease((t - ta) / 0.1) * ov; lab = ease((t - ta - 0.45) / 0.15) * ov
+        if b.get("label", True) is not False:
+            if dot > 0:
+                dd = ImageDraw.Draw(img); dd.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(40, 120, 220, int(255 * dot)), outline=(255, 255, 255, int(255 * dot)), width=3)
+            if lab > 0: paste_c(img, small_label((b.get("label") if isinstance(b.get("label"), str) else b["penanda"]).upper()), x, y - 44, a=lab)
+    # kartu: masuk memudar + mengecil 108%->100%; keluar memudar bila adegan berikut ganti kartu
     if s.get("kartu"):
-        a = ease_out((t - s["t0"] + 0.1) / 0.45) if (prev.get("kartu") != s.get("kartu")) else 1.0
-        paste_c(img, card(s["kartu"], lt, sd), W / 2, SB.get("kartu_y", 585), a=a)
-    # title (ketik)
+        changed_in = prev is None or prev.get("kartu") != s.get("kartu")
+        k_in = ease_out((lt - (0.0 if prev is None else 0.2)) / 0.25) if changed_in else 1.0
+        if prev is None: k_in = ease_out((t - 0.15) / 0.25)
+        k_out = fo if (nxt and nxt.get("kartu") != s.get("kartu")) else 1.0
+        a = k_in * k_out
+        if a > 0: paste_c(img, card(s["kartu"], lt, sd), W / 2, SB.get("kartu_y", 585), a=a, sc=1.08 - 0.08 * k_in)
+    # judul: diketik huruf demi huruf
     if s.get("judul"):
-        ta = word_time(s, s.get("judul_pemicu")); f_ = clamp((t - ta) / 0.6)
-        if f_ > 0:
-            ti = text_img(s["judul"], F_TITLE, s.get("judul_ukuran", 74), (255, 206, 58), stroke=1)
-            y = s.get("judul_y", 945 if s.get("kartu") else 520)
-            part = ti if f_ >= 1 else ti.crop((0, 0, max(1, int(ti.width * f_)), ti.height))
-            img.alpha_composite(part, (int(W / 2 - ti.width / 2), int(y - ti.height / 2)))
+        ta = word_time(s, s.get("judul_pemicu")); n = int((t - ta) * SB.get("ketik_huruf_per_detik", 25))
+        if n > 0:
+            title_typed(img, s["judul"], min(n, len(s["judul"])), s.get("judul_y", 945 if s.get("kartu") else 520), s.get("judul_ukuran", 74), fo)
+    # pil: melebar dari tengah
     if s.get("pil"):
-        p = s["pil"]; ta = word_time(s, p.get("pemicu")); a = back_out((t - ta) / 0.35)
-        if a > 0: paste_c(img, pill(p["teks"], COL[p.get("warna", "oranye")]), W / 2, p.get("y", 1300), a=clamp(a * 1.2), sc=0.85 + 0.15 * clamp(a))
-    subtitle(img, t, s, SB.get("subtitle_y", 1495))
+        p_ = s["pil"]; ta = word_time(s, p_.get("pemicu")); sx = back_out((t - ta) / 0.28) if t > ta else 0
+        pill_grow(img, pill(p_["teks"], COL[p_.get("warna", "oranye")]), W / 2, p_.get("y", 1300), sx, fo)
+    subtitle(img, t, s, SB.get("subtitle_y", 1495), mul=1.0)
     cr = SB.get("kredit")
-    if cr and s["i"] == 0: paste_c(img, text_img(cr, F_SEMI, 18, (220, 220, 220)), W / 2, 1880, a=0.8)
-    fade = min(clamp(t / 0.3), clamp((TOTAL - t) / 0.9))
+    if cr and i == 0: paste_c(img, text_img(cr, F_SEMI, 18, (220, 220, 220)), W / 2, 1880, a=0.8 * fo)
+    fade = min(clamp(t / 0.3), clamp((TOTAL - t) / SB.get("fade_akhir", 0.45)))
     out = img.convert("RGB")
     if fade < 1: out = Image.blend(Image.new("RGB", (W, H)), out, fade)
     return out

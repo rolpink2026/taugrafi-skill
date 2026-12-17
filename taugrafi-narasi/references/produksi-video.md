@@ -120,3 +120,18 @@ Langkah:
 
 Penempatan bawaan meniru video asli: kartu 760×560 berpusat di y=585, judul serif kuning y=945,
 pil y=1300, subtitle 38 px di y=1495. Semua bisa diubah di storyboard (`kartu_y`, `subtitle_y`, `judul_y`, dll.).
+
+Animasi (diukur dari video asli per 0,1 detik, lalu dicocokkan):
+- Pembuka: layar hitam memudar 0,3 dtk; kartu masuk dengan pudar + skala 1,08→1,0 (0,25 dtk).
+- Ganti adegan: kartu, judul, pil memudar keluar 0,2 dtk → kamera geser cepat 0,3 dtk →
+  wilayah/gumpalan/sungai muncul lagi → kartu baru masuk. Tidak ada potongan keras.
+- Judul: diketik huruf demi huruf ±25 huruf/detik mulai `judul_pemicu`.
+- Pil: melebar dari tengah dengan sedikit pantulan (±0,25 dtk) pada `pemicu`.
+- Gumpalan kecamatan: titik → membesar jadi gumpalan 0,25 dtk → label muncul +0,45 dtk.
+- Sungai: digambar bertahap mulai `sungai_pemicu` (mis. "Sungai Serayu").
+- Subtitle: per potongan frasa, pudar masuk 0,12 dtk / keluar 0,1 dtk; kata kunci kuning.
+- Penutup: pudar ke hitam 0,45 dtk.
+Warna wilayah bisa diatur `warna_wilayah` [r,g,b 0–1] dan `alpha_wilayah` (bawaan 0,46).
+
+Batas yang jujur: hasil **mirip**, bukan identik. Yang pasti beda: suara (gTTS vs pengisi suara asli),
+gambar kartu (AI baru, bukan gambar mereka), dan durasi tiap adegan mengikuti panjang VO baru.

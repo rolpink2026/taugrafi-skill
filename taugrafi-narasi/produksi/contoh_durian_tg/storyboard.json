@@ -166,7 +166,8 @@
       "pemicu": "Kalibening"
      }
     ],
-    "lon": 109.69
+    "lon": 109.69,
+    "sungai_pemicu": "Sungai Serayu"
    },
    "pil": {
     "teks": "3 KECAMATAN SENTRA DURIAN",
