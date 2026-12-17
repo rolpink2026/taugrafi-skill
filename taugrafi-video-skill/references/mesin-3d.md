@@ -110,6 +110,13 @@ luar wilayah), `pin_skala`, `sederhana` (penyederhanaan batas, derajat; kota 0,0
   jingga dekat kota; memudar bila kamera menembusnya.
 - Bintang otomatis muncul saat suasana malam.
 
+## Pendar & kejernihan (jangan sampai berkabut)
+Bawaan hasil panel juri (3 lensa: kejernihan, nuansa neon, keterbacaan) atas keluhan "silau sampai seperti kabut":
+`bloom_siang` 0,27, `bloom_malam` 0,40, `bloom_radius` 0,24, `bloom_ambang` 1,18, `neon_terang` 0,75, `arus_terang` 0,58,
+`tilt_shift` 1,2, `debu` 0,18, `awan_tebal` 0,55; aberasi kromatik 0,35; titik hitam malam diturunkan (malam pekat, bukan abu).
+Pengaturan lama (bloom 0,8–1,05, radius 0,55, ambang 1,0, tilt-shift 3,2) membuat garis neon jadi pita silau dan seluruh layar berembun.
+Kesan kabut juga bisa datang dari awan putih di atas kota dan ambien malam yang terlalu terang — cek itu sebelum menaikkan bloom.
+
 ## Audio
 `python3 audio3d.py <proyek>` = VO + musik + efek. `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
 pakai ini kalau user bilang suara tertutup musik. `--tanpa-musik` (efek tetap), `--tanpa-efek` (musik tetap).

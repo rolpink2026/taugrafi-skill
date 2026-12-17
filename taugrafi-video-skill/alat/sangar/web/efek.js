@@ -41,10 +41,10 @@ export function tiltShiftPass(dir) {
 
 export function gradePass() {
   return new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFade: { value: 1 }, uVig: { value: 0.42 }, uCA: { value: 1 }, uGrain: { value: 0.035 },
+    uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFade: { value: 1 }, uVig: { value: 0.42 }, uCA: { value: 0.35 }, uGrain: { value: 0.03 }, uBlack: { value: 0 },
                 uSat: { value: 1.12 }, uCon: { value: 0.12 }, uWarm: { value: 0.0 }, uFlash: { value: 0 } },
     vertexShader: VS,
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uFade, uVig, uCA, uGrain, uSat, uCon, uWarm, uFlash; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uFade, uVig, uCA, uGrain, uSat, uCon, uWarm, uFlash, uBlack; varying vec2 vUv;
       float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
       void main(){
         vec2 d = vUv-0.5; float r2 = dot(d,d);
@@ -53,6 +53,7 @@ export function gradePass() {
         float l = dot(c, vec3(0.299,0.587,0.114));
         c = mix(vec3(l), c, uSat);
         c = c + (c-0.5)*uCon*(1.0-abs(c-0.5)*2.0);
+        c = max(c - uBlack, 0.0) / (1.0 - uBlack);   // titik hitam: malam benar-benar gelap, tidak berembun
         vec3 sh = vec3(-0.02, 0.012, 0.035), hi = vec3(0.035, 0.012, -0.03);
         c += mix(sh, hi, smoothstep(0.2, 0.8, l)) * (0.8 + uWarm);
         c += vec3(0.05, 0.02, -0.03)*uWarm;

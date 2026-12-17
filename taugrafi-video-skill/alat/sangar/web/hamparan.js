@@ -257,7 +257,7 @@ export class Hamparan {
   judul(t, a) {
     const tj = a.judul_t; if (!a.judul || tj == null || t < tj) return;
     const out = prog(t, this.akhir(a) - 0.3, 0.28, E.inCubic); if (out >= 1) return;
-    const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : 520);
+    const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : 400);
     og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, 300);
     og.font = `${size}px "TG Judul"`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';
     const s = a.judul, full = og.measureText(s).width, k = Math.min(1, (W - 90) / full);

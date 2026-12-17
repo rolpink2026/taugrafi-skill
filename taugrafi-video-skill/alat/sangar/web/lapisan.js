@@ -131,7 +131,7 @@ export class Lapisan {
   buildArus() {   // denyut cahaya "lalu lintas" di jalan utama/kedua dalam kotak wilayah (mode neon)
     const O = this.peta.osm, B = this.peta.detBox; if (!O || !B) return;
     const pos = [], col = [];
-    const CL = { tol: [3.2, 1.7, 3.0], utama: [3.4, 1.5, 2.3], kedua: [1.5, 2.8, 3.4] };
+    const k = this.G.arus_terang ?? 0.6, CL = { tol: [3.2 * k, 1.7 * k, 3.0 * k], utama: [3.4 * k, 1.5 * k, 2.3 * k], kedua: [1.5 * k, 2.8 * k, 3.4 * k] };
     for (const kl of ['tol', 'utama', 'kedua']) for (const ln of (O.jalan[kl] || [])) {
       const P = ln.map(([lo, la]) => this.peta.xz(lo, la));
       if (!P.some(([x, z]) => x > B.x && x < B.z && z > B.y && z < B.w)) continue;

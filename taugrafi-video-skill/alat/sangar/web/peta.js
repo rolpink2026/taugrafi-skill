@@ -125,7 +125,7 @@ export class Peta {
       uCloud: { value: 1 }, uExpo: { value: G.terang || 1.18 }, uSat: { value: 1.1 },
       uNightIn: { value: 0 }, uNightOut: { value: 0 }, uNeonIn: { value: 0 }, uNeonOut: { value: 0 },
       uRevC: { value: new THREE.Vector2() }, uRevR: { value: 1e5 }, uRevBase: { value: 1 },
-      uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: 0.0085 * this.R },
+      uNeonGain: { value: G.neon_terang ?? 0.75 }, uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: 0.0085 * this.R },
     };
     this.dayFog = this.fogCol.clone(); this.nightFog = lin(G.kabut_malam || '#0e1a30');
     this.daySky = lin(G.langit || '#163a66'); this.nightSky = lin('#03070f');
@@ -214,7 +214,7 @@ export class Peta {
   buildClouds(scene) {
     const G = this.D.gaya || {}, R = this.R, C = this.C, TX = [3, 11, 19, 27].map(k => this.awanTex(k));
     const bersih = Object.values(this.D.peta.penanda || {}).map(p => this.xz(...p.lonlat));
-    const jarakBersih = G.awan_bersih_km ?? Math.max(1.2, 0.45 * R);
+    const jarakBersih = G.awan_bersih_km ?? Math.max(2.2, 0.8 * R);
     this.clouds = []; const r = rng(41), span = Math.max(36, 9 * R), N = G.awan_jumlah ?? 70;
     let tries = 0;
     while (this.clouds.length < N * 6 && tries++ < N * 12) {
@@ -277,9 +277,9 @@ export class Peta {
       const u = s.userData, x = this.C[0] + (((u.x - this.C[0] + t * ang + sp / 2) % sp) + sp) % sp - sp / 2;
       s.position.set(x, u.y, u.z);
       const d = cam.position.distanceTo(s.position), dekat = Math.min(1, Math.max(0, (d - 0.35 * u.w) / (0.9 * u.w)));
-      s.material.opacity = u.o * opt.awan * dekat * (1 - 0.25 * nt);
+      s.material.opacity = u.o * opt.awan * dekat * (1 - 0.25 * nt) * ((this.D.gaya || {}).awan_tebal ?? 0.55);
       const kota = u.kota * nt;      // malam: biru gelap + jingga dari lampu kota
-      s.material.color.setRGB(1 - 0.78 * nt + 0.55 * kota, 1 - 0.76 * nt + 0.30 * kota, 1 - 0.62 * nt + 0.12 * kota);
+      s.material.color.setRGB(1 - 0.86 * nt + 0.30 * kota, 1 - 0.85 * nt + 0.17 * kota, 1 - 0.74 * nt + 0.08 * kota);
     }
     if (this.bintang) this.bintang.material.uniforms.uA.value = Math.max(0, nt - 0.25) / 0.75;
     // debu cahaya di sekitar kamera (dibungkus dalam kotak 8 km)
@@ -300,7 +300,7 @@ void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN
   vec4 mv = viewMatrix * w; vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
 
 const FS = `uniform sampler2D map; uniform sampler2D uMask; uniform sampler2D uNeonTex; uniform sampler2D uNeonDet; uniform vec4 uDetBox; uniform float uMaskOn, uNeonOn, uTime, uDim, uTintAmt, uFogDen, uCloud, uEdge, uExpo, uSat;
-uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase, uRevW, uRevRamp, uRingW; uniform vec2 uRevC;
+uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase, uRevW, uRevRamp, uRingW, uNeonGain; uniform vec2 uRevC;
 uniform vec3 uSun, uTint, uFogCol; uniform vec4 uBlob[6]; uniform vec3 uBlobCol[6]; uniform vec4 uRing[6]; uniform vec3 uRingCol[6];
 varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vDepth;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -319,7 +319,7 @@ void main(){
   // malam: citra digelapkan & dibirukan, relief tetap terbaca
   float night = mix(uNightOut, uNightIn, m);
   float ln = dot(c, vec3(0.299,0.587,0.114));
-  vec3 cn = vec3(0.010,0.018,0.042) + ln*vec3(0.17,0.24,0.42) + c*0.07;
+  vec3 cn = vec3(0.006,0.011,0.028) + ln*vec3(0.13,0.18,0.32) + c*0.05;
   c = mix(c, cn, night);
   float l = dot(c, vec3(0.299,0.587,0.114));
   vec3 outside = mix(vec3(l), c, 0.35) * vec3(0.55,0.62,0.74);
@@ -336,7 +336,7 @@ void main(){
     float rev = max(uRevBase, smoothstep(uRevR, uRevR - uRevRamp, dist));
     float front = exp(-pow((dist - uRevR)/uRevW, 2.0));
     float shim = 0.82 + 0.18*sin(uTime*2.3 + vW.x*0.9 - vW.z*0.6);
-    c += ne * amt * (rev*shim*1.9 + front*6.0);
+    c += ne * amt * (rev*shim*1.9 + front*6.0) * uNeonGain;
     c += vec3(0.20,0.70,1.0) * front * amt * 0.22;
   }
   for(int i=0;i<6;i++){

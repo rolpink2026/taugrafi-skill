@@ -48,7 +48,9 @@ async function mulai() {
   const mb = motionBlurPass(); composer.addPass(mb);
   const tsH = tiltShiftPass([1, 0]), tsV = tiltShiftPass([0, 1]); composer.addPass(tsH); composer.addPass(tsV);
   const kp = new RenderPass(kartu.scene, kartu.cam); kp.clear = false; composer.addPass(kp);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.85, 0.55, 1.0); composer.addPass(bloom);
+  // pendar (bloom): bawaan dibuat bersih — ambang tinggi + radius kecil supaya tidak berkabut. Bisa diatur di gaya.
+  const BL = { siang: G.bloom_siang ?? 0.27, malam: G.bloom_malam ?? 0.4, radius: G.bloom_radius ?? 0.24, ambang: G.bloom_ambang ?? 1.18 };
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), BL.malam, BL.radius, BL.ambang); composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const grade = gradePass(); composer.addPass(grade);
 
@@ -105,7 +107,7 @@ async function mulai() {
     const peta01 = transisi(t, i => iPeta[i] ? 1 : 0);
     return {
       malam: lv[0], malamDalam: lv[1], neonDalam: lv[2], neonLuar: lv[3], radar, peta01,
-      awan: (G.awan3d ?? true) ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6), redup: G.redup ?? 1, tiraiK: 1, sungaiA: 1, sorot: 1,
+      awan: (G.awan3d ?? true) ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6) * (G.debu ?? 0.18), redup: G.redup ?? 1, tiraiK: 1, sungaiA: 1, sorot: 1,
       wilayahT: wt, sungaiT: sungaiT ?? 1e9,
     };
   }
@@ -130,13 +132,13 @@ async function mulai() {
     const ps = kam.pose(t, hentak, guncang, gempa); VP.multiplyMatrices(kam.cam.projectionMatrix, kam.cam.matrixWorldInverse);
     mb.uniforms.uInvVP.value.copy(VP).invert(); mb.uniforms.uPrevVP.value.copy(VP0);
     mb.uniforms.uPlaneY.value = peta.h(ps.p.x, ps.p.z);
-    const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 3.2);
+    const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 1.2);
     tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
     peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S);
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
     const kinfo = kartu.tick(t, yaw);
-    bloom.strength = lerp(0.8, 1.05, S.malam); bloom.radius = 0.55;
-    grade.uniforms.uT.value = t; grade.uniforms.uWarm.value = lerp(0.3, -0.2, S.malam);
+    bloom.strength = lerp(BL.siang, BL.malam, S.malam); bloom.radius = BL.radius; bloom.threshold = BL.ambang;
+    grade.uniforms.uT.value = t; grade.uniforms.uBlack.value = 0.035 * S.malam; grade.uniforms.uWarm.value = lerp(0.3, -0.2, S.malam);
     grade.uniforms.uFade.value = 1; grade.uniforms.uFlash.value = 0;
     composer.render();
     const aPeta = transisi(t, i => iPeta[i] ? 1 : 0), cta = smooth(D.T - ctaD - 0.2, D.T - ctaD + 0.2, t);

@@ -71,7 +71,7 @@ void main(){
   c *= 0.50 + 0.62*lam;
   if (!atap) c *= 0.62 + 0.38*smoothstep(0.0, 3.5, hl);          // gelap di kaki tembok
   // malam: tembok biru gelap, jendela kuning hangat (acak per gedung & lantai)
-  vec3 cm = c*vec3(0.09,0.10,0.17) + vec3(0.008,0.010,0.022);
+  vec3 cm = c*vec3(0.06,0.065,0.11) + vec3(0.004,0.005,0.012);
   float glow = 0.0;
   if (!atap) {
     vec3 tg = normalize(vec3(-n.z, 0.0, n.x));
