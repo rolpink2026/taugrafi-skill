@@ -13,7 +13,12 @@ Semua peran menulis ke **dosir riset** yang sama (format di bagian akhir).
 
 ## Alat pencarian (urutan prioritas)
 
-1. **Google SERP + AI Overview**: `produksi/serp.py "<kueri>"` (lewat SearchApi.io, butuh kunci API).
+1. **Google SERP + AI Overview**: `SEARCHAPI_KEY=proxy-injected python3 produksi/serp.py "<kueri>"`
+   (lewat SearchApi.io; di sesi cloud kuncinya disimpan sebagai network secret untuk host
+   `www.searchapi.io`, dan proxy menyisipkannya, jadi variabelnya cukup diisi placeholder; di
+   komputer sendiri isi `SEARCHAPI_KEY` dengan kunci asli). Sudah diuji: AI Overview, sumber yang
+   dikutip, People Also Ask, dan hasil organik bertanggal keluar. Hemat kuota: 5–8 kueri per
+   topik, lalu buka sumbernya dengan web-fetch.
    Google punya indeks terlengkap, ditambah *People Also Ask* (pertanyaan yang benar-benar dicari
    orang = bahan hook) dan *Knowledge Graph* (jam buka, alamat, rating).
 2. **Browser** (Claude in Chrome, browser bawaan, computer use): buka
@@ -23,7 +28,10 @@ Semua peran menulis ke **dosir riset** yang sama (format di bagian akhir).
    sumbernya dengan web-fetch.
 4. **User**: minta tempelkan AI Overview atau tangkapan layar kalau alat lain tidak mendapat hasil.
 
-**AI Overview dan cuplikan SERP hanya petunjuk.** Fakta baru dianggap ada setelah halaman
+**AI Overview dan cuplikan SERP hanya petunjuk.** Contoh nyata: nama varian yang beredar di
+media sosial ("Krantil") tidak dikenal Google, sedangkan varian yang terdokumentasi adalah
+Sirouf, Mbenda, Keju, dan lain-lain. Pilih yang bisa dibuktikan.
+ Fakta baru dianggap ada setelah halaman
 sumbernya dibuka dan dicatat (penerbit, tanggal). Status ✅/🟡/🔴/⚠️ dijelaskan di `riset-fakta.md`.
 
 ## Peran 1: Pemandu Sudut (apa yang menarik)
