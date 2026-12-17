@@ -46,6 +46,12 @@ def real_url(u):
     except urllib.error.HTTPError as e:
         if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"): return e.headers["Location"]
     except Exception: pass
+    try:   # cadangan: halaman perantara berisi meta refresh / tautan tujuan
+        import re as _re
+        html = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "fact-team/0.1"}), timeout=15).read(200000).decode("utf-8", "ignore")
+        m = _re.search(r'(?:URL=|href=")(https?://(?!www\.google\.)[^"\'>\s]+)', html, _re.I)
+        if m: return m.group(1).replace("&amp;", "&")
+    except Exception: pass
     return u
 
 def text_blocks(blocks, depth=0):

@@ -41,7 +41,7 @@ Aman nggak?, Habis berapa?, Penutup.
 | Beat tambahan | Lolos kalau… | Tidak lolos kalau… | + kata |
 |---|---|---|---|
 | **Persiapan** | Ada risiko khusus rute ini yang tidak cukup disebut di "Aman nggak?": tanjakan atau turunan panjang (pegunungan), ruas panjang tanpa SPBU/bengkel, cuaca ekstrem di jalur gunung/pesisir pada bulan tayang | Hanya tips umum (servis, cek ban, jas hujan). Pindahkan satu kalimat ke "Aman nggak?" | 15–20 |
-| **Sorotan** | Ada ruas atau tempat **di rute** yang (a) sangat visual, (b) khas rute ini, dan (c) bisa jadi alasan orang memilih jalur itu (misalnya jalan membelah sabana, jalan di bibir tebing laut) | Hanya sejarah atau trivia, pemandangan biasa, atau tempat di luar rute | 25–45 |
+| **Sorotan** | Ada ruas atau tempat **di rute** yang (a) sangat visual, (b) khas rute ini, (c) bisa jadi alasan orang memilih jalur itu, **dan (d) buktinya ✅** (≥ 2 sumber independen). Untuk rute **antar-kota besar**, tempat itu juga harus **ikon yang dikenal luas** (taman nasional, gunung, jembatan atau landmark terkenal, misalnya sabana Baluran) dan **muncul di hasil Google untuk kueri rute itu** | Hanya sejarah atau trivia, pemandangan biasa, tempat di luar rute, atau bukti cuma 1 sumber (🟡) | 25–45 |
 | **Penyeberangan** | Ada feri atau kapal di rute | Tidak ada | 25–60 per kapal |
 | **Tiba + spot** | Tujuan adalah **tempat wisata** (pantai, pulau, gunung, desa wisata) dan punya 2–3 spot bernama | Tujuan kota besar atau simpul transportasi (penonton sudah tahu isinya) | 17–22 |
 
@@ -53,6 +53,10 @@ Aman nggak?, Habis berapa?, Penutup.
 | 1–2 beat tambahan, maksimal 1 penyeberangan | **rute1** | 240–270 |
 | Penyeberangan ≥ 2 (estafet kapal) | **etape** | 250–280 |
 | ≥ 3 beat tambahan **dan** jarak > 1.000 km | **epik** | 380–420 |
+
+**Kalau ragu, pilih jenis yang lebih pendek.** Bahan yang tipis (misalnya ruas pantai yang
+bagus tapi tidak terkenal) cukup jadi **pop-up di layar** saat pengendara lewat, tanpa beat VO sendiri.
+Kecepatan cerita lebih penting daripada kelengkapan.
 
 Jarak saja **tidak** menentukan panjang. Rute yang jauh tapi terkenal dan tanpa feri tetap ringkas.
 
@@ -113,7 +117,7 @@ Peran 1 (Pemandu Sudut) di `tim-riset.md` **wajib** mengisi kolom-kolom ini.
 ## 5. Validasi aturan panjang terhadap video asli
 | Video | Beat tambahan lolos | Jenis | Kata asli |
 |---|---|---|---|
-| Jakarta–Surabaya | – (kota besar, tanpa feri, tanpa sorotan khas) | ringkas | 194 |
+| Jakarta–Surabaya | – (kota besar, tanpa feri; ruas pantai Rembang–Tuban bukan ikon dan hanya 1 sumber → pop-up saja) | ringkas | 194 |
 | Jogja–Pangandaran | Persiapan, Tiba (pantai) | rute1 | 247 |
 | Jogja–Karimunjawa | Penyeberangan, Tiba (pulau) | rute1 | 250 |
 | Surabaya–Labuan Bajo | Penyeberangan ×4 | etape | 256 |

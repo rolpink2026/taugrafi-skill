@@ -38,8 +38,15 @@ for name, wps in cfg.get("routes", {}).items():
     r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60))["routes"][0]
     out[name] = dict(coords=r["geometry"]["coordinates"], km=r["distance"] / 1000, legs=[round(l["distance"] / 1000, 1) for l in r["legs"]], wps=wps)
     print(f"rute {name}: {r['distance']/1000:.1f} km, per ruas {out[name]['legs']}")
-    tol = sum(st["distance"] for lg in r["legs"] for st in lg.get("steps", []) if "tol" in (st.get("name") or "").lower() or "toll" in (st.get("name") or "").lower())
+    import re as _re
+    isTol = lambda nm: bool(_re.search(r"\b(tol|toll)\b", nm or "", _re.I))
+    ruas = {}
+    for lg in r["legs"]:
+        for st in lg.get("steps", []):
+            if isTol(st.get("name")): ruas[st["name"]] = ruas.get(st["name"], 0) + st["distance"]
+    tol = sum(ruas.values())
     if tol > 1000:
+        for nm, d in sorted(ruas.items(), key=lambda x: -x[1])[:8]: print(f"    tol: {nm} ±{d/1000:.0f} km")
         print(f"  PERINGATAN: ±{tol/1000:.0f} km lewat jalan TOL (profil OSRM = mobil). Motor dilarang lewat tol:\n"
               f"  tambahkan titik antara di jalan arteri (mis. kota-kota Pantura/jalan nasional) lalu jalankan lagi.")
 json.dump(out, open(os.path.join(P, "routes.json"), "w"))
