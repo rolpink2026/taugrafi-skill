@@ -1,8 +1,15 @@
 # Contoh Lengkap: Ciamis ke Pantai Drini (Desember), narasi Tau Grafi × visual LSA
 
 Hasil nyata dari skill ini: naskah, storyboard, dan video MP4 (153 dtk) yang dirender dengan
-`produksi/contoh_ciamis_drini/render_lsa.py`.
+`taugrafi-video-skill/contoh/ciamis_drini/render_lsa.py`.
 
+> **Catatan kalibrasi:** naskah ini dibuat sebelum `references/kalibrasi.md` ada (338 kata). Menurut
+> `alat/cek_naskah.py` sekarang terlalu panjang untuk rute1 (240–270). Pakai contoh ini untuk **format
+> keluaran dan storyboard**, bukan untuk panjang naskah.
+>
+> **Cek ulang Desember 2026:** tarif masih **Rp15 ribu**, tetapi sejak 23 Nov 2026 pembayaran di pos pantai
+> **wajib nontunai** (QRIS / uang elektronik). Sebut di "Persiapan" atau "Habis berapa?".
+>
 > **Koreksi setelah video dibuat:** tiket pantai Gunungkidul **Rp15 ribu** (dicek user), bukan
 > Rp25 ribu seperti di render pertama. Total menjadi **±Rp550 ribu**. Naskah di bawah, `scenes_vo.json`, dan struk di
 > `render_lsa.py` sudah memakai angka yang benar; VO perlu dibuat ulang (`tts.py`) sebelum

@@ -2,7 +2,7 @@
 """Cek naskah VO terhadap kalibrasi Tau Grafi (references/kalibrasi.md).
 
 Pakai:  python3 cek_naskah.py naskah.md [--jenis ringkas|rute1|etape|epik|daerah]
-Naskah: bagian "## Naskah VO", satu paragraf per beat diawali [Nama Beat].
+Naskah: bagian "## Naskah VO", satu paragraf per beat diawali [Nama Beat] atau "1. **Nama Beat**:".
 Mencetak total kata, angka per 100 kata, kata per kalimat, panjang hook, angka per beat,
 serta peringatan bila keluar dari kalibrasi.
 """
@@ -13,8 +13,10 @@ BEAT = [(r"^hook", 30), (r"persiapan", 20), (r"jalur 1|start", 62), (r"jalur 2",
 TOT = {"ringkas": (6, 13), "rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5)}
 p = sys.argv[1]; jenis = sys.argv[sys.argv.index("--jenis") + 1] if "--jenis" in sys.argv else None
 s = open(p).read()
-m = re.search(r"## Naskah VO(.*?)(\n## |\Z)", s, re.S); body = m.group(1) if m else s
+m = re.search(r"## Naskah VO[^\n]*(.*?)(\n## |\Z)", s, re.S); body = m.group(1) if m else s
 beats = re.findall(r"\*?\*?\[([^\]]+)\]\*?\*?\s*(.+?)(?=\n\s*\*?\*?\[|\Z)", body, re.S)
+if not beats:  # format "1. **Hook**: teks" / "**Hook**: teks" (satu beat per baris)
+    beats = [(a.strip(), b.strip()) for a, b in re.findall(r"(?m)^\s*(?:\d+\.\s*)?\*\*([^*\n]+?)\*\*\s*:?\s*(.+)$", body)]
 NUM = r"\d[\d.,]*"
 allt = " ".join(t for _, t in beats); w = allt.split(); n = len(re.findall(NUM, allt))
 sents = [x for x in re.split(r"[.?!]+", allt) if x.strip()]

@@ -13,7 +13,7 @@ Semua peran menulis ke **dosir riset** yang sama (format di bagian akhir).
 
 ## Alat pencarian (urutan prioritas)
 
-1. **Google SERP + AI Overview**: `SEARCHAPI_KEY=proxy-injected python3 produksi/serp.py "<kueri>"`
+1. **Google SERP + AI Overview**: `SEARCHAPI_KEY=proxy-injected python3 alat/serp.py "<kueri>"`
    (lewat SearchApi.io; di sesi cloud kuncinya disimpan sebagai network secret untuk host
    `www.searchapi.io`, dan proxy menyisipkannya, jadi variabelnya cukup diisi placeholder; di
    komputer sendiri isi `SEARCHAPI_KEY` dengan kunci asli). Sudah diuji: AI Overview, sumber yang
@@ -69,7 +69,7 @@ Hasilnya: **3–5 sudut terbaik**, plus usulan **hook** (angka + pertanyaan) dan
 ## Peran 2: Analis Data Keras
 
 Isi semua kolom wajib (`riset-fakta.md` bagian 1). Untuk rute:
-- jalur dihitung dengan `produksi/routes.py` (OSRM): 2 jalur alternatif, kota-kota yang dilewati, km per ruas
+- jalur dihitung dengan `alat/routes.py` (OSRM): 2 jalur alternatif, kota-kota yang dilewati, km per ruas
 - BBM dari Pertamina; konsumsi motor dari spesifikasi pabrikan
 - feri dari ASDP/Ferizy: tarif golongan motor + penumpang, lama pelayaran, jadwal
 - tiket masuk dan parkir dari perda/dinas/pengelola

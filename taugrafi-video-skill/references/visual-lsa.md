@@ -7,8 +7,8 @@ mengikuti Tau Grafi); yang diambil adalah tampilan, animasi, peta, dan pop-up.
 Kesan keseluruhannya: **peta navigasi gelap yang hidup, ditempeli polaroid dan rambu seperti
 scrapbook, dengan tokoh pemandu AI yang ekspresif dan lucu.**
 
-Kolom **Status kode** menunjukkan apakah komponen sudah ada di `produksi/`
-(`render_base.py` dan `contoh_ciamis_drini/render_lsa.py`):
+Kolom **Status kode** menunjukkan apakah komponen sudah ada di `alat/`
+(`render_base.py` dan `contoh/ciamis_drini/render_lsa.py`):
 - ✅ sudah ada
 - 🟡 versi sederhana
 - ⬜ belum dibuat, kerjakan saat dibutuhkan
@@ -71,7 +71,7 @@ Animasi standar:
   rebutan makanan, dompet menangis melihat struk, basah kuyup kehujanan, kaget melihat
   tanjakan, kalap di prasmanan, tertidur di warung, atau berlagak pembalap di jalan lurus.
 - **Potongan presenter** untuk pojok layar: badan penuh di latar hijau polos `#00FF00`, lalu
-  dipotong dengan `produksi/chroma.py`. Pose wajib: menunjuk, kaget, melambai, menghitung uang,
+  dipotong dengan `alat/chroma.py`. Pose wajib: menunjuk, kaget, melambai, menghitung uang,
   dan berpikir.
 - **Label "Ilustrasi AI"** wajib tampil kecil di setiap foto AI.
 
@@ -107,4 +107,4 @@ Animasi standar:
   - *ka-ching*: total biaya dan "SAMPAI!"
   - *rise*: klimaks
 
-  Semua SFX dibuat sendiri dengan `produksi/sfx.py` sehingga bebas hak cipta.
+  Semua SFX dibuat sendiri dengan `alat/sfx.py` sehingga bebas hak cipta.

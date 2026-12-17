@@ -4,7 +4,7 @@ Angka di dokumen ini diukur dari 6 naskah asli Tau Grafi. Dokumen ini dibuat set
 skill disuruh menarasikan ulang 6 topik tanpa melihat naskah aslinya. Struktur hasilnya sudah
 benar, tetapi naskah keluar **terlalu panjang**, **terlalu padat angka** (2–5× lipat), dan
 memuat fakta sampingan. Aturan di bawah menutup celah itu. Periksa setiap naskah dengan
-`produksi/cek_naskah.py`.
+`alat/cek_naskah.py`.
 
 ## 1. Panjang: pakai anggaran, bukan rentang longgar
 

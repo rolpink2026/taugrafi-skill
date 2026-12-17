@@ -5,7 +5,7 @@ Jogja–Karimunjawa (105 dtk), Jogja–Pangandaran (96 dtk).
 
 Panjang naskah **mengikuti anggaran kata di `kalibrasi.md`**: rute 1 pulau 240–270 kata (±100 dtk),
 rute etape lintas pulau 250–280 kata, rute epik >1.000 km 380–420 kata. Angka menumpuk di
-"Habis berapa?"; beat lain 0–2 angka. Cek dengan `produksi/cek_naskah.py`.
+"Habis berapa?"; beat lain 0–2 angka. Cek dengan `alat/cek_naskah.py`.
 
 **Urutan fleksibel:** beat "Titik wajib berhenti" boleh diletakkan di jalur tempat titik itu
 berada (sebelum atau sesudah Jalur 2), seperti di contoh Jakarta–Bali. Kalau rute tanpa feri,
@@ -77,4 +77,4 @@ Bensin = jarak (km) ÷ konsumsi (km/l) × harga BBM/liter, lalu bulatkan ke "pul
 tulis "sekitar …ribuan". Sertakan asumsi konsumsi di naskah (mis. "BeAT irit 50 km/liter").
 Total = bensin + tiket feri (motor + orang) + tiket masuk/parkir + makan + inap. Semua angka
 harus masuk tabel **Fakta & Sumber** dengan statusnya (lihat `riset-fakta.md`). Jarak dihitung
-dengan OSRM (`produksi/routes.py`), bukan diperkirakan.
+dengan OSRM (`alat/routes.py`), bukan diperkirakan.

@@ -1,0 +1,44 @@
+---
+name: taugrafi-video-skill
+description: Mengubah naskah + storyboard video rute/daerah menjadi MP4 9:16 (Reels/TikTok/Shorts) dengan peta satelit, garis rute motor/mobil, kartu foto, judul, pil, subtitle berwarna, voice-over, efek suara. Dua mesin - video rute gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, presenter AI) dan video keunikan daerah gaya Tau Grafi (kabupaten disorot, gumpalan kecamatan, kartu foto, judul diketik). Pakai saat user minta "buat videonya", "render MP4", "jadikan video", menyebut taugrafi-video-skill, atau "pakai taugrafi skill semua". Masukan dari taugrafi-skill atau naskah/storyboard buatan user sendiri.
+---
+
+# taugrafi-video-skill: Naskah + Storyboard → MP4
+
+Skill ini hanya **membuat video**. Naskah dan storyboard datang dari:
+- **`taugrafi-skill`** (kalau terpasang): riset fakta + naskah gaya Tau Grafi + storyboard, atau
+- naskah/storyboard yang dibawa user sendiri (format di `references/format-masukan.md`).
+
+Kalau user minta video tapi **belum ada naskah**:
+- `taugrafi-skill` terpasang → jalankan skill itu dulu sampai naskah lolos cek, lalu kembali ke sini.
+- Tidak terpasang → minta naskahnya, atau tulis naskah sederhana dan katakan bahwa standar
+  narasi Tau Grafi + riset fakta ada di `taugrafi-skill`.
+
+## Pilih mesin
+| Jenis video | Mesin | Contoh jadi |
+|---|---|---|
+| **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
+| **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
+
+## Langkah
+1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,
+   pastikan ada `ffmpeg`.
+2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
+   menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
+   `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
+3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`, lalu cek pelafalan.
+4. **Gambar**: gambar AI lewat Canva (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1
+   gambar uji), foto berlisensi bebas lewat `alat/commons.py`. **Tidak memakai foto Google/Bing.**
+5. **Adegan**: rute → salin `contoh/ciamis_drini/render_lsa.py`, sesuaikan per beat storyboard;
+   daerah → isi `storyboard.json` (kata pemicu tiap elemen).
+6. **Cek gambar diam dulu** (mode `still`), perbaiki tabrakan, baru render penuh (`render_all.sh`
+   atau `render_daerah.py ... render`). Buat lembar kontak dan kirim ke user.
+
+Rincian lengkap, alur Canva, jebakan yang sudah terjadi, dan spesifikasi animasi:
+`references/produksi-video.md`. Katalog komponen visual + template prompt AI:
+`references/visual-lsa.md`. Format serah-terima dari naskah: `references/format-masukan.md`.
+
+## Batas yang perlu dikatakan ke user
+- Hasil **mirip** gaya Tau Grafi / Lewat Sini Ajah, bukan identik: suara gTTS, gambar AI baru.
+- Tarif, jadwal, dan harga di layar mengikuti naskah; kalau naskah lebih tua dari 7 hari, sarankan
+  cek ulang fakta (di `taugrafi-skill`) sebelum render.

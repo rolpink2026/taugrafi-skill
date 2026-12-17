@@ -1,9 +1,12 @@
 ---
-name: taugrafi-narasi
-description: Membuat video pendek 9:16 (Reels/TikTok/Shorts) yang menarasikan rute perjalanan, tempat wisata, atau keunikan daerah di Indonesia. Narasi dan storyboard memakai standar Tau Grafi (terbukti menaikkan view dan follow); tampilan memakai gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, pop-up, foto AI kocak); didahului riset fakta bersumber. Bisa sampai render MP4. Pakai saat user minta "narasikan tempat X", "naskah/storyboard rute A ke B", "video touring", "video keunikan daerah", "bikin video peta", atau menyebut Tau Grafi / Lewat Sini Ajah.
+name: taugrafi-skill
+description: Riset fakta + naskah + storyboard untuk video pendek 9:16 (Reels/TikTok/Shorts) yang menarasikan rute perjalanan, tempat wisata, atau keunikan daerah di Indonesia, dengan standar narasi Tau Grafi (angka konkret, lewat mana, aman nggak, habis berapa) dan tim pencari fakta (Google SERP/AI Overview, cadangan Bing/WebSearch, jarak motor/mobil dihitung sendiri). Pakai saat user minta "narasikan tempat X", "naskah/storyboard rute A ke B", "video rute/touring", "video keunikan daerah", atau menyebut taugrafi-skill / Tau Grafi / Lewat Sini Ajah. Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai taugrafi skill semua"), kerjakan skill ini dulu lalu lanjut ke taugrafi-video-skill.
 ---
 
-# Narasi Tau Grafi × Visual Lewat Sini Ajah
+# taugrafi-skill: Riset, Naskah, dan Storyboard
+
+Skill ini menghasilkan **riset fakta, naskah VO, storyboard, dan caption**. Pembuatan MP4 ada di
+skill terpisah, **`taugrafi-video-skill`** (lihat langkah 6). Keduanya bisa dipasang sendiri-sendiri.
 
 Skill ini menggabungkan kekuatan dua akun:
 
@@ -48,11 +51,11 @@ Jangan menulis fenomena musiman seolah sedang terjadi kalau tidak cocok dengan b
 ### 2. Riset fakta oleh tim (wajib, sebelum menulis)
 Jalankan **tim pencari fakta** (`references/tim-riset.md`): Pemandu Sudut (apa yang menarik,
 hook), Analis Data Keras, Reporter Lapangan (paralel bila bisa), lalu Verifikator. Pakai Google
-SERP + AI Overview (`produksi/serp.py`) bila kuncinya ada, lalu browser, lalu WebSearch.
+SERP + AI Overview (`alat/serp.py`) bila kuncinya ada, lalu browser, lalu WebSearch.
 Hasilnya **dosir riset**. Aturan sumber dan status ikuti `references/riset-fakta.md`:
 - Urutan sumber: resmi, lalu berita (≤12 bulan), lalu lapangan (Google Maps/ulasan), lalu
   Google SERP/AI Overview yang **hanya dipakai sebagai petunjuk**.
-- Jarak dihitung sendiri dengan OSRM (`produksi/routes.py`).
+- Jarak dihitung sendiri dengan `alat/routes.py` (motor: Valhalla tanpa tol; mobil: OSRM + laporan tol).
 - Beri status ✅/🟡/🔴/⚠️ untuk setiap fakta. Hanya fakta ✅ dan 🟡 yang boleh masuk naskah.
 - Serahkan tabel **Fakta & Sumber**.
 
@@ -84,7 +87,7 @@ Yang perlu dicari untuk **daerah (B)**:
 - Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca semua contoh yang
   jenisnya sama** (rute: 01–04 dan 08 ringkas, daerah: 05–06) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
   Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
-- **Cek otomatis lalu revisi sampai lolos:** `python3 produksi/cek_naskah.py naskah.md --jenis
+- **Cek otomatis lalu revisi sampai lolos:** `python3 alat/cek_naskah.py naskah.md --jenis
   ringkas|rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
   pindahkan angka ke "Habis berapa?", dan buang peringatan generik. Alat ini sudah diuji: keenam
   naskah asli Tau Grafi lolos.
@@ -98,8 +101,8 @@ Ikuti `references/storyboard.md`:
 - **Tabel penyisipan penjelasan**: menentukan isi narasi apa diwujudkan sebagai sisipan apa,
   di zona mana, dan dengan animasi apa (pin, rambu hijau/kuning/biru, polaroid, label harga,
   struk, clipboard, kartu info tujuan, foto AI kocak, VS, kartu penutup).
-- Komponen dan gaya visualnya: `references/visual-lsa.md`, termasuk template prompt gambar AI
-  dan aturan tokoh pemandu.
+- Rincian gaya visual dan template prompt gambar AI ada di `taugrafi-video-skill/references/visual-lsa.md`
+  (kalau skill video terpasang). Tanpa skill video, cukup nama komponen dari tabel penyisipan.
 
 ### 5. Caption dan hashtag
 `[Hook singkat dengan angka]? [Pertanyaan pilihan / ajakan]`, lalu 4–5 hashtag:
@@ -109,19 +112,14 @@ Ikuti `references/storyboard.md`:
 - `#[kendaraan/provinsi]`
 - `#lewatsiniajah`
 
-### 6. (Opsional) Produksi MP4
-Kalau user minta videonya, ikuti `references/produksi-video.md` dengan alat-alat di `produksi/`:
-1. Data peta: OSRM dan citra Sentinel-2.
-2. Voice-over: gTTS, lalu cek pelafalannya.
-3. Gambar AI: Canva, dengan presenter yang konsisten.
-4. Foto berlisensi: Wikimedia Commons.
-5. Adegan: `render_lsa.py`.
-6. Efek suara dan musik buatan sendiri, lalu `render_all.sh`.
-
-Video **daerah** persis gaya Tau Grafi: `produksi/render_daerah.py` + storyboard JSON
-(contoh `produksi/contoh_durian_tg/`). Contoh jadi rute: `produksi/contoh_ciamis_drini/` + `contoh/07-ciamis-drini-storyboard-lsa.md`.
-Beri tahu user sebelum memakai kuota Canva, buat satu gambar uji dulu, dan periksa gambar
-diam sebelum render penuh.
+### 6. Lanjut ke video (opsional, skill terpisah)
+Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai taugrafi skill semua",
+"lanjut pakai taugrafi-video-skill"):
+1. Selesaikan dulu langkah 1–5 dan cek langkah 7. Video dibuat dari naskah yang sudah lolos.
+2. Serahkan ke **`taugrafi-video-skill`**: naskah VO per beat, storyboard, tabel fakta, `routes.json`/`places.json`
+   (keluaran `alat/routes.py`), dan daftar aset. Format serah-terima ada di skill video
+   (`references/format-masukan.md`).
+3. Kalau `taugrafi-video-skill` tidak terpasang, katakan ke user dan serahkan naskah + storyboard saja.
 
 ### 7. Cek sebelum diserahkan
 - [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib)

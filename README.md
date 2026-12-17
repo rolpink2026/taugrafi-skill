@@ -1,43 +1,42 @@
 # taugrafi-skill
 
-Skill Claude untuk membuat video pendek 9:16 yang menarasikan rute perjalanan, tempat wisata,
-atau keunikan daerah di Indonesia:
+Dua skill Claude yang **terpisah tapi saling nyambung**, untuk video pendek 9:16 tentang rute
+perjalanan, tempat wisata, atau keunikan daerah di Indonesia.
 
-- **Narasi dan storyboard** mengikuti standar **Tau Grafi**: lewat mana, aman nggak, habis
-  berapa, dengan angka konkret di setiap kalimat.
-- **Tampilan** mengikuti gaya **Lewat Sini Ajah**: peta rute bercahaya, polaroid, rambu,
-  pop-up, dan foto AI kocak.
-- **Riset fakta** bersumber, dengan status verifikasi untuk setiap angka.
-- Bisa sampai **render MP4** (peta satelit, voice-over, efek suara, musik).
+| Skill | Isi | Butuh |
+|---|---|---|
+| **`taugrafi-skill/`** | Tim riset fakta (Google SERP/AI Overview, cadangan Bing → WebSearch), jarak motor/mobil, naskah standar **Tau Grafi**, penentuan panjang otomatis, pengecek naskah, storyboard, caption | Python 3 saja (tanpa ffmpeg) |
+| **`taugrafi-video-skill/`** | Naskah + storyboard → **MP4**: peta satelit, rute bercahaya gaya **Lewat Sini Ajah**, video daerah gaya **Tau Grafi**, voice-over, SFX | Python 3, ffmpeg, pycairo, gTTS |
+
+Pasang salah satu atau dua-duanya (salin foldernya ke `~/.claude/skills/` atau `.claude/skills/`
+di proyek).
+
+## Cara minta
+- Naskah saja: *"Bikin naskah rute Jogja ke Pangandaran naik motor pakai taugrafi-skill"*
+- Dua tahap: *"Buatkan rute Jogja ke Pangandaran naik motor pakai taugrafi-skill, lalu lanjut bikin
+  videonya dengan taugrafi-video-skill"*
+- Santai: *"Buat rute Jogja ke Pangandaran, narasi dan video pakai taugrafi skill semua"*
+- Video dari naskah sendiri: *"Jadikan naskah ini video pakai taugrafi-video-skill"*
+
+Alurnya: `taugrafi-skill` (riset → naskah → storyboard) → serah-terima
+(`taugrafi-video-skill/references/format-masukan.md`) → `taugrafi-video-skill` (render MP4).
 
 ## Isi
 ```
-taugrafi-narasi/
-├── SKILL.md                       # alur kerja, checklist, format keluaran
-├── references/
-│   ├── riset-fakta.md             # urutan sumber, Google SERP/AI Overview, status ✅🟡🔴⚠️
-│   ├── struktur-rute.md           # 10 beat video rute + rumus kalimat (Tau Grafi)
-│   ├── struktur-daerah.md         # 6 beat video keunikan daerah (Tau Grafi)
-│   ├── gaya-bahasa.md             # nada, angka, bank frasa, larangan (Tau Grafi)
-│   ├── storyboard.md              # zona layar, kata pemicu, tabel penyisipan, format storyboard
-│   ├── visual-lsa.md              # katalog komponen visual Lewat Sini Ajah + prompt AI
-│   └── produksi-video.md          # langkah render MP4 + alur Canva + batasan
-├── contoh/
-│   ├── 01–06                      # naskah asli Tau Grafi berlabel beat (tanpa jualan)
-│   └── 07-ciamis-drini-storyboard-lsa.md   # contoh lengkap hasil skill (fakta + naskah + storyboard)
-└── produksi/                      # alat render (Python + ffmpeg)
-    ├── routes.py  tiles.py  tts.py  sfx.py  chroma.py  commons.py  mix.py
-    ├── render_base.py             # peta, rute, teks, kartu dasar
-    ├── render_all.sh  fonts.sh
-    └── contoh_ciamis_drini/       # render_lsa.py (adegan + komponen LSA), scenes_vo.json, places.json
+taugrafi-skill/
+├── SKILL.md
+├── references/  tim-riset, riset-fakta, kalibrasi, struktur-rute, struktur-daerah, gaya-bahasa, storyboard
+├── contoh/      01–06 & 08 naskah asli Tau Grafi berlabel beat; 07 contoh lengkap Ciamis–Drini
+└── alat/        serp.py (SERP + cadangan Bing), routes.py (motor tanpa tol / mobil + laporan tol), cek_naskah.py
+taugrafi-video-skill/
+├── SKILL.md
+├── references/  produksi-video (alur + spesifikasi animasi), visual-lsa (komponen + prompt AI), format-masukan
+├── contoh/      ciamis_drini (rute, render_lsa.py), durian_tg (daerah, storyboard.json)
+└── alat/        render_base.py, render_daerah.py, tiles.py, tts.py, sfx.py, mix.py, chroma.py, commons.py,
+                 render_all.sh, fonts.sh, routes.py
 ```
 
-## Cara pakai
-Pasang folder `taugrafi-narasi/` sebagai skill (misalnya salin ke `~/.claude/skills/` atau
-`.claude/skills/` di proyek), lalu minta:
-
-- "Narasikan rute Ciamis ke Pantai Drini naik motor, tayang Desember"
-- "Bikin naskah dan storyboard keunikan Kopi Gayo"
-- "Bikin videonya sekalian jadi MP4"
+`routes.py` ada di kedua skill (salinan, agar masing-masing bisa berdiri sendiri). Kalau
+mengubahnya, ubah di `taugrafi-skill/alat/` lalu jalankan `bash cek_salinan.sh --salin`.
 
 Sumber pola: 6 video @taugrafi.id (narasi) dan 2 video @lewatsiniajah (visual).

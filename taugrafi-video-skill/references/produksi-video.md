@@ -1,13 +1,13 @@
 # Produksi Video MP4
 
-Alur dari naskah dan storyboard menjadi MP4 9:16. Semua alat ada di `produksi/`. Contoh lengkap
-yang sudah jadi video adalah **Ciamis–Pantai Drini** (`produksi/contoh_ciamis_drini/`).
+Alur dari naskah dan storyboard menjadi MP4 9:16. Semua alat ada di `alat/`. Contoh lengkap
+yang sudah jadi video adalah **Ciamis–Pantai Drini** (`contoh/ciamis_drini/`).
 
 ## 0. Siapkan folder proyek
 
 ```bash
 export PROJECT=/path/proyek-baru; mkdir -p $PROJECT/{ai,photos,vo,sfx}
-SK=/path/taugrafi-narasi/produksi
+SK=/path/taugrafi-video-skill/alat
 bash $SK/fonts.sh                      # Poppins + Playfair (OFL)
 pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 ```
@@ -71,7 +71,7 @@ pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 
 ## 4. Adegan dan render
 
-1. Salin `produksi/contoh_ciamis_drini/render_lsa.py` ke folder proyek sebagai titik awal.
+1. Salin `contoh/ciamis_drini/render_lsa.py` ke folder proyek sebagai titik awal.
    Komponen yang tersedia antara lain `photo_card`, `stamp`, `price_tag`, `starburst`,
    `road_sign`, `place_presenter`, `rain`, `confetti`, `info_chips`, `map_base`, `title_tg`,
    `pill_at`, dan `subtitle`.
@@ -100,8 +100,8 @@ pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 ## Video daerah gaya Tau Grafi (persis)
 
 Untuk video **keunikan daerah** yang ingin tampil persis seperti Tau Grafi (contoh: Durian Simimang),
-pakai `produksi/render_daerah.py`. Semua isi video diatur dari **satu storyboard JSON**, tanpa menulis kode.
-Contoh lengkap: `produksi/contoh_durian_tg/storyboard.json` + `scenes_vo.json`, yang sudah dibandingkan
+pakai `alat/render_daerah.py`. Semua isi video diatur dari **satu storyboard JSON**, tanpa menulis kode.
+Contoh lengkap: `contoh/durian_tg/storyboard.json` + `scenes_vo.json`, yang sudah dibandingkan
 bingkai demi bingkai dengan video asli dan hasilnya hampir sama.
 
 Langkah:

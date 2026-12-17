@@ -14,7 +14,7 @@ sumber.
 ## 1. Daftar fakta yang wajib dicari
 
 **Rute:**
-- Jarak tiap jalur (km), dihitung sendiri dengan OSRM (`produksi/routes.py`)
+- Jarak tiap jalur (km), dihitung sendiri dengan OSRM (`alat/routes.py`)
 - Lama tempuh motor: jarak ÷ 40–45 km/jam, ditambah waktu istirahat
 - Harga BBM resmi (Pertamina) dan konsumsi motor (km/l) dari spesifikasi pabrikan
 - Tarif dan jadwal feri (ASDP/Ferizy) serta lama pelayaran

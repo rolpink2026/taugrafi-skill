@@ -1,8 +1,9 @@
 # Storyboard: Apa, Di Mana, Kapan
 
 Urutan cerita (beat) dan narasi **mengikuti Tau Grafi**: lihat `struktur-rute.md` dan
-`struktur-daerah.md`. Tampilan dan komponen visual **mengikuti Lewat Sini Ajah**: lihat
-`visual-lsa.md`. Dokumen ini mengikat keduanya. Untuk setiap potongan narasi, tentukan
+`struktur-daerah.md`. Tampilan dan komponen visual **mengikuti Lewat Sini Ajah**: nama komponen
+cukup dari tabel penyisipan di bawah; rincian gaya ada di `taugrafi-video-skill/references/visual-lsa.md`
+(kalau skill video terpasang). Dokumen ini mengikat keduanya. Untuk setiap potongan narasi, tentukan
 **apa** yang tampil, **di mana** di layar, dan **kapan** (pada kata apa).
 
 ## 1. Zona layar (1080×1920)
@@ -84,7 +85,7 @@ Satu baris = satu potongan VO (1 kalimat atau anak kalimat, ±3–6 detik).
 | 2 | 0:03–0:05 | Hook | "cuma modal bensin 70 ribu sekali jalan." | "70 ribu" | — | Label harga gantung "BENSIN 70rb" · kanan Z2 · masuk 0:02.4 | — | — | pop | — |
 ```
 
-Kolom **Aset** berisi nama file atau prompt AI (lihat `visual-lsa.md` bagian prompt). Foto asli
+Kolom **Aset** berisi nama file atau prompt AI (kalau `taugrafi-video-skill` terpasang, pakai template prompt di `references/visual-lsa.md`-nya; kalau tidak, tulis deskripsi gambar 1 kalimat). Foto asli
 wajib berlisensi bebas (Wikimedia Commons CC BY/BY-SA, atau domain publik) dan kreditnya
 ditulis di layar. Foto dari Google Images atau Bing tidak boleh dipakai.
 
