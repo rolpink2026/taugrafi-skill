@@ -6,7 +6,7 @@ perjalanan, tempat wisata, atau keunikan daerah di Indonesia.
 | Skill | Isi | Butuh |
 |---|---|---|
 | **`taugrafi-skill/`** | Tim riset fakta (Google SERP/AI Overview, cadangan Bing → WebSearch), jarak motor/mobil, naskah standar **Tau Grafi**, penentuan panjang otomatis, pengecek naskah, storyboard, caption | Python 3 saja (tanpa ffmpeg) |
-| **`taugrafi-video-skill/`** | Naskah + storyboard → **MP4**: peta satelit, rute bercahaya gaya **Lewat Sini Ajah**, video daerah gaya **Tau Grafi**, voice-over, SFX | Python 3, ffmpeg, pycairo, gTTS |
+| **`taugrafi-video-skill/`** | Naskah + storyboard → **MP4**: peta satelit, rute bercahaya gaya **Lewat Sini Ajah**, video daerah gaya **Tau Grafi**, voice-over, SFX; plus mesin 3D **"sangar"** (three.js: relief 3D, peta neon OpenStreetMap, kamera drone, kartu 3D, subtitle karaoke, musik + SFX sintetis) | Python 3, ffmpeg, pycairo, gTTS; mesin 3D: Node + Playwright Chromium |
 
 Pasang salah satu atau dua-duanya (salin foldernya ke `~/.claude/skills/` atau `.claude/skills/`
 di proyek).
@@ -30,10 +30,12 @@ taugrafi-skill/
 └── alat/        serp.py (SERP + cadangan Bing), routes.py (motor tanpa tol / mobil + laporan tol), cek_naskah.py
 taugrafi-video-skill/
 ├── SKILL.md
-├── references/  produksi-video (alur + spesifikasi animasi), visual-lsa (komponen + prompt AI), format-masukan
+├── references/  produksi-video (alur + spesifikasi animasi), visual-lsa (komponen + prompt AI), format-masukan,
+│                mesin-3d (mesin three.js)
 ├── contoh/      ciamis_drini (rute, render_lsa.py), durian_tg (daerah, storyboard.json)
 └── alat/        render_base.py, render_daerah.py, tiles.py, tts.py, sfx.py, mix.py, chroma.py, commons.py,
                  render_all.sh, fonts.sh, routes.py
+                 sangar/ siapkan3d.py, render3d.mjs, audio3d.py, web/ (peta, lapisan, kamera, kartu, efek, hamparan)
 ```
 
 `routes.py` ada di kedua skill (salinan, agar masing-masing bisa berdiri sendiri). Kalau

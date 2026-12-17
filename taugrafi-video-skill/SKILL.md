@@ -1,6 +1,6 @@
 ---
 name: taugrafi-video-skill
-description: Mengubah naskah + storyboard video rute/daerah menjadi MP4 9:16 (Reels/TikTok/Shorts) dengan peta satelit, garis rute motor/mobil, kartu foto, judul, pil, subtitle berwarna, voice-over, efek suara. Dua mesin - video rute gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, presenter AI) dan video keunikan daerah gaya Tau Grafi (kabupaten disorot, gumpalan kecamatan, kartu foto, judul diketik). Pakai saat user minta "buat videonya", "render MP4", "jadikan video", menyebut taugrafi-video-skill, atau "pakai taugrafi skill semua". Masukan dari taugrafi-skill atau naskah/storyboard buatan user sendiri.
+description: Mengubah naskah + storyboard video rute/daerah menjadi MP4 9:16 (Reels/TikTok/Shorts) dengan peta satelit, garis rute motor/mobil, kartu foto, judul, pil, subtitle berwarna, voice-over, efek suara. Tiga mesin - video rute gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, presenter AI), video keunikan daerah gaya Tau Grafi (kabupaten disorot, gumpalan kecamatan, kartu foto, judul diketik), dan mesin 3D "sangar" three.js (relief 3D, peta neon OpenStreetMap, kamera drone, kartu 3D, subtitle karaoke, efek cahaya). Pakai saat user minta "buat videonya", "render MP4", "jadikan video", menyebut taugrafi-video-skill, atau "pakai taugrafi skill semua". Masukan dari taugrafi-skill atau naskah/storyboard buatan user sendiri.
 ---
 
 # taugrafi-video-skill: Naskah + Storyboard → MP4
@@ -19,6 +19,7 @@ Kalau user minta video tapi **belum ada naskah**:
 |---|---|---|
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
+| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | `contoh/durian_tg/` + `references/mesin-3d.md` (54 dtk, ±15 mnt render) |
 
 ## Langkah
 1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,
@@ -33,6 +34,9 @@ Kalau user minta video tapi **belum ada naskah**:
    daerah → isi `storyboard.json` (kata pemicu tiap elemen).
 6. **Cek gambar diam dulu** (mode `still`), perbaiki tabrakan, baru render penuh (`render_all.sh`
    atau `render_daerah.py ... render`). Buat lembar kontak dan kirim ke user.
+
+Mesin 3D: setelah langkah 1–5, `siapkan3d.py` → `render3d.mjs --still` (kirim lembar kontak) →
+`audio3d.py` → `render3d.mjs --render`. Rincian, opsi `"3d"`, dan suasana senja/malam neon: `references/mesin-3d.md`.
 
 Rincian lengkap, alur Canva, jebakan yang sudah terjadi, dan spesifikasi animasi:
 `references/produksi-video.md`. Katalog komponen visual + template prompt AI:

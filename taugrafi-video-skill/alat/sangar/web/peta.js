@@ -1,0 +1,319 @@
+// Peta 3D: proyeksi, relief dari DEM, citra satelit, langit, awan, debu cahaya.
+import * as THREE from 'three';
+import { hexRGB, hash, rng } from './util.js';
+
+const KM_EQ = 40075.016686;
+export const merc = (lon, lat) => {
+  const r = lat * Math.PI / 180;
+  return [(lon + 180) / 360, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2];
+};
+
+export class Peta {
+  constructor(D, base) {
+    this.D = D; this.base = base;
+    const [lon, lat] = D.peta.pusat;
+    [this.Xc, this.Yc] = merc(lon, lat);
+    this.K = KM_EQ * Math.cos(lat * Math.PI / 180);     // km per satuan dunia (zoom 0)
+    this.EX = (D.gaya && D.gaya.relief) || 1.7;          // pembesaran relief
+  }
+  // lon/lat -> koordinat lokal km (x timur, z selatan)
+  xz(lon, lat) { const [X, Y] = merc(lon, lat); return [(X - this.Xc) * this.K, (Y - this.Yc) * this.K]; }
+  lonlat(x, z) { const X = this.Xc + x / this.K, Y = this.Yc + z / this.K; return [X * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * Y))) * 180 / Math.PI]; }
+  v3(lon, lat, up = 0) { const [x, z] = this.xz(lon, lat); return new THREE.Vector3(x, this.h(x, z) + up, z); }
+
+  async load() {
+    const get = async (f, type) => { const r = await fetch(this.base + f); if (!r.ok) throw new Error('gagal memuat ' + f); return type === 'buf' ? r.arrayBuffer() : r.blob(); };
+    const tex = async f => {
+      const bmp = await createImageBitmap(await get(f), { imageOrientation: 'flipY' });
+      const t = new THREE.Texture(bmp); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false;
+      t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t;
+    };
+    this.L = [];
+    for (const key of ['jauh', 'dekat']) {
+      const e = this.D.peta[key]; if (!e) continue;
+      const s = 1 / Math.pow(2, e.z);
+      const L = { key, e, X0: e.x0 * s, Y0: e.y0 * s, X1: e.x1 * s, Y1: e.y1 * s, gw: e.gw, gh: e.gh,
+        H: new Float32Array(await get(e.dem, 'buf')), tex: await tex(e.img) };
+      this.L.push(L);
+    }
+    this.near = this.L.find(l => l.key === 'dekat'); this.far = this.L.find(l => l.key === 'jauh');
+    this.osm = null;
+    if (this.D.peta.osm) { try { this.osm = await (await fetch(this.base + this.D.peta.osm)).json(); } catch (e) { console.log('osm gagal: ' + e); } }
+  }
+  // lapisan neon dari OSM: jalan per kelas, sungai, waduk -> kanvas (garis inti + pendar) dalam ruang Mercator.
+  // Dua tekstur: "lebar" (seluas citra dekat) dan "rinci" (kotak wilayah + margin) supaya garis tetap tajam saat kamera dekat.
+  neonKanvas(X0, Y0, X1, Y1, w, h, k) {
+    const O = this.osm, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const sx = w / (X1 - X0), sy = h / (Y1 - Y0);
+    const path = (pts, close) => {
+      g.beginPath();
+      for (let i = 0; i < pts.length; i++) { const [X, Y] = merc(pts[i][0], pts[i][1]); const x = (X - X0) * sx, y = (Y - Y0) * sy; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      if (close) g.closePath();
+    };
+    g.lineJoin = g.lineCap = 'round';
+    const N = { tol: '#ff4fe0', utama: '#ff3d9a', kedua: '#2fe0ff', ketiga: '#5d7dff', kecil: '#3a4cd6', rel: '#b06bff', sungai: '#2f8bff', air: '#3fb0ff',
+                ...((this.D.gaya && this.D.gaya.neon_warna) || {}) };
+    for (const a of O.air) { path(a, true); g.globalAlpha = 0.45; g.fillStyle = '#0a2f7a'; g.fill(); g.globalAlpha = 0.9; g.strokeStyle = N.air; g.lineWidth = 1.4 * k; g.stroke(); }
+    for (const [kl, ln] of O.sungai) { path(ln); g.globalAlpha = kl === 'river' ? 0.9 : 0.35; g.strokeStyle = N.sungai; g.lineWidth = (kl === 'river' ? 1.8 : 0.9) * k; g.stroke(); }
+    const ST = [['kecil', 0.30, 0.8], ['ketiga', 0.62, 1.2], ['rel', 0.8, 1.3], ['kedua', 0.95, 1.7], ['utama', 1, 2.3], ['tol', 1, 2.8]];
+    for (const [kl, al, lw] of ST) { g.globalAlpha = al; g.strokeStyle = N[kl]; g.lineWidth = lw * k; for (const ln of (O.jalan[kl] || [])) { path(ln); g.stroke(); } }
+    g.globalAlpha = 1;
+    const b = document.createElement('canvas'); b.width = w; b.height = h; const gb = b.getContext('2d');
+    gb.filter = `blur(${Math.max(2, 4 * k)}px)`; gb.drawImage(c, 0, 0); gb.filter = 'none';
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.9; g.drawImage(b, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = true; t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true; return t;
+  }
+  neonTex() {
+    if (!this.osm) return null;
+    const L = this.near, ar = L.gh / L.gw;
+    const lebar = this.neonKanvas(L.X0, L.Y0, L.X1, L.Y1, ar > 1 ? Math.round(4096 / ar) : 4096, ar > 1 ? 4096 : Math.round(4096 * ar), 0.75);
+    // kotak rinci: batas wilayah + margin 14%
+    const ring = this.D.wilayah || [];
+    let X0 = L.X0, Y0 = L.Y0, X1 = L.X1, Y1 = L.Y1;
+    if (ring.length > 2) {
+      const M = ring.map(([lo, la]) => merc(lo, la)), xs = M.map(m => m[0]), ys = M.map(m => m[1]);
+      const mx = (Math.max(...xs) - Math.min(...xs)) * 0.14, my = (Math.max(...ys) - Math.min(...ys)) * 0.14;
+      X0 = Math.max(L.X0, Math.min(...xs) - mx); X1 = Math.min(L.X1, Math.max(...xs) + mx);
+      Y0 = Math.max(L.Y0, Math.min(...ys) - my); Y1 = Math.min(L.Y1, Math.max(...ys) + my);
+    }
+    const r2 = (Y1 - Y0) / (X1 - X0), S = (this.D.gaya && this.D.gaya.neon_px) || 4096;
+    const w = r2 > 1 ? Math.round(S / r2) : S, h = r2 > 1 ? S : Math.round(S * r2);
+    const kpx = w / ((X1 - X0) * this.K) / 40;     // tebal garis menyesuaikan piksel per km (acuan 40 px/km)
+    const rinci = this.neonKanvas(X0, Y0, X1, Y1, w, h, Math.max(0.8, kpx));
+    this.detBox = new THREE.Vector4((X0 - this.Xc) * this.K, (Y0 - this.Yc) * this.K, (X1 - this.Xc) * this.K, (Y1 - this.Yc) * this.K);
+    return { lebar, rinci };
+  }
+  // tinggi (km, sudah dibesarkan) di titik lokal x,z
+  h(x, z) {
+    const X = this.Xc + x / this.K, Y = this.Yc + z / this.K;
+    for (const L of [this.near, this.far]) {
+      if (!L) continue;
+      const u = (X - L.X0) / (L.X1 - L.X0), v = (Y - L.Y0) / (L.Y1 - L.Y0);
+      if (u < 0 || u > 1 || v < 0 || v > 1) continue;
+      const fx = u * (L.gw - 1), fy = v * (L.gh - 1), i = Math.min(L.gw - 2, Math.floor(fx)), j = Math.min(L.gh - 2, Math.floor(fy));
+      const a = fx - i, b = fy - j, H = L.H, w = L.gw;
+      const m = (H[j * w + i] * (1 - a) + H[j * w + i + 1] * a) * (1 - b) + (H[(j + 1) * w + i] * (1 - a) + H[(j + 1) * w + i + 1] * a) * b;
+      return Math.max(m, 0) / 1000 * this.EX;
+    }
+    return 0;
+  }
+
+  build(scene) {
+    this.scene = scene;
+    const lin = h => new THREE.Color().setRGB(...hexRGB(h), THREE.SRGBColorSpace);
+    const G = this.D.gaya || {};
+    this.fogCol = lin(G.kabut || '#a9c0d3');
+    scene.fog = new THREE.FogExp2(this.fogCol, G.kabut_rapat || 0.0042);
+    this.uni = {
+      uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0.45, 0.8, 0.35).normalize() },
+      uDim: { value: 0 }, uTint: { value: lin('#ffb72b') }, uTintAmt: { value: 0 },
+      uBlob: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
+      uBlobCol: { value: Array.from({ length: 6 }, () => new THREE.Color()) },
+      uRing: { value: Array.from({ length: 6 }, () => new THREE.Vector4()) },
+      uRingCol: { value: Array.from({ length: 6 }, () => new THREE.Color()) },
+      uFogCol: { value: this.fogCol }, uFogDen: { value: G.kabut_rapat || 0.0042 },
+      uCloud: { value: 1 }, uExpo: { value: G.terang || 1.18 }, uSat: { value: 1.1 },
+      uNightIn: { value: 0 }, uNightOut: { value: 0 }, uNeonIn: { value: 0 }, uNeonOut: { value: 0 },
+      uRevC: { value: new THREE.Vector2() }, uRevR: { value: 1e5 }, uRevBase: { value: 1 },
+    };
+    this.dayFog = this.fogCol.clone(); this.nightFog = lin(G.kabut_malam || '#0e1a30');
+    this.daySky = lin(G.langit || '#163a66'); this.nightSky = lin('#03070f');
+    const neon = this.neonTex();
+    this.meshes = [];
+    for (const L of this.L) {
+      const isNear = L === this.near;
+      const g = this.grid(L, isNear);
+      const m = new THREE.ShaderMaterial({
+        uniforms: { ...this.uni, map: { value: L.tex }, uMask: { value: isNear ? this.maskTex() : null }, uMaskOn: { value: isNear ? 1 : 0 },
+                    uNeonTex: { value: isNear && neon ? neon.lebar : null }, uNeonDet: { value: isNear && neon ? neon.rinci : null },
+                    uDetBox: { value: this.detBox || new THREE.Vector4() }, uNeonOn: { value: isNear && neon ? 1 : 0 },
+                    uEdge: { value: isNear && this.far ? 0.035 : 0 } },
+        vertexShader: VS, fragmentShader: FS, transparent: isNear && !!this.far, depthWrite: true,
+      });
+      const mesh = new THREE.Mesh(g, m); mesh.renderOrder = isNear ? 1 : 0; mesh.frustumCulled = false;
+      scene.add(mesh); this.meshes.push(mesh);
+    }
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(2500, 32, 16), new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { top: { value: this.daySky.clone() }, hor: { value: this.fogCol } },
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 top, hor; varying vec3 vP; void main(){ float y = normalize(vP).y; vec3 c = mix(hor, top, pow(clamp(y,0.0,1.0),0.55)); gl_FragColor = vec4(c,1.0); }',
+    }));
+    this.sky.renderOrder = -1; scene.add(this.sky);
+    this.buildClouds(scene); this.buildDust(scene);
+  }
+
+  grid(L, isNear) {
+    const { gw, gh, H } = L, n = gw * gh;
+    const pos = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    const nr = this.near, far = !isNear && nr;
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+      const k = j * gw + i, u = i / (gw - 1), v = j / (gh - 1);
+      const X = L.X0 + (L.X1 - L.X0) * u, Y = L.Y0 + (L.Y1 - L.Y0) * v;
+      let y = Math.max(H[k], -40) / 1000 * this.EX;
+      if (far) {      // relief jauh diturunkan di bawah area dekat supaya tidak tembus
+        const a = (X - nr.X0) / (nr.X1 - nr.X0), b = (Y - nr.Y0) / (nr.Y1 - nr.Y0);
+        const e = Math.min(a, 1 - a, b, 1 - b);
+        if (e > 0.04) y -= 0.6 * Math.min(1, (e - 0.04) / 0.03);
+      }
+      pos[k * 3] = (X - this.Xc) * this.K; pos[k * 3 + 1] = y; pos[k * 3 + 2] = (Y - this.Yc) * this.K;
+      uv[k * 2] = u; uv[k * 2 + 1] = 1 - v;
+    }
+    const idx = new Uint32Array((gw - 1) * (gh - 1) * 6); let q = 0;
+    for (let j = 0; j < gh - 1; j++) for (let i = 0; i < gw - 1; i++) {
+      const a = j * gw + i, b = a + 1, c = a + gw, d = c + 1;
+      idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+    return g;
+  }
+
+  maskTex() {   // topeng wilayah (putih di dalam) selaras dengan citra dekat
+    const L = this.near, w = 1024, h = Math.round(1024 * L.gh / L.gw);
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const ring = this.D.wilayah || [];
+    if (ring.length > 2) {
+      g.filter = 'blur(2px)'; g.fillStyle = '#fff'; g.beginPath();
+      ring.forEach(([lo, la], i) => { const [X, Y] = merc(lo, la); const px = (X - L.X0) / (L.X1 - L.X0) * w, py = (Y - L.Y0) / (L.Y1 - L.Y0) * h; i ? g.lineTo(px, py) : g.moveTo(px, py); });
+      g.closePath(); g.fill();
+    }
+    const t = new THREE.CanvasTexture(c); t.flipY = true; t.needsUpdate = true; return t;
+  }
+
+  buildClouds(scene) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const r = rng(7);
+    for (let i = 0; i < 26; i++) {
+      const x = 128 + (r() - 0.5) * 120, y = 128 + (r() - 0.5) * 70, rad = 30 + r() * 52;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+    }
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    this.clouds = [];
+    const R = rng(21), span = 120;
+    for (let i = 0; i < 34; i++) {
+      const m = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.0, fog: true, color: 0xffffff });
+      const s = new THREE.Sprite(m); const sz = 7 + R() * 12;
+      s.scale.set(sz * 1.6, sz, 1);
+      s.userData = { x: (R() - 0.5) * span, z: (R() - 0.5) * span, y: 7.5 + R() * 3.5, v: 0.25 + R() * 0.25, o: 0.35 + R() * 0.35 };
+      s.renderOrder = 5; scene.add(s); this.clouds.push(s);
+    }
+  }
+  buildDust(scene) {
+    const N = 240; this.dustN = N;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+    const sz = new Float32Array(N); for (let i = 0; i < N; i++) sz[i] = 0.5 + hash(i * 3.1) * 1.3;
+    g.setAttribute('aS', new THREE.BufferAttribute(sz, 1));
+    this.dust = new THREE.Points(g, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uScale: { value: 1000 }, uA: { value: 0.0 }, uCol: { value: new THREE.Color(2.2, 1.6, 0.8) } },
+      vertexShader: 'attribute float aS; uniform float uScale; varying float vF; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv; float d = -mv.z; gl_PointSize = clamp(aS*0.03*uScale/d, 1.0, 90.0); vF = smoothstep(0.4, 1.5, d) * (1.0 - smoothstep(4.0, 7.0, d)); }',
+      fragmentShader: 'uniform float uA; uniform vec3 uCol; varying float vF; void main(){ float r = length(gl_PointCoord-0.5)*2.0; float a = smoothstep(1.0,0.0,r); a = a*a*uA*vF; gl_FragColor = vec4(uCol*a, a); }',
+    }));
+    this.dust.frustumCulled = false; this.dust.renderOrder = 9; scene.add(this.dust);
+  }
+
+  tick(t, cam, opt) {
+    const U = this.uni;
+    U.uTime.value = t;
+    this.sky.position.copy(cam.position);
+    // suasana: siang -> senja -> malam neon
+    const nt = opt.malam || 0;
+    U.uNightOut.value = nt; U.uNightIn.value = opt.malamDalam ?? nt;
+    U.uNeonIn.value = opt.neonDalam || 0; U.uNeonOut.value = opt.neonLuar || 0;
+    if (opt.radar) { U.uRevC.value.set(opt.radar[0], opt.radar[1]); U.uRevR.value = opt.radar[2]; U.uRevBase.value = opt.radar[3] ?? 0; }
+    this.fogCol.copy(this.dayFog).lerp(this.nightFog, nt);
+    if (this.scene && this.scene.fog) this.scene.fog.color.copy(this.fogCol);
+    this.sky.material.uniforms.top.value.copy(this.daySky).lerp(this.nightSky, nt);
+    U.uCloud.value = 1 - 0.8 * nt; U.uSat.value = 1.1 - 0.2 * nt;
+    // awan melayang pelan; opasitas per adegan
+    for (const s of this.clouds) {
+      const u = s.userData, x = ((u.x + t * u.v + 60) % 120 + 120) % 120 - 60;
+      s.position.set(x, u.y * 1.0, u.z); s.material.opacity = u.o * opt.awan * (1 - 0.6 * nt);
+      s.material.color.setRGB(1 - 0.75 * nt, 1 - 0.68 * nt, 1 - 0.5 * nt);
+    }
+    // debu cahaya di sekitar kamera (dibungkus dalam kotak 8 km)
+    const P = this.dust.geometry.attributes.position, B = 8, c = cam.position;
+    for (let i = 0; i < this.dustN; i++) {
+      const ox = hash(i * 1.7) * B + t * 0.06 * (hash(i * 9.1) - 0.5), oy = hash(i * 2.9) * B + t * 0.03, oz = hash(i * 5.3) * B + t * 0.05;
+      const w = (o, cc) => ((o - cc) % B + B) % B - B / 2 + cc;
+      P.setXYZ(i, w(ox, c.x), w(oy, c.y), w(oz, c.z));
+    }
+    P.needsUpdate = true;
+    this.dust.material.uniforms.uA.value = opt.debu;
+    this.dust.material.uniforms.uScale.value = 1920 / 2 / Math.tan(cam.fov * Math.PI / 360);
+  }
+}
+
+const VS = `varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vDepth;
+void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal);
+  vec4 mv = viewMatrix * w; vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
+
+const FS = `uniform sampler2D map; uniform sampler2D uMask; uniform sampler2D uNeonTex; uniform sampler2D uNeonDet; uniform vec4 uDetBox; uniform float uMaskOn, uNeonOn, uTime, uDim, uTintAmt, uFogDen, uCloud, uEdge, uExpo, uSat;
+uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase; uniform vec2 uRevC;
+uniform vec3 uSun, uTint, uFogCol; uniform vec4 uBlob[6]; uniform vec3 uBlobCol[6]; uniform vec4 uRing[6]; uniform vec3 uRingCol[6];
+varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vDepth;
+float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float n2(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);
+  return mix(mix(h2(i),h2(i+vec2(1.0,0.0)),u.x), mix(h2(i+vec2(0.0,1.0)),h2(i+vec2(1.0,1.0)),u.x), u.y); }
+float fbm(vec2 p){ float a=0.0, w=0.5; for(int i=0;i<4;i++){ a+=w*n2(p); p=p*2.03+17.1; w*=0.5; } return a; }
+void main(){
+  vec3 c = texture2D(map, vUv).rgb;
+  vec3 n = normalize(vN);
+  float lam = max(dot(n, uSun), 0.0);
+  c *= (0.74 + 0.48*lam) * (1.0 - 0.22*(1.0 - n.y));
+  float l0 = dot(c, vec3(0.299,0.587,0.114)); c = mix(vec3(l0), c, uSat);
+  float cs = fbm(vW.xz*0.05 + vec2(uTime*0.035, uTime*0.014));
+  c *= mix(1.0, 0.68, smoothstep(0.56, 0.78, cs)*uCloud);
+  float m = uMaskOn > 0.5 ? texture2D(uMask, vUv).r : 0.0;
+  // malam: citra digelapkan & dibirukan, relief tetap terbaca
+  float night = mix(uNightOut, uNightIn, m);
+  float ln = dot(c, vec3(0.299,0.587,0.114));
+  vec3 cn = vec3(0.010,0.018,0.042) + ln*vec3(0.17,0.24,0.42) + c*0.07;
+  c = mix(c, cn, night);
+  float l = dot(c, vec3(0.299,0.587,0.114));
+  vec3 outside = mix(vec3(l), c, 0.35) * vec3(0.55,0.62,0.74);
+  c = mix(c, outside, uDim*(1.0-m));
+  c += uTint * uTintAmt * m * (0.8 + 0.2*sin(uTime*2.2));
+  // neon OSM: muncul dari pusat radar (uRevC, jari-jari uRevR) dengan muka gelombang terang
+  if (uNeonOn > 0.5) {
+    vec3 ne = texture2D(uNeonTex, vUv).rgb;
+    vec2 dq = (vW.xz - uDetBox.xy) / (uDetBox.zw - uDetBox.xy);
+    float de = min(min(dq.x, 1.0-dq.x), min(dq.y, 1.0-dq.y));
+    if (de > 0.0) ne = mix(ne, texture2D(uNeonDet, vec2(dq.x, 1.0-dq.y)).rgb, smoothstep(0.0, 0.025, de));
+    float amt = mix(uNeonOut, uNeonIn, m);
+    float dist = length(vW.xz - uRevC);
+    float rev = max(uRevBase, smoothstep(uRevR, uRevR - 1.5, dist));
+    float front = exp(-pow((dist - uRevR)/0.55, 2.0));
+    float shim = 0.82 + 0.18*sin(uTime*2.3 + vW.x*0.9 - vW.z*0.6);
+    c += ne * amt * (rev*shim*1.9 + front*6.0);
+    c += vec3(0.20,0.70,1.0) * front * amt * 0.22;
+  }
+  for(int i=0;i<6;i++){
+    vec4 b = uBlob[i]; if(b.w <= 0.001) continue;
+    vec2 d = vW.xz - b.xy; float ang = atan(d.y, d.x);
+    float rr = b.z*(1.0 + 0.10*sin(ang*3.0 + float(i)*1.7) + 0.05*sin(ang*5.0 + float(i)*0.6 + uTime*0.6));
+    float dist = length(d);
+    float fill = smoothstep(rr, rr*0.9, dist);
+    float rim = smoothstep(rr*0.86, rr*0.985, dist) * smoothstep(rr*1.05, rr*0.985, dist);
+    c = mix(c, uBlobCol[i], 0.42*fill*b.w);
+    c += uBlobCol[i]*rim*b.w*2.0;
+  }
+  for(int i=0;i<6;i++){
+    vec4 g = uRing[i]; if(g.w <= 0.001) continue;
+    float dist = length(vW.xz - g.xy);
+    float band = exp(-pow((dist - g.z)/(0.16+0.05*g.z), 2.0));
+    c += uRingCol[i]*band*g.w*2.4;
+  }
+  c *= uExpo;
+  float f = 1.0 - exp(-pow(uFogDen*vDepth, 2.0));
+  c = mix(c, uFogCol, f);
+  float a = 1.0;
+  if (uEdge > 0.0) { float e = min(min(vUv.x, 1.0-vUv.x), min(vUv.y, 1.0-vUv.y)); a = smoothstep(0.0, uEdge, e); }
+  gl_FragColor = vec4(c, a);
+}`;

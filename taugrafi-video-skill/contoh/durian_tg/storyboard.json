@@ -118,7 +118,9 @@
     "pemicu": "manis legit"
    },
    "judul": "DURIAN SIMIMANG",
-   "judul_pemicu": "Namanya"
+   "judul_pemicu": "Namanya",
+   "wilayah_pemicu": "Banjarnegara",
+   "label_wilayah_pemicu": "Banjarnegara"
   },
   {
    "vo": "Selain Simimang yang pernah juara kontes nasional, Banjarnegara juga punya varian lokal incaran kolektor, seperti Durian Krantil dan Durian Simas.",
@@ -243,5 +245,11 @@
    "judul": "MANIS ATAU PAHIT?",
    "judul_pemicu": "lebih suka"
   }
- ]
+ ],
+ "label_wilayah": "KABUPATEN BANJARNEGARA",
+ "3d": {
+  "mode": "campur",
+  "relief": 1.7,
+  "neon": true
+ }
 }

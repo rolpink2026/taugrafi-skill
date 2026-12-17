@@ -1,0 +1,153 @@
+// Mesin video 3D "sangar": peta relief + neon OSM, kamera drone, kartu 3D, pasca-proses, hamparan 2D.
+// Halaman ini dibuka oleh render3d.mjs (Chromium headless). window.renderAt(t) -> JPEG dataURL frame t (deterministik).
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Peta } from './peta.js';
+import { Lapisan } from './lapisan.js';
+import { Kartu } from './kartu.js';
+import { Kamera } from './kamera.js';
+import { Hamparan } from './hamparan.js';
+import { motionBlurPass, tiltShiftPass, gradePass } from './efek.js';
+import { E, clamp, lerp, smooth } from './util.js';
+
+const W = 1080, H = 1920;
+const BASE = new URLSearchParams(location.search).get('proj') || '/proj/';
+const log = (...a) => console.log('[sangar] ' + a.join(' '));
+
+async function mulai() {
+  const t0 = performance.now();
+  const D = await (await fetch(BASE + 'proyek3d.json')).json();
+  const G = D.gaya || {}, A = D.adegan, FPS = D.FPS || 30;
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.toneMapping = THREE.NoToneMapping;
+  const gl = renderer.getContext();
+  log('GL', gl.getParameter(gl.VERSION), 'MAX_TEXTURE_SIZE', gl.getParameter(gl.MAX_TEXTURE_SIZE));
+
+  // kartu adegan pembuka masuk sesudah batas wilayah tergambar
+  const wt = A[0].wilayah_t ?? 2.3;
+  if (A[0].kartu && A[0].kartu_t == null) A[0].kartu_t = Math.min(A[0].t1 - 1, (A[0].wilayah_t != null ? wt + 1.1 : A[0].t0 + 0.05));
+
+  const scene = new THREE.Scene();
+  const peta = new Peta(D, BASE); await peta.load(); peta.build(scene);
+  scene.add(new THREE.HemisphereLight(0xdfeaff, 0x40402c, 1.3));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(30, 60, 20); scene.add(sun);
+  const lap = new Lapisan(D, peta, scene);
+  const kam = new Kamera(D, peta, lap);
+  const kartu = new Kartu(D, BASE); await kartu.load();
+  const ham = new Hamparan(D, BASE, peta); await ham.load();
+
+  // ---------------------------------------------------------------- pasca-proses
+  const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, kam.cam));
+  const mb = motionBlurPass(); composer.addPass(mb);
+  const tsH = tiltShiftPass([1, 0]), tsV = tiltShiftPass([0, 1]); composer.addPass(tsH); composer.addPass(tsV);
+  const kp = new RenderPass(kartu.scene, kartu.cam); kp.clear = false; composer.addPass(kp);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.85, 0.55, 1.0); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const grade = gradePass(); composer.addPass(grade);
+
+  // ---------------------------------------------------------------- jadwal & suasana
+  const C = kam.C, R = kam.R, mode = G.mode || 'campur';
+  const iPeta = A.map(a => !a.kartu);
+  const hentak = [], guncang = [], SFX = [];
+  const sungaiT = A.find(a => a.sungai_t != null)?.sungai_t ?? null;
+  const sungaiA = sungaiT != null ? A.find(a => a.sungai_t != null) : null;
+  for (const a of A) {
+    if (a.pil?.t != null) hentak.push(a.pil.t);
+    if (a.judul && a.judul_t != null) { hentak.push(a.judul_t + 0.1); guncang.push(a.judul_t + 0.12); }
+    for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { hentak.push(g.t); guncang.push(g.t); }
+  }
+  // efek suara (dibaca audio3d.py)
+  const sfx = (t, j, v = 1) => { if (t >= 0 && t < D.T) SFX.push({ t: +t.toFixed(3), j, v }); };
+  sfx(0.0, 'menukik'); sfx(1.55, 'dentum', 0.7); sfx(wt, 'kilau'); sfx(wt + 0.6, 'radar', 0.8);
+  A.forEach((a, i) => {
+    if (i > 0) sfx(a.t0 - 0.12, 'whoosh');
+    if (a.kartu) sfx((a.kartu_t ?? a.t0 + 0.05) + 0.02, 'kibas', 0.8);
+    if (!a.kartu) sfx(a.t0 + 0.25, 'radar');
+    if (a.judul && a.judul_t != null) { sfx(a.judul_t + 0.08, 'hantam'); sfx(a.judul_t + 0.5, 'kilau', 0.7); }
+    if (a.pil?.t != null) { sfx(a.pil.t, 'pop'); sfx(a.pil.t + 0.06, 'ding', 0.6); }
+    for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { sfx(g.t - 0.45, 'jatuh', 0.7); sfx(g.t, 'dug'); if (g.label !== false) sfx(g.t + 0.42, 'pop', 0.7); }
+    if (a.sungai_t != null) sfx(a.sungai_t, 'air', 0.8);
+  });
+  const ctaD = G.cta_durasi || 3.0;
+  sfx(D.T - ctaD, 'whoosh'); sfx(D.T - ctaD + 1.35, 'klik'); sfx(D.T - ctaD + 1.4, 'ding'); sfx(D.T - ctaD + 1.42, 'kilau', 0.8);
+  SFX.sort((p, q) => p.t - q.t);
+
+  // tingkat suasana per adegan: [malam luar, malam dalam, neon dalam, neon luar]
+  const LV = A.map((a, i) => {
+    if (mode === 'siang') return [0, 0, 0, 0];
+    if (mode === 'neon' || iPeta[i]) return [0.86, 0.80, 1.0, 0.42];
+    return i === 0 ? [0.22, 0.34, 0.40, 0.08] : [0.28, 0.40, 0.46, 0.10];
+  });
+  const sapuan = [{ t: wt + 0.6, c: C, d: 2.4, base: 0 }];
+  A.forEach((a, i) => { if (iPeta[i] && i > 0) sapuan.push({ t: a.t0 + 0.25, c: a.fokus ? peta.xz(a.fokus.lon, a.fokus.lat) : C, d: 2.6, base: 0.3 }); });
+  const transisi = (t, f) => { let v = f(0); for (let i = 1; i < A.length; i++) v = lerp(v, f(i), smooth(A[i].t0 - 0.2, A[i].t0 + 0.7, t)); return v; };
+
+  function suasana(t) {
+    const r0 = mode === 'neon' ? smooth(0, 1.5, t) : smooth(wt + 0.5, wt + 2.2, t);
+    const lv = [0, 1, 2, 3].map(j => transisi(t, i => LV[i][j]) * r0);
+    let sw = null; for (const s of sapuan) if (t >= s.t) sw = s;
+    let radar = [C[0], C[1], 0, 0];
+    if (sw) { const k = (t - sw.t) / sw.d; radar = [sw.c[0], sw.c[1], k < 1 ? 0.3 + E.inOutSine(k) * 2.4 * R : 1e5, sw.base]; }
+    const peta01 = transisi(t, i => iPeta[i] ? 1 : 0);
+    return {
+      malam: lv[0], malamDalam: lv[1], neonDalam: lv[2], neonLuar: lv[3], radar, peta01,
+      awan: G.awan3d ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6), redup: 1, tiraiK: 1, sungaiA: 1, sorot: 1,
+      wilayahT: wt, sungaiT: sungaiT ?? 1e9,
+    };
+  }
+  const radarLewat = (S, xz) => { const r = S.radar; if (r[2] >= 1e4) return 1; return Math.max(r[3], clamp((r[2] - Math.hypot(xz[0] - r[0], xz[1] - r[1])) / 1.5)); };
+  // label sungai: titik di sekitar label_di
+  const sungaiLab = lap.sungai.map(s => {
+    const at = s.s.label_di ? peta.xz(...s.s.label_di) : [s.p3[0][0], s.p3[0][2]];
+    let bi = 0, bd = 1e9; s.p3.forEach((p, i) => { const d = Math.hypot(p[0] - at[0], p[2] - at[1]); if (d < bd) { bd = d; bi = i; } });
+    const P = i => { const p = s.p3[clamp(i, 0, s.p3.length - 1)]; return new THREE.Vector3(p[0], p[1], p[2]); };
+    return { nama: s.s.nama || '', p0: P(bi - 6), p1: P(bi + 6) };
+  });
+  const pusatWilayah = new THREE.Vector3(C[0], peta.h(C[0], C[1]) + 0.3, C[1]);
+  const v = new THREE.Vector3();
+  const proj = p => { v.copy(p).project(kam.cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, on: v.z < 1 && Math.abs(v.x) < 1.4 && Math.abs(v.y) < 1.4 }; };
+  const VP = new THREE.Matrix4(), VP0 = new THREE.Matrix4();
+
+  // ---------------------------------------------------------------- satu frame
+  function render(t) {
+    const dt = 1 / FPS, S = suasana(t);
+    kam.pose(t - dt, hentak, guncang); VP0.multiplyMatrices(kam.cam.projectionMatrix, kam.cam.matrixWorldInverse);
+    const bPrev = kam.param(t - 0.12).bear;
+    const ps = kam.pose(t, hentak, guncang); VP.multiplyMatrices(kam.cam.projectionMatrix, kam.cam.matrixWorldInverse);
+    mb.uniforms.uInvVP.value.copy(VP).invert(); mb.uniforms.uPrevVP.value.copy(VP0);
+    mb.uniforms.uPlaneY.value = peta.h(ps.p.x, ps.p.z);
+    const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 3.2);
+    tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
+    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S);
+    const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
+    const kinfo = kartu.tick(t, yaw);
+    bloom.strength = lerp(0.8, 1.05, S.malam); bloom.radius = 0.55;
+    grade.uniforms.uT.value = t; grade.uniforms.uWarm.value = lerp(0.3, -0.2, S.malam);
+    grade.uniforms.uFade.value = 1; grade.uniforms.uFlash.value = 0;
+    composer.render();
+    const aPeta = transisi(t, i => iPeta[i] ? 1 : 0), cta = smooth(D.T - ctaD - 0.2, D.T - ctaD + 0.2, t);
+    const hudA = Math.max(1 - smooth(2.4, 3.0, t), aPeta) * (1 - cta) * (G.hud === false ? 0 : 1);
+    const chipA = (t < (A[0].kartu_t ?? 0) + 0.5 ? 1 : 1 - aPeta) * (1 - cta);
+    const sa = sungaiA ? clamp((t - sungaiT - 1.0) / 0.4) * (1 - smooth(sungaiA.t1 - 0.4, sungaiA.t1 - 0.1, t)) : 0;
+    const F = {
+      adegan: A.find(a => t < a.t1) || A[A.length - 1], proj, kartu: kinfo, kartuMasuk0: A[0].kartu_t,
+      cam: { target: ps.target, alt: kam.cam.position.y / peta.EX, bear: ps.p.bear }, hudA, chipA, petaA: 1 - cta,
+      pins: Object.values(lap.pins), sungai: sungaiLab.map(s => ({ ...s, a: sa })), pusatWilayah,
+      neonA: S.neonDalam * aPeta, radarLewat: xz => radarLewat(S, xz),
+      kreditA: Math.max(1 - smooth(6, 6.6, t), aPeta * (1 - cta)),
+    };
+    return ham.draw(t, renderer.domElement, F);
+  }
+
+  window.renderAt = async (t, q = 0.92) => render(t).toDataURL('image/jpeg', q);
+  window.INFO = { T: D.T, FPS, N: Math.round(D.T * FPS), muat_ms: Math.round(performance.now() - t0), kunci: kam.keys.length };
+  window.SFX = SFX;
+  log('siap dalam', window.INFO.muat_ms, 'ms');
+  window.SIAP = true;
+}
+
+mulai().catch(e => { console.log('[sangar] GAGAL ' + (e && e.stack || e)); window.GAGAL = String(e && e.stack || e); });

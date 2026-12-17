@@ -1,0 +1,9 @@
+{
+  "name": "taugrafi-sangar",
+  "private": true,
+  "type": "module",
+  "description": "Mesin video peta 3D (three.js) untuk taugrafi-video-skill",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

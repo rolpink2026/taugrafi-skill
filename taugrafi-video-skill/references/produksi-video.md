@@ -94,7 +94,7 @@ pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 |---|---|
 | Suara gTTS terdengar seperti robot; edge-tts tidak bisa lewat proxy (WebSocket) | Pakai VO rekaman sendiri atau layanan TTS lain kalau tersedia; ganti file di `vo/` |
 | Overpass API (jaringan jalan) sering gagal | Coba lagi di lain waktu; tanpa jaringan jalan, peta tetap memakai citra + rute |
-| Peta belum miring 3D, pengendara masih ikon bulat, polaroid belum berselotip | Lihat tanda ⬜/🟡 di `visual-lsa.md`; tambahkan komponen saat dibutuhkan |
+| Peta belum miring 3D (mesin 2D), pengendara masih ikon bulat, polaroid belum berselotip | Video daerah: pakai mesin 3D `alat/sangar/` (`mesin-3d.md`). Rute 3D: belum; lihat tanda ⬜/🟡 di `visual-lsa.md` |
 | Fakta bisa basi | Jalankan ulang riset (lihat `riset-fakta.md`) maksimal 7 hari sebelum tayang |
 
 ## Video daerah gaya Tau Grafi (persis)

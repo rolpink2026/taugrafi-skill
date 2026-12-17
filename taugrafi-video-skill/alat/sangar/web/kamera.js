@@ -1,0 +1,101 @@
+// Kameramen drone: kunci otomatis dari storyboard (menukik, orbit pelan, kibas cepat antar adegan, terbang ke tiap pin,
+// naik menjauh di akhir) + getaran halus + hentakan zoom di kata penting. Bisa ditimpa per adegan dengan `kamera3d`.
+import * as THREE from 'three';
+import { E, clamp, lerp, fbm1, pulse, deg } from './util.js';
+
+export class Kamera {
+  constructor(D, peta, lap) {
+    this.D = D; this.peta = peta; this.lap = lap;
+    const W = D.wilayah || [];
+    let C = [0, 0], R = 20;
+    if (W.length > 2) {
+      const P = W.map(([lo, la]) => peta.xz(lo, la));
+      C = [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
+      R = Math.max(...P.map(p => Math.hypot(p[0] - C[0], p[1] - C[1]))) * 0.85;
+    }
+    this.C = C; this.R = R; this.keys = this.auto();
+    this.cam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.3, 5000);
+  }
+  at(lon, lat) { return this.peta.xz(lon, lat); }
+  auto() {
+    const D = this.D, R = this.R, C = this.C, K = [], A = D.adegan, T = D.T;
+    const pinXZ = n => { const p = D.peta.penanda[n]; return p ? this.at(...p.lonlat) : C; };
+    const push = (t, o) => K.push({ t, x: C[0], z: C[1], d: 3 * R, tilt: 50, bear: 0, fov: 40, off: 0.1, ease: 'inOutSine', ...o });
+    const fok = a => a.fokus ? this.at(a.fokus.lon, a.fokus.lat) : C;
+    // pola sudut pandang per adegan (variasi: orbit, miring rendah, dari samping)
+    const POLA = [{ tilt: 60, d: 2.3, db: 105 }, { tilt: 68, d: 1.35, db: 140 }, { tilt: 55, d: 2.5, db: -125 }, { tilt: 50, d: 2.6, db: 95 }, { tilt: 63, d: 1.8, db: 120 }];
+    let bear = -14, pi = 0;
+    A.forEach((a, i) => {
+      const card = !!a.kartu, off = card ? 0.1 : 0.0, tw = Math.min(0.5, (a.t1 - a.t0) * 0.2);
+      if (a.kamera3d) {      // ditimpa manual dari storyboard
+        for (const k of a.kamera3d) {
+          const [x, z] = k.lon !== undefined ? this.at(k.lon, k.lat) : fok(a);
+          push(k.t, { x, z, d: (k.jarak || 3) * (k.jarak > 10 ? 1 : R), tilt: k.miring ?? 50, bear: k.arah ?? bear, fov: k.fov || 40, off: k.off ?? off, ease: k.ease || 'inOutCubic' });
+        }
+        bear = K[K.length - 1].bear; return;
+      }
+      const [fx, fz] = fok(a);
+      if (i === 0) {   // menukik dari langit ke wilayah
+        push(0, { x: fx, z: fz, d: 14 * R, tilt: 0, bear: -38, fov: 42, off: 0 });
+        push(1.75, { x: fx, z: fz, d: 5.0 * R, tilt: 20, bear: -16, off: 0.05, ease: 'outExpo' });
+        push(a.t1 - 0.3, { x: fx, z: fz - 0.08 * R, d: 2.9 * R, tilt: 50, bear: 16, off, ease: 'inOutSine' });
+        bear = 16; return;
+      }
+      const gs = (a.gumpalan || []).filter(g => g.t > a.t0 + 0.2).sort((p, q) => p.t - q.t);
+      if (!card && gs.length) {   // adegan peta: ikhtisar lalu terbang ke tiap penanda
+        push(a.t0 + tw, { x: fx, z: fz, d: 3.9 * R, tilt: 28, bear: bear + 14, off: 0, ease: 'inOutCubic' });
+        let b = bear + 14;
+        gs.forEach((g, k) => {
+          const [px, pz] = pinXZ(g.penanda); b += 16;
+          const tStart = Math.max(g.t - 0.35, K[K.length - 1].t + 0.05);
+          const hold = tStart - K[K.length - 1].t, kk = k === 0 && hold > 1.2;   // tahan lama: dorong maju pelan + memutar
+          push(tStart, { ...K[K.length - 1], t: tStart, ease: 'inOutSine', d: K[K.length - 1].d * (kk ? 0.8 : 0.97), bear: K[K.length - 1].bear + (kk ? 14 : 2), tilt: K[K.length - 1].tilt + (kk ? 9 : 0) });
+          push(g.t + 0.45, { x: px, z: pz + 0.25 * R, d: 1.25 * R, tilt: 52, bear: b, off: 0, ease: 'inOutCubic' });
+          const nx = gs[k + 1] ? gs[k + 1].t - 0.4 : Math.min(a.t1 - 1.8, g.t + 1.6);
+          if (nx > g.t + 0.6) push(nx, { x: px, z: pz + 0.2 * R, d: 1.12 * R, tilt: 55, bear: b + 7, off: 0, ease: 'inOutSine' });
+        });
+        const ps = gs.map(g => pinXZ(g.penanda)), mx = ps.reduce((s, p) => s + p[0], 0) / ps.length, mz = ps.reduce((s, p) => s + p[1], 0) / ps.length;
+        const tb = Math.max(K[K.length - 1].t + 0.6, a.t1 - 1.5);
+        push(tb, { x: mx, z: mz + 0.2 * R, d: 2.6 * R, tilt: 40, bear: b + 10, off: 0, ease: 'inOutCubic' });
+        push(a.t1 - 0.25, { x: mx, z: mz + 0.2 * R, d: 2.45 * R, tilt: 42, bear: b + 14, off: 0, ease: 'inOutSine' });
+        bear = b + 14; return;
+      }
+      const P = POLA[pi++ % POLA.length]; bear += P.db;
+      let tx = fx, tz = fz;
+      const pins = Object.keys(D.peta.penanda || {}).filter(n => this.lap.pins[n] && this.lap.pins[n].t !== null && this.lap.pins[n].t < a.t0);
+      if (pins.length && !a.fokus) { const ps = pins.map(pinXZ); tx = ps.reduce((s, p) => s + p[0], 0) / ps.length; tz = ps.reduce((s, p) => s + p[1], 0) / ps.length; }
+      push(a.t0 + tw, { x: tx, z: tz, d: P.d * R, tilt: P.tilt, bear, off, ease: 'inOutCubic' });
+      const last = i === A.length - 1;
+      if (last) {          // penutup: orbit lalu naik menjauh (crane)
+        push(T - 3.0, { x: tx, z: tz, d: P.d * R * 0.93, tilt: P.tilt + 3, bear: bear + 14, off, ease: 'inOutSine' });
+        push(T, { x: tx, z: tz - 0.1 * R, d: 4.6 * R, tilt: 24, bear: bear + 40, off: 0, ease: 'inOutSine' });
+      } else push(a.t1 - 0.3, { x: tx, z: tz, d: P.d * R * 0.9, tilt: P.tilt + 3, bear: bear + 22, off, ease: 'inOutSine' });
+      bear += last ? 40 : 22;
+    });
+    return K.sort((p, q) => p.t - q.t);
+  }
+  param(t) {
+    const K = this.keys; let i = 0;
+    while (i < K.length - 1 && K[i + 1].t <= t) i++;
+    if (i >= K.length - 1 || t <= K[0].t) { const k = t <= K[0].t ? K[0] : K[K.length - 1]; return { ...k }; }
+    const a = K[i], b = K[i + 1], u = (E[b.ease] || E.inOutSine)(clamp((t - a.t) / Math.max(1e-3, b.t - a.t)));
+    return { x: lerp(a.x, b.x, u), z: lerp(a.z, b.z, u), d: Math.exp(lerp(Math.log(a.d), Math.log(b.d), u)),
+             tilt: lerp(a.tilt, b.tilt, u), bear: lerp(a.bear, b.bear, u), fov: lerp(a.fov, b.fov, u), off: lerp(a.off, b.off, u) };
+  }
+  // pasang kamera pada waktu t; hentak = daftar waktu hentakan zoom
+  pose(t, hentak = [], guncang = []) {
+    const p = this.param(t), cam = this.cam, s = p.d / 40;
+    let fov = p.fov; for (const h of hentak) fov -= 3.2 * pulse(t - h, 0.75);
+    let jy = 0; for (const g of guncang) { const lt = t - g; if (lt > 0 && lt < 0.6) jy += 0.012 * p.d * Math.exp(-lt * 9) * Math.sin(lt * 46); }
+    const x = p.x + fbm1(t * 0.31) * 0.3 * s, z = p.z + fbm1(t * 0.27 + 5) * 0.3 * s;
+    const tilt = deg(clamp(p.tilt + fbm1(t * 0.23 + 9) * 0.6, 0.01, 84)), bear = deg(p.bear + fbm1(t * 0.2 + 3) * 0.7);
+    const ty = this.peta.h(x, z);
+    const f = new THREE.Vector3(Math.sin(tilt) * Math.sin(bear), -Math.cos(tilt), -Math.sin(tilt) * Math.cos(bear));
+    const pos = new THREE.Vector3(x, ty, z).addScaledVector(f, -p.d); pos.y += jy;
+    const g = this.peta.h(pos.x, pos.z) + 1.2; if (pos.y < g) pos.y = g;
+    cam.position.copy(pos); cam.rotation.set(-(Math.PI / 2 - tilt), -bear, 0, 'YXZ');
+    cam.fov = fov; cam.setViewOffset(1080, 1920, 0, -p.off * 1920, 1080, 1920);
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+    return { p, bear: p.bear, target: [p.x, p.z], tilt: p.tilt };
+  }
+}

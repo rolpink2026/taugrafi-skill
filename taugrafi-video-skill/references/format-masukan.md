@@ -31,3 +31,7 @@ pakai langsung; jangan hitung ulang dengan mesin lain supaya km di layar sama de
 Lihat `contoh/durian_tg/storyboard.json`. Per adegan: `vo`, `wav`, `kartu` (atau `null`),
 `judul` + `judul_pemicu`, `pil` {teks, warna, pemicu}, `peta` {zoom, lat, lon, sungai,
 sungai_pemicu, gumpalan[{penanda, pemicu, label}]}.
+
+Untuk mesin 3D (`alat/sangar/`) storyboard yang sama dipakai, ditambah: `label_wilayah` (mis.
+"KABUPATEN BANJARNEGARA"), adegan 0 `wilayah_pemicu` + `label_wilayah_pemicu`, opsional `kartu_pemicu`,
+`kamera3d`, dan blok `"3d"` (mode campur/neon/siang, relief, warna neon, dll.) — lihat `mesin-3d.md`.
