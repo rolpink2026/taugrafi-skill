@@ -125,7 +125,7 @@ export class Peta {
       uCloud: { value: 1 }, uExpo: { value: G.terang || 1.18 }, uSat: { value: 1.1 },
       uNightIn: { value: 0 }, uNightOut: { value: 0 }, uNeonIn: { value: 0 }, uNeonOut: { value: 0 },
       uRevC: { value: new THREE.Vector2() }, uRevR: { value: 1e5 }, uRevBase: { value: 1 },
-      uNeonGain: { value: G.neon_terang ?? 0.75 }, uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: 0.0085 * this.R },
+      uNeonGain: { value: G.neon_terang ?? 0.75 }, uMeriah: { value: G.cahaya === 'meriah' ? 1 : 0 }, uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: 0.0085 * this.R },
     };
     this.dayFog = this.fogCol.clone(); this.nightFog = lin(G.kabut_malam || '#0e1a30');
     this.daySky = lin(G.langit || '#163a66'); this.nightSky = lin('#03070f');
@@ -279,7 +279,8 @@ export class Peta {
       const d = cam.position.distanceTo(s.position), dekat = Math.min(1, Math.max(0, (d - 0.35 * u.w) / (0.9 * u.w)));
       s.material.opacity = u.o * opt.awan * dekat * (1 - 0.25 * nt) * ((this.D.gaya || {}).awan_tebal ?? 0.55);
       const kota = u.kota * nt;      // malam: biru gelap + jingga dari lampu kota
-      s.material.color.setRGB(1 - 0.86 * nt + 0.30 * kota, 1 - 0.85 * nt + 0.17 * kota, 1 - 0.74 * nt + 0.08 * kota);
+      if ((this.D.gaya || {}).cahaya === 'meriah') s.material.color.setRGB(1 - 0.78 * nt + 0.55 * kota, 1 - 0.76 * nt + 0.30 * kota, 1 - 0.62 * nt + 0.12 * kota);
+      else s.material.color.setRGB(1 - 0.86 * nt + 0.30 * kota, 1 - 0.85 * nt + 0.17 * kota, 1 - 0.74 * nt + 0.08 * kota);
     }
     if (this.bintang) this.bintang.material.uniforms.uA.value = Math.max(0, nt - 0.25) / 0.75;
     // debu cahaya di sekitar kamera (dibungkus dalam kotak 8 km)
@@ -300,7 +301,7 @@ void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN
   vec4 mv = viewMatrix * w; vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
 
 const FS = `uniform sampler2D map; uniform sampler2D uMask; uniform sampler2D uNeonTex; uniform sampler2D uNeonDet; uniform vec4 uDetBox; uniform float uMaskOn, uNeonOn, uTime, uDim, uTintAmt, uFogDen, uCloud, uEdge, uExpo, uSat;
-uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase, uRevW, uRevRamp, uRingW, uNeonGain; uniform vec2 uRevC;
+uniform float uNightIn, uNightOut, uNeonIn, uNeonOut, uRevR, uRevBase, uRevW, uRevRamp, uRingW, uNeonGain, uMeriah; uniform vec2 uRevC;
 uniform vec3 uSun, uTint, uFogCol; uniform vec4 uBlob[6]; uniform vec3 uBlobCol[6]; uniform vec4 uRing[6]; uniform vec3 uRingCol[6];
 varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vDepth;
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -319,7 +320,7 @@ void main(){
   // malam: citra digelapkan & dibirukan, relief tetap terbaca
   float night = mix(uNightOut, uNightIn, m);
   float ln = dot(c, vec3(0.299,0.587,0.114));
-  vec3 cn = vec3(0.006,0.011,0.028) + ln*vec3(0.13,0.18,0.32) + c*0.05;
+  vec3 cn = mix(vec3(0.006,0.011,0.028) + ln*vec3(0.13,0.18,0.32) + c*0.05, vec3(0.010,0.018,0.042) + ln*vec3(0.17,0.24,0.42) + c*0.07, uMeriah);
   c = mix(c, cn, night);
   float l = dot(c, vec3(0.299,0.587,0.114));
   vec3 outside = mix(vec3(l), c, 0.35) * vec3(0.55,0.62,0.74);

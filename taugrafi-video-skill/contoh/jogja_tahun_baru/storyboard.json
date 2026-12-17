@@ -207,35 +207,14 @@
      "jarak_km": 4.5,
      "miring": 50,
      "arah": 182,
-     "ease": "inOutCubic"
+     "ease": "inOutSine"
     },
     {
-     "pemicu": "Malioboro,",
-     "penanda": "MALIOBORO",
-     "jarak_km": 3.4,
-     "miring": 60,
-     "arah": 185
-    },
-    {
-     "pemicu": "Titik",
-     "penanda": "TITIK NOL",
-     "jarak_km": 3.2,
-     "miring": 62,
-     "arah": 188
-    },
-    {
-     "pemicu": "Keraton.",
+     "pemicu": "sampai",
      "penanda": "KERATON",
      "jarak_km": 3.6,
      "miring": 58,
-     "arah": 195
-    },
-    {
-     "pemicu": 7.9,
-     "penanda": "TITIK NOL",
-     "jarak_km": 5.5,
-     "miring": 48,
-     "arah": 205,
+     "arah": 192,
      "ease": "inOutSine"
     }
    ]
@@ -277,31 +256,23 @@
      "jarak_km": 2.2,
      "miring": 70,
      "arah": 12,
-     "ease": "inOutCubic"
-    },
-    {
-     "pemicu": "polisi",
-     "penanda": "TUGU",
-     "jarak_km": 1.4,
-     "miring": 79,
-     "arah": 22,
-     "fov": 32
+     "ease": "inOutSine"
     },
     {
      "pemicu": "warga",
      "penanda": "TUGU",
-     "jarak_km": 1.0,
-     "miring": 81,
-     "arah": 48,
-     "fov": 28,
+     "jarak_km": 1.25,
+     "miring": 80,
+     "arah": 32,
+     "fov": 30,
      "ease": "inOutSine"
     },
     {
      "pemicu": 10.8,
      "penanda": "TUGU",
-     "jarak_km": 0.95,
+     "jarak_km": 1.05,
      "miring": 81,
-     "arah": 70,
+     "arah": 55,
      "fov": 28,
      "ease": "inOutSine"
     }
@@ -343,36 +314,29 @@
    },
    "kamera3d": [
     {
-     "pemicu": 0.4,
+     "pemicu": 0.5,
      "penanda": "MALIOBORO",
      "jarak_km": 1.8,
      "miring": 78,
      "arah": 186,
      "fov": 34,
-     "ease": "inOutCubic"
-    },
-    {
-     "pemicu": "Titik",
-     "penanda": "TITIK NOL",
-     "jarak_km": 1.5,
-     "miring": 80,
-     "arah": 188,
-     "fov": 32
+     "ease": "inOutSine"
     },
     {
      "pemicu": "lautan",
      "penanda": "TITIK NOL",
-     "jarak_km": 2.4,
-     "miring": 66,
-     "arah": 215,
-     "fov": 36
+     "jarak_km": 2.2,
+     "miring": 70,
+     "arah": 202,
+     "fov": 36,
+     "ease": "inOutSine"
     },
     {
      "pemicu": 10.3,
      "penanda": "TITIK NOL",
-     "jarak_km": 3.0,
-     "miring": 60,
-     "arah": 235,
+     "jarak_km": 2.8,
+     "miring": 62,
+     "arah": 220,
      "ease": "inOutSine"
     }
    ]
@@ -409,16 +373,7 @@
      "jarak_km": 2.6,
      "miring": 55,
      "arah": 175,
-     "ease": "inOutCubic"
-    },
-    {
-     "pemicu": "Bukit",
-     "lon": 110.43,
-     "lat": -7.83,
-     "jarak_km": 22,
-     "miring": 50,
-     "arah": 80,
-     "ease": "inOutCubic"
+     "ease": "inOutSine"
     },
     {
      "pemicu": "saksikan",
@@ -427,12 +382,12 @@
      "miring": 82,
      "arah": 288,
      "fov": 34,
-     "ease": "inOutCubic"
+     "ease": "inOutSine"
     },
     {
      "pemicu": 8.4,
      "penanda": "KERATON",
-     "jarak_km": 12.4,
+     "jarak_km": 12.6,
      "miring": 82,
      "arah": 292,
      "fov": 32,
@@ -465,14 +420,14 @@
      "jarak_km": 7,
      "miring": 45,
      "arah": 200,
-     "ease": "inOutCubic"
+     "ease": "inOutSine"
     },
     {
      "pemicu": 8.5,
      "penanda": "TITIK NOL",
-     "jarak_km": 16,
-     "miring": 30,
-     "arah": 230,
+     "jarak_km": 14,
+     "miring": 32,
+     "arah": 222,
      "ease": "inOutSine"
     }
    ]
@@ -498,6 +453,10 @@
   ],
   "bangunan_radius_km": 2.6,
   "bangunan_luar_km": 4.5,
-  "awan3d": true
+  "awan3d": true,
+  "cahaya": "meriah",
+  "guncang": 0.5,
+  "hentak": 0.4,
+  "goyang": 0.5
  }
 }

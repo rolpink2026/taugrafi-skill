@@ -21,6 +21,12 @@ const log = (...a) => console.log('[sangar] ' + a.join(' '));
 async function mulai() {
   const t0 = performance.now();
   const D = await (await fetch(BASE + 'proyek3d.json')).json();
+  const PRESET_CAHAYA = {
+    meriah: { bloom_siang: 0.8, bloom_malam: 1.05, bloom_radius: 0.55, bloom_ambang: 1.0, neon_terang: 1.0, arus_terang: 1.0, tilt_shift: 3.2, debu: 1.0, ca: 1.0, hitam: 0, awan_tebal: 1.0 },
+    sedang: { bloom_siang: 0.35, bloom_malam: 0.5, bloom_radius: 0.28, bloom_ambang: 1.15, neon_terang: 0.75, arus_terang: 0.6, tilt_shift: 1.6, debu: 0.4 },
+    bersih: {},
+  };
+  if (D.gaya && D.gaya.cahaya) D.gaya = { ...(PRESET_CAHAYA[D.gaya.cahaya] || {}), ...D.gaya, ...(PRESET_CAHAYA[D.gaya.cahaya] || {}), ...(D.gaya.cahaya_timpa || {}) };
   const G = D.gaya || {}, A = D.adegan, FPS = D.FPS || 30;
   for (const a of A) a.pils = !a.pil ? [] : (Array.isArray(a.pil) ? a.pil : [a.pil]).filter(p => p && p.t != null).sort((p, q) => p.t - q.t);
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -62,8 +68,8 @@ async function mulai() {
   const sungaiT = A.find(a => a.sungai_t != null)?.sungai_t ?? null;
   const sungaiA = sungaiT != null ? A.find(a => a.sungai_t != null) : null;
   for (const a of A) {
-    for (const p of a.pils) hentak.push(p.t);
-    if (a.judul && a.judul_t != null) { hentak.push(a.judul_t + 0.1); guncang.push(a.judul_t + 0.12); }
+    if (G.hentak_pil) for (const p of a.pils) hentak.push(p.t);
+    if (a.judul && a.judul_t != null && G.guncang_judul) { hentak.push(a.judul_t + 0.1); guncang.push(a.judul_t + 0.12); }
     for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { hentak.push(g.t); guncang.push(g.t); }
   }
   // efek suara (dibaca audio3d.py)
@@ -138,7 +144,7 @@ async function mulai() {
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
     const kinfo = kartu.tick(t, yaw);
     bloom.strength = lerp(BL.siang, BL.malam, S.malam); bloom.radius = BL.radius; bloom.threshold = BL.ambang;
-    grade.uniforms.uT.value = t; grade.uniforms.uBlack.value = 0.035 * S.malam; grade.uniforms.uWarm.value = lerp(0.3, -0.2, S.malam);
+    grade.uniforms.uT.value = t; grade.uniforms.uBlack.value = (G.hitam ?? 0.035) * S.malam; grade.uniforms.uCA.value = G.ca ?? 0.35; grade.uniforms.uWarm.value = lerp(0.3, -0.2, S.malam);
     grade.uniforms.uFade.value = 1; grade.uniforms.uFlash.value = 0;
     composer.render();
     const aPeta = transisi(t, i => iPeta[i] ? 1 : 0), cta = smooth(D.T - ctaD - 0.2, D.T - ctaD + 0.2, t);

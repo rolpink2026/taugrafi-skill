@@ -41,7 +41,7 @@ export class Bangunan {
     g.setIndex(v > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
     const U = P.uni;
     this.mat = new THREE.ShaderMaterial({
-      uniforms: { uNight: U.uNightOut, uSun: U.uSun, uFogCol: U.uFogCol, uFogDen: U.uFogDen, uExpo: U.uExpo, uLampu: { value: 1 } },
+      uniforms: { uNight: U.uNightOut, uSun: U.uSun, uFogCol: U.uFogCol, uFogDen: U.uFogDen, uExpo: U.uExpo, uLampu: { value: 1 }, uMeriah: U.uMeriah },
       vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide,
     });
     this.mesh = new THREE.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.renderOrder = 2;
@@ -54,7 +54,7 @@ const VS = `attribute vec3 aInfo; varying vec3 vN; varying vec3 vW; varying vec3
 void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; vN = normal; vInfo = aInfo;
   vec4 mv = viewMatrix*w; vDepth = -mv.z; gl_Position = projectionMatrix*mv; }`;
 
-const FS = `uniform float uNight, uFogDen, uExpo, uLampu; uniform vec3 uSun, uFogCol;
+const FS = `uniform float uNight, uFogDen, uExpo, uLampu, uMeriah; uniform vec3 uSun, uFogCol;
 varying vec3 vN; varying vec3 vW; varying vec3 vInfo; varying float vDepth;
 float h1(float n){ return fract(sin(n*127.1 + 3.3)*43758.5453); }
 float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
@@ -71,7 +71,7 @@ void main(){
   c *= 0.50 + 0.62*lam;
   if (!atap) c *= 0.62 + 0.38*smoothstep(0.0, 3.5, hl);          // gelap di kaki tembok
   // malam: tembok biru gelap, jendela kuning hangat (acak per gedung & lantai)
-  vec3 cm = c*vec3(0.06,0.065,0.11) + vec3(0.004,0.005,0.012);
+  vec3 cm = mix(c*vec3(0.06,0.065,0.11) + vec3(0.004,0.005,0.012), c*vec3(0.09,0.10,0.17) + vec3(0.008,0.010,0.022), uMeriah);
   float glow = 0.0;
   if (!atap) {
     vec3 tg = normalize(vec3(-n.z, 0.0, n.x));

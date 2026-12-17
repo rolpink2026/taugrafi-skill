@@ -117,6 +117,20 @@ Bawaan hasil panel juri (3 lensa: kejernihan, nuansa neon, keterbacaan) atas kel
 Pengaturan lama (bloom 0,8–1,05, radius 0,55, ambang 1,0, tilt-shift 3,2) membuat garis neon jadi pita silau dan seluruh layar berembun.
 Kesan kabut juga bisa datang dari awan putih di atas kota dan ambien malam yang terlalu terang — cek itu sebelum menaikkan bloom.
 
+### Preset `"cahaya"` (simpan ketiganya; user pernah memilih "meriah")
+| Preset | bloom siang/malam | radius / ambang | neon / arus | tilt-shift / debu | kesan |
+|---|---|---|---|---|---|
+| `meriah` (v1, pilihan user untuk video malam/acara) | 0,80 / 1,05 | 0,55 / 1,0 | 1,0 / 1,0 | 3,2 / 1,0 | pendar neon tebal, malam agak terang, awan kejinggaan |
+| `sedang` | 0,35 / 0,50 | 0,28 / 1,15 | 0,75 / 0,6 | 1,6 / 0,4 | seimbang |
+| `bersih` (bawaan) | 0,27 / 0,40 | 0,24 / 1,18 | 0,75 / 0,58 | 1,2 / 0,18 | jernih, malam pekat |
+`"cahaya_timpa": {...}` untuk mengubah satu-dua nilai di atas preset.
+
+### Gerak kamera tenang (jangan "ngebut" / bergetar tanpa sebab)
+- Guncang hanya saat pin mendarat **dan** kamera tidak sedang bidikan rendah (pin disembunyikan di bidikan rendah).
+  Judul tidak mengguncang lagi (`guncang_judul: true` untuk menyalakan), pil tidak menghentak (`hentak_pil: true`).
+- `guncang` 0,5, `hentak` 0,4 (zoom kecil), `goyang` 0,5 (getar tangan) — 0 = mati.
+- `kamera3d`: beri jeda ≥3 dtk antar kunci, pakai `"ease": "inOutSine"`; hindari kunci < 1 dtk sebelum akhir adegan.
+
 ## Audio
 `python3 audio3d.py <proyek>` = VO + musik + efek. `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
 pakai ini kalau user bilang suara tertutup musik. `--tanpa-musik` (efek tetap), `--tanpa-efek` (musik tetap).

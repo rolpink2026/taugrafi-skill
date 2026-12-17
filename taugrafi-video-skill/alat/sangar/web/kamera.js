@@ -80,8 +80,9 @@ export class Kamera {
   // pasang kamera pada waktu t; hentak = daftar waktu hentakan zoom
   pose(t, hentak = [], guncang = [], gempa = []) {
     const p = this.param(t), cam = this.cam, s = p.d / 40;
-    let fov = p.fov; for (const h of hentak) fov -= 3.2 * pulse(t - h, 0.75);
-    let jy = 0; for (const g of guncang) { const lt = t - g; if (lt > 0 && lt < 0.6) jy += 0.012 * p.d * Math.exp(-lt * 9) * Math.sin(lt * 46); }
+    const G = this.D.gaya || {}, kh = G.hentak ?? 0.4, kg = p.tilt > 68 ? 0 : (G.guncang ?? 0.5), kn = G.goyang ?? 0.5;   // bidikan rendah: pin disembunyikan -> tanpa guncang
+    let fov = p.fov; for (const h of hentak) fov -= 3.2 * kh * pulse(t - h, 0.9);
+    let jy = 0; for (const g of guncang) { const lt = t - g; if (lt > 0 && lt < 0.6) jy += kg * 0.012 * p.d * Math.exp(-lt * 9) * Math.sin(lt * 46); }
     let gx = 0, gz = 0, roll = 0;
     for (const g of gempa) {   // gempa: guncangan besar meluruh (x, z, y + putar)
       const lt = t - g.t; if (lt < 0 || lt > (g.d || 1.8)) continue;
@@ -89,8 +90,8 @@ export class Kamera {
       gx += 0.05 * p.d * a * fbm1(t * 21 + 1.3); gz += 0.05 * p.d * a * fbm1(t * 19 + 7.1);
       jy += 0.035 * p.d * a * fbm1(t * 27 + 3.7); roll += 0.045 * a * fbm1(t * 15 + 5.5);
     }
-    const x = p.x + fbm1(t * 0.31) * 0.3 * s + gx, z = p.z + fbm1(t * 0.27 + 5) * 0.3 * s + gz;
-    const tilt = deg(clamp(p.tilt + fbm1(t * 0.23 + 9) * 0.6, 0.01, 84)), bear = deg(p.bear + fbm1(t * 0.2 + 3) * 0.7);
+    const x = p.x + fbm1(t * 0.31) * 0.3 * s * kn + gx, z = p.z + fbm1(t * 0.27 + 5) * 0.3 * s * kn + gz;
+    const tilt = deg(clamp(p.tilt + fbm1(t * 0.23 + 9) * 0.6 * kn, 0.01, 84)), bear = deg(p.bear + fbm1(t * 0.2 + 3) * 0.7 * kn);
     const ty = this.peta.h(x, z);
     const f = new THREE.Vector3(Math.sin(tilt) * Math.sin(bear), -Math.cos(tilt), -Math.sin(tilt) * Math.cos(bear));
     const pos = new THREE.Vector3(x, ty, z).addScaledVector(f, -p.d); pos.y += jy;
