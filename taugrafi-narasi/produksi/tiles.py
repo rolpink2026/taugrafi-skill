@@ -2,6 +2,7 @@ import math, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 T = sys.argv[1]; out = sys.argv[2]; z = int(sys.argv[3])
+# Sumber citra: TILES=eox (default, CC BY 4.0) atau TILES=esri (gaya Tau Grafi)
 lon0, lat0, lon1, lat1 = map(float, sys.argv[4:8])   # west, north, east, south
 def tx(lon, z): return (lon + 180) / 360 * 2**z
 def ty(lat, z):
@@ -11,7 +12,11 @@ print("tiles", (x1-x0+1)*(y1-y0+1), "x", x0, x1, "y", y0, y1)
 def get(xy):
     x, y = xy; p = f"{T}/{z}_{x}_{y}.jpg"
     if os.path.exists(p) and os.path.getsize(p) > 500: return
-    u = f"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"
+    src = os.environ.get("TILES", "eox")
+    if src == "esri":   # gaya Tau Grafi; wajib kredit "Citra satelit: Esri" dan patuhi syarat pemakaian Esri
+        u = f"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    else:               # EOX Sentinel-2 cloudless 2016, CC BY 4.0
+        u = f"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"
     for a in range(4):
         try:
             d = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "LewatSiniAjahVideoTool/0.1"}), timeout=30).read()

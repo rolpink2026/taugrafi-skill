@@ -1,0 +1,246 @@
+{
+ "judul_video": "Durian Simimang khas Banjarnegara",
+ "kredit": "Citra satelit: Esri | Batas wilayah: OpenStreetMap",
+ "kata_kunci": [
+  "Banjarnegara",
+  "Durian Simimang",
+  "Simimang",
+  "manis legit",
+  "sedikit pahit",
+  "Krantil",
+  "Simas",
+  "juara kontes nasional",
+  "pulen",
+  "harum menyengat",
+  "pahit khas",
+  "3 kecamatan",
+  "Sigaluh",
+  "Madukara",
+  "Kalibening",
+  "Desember sampai Februari",
+  "kebun petani",
+  "pahitnya"
+ ],
+ "peta": {
+  "mosaic": [
+   "mosaic_esri_z10.jpg",
+   "mosaic_esri_z13.jpg"
+  ],
+  "wilayah": "data/kab.json",
+  "kamera": {
+   "lon": 109.64,
+   "lat": -7.385,
+   "zoom": 12.0
+  },
+  "penanda": {
+   "SIGALUH": {
+    "lonlat": [
+     109.785,
+     -7.425
+    ],
+    "warna": "hijau"
+   },
+   "MADUKARA": {
+    "lonlat": [
+     109.725,
+     -7.33
+    ],
+    "warna": "biru"
+   },
+   "KALIBENING": {
+    "lonlat": [
+     109.625,
+     -7.205
+    ],
+    "warna": "ungu"
+   }
+  },
+  "sungai": [
+   {
+    "nama": "SUNGAI SERAYU",
+    "label_di": [
+     109.6,
+     -7.418
+    ],
+    "titik": [
+     [
+      109.38,
+      -7.475
+     ],
+     [
+      109.46,
+      -7.455
+     ],
+     [
+      109.54,
+      -7.437
+     ],
+     [
+      109.6,
+      -7.42
+     ],
+     [
+      109.66,
+      -7.405
+     ],
+     [
+      109.7,
+      -7.398
+     ],
+     [
+      109.75,
+      -7.405
+     ],
+     [
+      109.8,
+      -7.395
+     ],
+     [
+      109.86,
+      -7.375
+     ],
+     [
+      109.92,
+      -7.36
+     ]
+    ]
+   }
+  ]
+ },
+ "adegan": [
+  {
+   "vo": "Pecinta durian wajib tau. Di Banjarnegara, ada durian lokal legendaris yang rasanya manis legit, sedikit pahit, dengan biji kempis dan daging kuning tebal. Namanya Durian Simimang.",
+   "wav": "vo/0_hook.wav",
+   "kartu": "ai/c1.png",
+   "pil": {
+    "teks": "MANIS LEGIT · BIJI KEMPIS · TEBAL",
+    "warna": "oranye",
+    "pemicu": "manis legit"
+   },
+   "judul": "DURIAN SIMIMANG",
+   "judul_pemicu": "Namanya"
+  },
+  {
+   "vo": "Selain Simimang yang pernah juara kontes nasional, Banjarnegara juga punya varian lokal incaran kolektor, seperti Durian Krantil dan Durian Simas.",
+   "wav": "vo/1_varian.wav",
+   "kartu": "ai/c2.png",
+   "pil": {
+    "teks": "JUARA KONTES NASIONAL",
+    "warna": "hijau",
+    "pemicu": "juara"
+   },
+   "judul": "KRANTIL & SIMAS",
+   "judul_pemicu": "seperti"
+  },
+  {
+   "vo": "Teksturnya pulen, dengan aroma harum menyengat dan sensasi pahit khas yang bikin ketagihan.",
+   "wav": "vo/2_sensorik.wav",
+   "kartu": "ai/c3.png",
+   "pil": {
+    "teks": "AROMA HARUM · SENSASI PAHIT KHAS",
+    "warna": "oranye",
+    "pemicu": "aroma"
+   },
+   "judul": "PULEN & LEGIT",
+   "judul_pemicu": "pulen"
+  },
+  {
+   "vo": "Di peta, sentra durian terbaik Banjarnegara tersebar di 3 kecamatan berbukit: Sigaluh di selatan Sungai Serayu, Madukara di lereng tengah, hingga Kalibening di perbatasan utara menuju Pekalongan.",
+   "wav": "vo/3_peta.wav",
+   "kartu": null,
+   "peta": {
+    "zoom": 11.95,
+    "lat": -7.315,
+    "sungai": true,
+    "gumpalan": [
+     {
+      "penanda": "SIGALUH",
+      "pemicu": "Sigaluh"
+     },
+     {
+      "penanda": "MADUKARA",
+      "pemicu": "Madukara"
+     },
+     {
+      "penanda": "KALIBENING",
+      "pemicu": "Kalibening"
+     }
+    ],
+    "lon": 109.69
+   },
+   "pil": {
+    "teks": "3 KECAMATAN SENTRA DURIAN",
+    "warna": "oranye",
+    "pemicu": "3 kecamatan"
+   }
+  },
+  {
+   "vo": "Setiap puncak musim panen, sekitar Desember sampai Februari, pemburu durian ramai datang makan langsung di kebun petani.",
+   "wav": "vo/4_kapan.wav",
+   "kartu": "ai/c4.png",
+   "peta": {
+    "gumpalan": [
+     {
+      "penanda": "SIGALUH",
+      "pemicu": 0,
+      "label": false
+     },
+     {
+      "penanda": "MADUKARA",
+      "pemicu": 0,
+      "label": false
+     },
+     {
+      "penanda": "KALIBENING",
+      "pemicu": 0,
+      "label": false
+     }
+    ],
+    "zoom": 12.15,
+    "lat": -7.271,
+    "lon": 109.705
+   },
+   "pil": {
+    "teks": "MAKAN LANGSUNG DI KEBUN PETANI",
+    "warna": "hijau",
+    "pemicu": "makan langsung"
+   },
+   "judul": "DESEMBER – FEBRUARI",
+   "judul_pemicu": "Desember"
+  },
+  {
+   "vo": "Kalau berburu durian ke Banjarnegara, kamu lebih suka yang manis legit atau yang ada pahitnya?",
+   "wav": "vo/5_penutup.wav",
+   "kartu": "ai/c5.png",
+   "peta": {
+    "gumpalan": [
+     {
+      "penanda": "SIGALUH",
+      "pemicu": 0,
+      "label": false
+     },
+     {
+      "penanda": "MADUKARA",
+      "pemicu": 0,
+      "label": false
+     },
+     {
+      "penanda": "KALIBENING",
+      "pemicu": 0,
+      "label": false
+     }
+    ],
+    "zoom": 12.15,
+    "lat": -7.271,
+    "lon": 109.705
+   },
+   "pil": {
+    "teks": "TULIS JAWABANMU DI KOMENTAR",
+    "warna": "biru",
+    "pemicu": "atau yang"
+   },
+   "judul": "MANIS ATAU PAHIT?",
+   "judul_pemicu": "lebih suka"
+  }
+ ]
+}

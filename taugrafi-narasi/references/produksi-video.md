@@ -94,3 +94,27 @@ pip install gTTS pycairo faster-whisper  # sekali saja; ffmpeg harus ada
 | Overpass API (jaringan jalan) sering gagal | Coba lagi di lain waktu; tanpa jaringan jalan, peta tetap memakai citra + rute |
 | Peta belum miring 3D, pengendara masih ikon bulat, polaroid belum berselotip | Lihat tanda ⬜/🟡 di `visual-lsa.md`; tambahkan komponen saat dibutuhkan |
 | Fakta bisa basi | Jalankan ulang riset (lihat `riset-fakta.md`) maksimal 7 hari sebelum tayang |
+
+## Video daerah gaya Tau Grafi (persis)
+
+Untuk video **keunikan daerah** yang ingin tampil persis seperti Tau Grafi (contoh: Durian Simimang),
+pakai `produksi/render_daerah.py`. Semua isi video diatur dari **satu storyboard JSON**, tanpa menulis kode.
+Contoh lengkap: `produksi/contoh_durian_tg/storyboard.json` + `scenes_vo.json`, yang sudah dibandingkan
+bingkai demi bingkai dengan video asli dan hasilnya hampir sama.
+
+Langkah:
+1. `bash fonts.sh`; citra satelit gaya Tau Grafi: `TILES=esri python3 tiles.py tiles mosaic_esri_z13.jpg 13 <barat> <utara> <timur> <selatan>`
+   (area kabupaten + margin; selatan dilebihkan agar bagian bawah layar tidak buram) dan `... z10` untuk area luas.
+   Kredit di layar: "Citra satelit: Esri". Untuk lisensi bebas (CC BY 4.0) pakai default `TILES=eox`.
+2. Batas kabupaten: Nominatim `polygon_geojson=1` → `data/kab.json`. Kecamatan cukup titik pusat
+   (digambar sebagai gumpalan bulat, seperti di video asli). Sungai: daftar titik yang disederhanakan.
+3. `scenes_vo.json` → `python3 tts.py` → `vo/{i}_{beat}.wav`.
+4. Kartu foto: 5–6 gambar AI 4:3 (Canva, alur "Instagram Reel latar hitam" → potong tepi hitam).
+5. Isi `storyboard.json`: per adegan `vo`, `wav`, `kartu` (atau `null` untuk adegan peta penuh),
+   `judul` + `judul_pemicu`, `pil` {teks, warna, pemicu}, `peta` {zoom, lat, lon, sungai, gumpalan[{penanda, pemicu, label}]}.
+   `pemicu` = kata di VO saat elemen muncul (atau angka detik dari awal adegan).
+6. Cek gambar diam: `PROJECT=. python3 render_daerah.py storyboard.json still st 5 20 40`, lalu
+   `... render hasil.mp4 4` (±2,5 menit untuk 50 detik).
+
+Penempatan bawaan meniru video asli: kartu 760×560 berpusat di y=585, judul serif kuning y=945,
+pil y=1300, subtitle 38 px di y=1495. Semua bisa diubah di storyboard (`kartu_y`, `subtitle_y`, `judul_y`, dll.).

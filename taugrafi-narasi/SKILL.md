@@ -118,7 +118,8 @@ Kalau user minta videonya, ikuti `references/produksi-video.md` dengan alat-alat
 5. Adegan: `render_lsa.py`.
 6. Efek suara dan musik buatan sendiri, lalu `render_all.sh`.
 
-Contoh jadi: `produksi/contoh_ciamis_drini/` + `contoh/07-ciamis-drini-storyboard-lsa.md`.
+Video **daerah** persis gaya Tau Grafi: `produksi/render_daerah.py` + storyboard JSON
+(contoh `produksi/contoh_durian_tg/`). Contoh jadi rute: `produksi/contoh_ciamis_drini/` + `contoh/07-ciamis-drini-storyboard-lsa.md`.
 Beri tahu user sebelum memakai kuota Canva, buat satu gambar uji dulu, dan periksa gambar
 diam sebelum render penuh.
 
