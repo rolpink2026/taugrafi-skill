@@ -227,7 +227,7 @@ export class Hamparan {
     const KR = F.kartu && F.kartu.alpha > 0.05 ? [130, 280, 950, 910] : null;   // label pin tidak boleh menimpa kartu
     // label besar untuk pin adegan aktif; label kecil tetap untuk pin lain yang sudah mendarat (tiap tempat selalu bernama)
     const zona = [[40, 100, 470, 252], [890, 110, 1050, 250]];   // panel koordinat & kompas
-    if (F.adegan && F.adegan.judul && F.adegan.judul_t != null && F.t >= F.adegan.judul_t) zona.push([0, (F.adegan.judul_y || (F.adegan.kartu ? 1000 : 400)) - 75, W, (F.adegan.judul_y || (F.adegan.kartu ? 1000 : 400)) + 70]);
+    if (F.adegan && F.adegan.judul && F.adegan.judul_t != null && F.t >= F.adegan.judul_t) zona.push([0, (F.adegan.judul_y || (F.adegan.kartu ? 1000 : (this.G.judul_y_peta ?? 400))) - 75, W, (F.adegan.judul_y || (F.adegan.kartu ? 1000 : (this.G.judul_y_peta ?? 400))) + 70]);
     zona.push([0, 1240, W, 1360], [0, (this.G.subtitle_y || 1500) - 70, W, (this.G.subtitle_y || 1500) + 70]);
     const kena = (r, L) => L.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
     const dipakai = [], urut = F.pins.filter(P => P.head).sort((a, b) => (b.labelA || 0) - (a.labelA || 0));
@@ -325,7 +325,7 @@ export class Hamparan {
   judul(t, a) {
     const tj = a.judul_t; if (!a.judul || tj == null || t < tj) return;
     const out = prog(t, this.akhir(a) - 0.3, 0.28, E.inCubic); if (out >= 1) return;
-    const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : 400);
+    const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : (this.G.judul_y_peta ?? 400));
     og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, 300);
     const klasik = this.G.judul_gaya === 'klasik';      // bawaan: modern (Poppins ExtraBold, outline putih); 'klasik' = Playfair emas
     og.font = klasik ? `${size}px "TG Judul"` : `${Math.round(size * 0.9)}px ${this.judulFont}`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';

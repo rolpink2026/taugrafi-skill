@@ -467,7 +467,7 @@
   }
  ],
  "3d": {
-  "acuan": false,
+  "acuan": "sumbu_filosofi",
   "mode": "campur",
   "relief": 1.7,
   "osm_zoom": 14,

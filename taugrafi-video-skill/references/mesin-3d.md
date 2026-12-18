@@ -1,12 +1,17 @@
 # Mesin 3D "sangar" (three.js) — video daerah dengan peta relief + neon OSM
 
-## Gaya acuan skill = draf 9 "Malam Tahun Baru Jogja" (disetujui user)
-`alat/sangar/gaya_acuan.json` digabung **otomatis** ke blok `"3d"` tiap storyboard oleh `siapkan3d.py` (kunci di storyboard
-menang; `"acuan": false` untuk mematikan, dipakai contoh lama `durian_tg`, `jogja_sumbu`). Isinya: malam neon (`mode` neon),
-`cahaya` meriah (glow v1 + bangunan + awan), gedung OSM 3D radius 3 km, awan 3D, kamera superhero + orbit spiral 220°,
-guncang 0,5 / hentak 0,4 / goyang 0,5, judul **preset C** (Fredoka pink pastel, outline putih), label pin tetap, pil & judul di
-awal adegan. Contoh lengkap: `contoh/jogja_tahun_baru/storyboard.json`. Mulai video baru dari sini; tambahan (siang, pohon,
-polaroid ilustrasi, preset lain) hanya kalau user minta.
+## Gaya acuan (disetujui user) — pilih dengan `"acuan"` di blok `"3d"`
+`alat/sangar/gaya_acuan.json` berisi gaya bernama; `siapkan3d.py` menggabungkannya ke blok `"3d"` (kunci di storyboard menang).
+Tanya user mau gaya yang mana bila belum jelas.
+
+| `"acuan"` | Contoh / video | Ciri |
+|---|---|---|
+| `true` / tidak diisi → **`nye_jogja`** (bawaan) | `contoh/jogja_tahun_baru` = draf 9 Malam Tahun Baru Jogja | malam neon penuh, cahaya meriah, gedung OSM 3D + awan 3D, terjun superhero + orbit spiral 220°, judul **preset C** (Fredoka pink pastel, outline putih), label di tiap pin, guncang halus (0,5/0,4/0,5) |
+| `"sumbu_filosofi"` | `contoh/jogja_sumbu` = `jogja_sumbu_filosofi_kirim.mp4` | **campur**: siang satelit → senja → neon, cocok untuk **sejarah** dengan **kartu ilustrasi 3D/foto arsip** di atas peta, judul **serif emas** (`judul_gaya` klasik, y 520), pembuka menukik lama, tanpa gedung/awan 3D, guncang & hentak kuat, judul & pil menghentak, pin hilang di bidikan rendah (landmark 3D jadi penanda) |
+| `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
+
+Uji kesetaraan: proyek lama dirender ulang dengan gaya bernamanya → still identik dengan video aslinya.
+Tambahan di luar gaya (siang, `pohon`, polaroid ilustrasi, preset judul lain) hanya kalau user minta.
 
 Mesin ini mengganti tampilan 2D `render_daerah.py` dengan **peta 3D yang hidup**: relief dari data
 ketinggian, citra satelit, jaringan jalan OpenStreetMap yang menyala neon, kamera drone yang

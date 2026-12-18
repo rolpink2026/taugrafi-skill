@@ -25,3 +25,6 @@ node alat/sangar/render3d.mjs $P --render jogja.mp4 --workers 3
 ```
 Catatan: API Wikimedia sering membatasi IP server cloud (HTTP 429). Jangan diakali; unduh dari komputer sendiri,
 atau pakai kartu ilustrasi 3D.
+
+**Gaya acuan `sumbu_filosofi`** (`"acuan": "sumbu_filosofi"` di blok `"3d"`): video ini dijadikan gaya bernama kedua
+skill, bisa dipilih untuk video sejarah lain. Lihat `references/mesin-3d.md`.

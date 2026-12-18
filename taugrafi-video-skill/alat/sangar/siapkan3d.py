@@ -17,10 +17,15 @@ sys.setrecursionlimit(20000)
 
 PROJ = os.environ.get("PROJECT", os.getcwd())
 SBF = sys.argv[1]; SB = json.load(open(SBF))
-# gaya acuan skill (draf 9 NYE Jogja): digabung ke "3d"; kunci storyboard menang; "acuan": false = mati
-_ac = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gaya_acuan.json")))
-_ac.pop("_catatan", None)
-if SB.get("3d", {}).get("acuan", True): SB["3d"] = {**_ac, **SB.get("3d", {})}
+# gaya acuan skill (gaya_acuan.json): "acuan" true = bawaan (nye_jogja), nama gaya, atau false; kunci storyboard menang
+_AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gaya_acuan.json")))
+_pil = SB.get("3d", {}).get("acuan", True)
+if _pil is not False:
+    _nama = _AC["bawaan"] if _pil is True else _pil
+    if _nama not in _AC["gaya"]: sys.exit(f"acuan '{_nama}' tidak ada; pilihan: {', '.join(_AC['gaya'])}")
+    _ac = {k: v for k, v in _AC["gaya"][_nama].items() if not k.startswith("_")}
+    SB["3d"] = {**_ac, **SB.get("3d", {})}
+    print(f"gaya acuan: {_nama}")
 def P(p): return p if os.path.isabs(p) else os.path.join(PROJ, p)
 def dur(p): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
                                         capture_output=True, text=True).stdout)

@@ -211,6 +211,8 @@ export class Lapisan {
       let aktif = false; for (const [a0, a1, , tg] of P.label) if (t >= a0 && t < a1 && t >= tg - 0.6) aktif = true;
       if (!aktif && lt > 0.5 && dist < (this.G.pin_sembunyi_dekat ?? 0) * this.R) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; P.labelA = P.labelMini = 0; P.head = null; continue; }
       P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = true;   // pin selalu tampil (sorot & pendar saja yang diredam di bidikan rendah)
+      const sembunyi = this.G.pin_sembunyi_rendah && this.rendah <= 0.04;   // gaya lama (sumbu_filosofi): pin hilang di bidikan rendah
+      if (sembunyi) P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = false;
       const sc = clamp(dist / 19, (this.G.pin_min ?? 0.02) * this.R, 6) * (this.G.pin_skala || 1);
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
@@ -228,7 +230,7 @@ export class Lapisan {
       P.beam.material.uniforms.uA.value = beamA * S.sorot * rendah; P.beam.material.uniforms.uT.value = t;
       P.glow.position.copy(P.base).add(new THREE.Vector3(0, 0.008 * this.R, 0));
       P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = 0.8 * beamA * (0.3 + 0.7 * rendah);
-      P.head = head; P.sc = sc;
+      P.head = sembunyi ? null : head; P.sc = sc;
       // gumpalan warna (gaya Tau Grafi) + riak sonar di relief
       if (bi < 6) {
         const r = 0.163 * this.R * (P.gumpal ?? 1) * E.outBack(clamp(lt / 0.55));
