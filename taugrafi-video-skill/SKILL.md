@@ -40,6 +40,7 @@ Kalau user minta video tapi **belum ada naskah**:
 6. **Cek gambar diam dulu** (mode `still`), perbaiki tabrakan, baru render penuh (`render_all.sh`
    atau `render_daerah.py ... render`). Buat lembar kontak dan kirim ke user.
 
+Panduan bergambar semua kemampuan (preset judul A–I, cahaya, kamera, suara): `panduan/index.html`.
 Mesin 3D: setelah langkah 1–5, `siapkan3d.py` → `render3d.mjs --still` (kirim lembar kontak) →
 `audio3d.py` → `render3d.mjs --render`. Rincian, opsi `"3d"`, dan suasana senja/malam neon: `references/mesin-3d.md`.
 

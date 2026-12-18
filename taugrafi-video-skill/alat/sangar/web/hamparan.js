@@ -4,6 +4,18 @@ import { E, clamp, prog, spring, warna, hash, pulse, lerp } from './util.js';
 
 const W = 1080, H = 1920;
 const EMAS = ['#fff1a8', '#ffd23f', '#f2a100'];
+// preset judul A–I (lihat panduan.html): [file font (null = Poppins ExtraBold proyek), isi gradasi atas→bawah, outline]
+export const PRESET_JUDUL = {
+  A: [null, ['#ffe44d', '#ffb21f', '#ff6a1a'], '#ffffff'],            // Poppins · kuning-oranye · putih (bawaan)
+  B: ['Fredoka.ttf', ['#ffffff', '#ffffff', '#ffffff'], '#ff3d9a'],   // Fredoka · putih · pink
+  C: ['Fredoka.ttf', ['#ffd1ea', '#ff9fd0', '#ff5fae'], '#ffffff'],   // Fredoka · pink pastel · putih
+  D: ['Baloo2.ttf', ['#fff07a', '#ffd84a', '#ffc21f'], '#4b1d8f'],    // Baloo 2 · kuning · ungu tua
+  E: ['Baloo2.ttf', ['#ffffff', '#eef8ff', '#dff1ff'], '#1e6fe8'],    // Baloo 2 · putih · biru
+  F: ['LilitaOne.ttf', ['#c4fbff', '#7fe7ff', '#3fd0ff'], '#0b1f4d'], // Lilita One · cyan · navy
+  G: ['Nunito.ttf', ['#ffffff', '#fff8f0', '#fff3e6'], '#ff7a1a'],    // Nunito Black · putih · oranye
+  H: ['Chewy.ttf', ['#ffe14d', '#ffd02a', '#ffb000'], '#e11d48'],     // Chewy · kuning · merah
+  I: ['PaytoneOne.ttf', ['#ffffff', '#f4fffd', '#e8fffb'], '#0fb5ae'],// Paytone One · putih · tosca
+};
 
 function rrect(g, x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
@@ -28,6 +40,12 @@ export class Hamparan {
     for (const [n, f] of F) {
       try { const ff = new FontFace(n, `url(${this.base}fonts/${f})`); await ff.load(); document.fonts.add(ff); } catch (e) { console.log('font gagal: ' + f); }
     }
+    // preset judul: muat font pilihan dari alat/sangar/fonts_pilihan (disajikan render3d.mjs di /fonts_pilihan/)
+    const pj = PRESET_JUDUL[(this.G.judul_preset || 'A').toUpperCase()] || PRESET_JUDUL.A;
+    this.judulFont = '"TG Tebal"';
+    if (pj[0]) { try { const ff = new FontFace('TG JudulPilihan', `url(/fonts_pilihan/${pj[0]})`); await ff.load(); document.fonts.add(ff); this.judulFont = '"TG JudulPilihan"'; } catch (e) { console.log('[sangar] font judul gagal ' + pj[0]); } }
+    if (!this.G.judul_warna) this.G.judul_warna = pj[1];
+    if (!this.G.judul_garis) this.G.judul_garis = pj[2];
     this.cv = document.createElement('canvas'); this.cv.width = W; this.cv.height = H; this.g = this.cv.getContext('2d');
     this.oc = document.createElement('canvas'); this.oc.width = W; this.oc.height = 300; this.og = this.oc.getContext('2d');
     this.kw = (this.D.kata_kunci || []).map(s => s.toLowerCase()).sort((a, b) => b.length - a.length);
@@ -294,7 +312,7 @@ export class Hamparan {
     const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : 400);
     og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, 300);
     const klasik = this.G.judul_gaya === 'klasik';      // bawaan: modern (Poppins ExtraBold, outline putih); 'klasik' = Playfair emas
-    og.font = klasik ? `${size}px "TG Judul"` : `${Math.round(size * 0.9)}px "TG Tebal"`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';
+    og.font = klasik ? `${size}px "TG Judul"` : `${Math.round(size * 0.9)}px ${this.judulFont}`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';
     if (!klasik) og.letterSpacing = '1px';
     const s = a.judul, full = og.measureText(s).width, k = Math.min(1, (W - 90) / full);
     const chars = [...s], xs = chars.map((_, i) => og.measureText(chars.slice(0, i).join('')).width);

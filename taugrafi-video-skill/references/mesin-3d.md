@@ -150,6 +150,9 @@ user mengirim foto, atau unduh dari komputer sendiri). Cadangan: **potret 3D** d
 pin disembunyikan, landmark tampil) dengan kredit jujur "VISUAL 3D".
 
 ### Judul
+Preset A–I: `"judul_preset": "C"` (font di `alat/sangar/fonts_pilihan/`, contoh visual di `panduan/index.html`):
+A Poppins kuning-oranye/putih · B Fredoka putih/pink · C Fredoka pink pastel/putih · D Baloo 2 kuning/ungu · E Baloo 2 putih/biru ·
+F Lilita One cyan/navy · G Nunito Black putih/oranye · H Chewy kuning/merah · I Paytone One putih/tosca. Tanya user preset mana sebelum render.
 Bawaan modern: Poppins ExtraBold, isian kuning→oranye, **outline putih** tebal + bayangan gelap lembut (`judul_warna`,
 `judul_garis`). `"judul_gaya": "klasik"` = Playfair serif emas (user menilai terlalu kaku/kuno).
 

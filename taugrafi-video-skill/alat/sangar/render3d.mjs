@@ -30,7 +30,7 @@ if (!fs.existsSync(THREE_DIR)) { try { THREE_DIR = path.dirname(require.resolve(
 // ---------------------------------------------------------------- server statis
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.bin': 'application/octet-stream', '.ttf': 'font/ttf', '.otf': 'font/otf' };
-const ROOTS = [['/web/', path.join(HERE, 'web')], ['/three/', THREE_DIR], ['/proj/', PROJ]];
+const ROOTS = [['/web/', path.join(HERE, 'web')], ['/three/', THREE_DIR], ['/proj/', PROJ], ['/fonts_pilihan/', path.join(HERE, 'fonts_pilihan')]];
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   for (const [pre, dir] of ROOTS) {
