@@ -11,6 +11,7 @@ import { Kartu } from './kartu.js';
 import { Kamera } from './kamera.js';
 import { Hamparan } from './hamparan.js';
 import { Bangunan } from './bangunan.js';
+import { Pohon } from './pohon.js';
 import { motionBlurPass, tiltShiftPass, gradePass } from './efek.js';
 import { E, clamp, lerp, smooth } from './util.js';
 
@@ -43,6 +44,7 @@ async function mulai() {
   scene.add(new THREE.HemisphereLight(0xdfeaff, 0x40402c, 1.3));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(30, 60, 20); scene.add(sun);
   const bangunan = new Bangunan(D, BASE, peta); await bangunan.load(scene);
+  const pohon = new Pohon(D, peta); pohon.build(scene);
   const lap = new Lapisan(D, peta, scene);
   const kam = new Kamera(D, peta, lap);
   const kartu = new Kartu(D, BASE); await kartu.load();
@@ -143,7 +145,7 @@ async function mulai() {
     mb.uniforms.uPlaneY.value = peta.h(ps.p.x, ps.p.z);
     const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 1.2);
     tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
-    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S);
+    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); pohon.tick(S);
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
     const kinfo = kartu.tick(t, yaw);
     bloom.strength = lerp(BL.siang, BL.malam, S.malam); bloom.radius = BL.radius; bloom.threshold = BL.ambang;
@@ -173,7 +175,7 @@ async function mulai() {
     const [x, z] = pn ? peta.xz(...pn.lonlat) : peta.xz(P.lon, P.lat);
     kam.keys = [{ t: 0, x, z, d: P.jarak_km, tilt: P.miring, bear: P.arah, fov: P.fov || 38, off: 0, ease: 'lin' }]; kam.tmap = null;
     const S = suasana(P.t); if (P.siang) Object.assign(S, { malam: 0, malamDalam: 0, neonDalam: 0, neonLuar: 0, radar: [0, 0, 1e5, 1] });
-    kam.pose(P.t, [], [], []); peta.tick(P.t, kam.cam, S); lap.tick(P.t, kam.cam, S);
+    kam.pose(P.t, [], [], []); peta.tick(P.t, kam.cam, S); lap.tick(P.t, kam.cam, S); pohon.tick(S);
     for (const Q of Object.values(lap.pins)) Q.grp.visible = Q.dot.visible = Q.glow.visible = Q.beam.visible = false;   // potret tanpa pin
     for (const b of peta.uni.uBlob.value) b.w = 0; for (const r of peta.uni.uRing.value) r.w = 0;
     for (const M of lap.model || []) { M.g.visible = true; M.g.scale.setScalar(M.k); }                                  // landmark selalu tampil

@@ -4,7 +4,7 @@ import { E, clamp, prog, spring, warna, hash, pulse, lerp } from './util.js';
 
 const W = 1080, H = 1920;
 const EMAS = ['#fff1a8', '#ffd23f', '#f2a100'];
-// preset judul A–I (lihat panduan.html): [file font (null = Poppins ExtraBold proyek), isi gradasi atas→bawah, outline]
+// preset judul A–J (lihat panduan.html): [file font (null = Poppins ExtraBold proyek), isi gradasi atas→bawah, outline]
 export const PRESET_JUDUL = {
   A: [null, ['#ffe44d', '#ffb21f', '#ff6a1a'], '#ffffff'],            // Poppins · kuning-oranye · putih (bawaan)
   B: ['Fredoka.ttf', ['#ffffff', '#ffffff', '#ffffff'], '#ff3d9a'],   // Fredoka · putih · pink
@@ -15,6 +15,7 @@ export const PRESET_JUDUL = {
   G: ['Nunito.ttf', ['#ffffff', '#fff8f0', '#fff3e6'], '#ff7a1a'],    // Nunito Black · putih · oranye
   H: ['Chewy.ttf', ['#ffe14d', '#ffd02a', '#ffb000'], '#e11d48'],     // Chewy · kuning · merah
   I: ['PaytoneOne.ttf', ['#ffffff', '#f4fffd', '#e8fffb'], '#0fb5ae'],// Paytone One · putih · tosca
+  J: ['Fredoka.ttf', ['#ffe44d', '#ffb21f', '#ff6a1a'], '#ffffff'],   // Fredoka · kuning-oranye · putih (manis + terbaca)
 };
 
 function rrect(g, x, y, w, h, r) {

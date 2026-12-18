@@ -152,7 +152,8 @@ pin disembunyikan, landmark tampil) dengan kredit jujur "VISUAL 3D".
 ### Judul
 Preset A–I: `"judul_preset": "C"` (font di `alat/sangar/fonts_pilihan/`, contoh visual di `panduan/index.html`):
 A Poppins kuning-oranye/putih · B Fredoka putih/pink · C Fredoka pink pastel/putih · D Baloo 2 kuning/ungu · E Baloo 2 putih/biru ·
-F Lilita One cyan/navy · G Nunito Black putih/oranye · H Chewy kuning/merah · I Paytone One putih/tosca. Tanya user preset mana sebelum render.
+F Lilita One cyan/navy · G Nunito Black putih/oranye · H Chewy kuning/merah · I Paytone One putih/tosca ·
+**J Fredoka kuning-oranye/putih** (pilihan user untuk NYE Jogja: pink pastel C "tidak kelihatan"). Tanya user preset mana sebelum render.
 Bawaan modern: Poppins ExtraBold, isian kuning→oranye, **outline putih** tebal + bayangan gelap lembut (`judul_warna`,
 `judul_garis`). `"judul_gaya": "klasik"` = Playfair serif emas (user menilai terlalu kaku/kuno).
 Celah antarkata judul dilebarkan otomatis (`judul_spasi`, bawaan 0,2 × ukuran) karena outline tebal menelan spasi
@@ -165,6 +166,28 @@ jadi tiap tempat selalu bernama. Label dijepit ke dalam layar dan menghindari pa
 Jangan pakai `"label": false` di gumpalan kecuali memang tak perlu nama. Tempat di luar kota (bukit, pantai) gelap: daratkan
 pinnya saat kata pertama yang menyebut tempat itu, `gumpal` kecil (±0,45) supaya gumpalan tidak menutupi layar, dan tahan
 kamera di pin itu sampai namanya selesai diucapkan sebelum pindah bidikan.
+
+### Pohon 3D perbukitan (`web/pohon.js`)
+Bawaan menyala (`"pohon": false` untuk mematikan). Ditanam dari data: warna citra satelit = vegetasi, medan lebih tinggi
+dari dataran sekitar (±`pohon_lantai_km` 5) atau lereng curam, di luar kota (radius gedung + 0,6 km), dalam `pohon_radius_pin_km` 7
+dari pin (diprioritaskan yang dekat pin; tanpa ini kuota habis di lereng Merapi), kaki pin dikosongkan `pohon_bebas_pin_km` 0,3.
+Ukuran stilistik: `pohon_tinggi_m` 20 × `pohon_skala` (3,2 dipakai NYE Jogja; 2,2 terlalu kecil, 4,5 seperti hutan mainan),
+`pohon_jarak_km` 0,035, `pohon_rapat` 0,75, `pohon_maks` 110000 (±1,2 dtk/frame tetap). Malam: pohon menggelap otomatis.
+
+### Siang / malam
+`"mode": "siang"` = citra satelit terang, tanpa neon; pakai `"cahaya": "bersih"`, `tilt_shift` 0,5 (blur tepi kecil supaya
+detail medan terlihat), `awan_tebal` 0,4. Narasi yang menyebut "lampu kota berkelip" tetap cocok ke malam: kabari user.
+
+### Pin dekat kamera
+Pin yang bukan bintang adegan dan berjarak < `pin_sembunyi_dekat` (0,15 R) dari kamera disembunyikan sementara (sebelumnya
+jadi gumpalan raksasa buram di bawah layar). Ukuran pin minimum `pin_min` 0,008 R.
+
+### Ilustrasi pengganti foto
+Kalau foto asli berlisensi tidak bisa didapat (Wikimedia/Openverse 429 dari server cloud; foto Google/Bing berhak cipta),
+pakai ilustrasi AI (Canva `generate-image`, kuota user, kabari dulu) sebagai polaroid dengan kredit jujur
+"Ilustrasi AI (Canva) · bukan foto asli". Resolusi penuh: bungkus jadi desain lalu `export-design` jpg — PERIKSA hasilnya,
+desain AI bisa menambah teks/papan nama palsu; potong bagian itu. Rasio polaroid 1,28 (lebar/tinggi), letakkan `"y": 820`
+supaya tidak menimpa judul (y 400) dan pil (y 1300).
 
 ### Pil
 Pil terakhir harus muncul ≥2 dtk sebelum kartu follow (3 dtk terakhir), jika tidak, yang terlihat hanya kapsul kosong.
