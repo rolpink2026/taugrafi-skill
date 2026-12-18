@@ -216,7 +216,7 @@ export class Hamparan {
     g.rotate(-c.bear * Math.PI / 180);
     g.beginPath(); g.moveTo(0, -r + 10); g.lineTo(11, 0); g.lineTo(-11, 0); g.closePath(); g.fillStyle = '#ff4d5e'; g.fill();
     g.beginPath(); g.moveTo(0, r - 10); g.lineTo(11, 0); g.lineTo(-11, 0); g.closePath(); g.fillStyle = '#e8f4ff'; g.fill();
-    g.font = '20px "TG Tebal"'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('U', 0, -r - 16);
+    g.font = '20px "TG Tebal"'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(0, -r - 16); g.rotate(c.bear * Math.PI / 180); g.fillText('U', 0, 0); g.restore();
     g.restore();
   }
 
@@ -224,17 +224,32 @@ export class Hamparan {
     const g = this.g;
     // pin: label kotak putih di atas kepala pin
     const KR = F.kartu && F.kartu.alpha > 0.05 ? [130, 280, 950, 910] : null;   // label pin tidak boleh menimpa kartu
-    for (const P of F.pins) {
-      if (!(P.labelA > 0) || !P.head) continue;
+    // label besar untuk pin adegan aktif; label kecil tetap untuk pin lain yang sudah mendarat (tiap tempat selalu bernama)
+    const zona = [[40, 100, 470, 252], [890, 110, 1050, 250]];   // panel koordinat & kompas
+    if (F.adegan && F.adegan.judul && F.adegan.judul_t != null && F.t >= F.adegan.judul_t) zona.push([0, (F.adegan.judul_y || (F.adegan.kartu ? 1000 : 400)) - 75, W, (F.adegan.judul_y || (F.adegan.kartu ? 1000 : 400)) + 70]);
+    zona.push([0, 1240, W, 1360], [0, (this.G.subtitle_y || 1500) - 70, W, (this.G.subtitle_y || 1500) + 70]);
+    const kena = (r, L) => L.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
+    const dipakai = [], urut = F.pins.filter(P => P.head).sort((a, b) => (b.labelA || 0) - (a.labelA || 0));
+    for (const P of urut) {
+      const besar = P.labelA > 0.02, kecil = !besar && P.labelMini > 0 && this.G.label_tetap !== false;
+      if (!besar && !kecil) continue;
       const q = F.proj(P.head); if (!q.on) continue;
       if (KR && q.x > KR[0] && q.x < KR[2] && q.y - 44 > KR[1] && q.y - 100 < KR[3]) continue;
-      const s = E.outBack(clamp(P.labelA)), a = clamp(P.labelA * 2) * F.petaA;
-      g.save(); g.translate(q.x, q.y - 44); g.scale(s, s); g.globalAlpha = a;
-      g.font = '32px "TG Tebal"'; const tw = g.measureText(P.nama).width, w = tw + 44, h = 58;
-      g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
-      rrect(g, -w / 2, -h - 10, w, h, 16); g.fillStyle = '#ffffff'; g.fill();
-      g.beginPath(); g.moveTo(-12, -11); g.lineTo(12, -11); g.lineTo(0, 4); g.closePath(); g.fill();
-      g.shadowColor = 'transparent'; g.fillStyle = P.col; rrect(g, -w / 2, -h - 10, 10, h, 5); g.fill();
+      const fs = besar ? 32 : 23, h = besar ? 58 : 42, ang = besar ? 44 : 34;
+      g.save(); g.font = `${fs}px "TG Tebal"`; const tw = g.measureText(P.nama).width, w = tw + (besar ? 44 : 34); g.restore();
+      const lx = clamp(q.x, w / 2 + 36, W - w / 2 - 36), ly = Math.max(q.y - ang, h + 40);
+      const rect = [lx - w / 2, ly - h - 10, lx + w / 2, ly];
+      if (q.x < -40 || q.x > W + 40 || q.y < 20 || q.y > 1880) continue;
+      if (kecil && (kena(rect, zona) || kena(rect, dipakai))) continue;
+      dipakai.push([rect[0] - 8, rect[1] - 6, rect[2] + 8, rect[3] + 6]);
+      const s = besar ? E.outBack(clamp(P.labelA)) : 1, a = (besar ? clamp(P.labelA * 2) : 0.88 * clamp(P.labelMini)) * F.petaA;
+      g.save(); g.translate(lx, ly); g.scale(s, s); g.globalAlpha = a;
+      g.font = `${fs}px "TG Tebal"`;
+      g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = besar ? 16 : 10; g.shadowOffsetY = besar ? 6 : 4;
+      rrect(g, -w / 2, -h - 10, w, h, besar ? 16 : 12); g.fillStyle = '#ffffff'; g.fill();
+      const tx = clamp(q.x - lx, -w / 2 + 14, w / 2 - 14);  // ujung segitiga tetap menunjuk pin walau label digeser
+      g.beginPath(); g.moveTo(tx - 12, -11); g.lineTo(tx + 12, -11); g.lineTo(tx, 4); g.closePath(); g.fill();
+      g.shadowColor = 'transparent'; g.fillStyle = P.col; rrect(g, -w / 2, -h - 10, besar ? 10 : 8, h, 5); g.fill();
       g.fillStyle = gelap(P.col, 0.8); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(P.nama, 5, -h / 2 - 10 + 2);
       g.restore();
     }
@@ -314,8 +329,10 @@ export class Hamparan {
     const klasik = this.G.judul_gaya === 'klasik';      // bawaan: modern (Poppins ExtraBold, outline putih); 'klasik' = Playfair emas
     og.font = klasik ? `${size}px "TG Judul"` : `${Math.round(size * 0.9)}px ${this.judulFont}`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';
     if (!klasik) og.letterSpacing = '1px';
-    const s = a.judul, full = og.measureText(s).width, k = Math.min(1, (W - 90) / full);
-    const chars = [...s], xs = chars.map((_, i) => og.measureText(chars.slice(0, i).join('')).width);
+    const s = a.judul, gap = klasik ? 0 : size * (this.G.judul_spasi ?? 0.2);   // outline tebal menelan spasi -> lebarkan celah antarkata
+    const chars = [...s], nsp = i => chars.slice(0, i).filter(c => c === ' ').length;
+    const xs = chars.map((_, i) => og.measureText(chars.slice(0, i).join('')).width + gap * nsp(i));
+    const full = og.measureText(s).width + gap * nsp(chars.length), k = Math.min(1, (W - 90) / full);
     const gr = og.createLinearGradient(0, 150 - size * 0.5, 0, 150 + size * 0.5);
     const WJ = klasik ? EMAS : (this.G.judul_warna || ['#ffe44d', '#ffb21f', '#ff6a1a']);
     gr.addColorStop(0, WJ[0]); gr.addColorStop(0.5, WJ[1]); gr.addColorStop(1, WJ[2]);

@@ -1,525 +1,532 @@
 {
- "judul_video": "Malam Tahun Baru di Jogja",
- "kredit": "Citra: Esri · Peta: © OpenStreetMap · Data: Polda DIY (31-12-2025)",
- "label_wilayah": "KOTA YOGYAKARTA",
- "kata_kunci": [
-  "450 ribu orang",
-  "tahun baru",
-  "garis",
-  "Sultan",
-  "270 tahun",
-  "Sumbu Filosofi",
-  "Tugu",
-  "Malioboro",
-  "Titik Nol",
-  "Keraton",
-  "dua titik utama",
-  "tengah malam",
-  "jam 6 sore",
-  "lautan manusia",
-  "Alun-Alun Kidul",
-  "Bukit Bintang",
-  "Patuk",
-  "lampu kota"
- ],
- "peta": {
-  "mosaic": [
-   "mosaic_esri_z13.jpg",
-   "mosaic_esri_z16.jpg"
+  "judul_video": "Malam Tahun Baru di Jogja",
+  "kredit": "Citra: Esri · Peta: © OpenStreetMap · Data: Polda DIY (31-12-2025)",
+  "label_wilayah": "KOTA YOGYAKARTA",
+  "kata_kunci": [
+    "450 ribu orang",
+    "tahun baru",
+    "garis",
+    "Sultan",
+    "270 tahun",
+    "Sumbu Filosofi",
+    "Tugu",
+    "Malioboro",
+    "Titik Nol",
+    "Keraton",
+    "dua titik utama",
+    "tengah malam",
+    "jam 6 sore",
+    "lautan manusia",
+    "Alun-Alun Kidul",
+    "Bukit Bintang",
+    "Patuk",
+    "lampu kota"
   ],
-  "wilayah": "data/kota.json",
-  "kamera": {
-   "lon": 110.375,
-   "lat": -7.8,
-   "zoom": 14
+  "peta": {
+    "mosaic": [
+      "mosaic_esri_z13.jpg",
+      "mosaic_esri_z16.jpg"
+    ],
+    "wilayah": "data/kota.json",
+    "kamera": {
+      "lon": 110.375,
+      "lat": -7.8,
+      "zoom": 14
+    },
+    "penanda": {
+      "TUGU": {
+        "lonlat": [
+          110.36707,
+          -7.78291
+        ],
+        "warna": "emas",
+        "angkat_km": 0.06,
+        "gumpal": 0.45
+      },
+      "MALIOBORO": {
+        "lonlat": [
+          110.36578,
+          -7.79325
+        ],
+        "warna": "merah",
+        "gumpal": 0.55
+      },
+      "TITIK NOL": {
+        "lonlat": [
+          110.36475,
+          -7.80137
+        ],
+        "warna": "pink",
+        "gumpal": 0.55
+      },
+      "ALUN-ALUN KIDUL": {
+        "lonlat": [
+          110.3632,
+          -7.81184
+        ],
+        "warna": "tosca",
+        "gumpal": 0.5
+      },
+      "ALUN-ALUN PASEBAN": {
+        "lonlat": [
+          110.32738,
+          -7.88775
+        ],
+        "warna": "hijau",
+        "gumpal": 0.8
+      },
+      "BUKIT BINTANG": {
+        "lonlat": [
+          110.4797,
+          -7.84608
+        ],
+        "warna": "biru",
+        "gumpal": 0.45
+      },
+      "PUNCAK SOSOK": {
+        "lonlat": [
+          110.42627,
+          -7.87166
+        ],
+        "warna": "ungu",
+        "gumpal": 1.0
+      },
+      "PARANGTRITIS": {
+        "lonlat": [
+          110.33701,
+          -8.02728
+        ],
+        "warna": "oranye",
+        "gumpal": 1.6
+      }
+    },
+    "rute": [
+      {
+        "nama": "sumbu",
+        "titik": [
+          [
+            110.36707,
+            -7.78291
+          ],
+          [
+            110.36578,
+            -7.79325
+          ],
+          [
+            110.36475,
+            -7.80137
+          ]
+        ],
+        "warna": "#ffd23f",
+        "terang": 3.2,
+        "lebar": 7,
+        "adegan": 1,
+        "pemicu": "Tugu,",
+        "durasi": 3.2
+      }
+    ],
+    "model": [
+      {
+        "jenis": "tugu_pal_putih",
+        "lonlat": [
+          110.36707,
+          -7.78291
+        ],
+        "skala": 11,
+        "adegan": 0,
+        "pemicu": "tumpah"
+      }
+    ]
   },
-  "penanda": {
-   "TUGU": {
-    "lonlat": [
-     110.36707,
-     -7.78291
-    ],
-    "warna": "emas",
-    "angkat_km": 0.06,
-    "gumpal": 0.45
-   },
-   "MALIOBORO": {
-    "lonlat": [
-     110.36578,
-     -7.79325
-    ],
-    "warna": "merah",
-    "gumpal": 0.55
-   },
-   "TITIK NOL": {
-    "lonlat": [
-     110.36475,
-     -7.80137
-    ],
-    "warna": "pink",
-    "gumpal": 0.55
-   },
-   "ALUN-ALUN KIDUL": {
-    "lonlat": [
-     110.3632,
-     -7.81184
-    ],
-    "warna": "tosca",
-    "gumpal": 0.5
-   },
-   "ALUN-ALUN PASEBAN": {
-    "lonlat": [
-     110.32738,
-     -7.88775
-    ],
-    "warna": "hijau",
-    "gumpal": 0.8
-   },
-   "BUKIT BINTANG": {
-    "lonlat": [
-     110.4797,
-     -7.84608
-    ],
-    "warna": "biru",
-    "gumpal": 1.2
-   },
-   "PUNCAK SOSOK": {
-    "lonlat": [
-     110.42627,
-     -7.87166
-    ],
-    "warna": "ungu",
-    "gumpal": 1.0
-   },
-   "PARANGTRITIS": {
-    "lonlat": [
-     110.33701,
-     -8.02728
-    ],
-    "warna": "oranye",
-    "gumpal": 1.6
-   }
-  },
-  "rute": [
-   {
-    "nama": "sumbu",
-    "titik": [
-     [
-      110.36707,
-      -7.78291
-     ],
-     [
-      110.36578,
-      -7.79325
-     ],
-     [
-      110.36475,
-      -7.80137
-     ]
-    ],
-    "warna": "#ffd23f",
-    "terang": 3.2,
-    "lebar": 7,
-    "adegan": 1,
-    "pemicu": "Tugu,",
-    "durasi": 3.2
-   }
+  "adegan": [
+    {
+      "vo": "Tiap malam tahun baru, lebih dari 450 ribu orang tumpah ke pusat Jogja. Tapi tahukah kamu? Mereka berdiri di atas satu garis... garis Sultan, lebih dari 270 tahun lalu!",
+      "wav": "vo/0_hook.wav",
+      "kartu": null,
+      "radar": true,
+      "wilayah_pemicu": "pusat",
+      "label_wilayah_pemicu": "pusat",
+      "judul": "450 RIBU ORANG!",
+      "judul_pemicu": "450",
+      "pil": [
+        {
+          "teks": "MALAM TAHUN BARU 2026 · DATA POLDA DIY",
+          "warna": "oranye",
+          "pemicu": "tumpah"
+        },
+        {
+          "teks": "BERDIRI DI ATAS GARIS SULTAN",
+          "warna": "emas",
+          "pemicu": "garis"
+        }
+      ],
+      "peta": {
+        "lon": 110.36578,
+        "lat": -7.79325,
+        "zoom": 14,
+        "gumpalan": [
+          {
+            "penanda": "MALIOBORO",
+            "pemicu": "tumpah"
+          }
+        ]
+      }
+    },
+    {
+      "vo": "Itulah Sumbu Filosofi. Dari Tugu, lurus ke selatan, menyusuri Malioboro, sampai Titik Nol.",
+      "wav": "vo/1_garis.wav",
+      "kartu": null,
+      "radar": false,
+      "judul": "SUMBU FILOSOFI",
+      "judul_pemicu": "Sumbu",
+      "peta": {
+        "lon": 110.36475,
+        "lat": -7.80137,
+        "zoom": 14,
+        "gumpalan": [
+          {
+            "penanda": "TUGU",
+            "pemicu": "Tugu,"
+          },
+          {
+            "penanda": "MALIOBORO",
+            "pemicu": "Malioboro,"
+          },
+          {
+            "penanda": "TITIK NOL",
+            "pemicu": "Titik"
+          }
+        ]
+      },
+      "kamera3d": [
+        {
+          "pemicu": 0,
+          "penanda": "MALIOBORO",
+          "radius_km": 4.2,
+          "tinggi_km": 2.4,
+          "arah": 120,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": 6.6,
+          "penanda": "MALIOBORO",
+          "radius_km": 4.2,
+          "tinggi_km": 2.4,
+          "arah": 240,
+          "ease": "inOutSine"
+        }
+      ]
+    },
+    {
+      "vo": "Di Tugu, warga duduk memenuhi jalan. Di Malioboro, kendaraan disingkirkan sejak sore. Yang tersisa... lautan manusia!",
+      "wav": "vo/2_kota.wav",
+      "kartu": null,
+      "radar": false,
+      "judul": "LAUTAN MANUSIA",
+      "judul_pemicu": "Tugu,",
+      "pil": [
+        {
+          "teks": "WARGA DUDUK MEMENUHI JALAN",
+          "warna": "merah",
+          "pemicu": "warga"
+        },
+        {
+          "teks": "KENDARAAN DISINGKIRKAN SEJAK SORE",
+          "warna": "oranye",
+          "pemicu": "kendaraan"
+        }
+      ],
+      "peta": {
+        "lon": 110.36578,
+        "lat": -7.79325,
+        "zoom": 15,
+        "gumpalan": [
+          {
+            "penanda": "TUGU",
+            "pemicu": "Tugu,"
+          },
+          {
+            "penanda": "MALIOBORO",
+            "pemicu": "Malioboro,"
+          }
+        ]
+      },
+      "kamera3d": [
+        {
+          "pemicu": 0.3,
+          "penanda": "TUGU",
+          "radius_km": 1.6,
+          "tinggi_km": 0.45,
+          "arah": -40,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": "Malioboro,",
+          "penanda": "TUGU",
+          "radius_km": 1.6,
+          "tinggi_km": 0.45,
+          "arah": 60,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": 8.9,
+          "penanda": "TITIK NOL",
+          "radius_km": 2.0,
+          "tinggi_km": 0.5,
+          "arah": 230,
+          "ease": "inOutSine"
+        }
+      ]
+    },
+    {
+      "vo": "Mau versi alun-alun? Alun-Alun Kidul selalu penuh, dan di Bantul, Alun-Alun Paseban juga diprediksi ramai.",
+      "wav": "vo/3_alun.wav",
+      "kartu": null,
+      "radar": false,
+      "judul": "VERSI ALUN-ALUN",
+      "judul_pemicu": "Mau",
+      "pil": {
+        "teks": "TITIK RAMAI VERSI SATPOL PP DIY",
+        "warna": "tosca",
+        "pemicu": "Paseban"
+      },
+      "peta": {
+        "lon": 110.345,
+        "lat": -7.85,
+        "zoom": 13,
+        "gumpalan": [
+          {
+            "penanda": "ALUN-ALUN KIDUL",
+            "pemicu": "Kidul"
+          },
+          {
+            "penanda": "ALUN-ALUN PASEBAN",
+            "pemicu": "Paseban"
+          }
+        ]
+      },
+      "kamera3d": [
+        {
+          "pemicu": 0.4,
+          "penanda": "ALUN-ALUN KIDUL",
+          "radius_km": 2.4,
+          "tinggi_km": 1.3,
+          "arah": 150,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": "Bantul,",
+          "penanda": "ALUN-ALUN KIDUL",
+          "radius_km": 2.8,
+          "tinggi_km": 1.6,
+          "arah": 210,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": "Paseban",
+          "penanda": "ALUN-ALUN PASEBAN",
+          "radius_km": 3.2,
+          "tinggi_km": 1.8,
+          "arah": 230,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": 8.2,
+          "penanda": "ALUN-ALUN PASEBAN",
+          "radius_km": 3.2,
+          "tinggi_km": 1.8,
+          "arah": 300,
+          "ease": "inOutSine"
+        }
+      ]
+    },
+    {
+      "vo": "Atau naik ke bukit! Dari Bukit Bintang di Patuk, lampu kota berkelip seperti bintang. Di Puncak Sosok, hampir 5 ribu orang pernah menunggu pergantian tahun.",
+      "wav": "vo/4_bukit.wav",
+      "kartu": null,
+      "radar": false,
+      "judul": "LAMPU KOTA DARI BUKIT",
+      "judul_pemicu": "Atau",
+      "pil": [
+        {
+          "teks": "BUKIT BINTANG · PATUK",
+          "warna": "biru",
+          "pemicu": "Bintang"
+        },
+        {
+          "teks": "±5 RIBU ORANG (TAHUN BARU 2023)",
+          "warna": "ungu",
+          "pemicu": "Sosok,"
+        }
+      ],
+      "peta": {
+        "lon": 110.45,
+        "lat": -7.86,
+        "zoom": 12,
+        "gumpalan": [
+          {
+            "penanda": "BUKIT BINTANG",
+            "pemicu": "bukit!"
+          },
+          {
+            "penanda": "PUNCAK SOSOK",
+            "pemicu": "Sosok,"
+          }
+        ]
+      },
+      "kamera3d": [
+        {
+          "pemicu": 0.3,
+          "penanda": "BUKIT BINTANG",
+          "radius_km": 4.6,
+          "tinggi_km": 2.2,
+          "arah": 200,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": "Patuk,",
+          "penanda": "BUKIT BINTANG",
+          "radius_km": 3.6,
+          "tinggi_km": 1.5,
+          "arah": 245,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": "lampu",
+          "penanda": "MALIOBORO",
+          "jarak_km": 13.4,
+          "miring": 84,
+          "arah": 280,
+          "fov": 34,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": "Sosok,",
+          "penanda": "PUNCAK SOSOK",
+          "radius_km": 3.2,
+          "tinggi_km": 1.5,
+          "arah": 300,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": 9.5,
+          "penanda": "PUNCAK SOSOK",
+          "radius_km": 3.2,
+          "tinggi_km": 1.5,
+          "arah": 30,
+          "ease": "inOutSine"
+        }
+      ]
+    },
+    {
+      "vo": "Dan di selatan, Parangtritis selalu jadi tujuan utama, menyambut tahun baru dengan deru ombak.",
+      "wav": "vo/5_pantai.wav",
+      "kartu": null,
+      "radar": false,
+      "judul": "PARANGTRITIS",
+      "judul_pemicu": "Parangtritis",
+      "pil": {
+        "teks": "TUJUAN UTAMA (POLRES BANTUL)",
+        "warna": "oranye",
+        "pemicu": "tujuan"
+      },
+      "peta": {
+        "lon": 110.337,
+        "lat": -8.027,
+        "zoom": 13,
+        "gumpalan": [
+          {
+            "penanda": "PARANGTRITIS",
+            "pemicu": "Parangtritis"
+          }
+        ]
+      },
+      "kamera3d": [
+        {
+          "pemicu": 0.3,
+          "penanda": "PARANGTRITIS",
+          "radius_km": 4.5,
+          "tinggi_km": 1.6,
+          "arah": 140,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": 5.4,
+          "penanda": "PARANGTRITIS",
+          "radius_km": 4.5,
+          "tinggi_km": 1.6,
+          "arah": 240,
+          "ease": "inOutSine"
+        }
+      ]
+    },
+    {
+      "vo": "Jadi, kamu tim kota, tim bukit, atau tim pantai?",
+      "wav": "vo/6_penutup.wav",
+      "kartu": null,
+      "radar": false,
+      "judul": "KOTA, BUKIT, ATAU PANTAI?",
+      "judul_pemicu": "Jadi,",
+      "kembang_api_pemicu": "kota,",
+      "pil": {
+        "teks": "TULIS JAWABANMU DI KOMENTAR",
+        "warna": "biru",
+        "pemicu": "Jadi,"
+      },
+      "peta": {
+        "lon": 110.39,
+        "lat": -7.89,
+        "zoom": 11
+      },
+      "kamera3d": [
+        {
+          "pemicu": 0.2,
+          "lon": 110.39,
+          "lat": -7.89,
+          "radius_km": 26,
+          "tinggi_km": 16,
+          "arah": 200,
+          "ease": "inOutSine"
+        },
+        {
+          "pemicu": 7.0,
+          "lon": 110.39,
+          "lat": -7.89,
+          "radius_km": 30,
+          "tinggi_km": 20,
+          "arah": 300,
+          "ease": "inOutSine"
+        }
+      ]
+    }
   ],
-  "model": [
-   {
-    "jenis": "tugu_pal_putih",
-    "lonlat": [
-     110.36707,
-     -7.78291
+  "3d": {
+    "mode": "neon",
+    "relief": 1.7,
+    "osm_zoom": 14,
+    "neon": true,
+    "warna_batas": "#5fe8ff",
+    "warna_batas_halo": "#1aa8ff",
+    "warna_tirai": "#3fc8ff",
+    "redup": 0.75,
+    "puncak_min": 99999,
+    "kota_maks": 0,
+    "sederhana": 0.0004,
+    "cta_durasi": 3.4,
+    "bangunan": true,
+    "bangunan_pusat": [
+      110.3655,
+      -7.7975
     ],
-    "skala": 11,
-    "adegan": 0,
-    "pemicu": "tumpah"
-   }
-  ]
- },
- "adegan": [
-  {
-   "vo": "Tiap malam tahun baru, lebih dari 450 ribu orang tumpah ke pusat Jogja. Tapi tahukah kamu? Mereka berdiri di atas satu garis... garis Sultan, lebih dari 270 tahun lalu!",
-   "wav": "vo/0_hook.wav",
-   "kartu": null,
-   "radar": true,
-   "wilayah_pemicu": "pusat",
-   "label_wilayah_pemicu": "pusat",
-   "judul": "450 RIBU ORANG!",
-   "judul_pemicu": "450",
-   "pil": [
-    {
-     "teks": "MALAM TAHUN BARU 2026 · DATA POLDA DIY",
-     "warna": "oranye",
-     "pemicu": "tumpah"
-    },
-    {
-     "teks": "BERDIRI DI ATAS GARIS SULTAN",
-     "warna": "emas",
-     "pemicu": "garis"
-    }
-   ],
-   "peta": {
-    "lon": 110.36578,
-    "lat": -7.79325,
-    "zoom": 14,
-    "gumpalan": [
-     {
-      "penanda": "MALIOBORO",
-      "pemicu": "tumpah",
-      "label": false
-     }
-    ]
-   }
-  },
-  {
-   "vo": "Itulah Sumbu Filosofi. Dari Tugu, lurus ke selatan, menyusuri Malioboro, sampai Titik Nol.",
-   "wav": "vo/1_garis.wav",
-   "kartu": null,
-   "radar": false,
-   "judul": "SUMBU FILOSOFI",
-   "judul_pemicu": "Sumbu",
-   "peta": {
-    "lon": 110.36475,
-    "lat": -7.80137,
-    "zoom": 14,
-    "gumpalan": [
-     {
-      "penanda": "TUGU",
-      "pemicu": "Tugu,"
-     },
-     {
-      "penanda": "MALIOBORO",
-      "pemicu": "Malioboro,"
-     },
-     {
-      "penanda": "TITIK NOL",
-      "pemicu": "Titik"
-     }
-    ]
-   },
-   "kamera3d": [
-    {
-     "pemicu": 0,
-     "penanda": "MALIOBORO",
-     "radius_km": 4.2,
-     "tinggi_km": 2.4,
-     "arah": 120,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 6.6,
-     "penanda": "MALIOBORO",
-     "radius_km": 4.2,
-     "tinggi_km": 2.4,
-     "arah": 240,
-     "ease": "inOutSine"
-    }
-   ]
-  },
-  {
-   "vo": "Di Tugu, warga duduk memenuhi jalan. Di Malioboro, kendaraan disingkirkan sejak sore. Yang tersisa... lautan manusia!",
-   "wav": "vo/2_kota.wav",
-   "kartu": null,
-   "radar": false,
-   "judul": "LAUTAN MANUSIA",
-   "judul_pemicu": "lautan",
-   "pil": [
-    {
-     "teks": "WARGA DUDUK MEMENUHI JALAN",
-     "warna": "merah",
-     "pemicu": "warga"
-    },
-    {
-     "teks": "KENDARAAN DISINGKIRKAN SEJAK SORE",
-     "warna": "oranye",
-     "pemicu": "kendaraan"
-    }
-   ],
-   "peta": {
-    "lon": 110.36578,
-    "lat": -7.79325,
-    "zoom": 15,
-    "gumpalan": [
-     {
-      "penanda": "TUGU",
-      "pemicu": "Tugu,"
-     },
-     {
-      "penanda": "MALIOBORO",
-      "pemicu": "Malioboro,"
-     }
-    ]
-   },
-   "kamera3d": [
-    {
-     "pemicu": 0.3,
-     "penanda": "TUGU",
-     "radius_km": 1.6,
-     "tinggi_km": 0.45,
-     "arah": -40,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": "Malioboro,",
-     "penanda": "TUGU",
-     "radius_km": 1.6,
-     "tinggi_km": 0.45,
-     "arah": 60,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 8.9,
-     "penanda": "TITIK NOL",
-     "radius_km": 2.0,
-     "tinggi_km": 0.5,
-     "arah": 230,
-     "ease": "inOutSine"
-    }
-   ]
-  },
-  {
-   "vo": "Mau versi alun-alun? Alun-Alun Kidul selalu penuh, dan di Bantul, Alun-Alun Paseban juga diprediksi ramai.",
-   "wav": "vo/3_alun.wav",
-   "kartu": null,
-   "radar": false,
-   "judul": "VERSI ALUN-ALUN",
-   "judul_pemicu": "Mau",
-   "pil": {
-    "teks": "TITIK RAMAI VERSI SATPOL PP DIY",
-    "warna": "tosca",
-    "pemicu": "Paseban"
-   },
-   "peta": {
-    "lon": 110.345,
-    "lat": -7.85,
-    "zoom": 13,
-    "gumpalan": [
-     {
-      "penanda": "ALUN-ALUN KIDUL",
-      "pemicu": "Kidul"
-     },
-     {
-      "penanda": "ALUN-ALUN PASEBAN",
-      "pemicu": "Paseban"
-     }
-    ]
-   },
-   "kamera3d": [
-    {
-     "pemicu": 0.4,
-     "penanda": "ALUN-ALUN KIDUL",
-     "radius_km": 2.4,
-     "tinggi_km": 1.3,
-     "arah": 150,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": "Bantul,",
-     "penanda": "ALUN-ALUN KIDUL",
-     "radius_km": 2.8,
-     "tinggi_km": 1.6,
-     "arah": 210,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": "Paseban",
-     "penanda": "ALUN-ALUN PASEBAN",
-     "radius_km": 3.2,
-     "tinggi_km": 1.8,
-     "arah": 230,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 8.2,
-     "penanda": "ALUN-ALUN PASEBAN",
-     "radius_km": 3.2,
-     "tinggi_km": 1.8,
-     "arah": 300,
-     "ease": "inOutSine"
-    }
-   ]
-  },
-  {
-   "vo": "Atau naik ke bukit! Dari Bukit Bintang di Patuk, lampu kota berkelip seperti bintang. Di Puncak Sosok, hampir 5 ribu orang pernah menunggu pergantian tahun.",
-   "wav": "vo/4_bukit.wav",
-   "kartu": null,
-   "radar": false,
-   "judul": "LAMPU KOTA DARI BUKIT",
-   "judul_pemicu": "lampu",
-   "pil": [
-    {
-     "teks": "BUKIT BINTANG · PATUK",
-     "warna": "biru",
-     "pemicu": "Bintang"
-    },
-    {
-     "teks": "±5 RIBU ORANG (TAHUN BARU 2023)",
-     "warna": "ungu",
-     "pemicu": "hampir"
-    }
-   ],
-   "peta": {
-    "lon": 110.45,
-    "lat": -7.86,
-    "zoom": 12,
-    "gumpalan": [
-     {
-      "penanda": "BUKIT BINTANG",
-      "pemicu": "Bintang"
-     },
-     {
-      "penanda": "PUNCAK SOSOK",
-      "pemicu": "Sosok,"
-     }
-    ]
-   },
-   "kamera3d": [
-    {
-     "pemicu": 0.3,
-     "penanda": "BUKIT BINTANG",
-     "radius_km": 5,
-     "tinggi_km": 2.2,
-     "arah": 60,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": "lampu",
-     "penanda": "MALIOBORO",
-     "jarak_km": 13.4,
-     "miring": 84,
-     "arah": 280,
-     "fov": 34,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": "Sosok,",
-     "penanda": "PUNCAK SOSOK",
-     "radius_km": 3.2,
-     "tinggi_km": 1.5,
-     "arah": 300,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 9.5,
-     "penanda": "PUNCAK SOSOK",
-     "radius_km": 3.2,
-     "tinggi_km": 1.5,
-     "arah": 30,
-     "ease": "inOutSine"
-    }
-   ]
-  },
-  {
-   "vo": "Dan di selatan, Parangtritis selalu jadi tujuan utama, menyambut tahun baru dengan deru ombak.",
-   "wav": "vo/5_pantai.wav",
-   "kartu": null,
-   "radar": false,
-   "judul": "PARANGTRITIS",
-   "judul_pemicu": "Parangtritis",
-   "pil": {
-    "teks": "TUJUAN UTAMA (POLRES BANTUL)",
-    "warna": "oranye",
-    "pemicu": "tujuan"
-   },
-   "peta": {
-    "lon": 110.337,
-    "lat": -8.027,
-    "zoom": 13,
-    "gumpalan": [
-     {
-      "penanda": "PARANGTRITIS",
-      "pemicu": "Parangtritis"
-     }
-    ]
-   },
-   "kamera3d": [
-    {
-     "pemicu": 0.3,
-     "penanda": "PARANGTRITIS",
-     "radius_km": 4.5,
-     "tinggi_km": 1.6,
-     "arah": 140,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 5.4,
-     "penanda": "PARANGTRITIS",
-     "radius_km": 4.5,
-     "tinggi_km": 1.6,
-     "arah": 240,
-     "ease": "inOutSine"
-    }
-   ]
-  },
-  {
-   "vo": "Jadi, kamu tim kota, tim bukit, atau tim pantai?",
-   "wav": "vo/6_penutup.wav",
-   "kartu": null,
-   "radar": false,
-   "judul": "KOTA, BUKIT, ATAU PANTAI?",
-   "judul_pemicu": "Jadi,",
-   "kembang_api_pemicu": "kota,",
-   "pil": {
-    "teks": "TULIS JAWABANMU DI KOMENTAR",
-    "warna": "biru",
-    "pemicu": "atau"
-   },
-   "peta": {
-    "lon": 110.39,
-    "lat": -7.89,
-    "zoom": 11
-   },
-   "kamera3d": [
-    {
-     "pemicu": 0.2,
-     "lon": 110.39,
-     "lat": -7.89,
-     "radius_km": 26,
-     "tinggi_km": 16,
-     "arah": 200,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 7.0,
-     "lon": 110.39,
-     "lat": -7.89,
-     "radius_km": 30,
-     "tinggi_km": 20,
-     "arah": 300,
-     "ease": "inOutSine"
-    }
-   ]
+    "bangunan_radius_km": 3.0,
+    "bangunan_luar_km": 4.5,
+    "awan3d": true,
+    "cahaya": "meriah",
+    "guncang": 0.5,
+    "hentak": 0.4,
+    "goyang": 0.5,
+    "spiral": 220,
+    "slowmo_pin": false,
+    "judul_preset": "C"
   }
- ],
- "3d": {
-  "mode": "neon",
-  "relief": 1.7,
-  "osm_zoom": 14,
-  "neon": true,
-  "warna_batas": "#5fe8ff",
-  "warna_batas_halo": "#1aa8ff",
-  "warna_tirai": "#3fc8ff",
-  "redup": 0.75,
-  "puncak_min": 99999,
-  "kota_maks": 0,
-  "sederhana": 0.0004,
-  "cta_durasi": 3.4,
-  "bangunan": true,
-  "bangunan_pusat": [
-   110.3655,
-   -7.7975
-  ],
-  "bangunan_radius_km": 3.0,
-  "bangunan_luar_km": 4.5,
-  "awan3d": true,
-  "cahaya": "meriah",
-  "guncang": 0.5,
-  "hentak": 0.4,
-  "goyang": 0.5,
-  "spiral": 220,
-  "slowmo_pin": false,
-  "judul_preset": "C"
- }
 }

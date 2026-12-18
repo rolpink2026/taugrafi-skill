@@ -155,6 +155,19 @@ A Poppins kuning-oranye/putih · B Fredoka putih/pink · C Fredoka pink pastel/p
 F Lilita One cyan/navy · G Nunito Black putih/oranye · H Chewy kuning/merah · I Paytone One putih/tosca. Tanya user preset mana sebelum render.
 Bawaan modern: Poppins ExtraBold, isian kuning→oranye, **outline putih** tebal + bayangan gelap lembut (`judul_warna`,
 `judul_garis`). `"judul_gaya": "klasik"` = Playfair serif emas (user menilai terlalu kaku/kuno).
+Celah antarkata judul dilebarkan otomatis (`judul_spasi`, bawaan 0,2 × ukuran) karena outline tebal menelan spasi
+("KOTADARI"). Judul muncul di AWAL adegan: `judul_pemicu` = kata pertama narasi adegan, jangan kata di tengah
+(adegan tanpa judul selama 7 dtk terasa kosong).
+
+### Label pin
+Pin adegan aktif berlabel besar; pin lain yang **sudah mendarat** tetap berlabel kecil (`"label_tetap": false` untuk mematikan),
+jadi tiap tempat selalu bernama. Label dijepit ke dalam layar dan menghindari panel HUD, judul, pil, subtitle, serta label lain.
+Jangan pakai `"label": false` di gumpalan kecuali memang tak perlu nama. Tempat di luar kota (bukit, pantai) gelap: daratkan
+pinnya saat kata pertama yang menyebut tempat itu, `gumpal` kecil (±0,45) supaya gumpalan tidak menutupi layar, dan tahan
+kamera di pin itu sampai namanya selesai diucapkan sebelum pindah bidikan.
+
+### Pil
+Pil terakhir harus muncul ≥2 dtk sebelum kartu follow (3 dtk terakhir), jika tidak, yang terlihat hanya kapsul kosong.
 
 ### Gerak kamera tenang (jangan "ngebut" / bergetar tanpa sebab)
 - Guncang hanya saat pin mendarat **dan** kamera tidak sedang bidikan rendah (pin disembunyikan di bidikan rendah).

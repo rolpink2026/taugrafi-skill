@@ -155,7 +155,7 @@ async function mulai() {
     const chipA = (t < (A[0].kartu_t ?? 0) + 0.5 ? 1 : 1 - aPeta) * (1 - cta);
     const sa = sungaiA ? clamp((t - sungaiT - 1.0) / 0.4) * (1 - smooth(sungaiA.t1 - 0.4, sungaiA.t1 - 0.1, t)) : 0;
     const F = {
-      adegan: A.find(a => t < a.t1) || A[A.length - 1], proj, kartu: kinfo, kartuMasuk0: A[0].kartu_t,
+      t, adegan: A.find(a => t < a.t1) || A[A.length - 1], proj, kartu: kinfo, kartuMasuk0: A[0].kartu_t,
       cam: { target: ps.target, alt: kam.cam.position.y / peta.EX, bear: ps.p.bear }, hudA, chipA, petaA: 1 - cta,
       pins: Object.values(lap.pins), sungai: sungaiLab.map(s => ({ ...s, a: sa })), pusatWilayah,
       neonA: S.neonDalam * aPeta, radarLewat: xz => radarLewat(S, xz),

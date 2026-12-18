@@ -235,7 +235,7 @@ export class Lapisan {
       }
       // label muncul +0,45 dtk sesudah mendarat (dalam jendela adegan yang memakainya)
       let la = 0; for (const [a0, a1, on, tg] of P.label) if (on && t >= a0 && t < a1) la = prog(t, Math.max(tg, a0) + 0.4, 0.35);
-      P.labelA = la;
+      P.labelA = la; P.labelMini = prog(t, P.t + 0.85, 0.4);
     }
     for (; bi < 6; bi++) { U.uBlob.value[bi].w = 0; U.uRing.value[bi].w = 0; }
     // percikan cahaya saat pin mendarat
