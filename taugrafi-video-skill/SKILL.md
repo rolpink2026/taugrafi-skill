@@ -30,8 +30,8 @@ Kalau user minta video tapi **belum ada naskah**:
 3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
    Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
-   **VO belum final sebelum user bilang oke**: kirim draf naskah + draf suara (mp3 gabungan) dulu, tunggu persetujuan,
-   baru render video penuh.
+   **Hemat kuota Cartesia**: selama draf pakai gTTS gratis (bawaan). Cartesia (`VO_FINAL=1`) HANYA sesudah user meng-oke-kan
+   video drafnya, lalu render ulang dengan VO final. VO dinormalisasi otomatis ke -16 LUFS (Cartesia mentah ±-33 LUFS = terlalu pelan).
 4. **Gambar**: foto berlisensi bebas lewat `alat/commons.py` (catat lisensi + pemotret untuk `kartu_label`), kartu
    **ilustrasi rekonstruksi 3D** (`render3d.mjs --ilustrasi`, gratis, cocok untuk sejarah/bangunan), atau gambar AI lewat Canva
    (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1 gambar uji). **Tidak memakai foto Google/Bing.**

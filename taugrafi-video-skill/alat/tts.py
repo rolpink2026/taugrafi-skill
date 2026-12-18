@@ -14,7 +14,8 @@ Cartesia (sonic-3, bahasa Indonesia):
   CARTESIA_EMOSI=excited          emosi sonic-3 (opsional; dramatis/menggebu: excited)
   TTS_JEDA=0.32 TTS_JEDA_MAKS=0.4 jeda tengah dirapatkan; gaya bercerita/dramatis: TTS_JEDA=0.5 TTS_JEDA_MAKS=0.7
   Suara laki-laki: CARTESIA_VOICE=Andi ("Andi - Dynamic Presenter", ekspresif) atau Galang (kalem)
-  TTS=gtts                        paksa gTTS
+  VO_FINAL=1                      WAJIB untuk memakai Cartesia (berbayar). Tanpa ini = gTTS gratis untuk DRAF.
+                                  Aturan user: pakai Cartesia hanya sesudah video draf sudah di-oke-kan user.
 Angka ditulis jadi kata ("1867" -> "seribu delapan ratus enam puluh tujuh") agar tidak dibaca ala Inggris.
 Kamus ucapan opsional: ucapan.json {"De Witte Paal": "De Wite Pal"} (hanya untuk suara, subtitle tetap asli).
 Sesudahnya cek dengan transkripsi balik (siapkan3d.py memakai faster-whisper) untuk nama tempat & angka.
@@ -80,6 +81,12 @@ def rapatkan(src, out, maks=0.40, sisa=0.32, ambang=-34.0):
     w = wave.open(out, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000)
     w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
 
+def normalkan(f, lufs=-16.0):
+    """keraskan VO ke standar media sosial (-16 LUFS, puncak -1,5 dB). Cartesia mentah ±-33 LUFS = terlalu pelan."""
+    tmp = f + ".norm.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample=48000", "-ac", "1", tmp], check=True)
+    os.replace(tmp, f)
+
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
 
@@ -113,9 +120,9 @@ def main():
     scenes = json.load(open(os.path.join(P, "scenes_vo.json")))
     kf = os.path.join(P, "ucapan.json"); kamus = json.load(open(kf)) if os.path.exists(kf) else {}
     key = os.environ.get("CARTESIA_API_KEY")
-    pakai_cartesia = key and os.environ.get("TTS", "cartesia") != "gtts"
+    pakai_cartesia = key and (os.environ.get("VO_FINAL") == "1" or os.environ.get("TTS") == "cartesia")
     if pakai_cartesia: vid = cartesia_voice(key, os.environ.get("CARTESIA_VOICE", "Citra"))
-    else: print("TTS: gTTS (cadangan; set CARTESIA_API_KEY untuk suara final Cartesia)")
+    else: print("TTS: gTTS (DRAF gratis). Suara final Cartesia hanya sesudah video disetujui user: VO_FINAL=1 + CARTESIA_API_KEY")
     for i, (k, t) in enumerate(scenes):
         raw = os.path.join(P, f"vo/{i}_{k}_raw." + ("wav" if pakai_cartesia else "mp3")); out = os.path.join(P, f"vo/{i}_{k}.wav")
         if pakai_cartesia:
@@ -125,6 +132,7 @@ def main():
             from gtts import gTTS
             gTTS(ucap(t, kamus), lang="id").save(raw); time.sleep(1); af = TRIM + f",atempo={tempo},aresample=48000"
         if af: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ac", "1", out], check=True)
+        normalkan(out)
         d = dur(out)
         print(f"{k:12s} {len(t.split()):3d} kata {d:6.1f} dtk {len(t.split())/d:.2f} kata/dtk")
 

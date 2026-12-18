@@ -163,6 +163,11 @@ def vo_track():
         f = a.get('wav') or f"vo/{a['i']}.wav"; f = f if os.path.isabs(f) else os.path.join(PROJ, f)
         x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32)
         i = int(a['t0'] * SR); j = min(N, i + len(x)); v[i:j] += x[:j - i]
+    # VO selalu dikeraskan: ucapan aktif ±-17 dBFS RMS (VO mentah Cartesia ±-33 LUFS terlalu pelan, kalah dari musik)
+    akt = np.abs(v) > 1e-3
+    if akt.any():
+        rms = np.sqrt(np.mean(v[akt] ** 2)); v *= min(8.0, 10 ** (-17 / 20) / max(rms, 1e-6))
+        v = np.clip(v, -0.98, 0.98)
     return v
 
 def main():
