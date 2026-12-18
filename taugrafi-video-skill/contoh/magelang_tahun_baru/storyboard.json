@@ -36,7 +36,7 @@
      -7.6079
     ],
     "warna": "emas",
-    "gumpal": 0.3
+    "gumpal": 0.22
    },
    "ALUN-ALUN": {
     "lonlat": [
@@ -44,7 +44,7 @@
      -7.4771
     ],
     "warna": "merah",
-    "gumpal": 0.3
+    "gumpal": 0.22
    },
    "GRAND ARTOS": {
     "lonlat": [
@@ -52,7 +52,7 @@
      -7.5054
     ],
     "warna": "pink",
-    "gumpal": 0.3
+    "gumpal": 0.22
    },
    "KETEP PASS": {
     "lonlat": [
@@ -60,7 +60,7 @@
      -7.4953
     ],
     "warna": "tosca",
-    "gumpal": 0.3
+    "gumpal": 0.22
    }
   },
   "rute": [],
@@ -115,6 +115,17 @@
      "tinggi_km": 3.8,
      "arah": 260,
      "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_borobudur.jpg",
+     "pemicu": "balon",
+     "judul": "BOROBUDUR",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
     }
    ]
   },
@@ -172,6 +183,17 @@
      "tinggi_km": 3.06,
      "arah": 220,
      "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_alun.jpg",
+     "pemicu": "Panggung",
+     "judul": "ALUN-ALUN MAGELANG",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
     }
    ]
   },
@@ -279,6 +301,17 @@
      "arah": 250,
      "ease": "inOutSine"
     }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_artos.jpg",
+     "pemicu": "Polisi",
+     "judul": "GRAND ARTOS",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
    ]
   },
   {
@@ -330,6 +363,17 @@
      "tinggi_km": 2.8,
      "arah": 340,
      "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_ketep.jpg",
+     "pemicu": "Selama",
+     "judul": "KETEP PASS",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
     }
    ]
   },
@@ -401,6 +445,12 @@
   "spiral": 220,
   "slowmo_pin": false,
   "judul_preset": "C",
-  "acuan": true
+  "acuan": true,
+  "cahaya_timpa": {
+   "bloom_malam": 0.6,
+   "bloom_ambang": 1.15,
+   "neon_terang": 0.7,
+   "arus_terang": 0.55
+  }
  }
 }
