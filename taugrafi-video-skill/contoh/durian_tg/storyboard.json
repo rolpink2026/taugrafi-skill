@@ -248,6 +248,7 @@
  ],
  "label_wilayah": "KABUPATEN BANJARNEGARA",
  "3d": {
+  "acuan": false,
   "mode": "campur",
   "relief": 1.7,
   "neon": true

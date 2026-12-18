@@ -19,7 +19,7 @@ Kalau user minta video tapi **belum ada naskah**:
 |---|---|---|
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
-| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
+| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **`contoh/jogja_tahun_baru/` = gaya acuan (draf 9, otomatis lewat `alat/sangar/gaya_acuan.json`)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
 
 ## Langkah
 1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,

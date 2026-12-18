@@ -209,9 +209,9 @@ export class Lapisan {
       const lt = t - P.t, dist = cam.position.distanceTo(P.base);
       // pin lain yang terlalu dekat kamera (bukan pin adegan ini) jadi gumpalan raksasa buram -> sembunyikan sementara
       let aktif = false; for (const [a0, a1, , tg] of P.label) if (t >= a0 && t < a1 && t >= tg - 0.6) aktif = true;
-      if (!aktif && lt > 0.5 && dist < (this.G.pin_sembunyi_dekat ?? 0.15) * this.R) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; P.labelA = P.labelMini = 0; P.head = null; continue; }
+      if (!aktif && lt > 0.5 && dist < (this.G.pin_sembunyi_dekat ?? 0) * this.R) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; P.labelA = P.labelMini = 0; P.head = null; continue; }
       P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = true;   // pin selalu tampil (sorot & pendar saja yang diredam di bidikan rendah)
-      const sc = clamp(dist / 19, (this.G.pin_min ?? 0.008) * this.R, 6) * (this.G.pin_skala || 1);
+      const sc = clamp(dist / 19, (this.G.pin_min ?? 0.02) * this.R, 6) * (this.G.pin_skala || 1);
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
       const bounce = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 14)) * 0.9 : 0;

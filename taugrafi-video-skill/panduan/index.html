@@ -82,6 +82,12 @@ th{color:var(--sub);font-weight:600}
 <div class="fr"><img src="gambar/terjun.jpg" alt="Kamera terjun menembus awan di atas kota"><img src="gambar/hero.jpg" alt="Kota neon dengan pin dan garis sumbu"><img src="gambar/gedung.jpg" alt="Tugu di antara gedung 3D dengan jendela menyala"></div>
 </div></header>
 
+<section class="band" id="acuan"><div class="in">
+<h2>Gaya acuan: draf 9 "Malam Tahun Baru Jogja"</h2>
+<p>Versi yang dipilih dan diunggah user. Setelannya disimpan di <code>alat/sangar/gaya_acuan.json</code> dan otomatis dipakai setiap storyboard baru (kunci di storyboard tetap menang; <code>"acuan": false</code> untuk mematikan): malam neon, cahaya meriah, gedung 3D, awan, kamera superhero + orbit spiral, judul preset C, label di tiap pin. Siang, pohon 3D, dan polaroid ilustrasi tersedia sebagai opsi.</p>
+<div class="galeri"><figure><img src="gambar/draf9_6.jpg" alt="Pembuka: kota neon dari atas" loading="lazy"><figcaption><b>Pembuka</b>terjun ke pusat kota, pin pertama menancap</figcaption></figure><figure><img src="gambar/draf9_21.jpg" alt="Tugu dan Malioboro" loading="lazy"><figcaption><b>Sumbu Filosofi</b>Tugu, Malioboro, garis emas</figcaption></figure><figure><img src="gambar/draf9_41.jpg" alt="Lampu kota dari bukit" loading="lazy"><figcaption><b>Lampu kota dari bukit</b>tiap pin tetap bernama</figcaption></figure><figure><img src="gambar/draf9_54.jpg" alt="Penutup dengan kembang api" loading="lazy"><figcaption><b>Penutup</b>pertanyaan + kartu follow</figcaption></figure></div>
+</div></section>
+
 <section class="band" id="alur" style="background:var(--bg2)"><div class="in">
 <h2>Alur kerja: draf dulu, final belakangan</h2>
 <p>Setiap video melewati draf yang dicek user sebelum memakai suara berbayar.</p>
@@ -102,8 +108,8 @@ th{color:var(--sub);font-weight:600}
 </div></section>
 
 <section class="band" id="judul" style="background:var(--bg2)"><div class="in">
-<h2>Preset judul A–I</h2>
-<p>Pilih dengan <code>"judul_preset": "C"</code> di blok <code>"3d"</code>. Semua font berlisensi SIL OFL (Google Fonts) dan sudah ada di <code>alat/sangar/fonts_pilihan/</code>. Bisa ditimpa: <code>"judul_warna": ["#ffd1ea","#ff9fd0","#ff5fae"]</code>, <code>"judul_garis": "#ffffff"</code>.</p>
+<h2>Preset judul A–J</h2>
+<p>Pilih dengan <code>"judul_preset": "C"</code> di blok <code>"3d"</code> (C = bawaan gaya acuan). Semua font berlisensi SIL OFL (Google Fonts) dan sudah ada di <code>alat/sangar/fonts_pilihan/</code>. Bisa ditimpa: <code>"judul_warna": ["#ffd1ea","#ff9fd0","#ff5fae"]</code>, <code>"judul_garis": "#ffffff"</code>.</p>
 <div class="preset" id="preset"></div>
 </div></section>
 
@@ -208,6 +214,7 @@ const P=[
 ['G','Nunito Black','putih','#ffffff','oranye','#ff7a1a'],
 ['H','Chewy','kuning','#ffd02a','merah','#e11d48'],
 ['I','Paytone One','putih','#ffffff','tosca','#0fb5ae'],
+['J','Fredoka','kuning → oranye','#ffb21f','putih','#ffffff'],
 ];
 document.getElementById('preset').innerHTML=P.map(([k,f,i,ic,o,oc])=>`<div><img src="gambar/judul_${k}.jpg" alt="Preset ${k}"><p><span class="tag">${k}</span> ${f} · isi <span class="sw" style="background:${ic}"></span> ${i} · outline <span class="sw" style="background:${oc}"></span> ${o}<br><code>"judul_preset": "${k}"</code></p></div>`).join('');
 }

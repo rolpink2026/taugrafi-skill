@@ -1,7 +1,7 @@
 # Contoh: Malam Tahun Baru di Jogja (mesin 3D, ±61 dtk, gaya dramatis)
 
-Naskah + fakta: `taugrafi-skill/contoh/11-daerah-malam-tahun-baru-jogja.md`. Semua adegan peta (tanpa kartu). Draf 10: `"mode": "siang"` atas permintaan user (sebelumnya `"neon"`), judul preset J,
-pohon 3D perbukitan, polaroid ilustrasi AI `foto/p_*.jpg` (dibuat di Canva user, tidak di-commit; kredit "bukan foto asli").
+Naskah + fakta: `taugrafi-skill/contoh/11-daerah-malam-tahun-baru-jogja.md`. Semua adegan peta (tanpa kartu), `"mode": "neon"`. **Ini draf 9 = gaya acuan skill** (diunggah user).
+Draf 10 (siang, pohon 3D, judul J, polaroid ilustrasi) tidak dipilih; fiturnya tetap ada sebagai opsi.
 Aset peta (mosaik z16/z13, batas kota, cache DEM/OSM) sama dengan `contoh/jogja_sumbu/`.
 
 Suara laki-laki dramatis:

@@ -23,7 +23,7 @@ export class Pohon {
   }
 
   build(scene) {
-    const G = this.G; if (G.pohon === false) return;
+    const G = this.G; if (G.pohon !== true) return;      // opsional: gaya acuan (draf 9 NYE Jogja) tanpa pohon
     const P = this.peta, far = P.far || P.near; if (!far) return;
     const warnaFar = this.piksel(far), warnaNear = P.near && P.near !== far ? this.piksel(P.near) : null;
     const s = G.pohon_jarak_km ?? 0.04, maks = G.pohon_maks ?? 70000;

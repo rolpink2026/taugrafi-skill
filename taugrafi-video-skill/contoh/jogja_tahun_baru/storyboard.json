@@ -276,22 +276,6 @@
           "arah": 230,
           "ease": "inOutSine"
         }
-      ],
-      "foto": [
-        {
-          "gambar": "foto/p_tugu.jpg",
-          "judul": "Tugu, malam tahun baru",
-          "kredit": "Ilustrasi AI (Canva) · bukan foto asli",
-          "pemicu": "warga",
-          "y": 820
-        },
-        {
-          "gambar": "foto/p_malioboro.jpg",
-          "judul": "Malioboro jadi lautan manusia",
-          "kredit": "Ilustrasi AI (Canva) · bukan foto asli",
-          "pemicu": "kendaraan",
-          "y": 820
-        }
       ]
     },
     {
@@ -353,15 +337,6 @@
           "tinggi_km": 1.8,
           "arah": 300,
           "ease": "inOutSine"
-        }
-      ],
-      "foto": [
-        {
-          "gambar": "foto/p_alkid.jpg",
-          "judul": "Alun-Alun Kidul",
-          "kredit": "Ilustrasi AI (Canva) · bukan foto asli",
-          "pemicu": "Kidul",
-          "y": 820
         }
       ]
     },
@@ -441,15 +416,6 @@
           "arah": 30,
           "ease": "inOutSine"
         }
-      ],
-      "foto": [
-        {
-          "gambar": "foto/p_bukit.jpg",
-          "judul": "Lampu kota dari bukit",
-          "kredit": "Ilustrasi AI (Canva) · bukan foto asli",
-          "pemicu": "lampu",
-          "y": 820
-        }
       ]
     },
     {
@@ -491,15 +457,6 @@
           "tinggi_km": 1.6,
           "arah": 240,
           "ease": "inOutSine"
-        }
-      ],
-      "foto": [
-        {
-          "gambar": "foto/p_parangtritis.jpg",
-          "judul": "Parangtritis",
-          "kredit": "Ilustrasi AI (Canva) · bukan foto asli",
-          "pemicu": "tujuan",
-          "y": 820
         }
       ]
     },
@@ -544,7 +501,7 @@
     }
   ],
   "3d": {
-    "mode": "siang",
+    "mode": "neon",
     "relief": 1.7,
     "osm_zoom": 14,
     "neon": true,
@@ -564,17 +521,12 @@
     "bangunan_radius_km": 3.0,
     "bangunan_luar_km": 4.5,
     "awan3d": true,
-    "cahaya": "bersih",
+    "cahaya": "meriah",
     "guncang": 0.5,
     "hentak": 0.4,
     "goyang": 0.5,
     "spiral": 220,
     "slowmo_pin": false,
-    "judul_preset": "J",
-    "pohon_skala": 3.2,
-    "pohon_jarak_km": 0.035,
-    "pohon_maks": 110000,
-    "tilt_shift": 0.5,
-    "awan_tebal": 0.4
+    "judul_preset": "C"
   }
 }

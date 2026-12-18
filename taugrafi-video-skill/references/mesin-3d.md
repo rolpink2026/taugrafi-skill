@@ -1,5 +1,13 @@
 # Mesin 3D "sangar" (three.js) — video daerah dengan peta relief + neon OSM
 
+## Gaya acuan skill = draf 9 "Malam Tahun Baru Jogja" (disetujui user)
+`alat/sangar/gaya_acuan.json` digabung **otomatis** ke blok `"3d"` tiap storyboard oleh `siapkan3d.py` (kunci di storyboard
+menang; `"acuan": false` untuk mematikan, dipakai contoh lama `durian_tg`, `jogja_sumbu`). Isinya: malam neon (`mode` neon),
+`cahaya` meriah (glow v1 + bangunan + awan), gedung OSM 3D radius 3 km, awan 3D, kamera superhero + orbit spiral 220°,
+guncang 0,5 / hentak 0,4 / goyang 0,5, judul **preset C** (Fredoka pink pastel, outline putih), label pin tetap, pil & judul di
+awal adegan. Contoh lengkap: `contoh/jogja_tahun_baru/storyboard.json`. Mulai video baru dari sini; tambahan (siang, pohon,
+polaroid ilustrasi, preset lain) hanya kalau user minta.
+
 Mesin ini mengganti tampilan 2D `render_daerah.py` dengan **peta 3D yang hidup**: relief dari data
 ketinggian, citra satelit, jaringan jalan OpenStreetMap yang menyala neon, kamera drone yang
 menukik/terbang/mengorbit, kartu foto 3D, dan efek pasca-proses. Masukannya **storyboard.json yang
@@ -168,7 +176,7 @@ pinnya saat kata pertama yang menyebut tempat itu, `gumpal` kecil (±0,45) supay
 kamera di pin itu sampai namanya selesai diucapkan sebelum pindah bidikan.
 
 ### Pohon 3D perbukitan (`web/pohon.js`)
-Bawaan menyala (`"pohon": false` untuk mematikan). Ditanam dari data: warna citra satelit = vegetasi, medan lebih tinggi
+**Opsional** (`"pohon": true`; gaya acuan draf 9 tanpa pohon). Dipakai di draf 10 versi siang. Ditanam dari data: warna citra satelit = vegetasi, medan lebih tinggi
 dari dataran sekitar (±`pohon_lantai_km` 5) atau lereng curam, di luar kota (radius gedung + 0,6 km), dalam `pohon_radius_pin_km` 7
 dari pin (diprioritaskan yang dekat pin; tanpa ini kuota habis di lereng Merapi), kaki pin dikosongkan `pohon_bebas_pin_km` 0,3.
 Ukuran stilistik: `pohon_tinggi_m` 20 × `pohon_skala` (3,2 dipakai NYE Jogja; 2,2 terlalu kecil, 4,5 seperti hutan mainan),
@@ -179,8 +187,9 @@ Ukuran stilistik: `pohon_tinggi_m` 20 × `pohon_skala` (3,2 dipakai NYE Jogja; 2
 detail medan terlihat), `awan_tebal` 0,4. Narasi yang menyebut "lampu kota berkelip" tetap cocok ke malam: kabari user.
 
 ### Pin dekat kamera
-Pin yang bukan bintang adegan dan berjarak < `pin_sembunyi_dekat` (0,15 R) dari kamera disembunyikan sementara (sebelumnya
-jadi gumpalan raksasa buram di bawah layar). Ukuran pin minimum `pin_min` 0,008 R.
+Opsional: `"pin_sembunyi_dekat": 0.15` menyembunyikan sementara pin yang bukan bintang adegan bila jaraknya < 0,15 R dari kamera
+(kalau tidak, bisa jadi gumpalan raksasa buram di bawah layar); `"pin_min": 0.008` (bawaan 0,02 R) mengecilkan pin dekat kamera.
+Keduanya mati di gaya acuan (draf 9).
 
 ### Ilustrasi pengganti foto
 Kalau foto asli berlisensi tidak bisa didapat (Wikimedia/Openverse 429 dari server cloud; foto Google/Bing berhak cipta),
