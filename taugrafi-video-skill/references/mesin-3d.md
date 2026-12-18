@@ -137,7 +137,9 @@ agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar
 - Slow-motion = waktu kamera diperlambat lalu mengejar (tetap sinkron dengan narasi): otomatis saat mendarat
   (`slowmo_mendarat`, laju 0,28 selama 0,9 dtk); tambahan `"slowmo": [{"t": 31.2, "durasi": 0.8, "laju": 0.3}]`;
   `slowmo_pin: true` = melambat tiap pin mendarat. Suara "lambat" (dengung turun) ikut otomatis.
-- Orbit di adegan peta: beri `arah` kunci kamera yang bergeser 50–90° dengan `"ease": "inOutSine"`.
+- Orbit di adegan peta: pakai `"radius_km"` + `"tinggi_km"` (ketinggian tetap, radius putar lebar 1,5–5 km untuk kota,
+  20–30 km untuk ikhtisar provinsi) dan geser `arah` 90–120° antar kunci dengan `"ease": "inOutSine"` supaya putarannya jelas.
+- Setiap tempat yang disebut narasi WAJIB punya penanda sendiri (pin menancap saat namanya diucapkan).
 
 ### Polaroid foto lokasi
 Per adegan `"foto": [{"gambar": "foto/tugu.jpg", "pemicu": "Tugu!", "judul": "TUGU JOGJA", "kredit": "FOTO: … (CC BY-SA)", "y": 760, "durasi": 3.2, "sisi": 1}]`

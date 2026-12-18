@@ -34,8 +34,9 @@ export class Kamera {
         for (const k of a.kamera3d) {
           const pn = k.penanda && D.peta.penanda[k.penanda];
           const [x, z] = pn ? this.at(...pn.lonlat) : k.lon !== undefined ? this.at(k.lon, k.lat) : fok(a);
-          const d = k.jarak_km ?? (k.jarak || 3) * (k.jarak > 10 ? 1 : R);
-          push(k.t, { x: x + (k.geser_x || 0), z: z + (k.geser_z || 0), d, tilt: k.miring ?? 50, bear: k.arah ?? bear, fov: k.fov || 40, off: k.off ?? off, ease: k.ease || 'inOutCubic' });
+          let d = k.jarak_km ?? (k.jarak || 3) * (k.jarak > 10 ? 1 : R), mir = k.miring ?? 50;
+          if (k.radius_km != null) { const h = k.tinggi_km ?? 1; d = Math.hypot(k.radius_km, h); mir = Math.atan2(k.radius_km, h) * 180 / Math.PI; }   // orbit: radius putar + ketinggian tetap
+          push(k.t, { x: x + (k.geser_x || 0), z: z + (k.geser_z || 0), d, tilt: mir, bear: k.arah ?? bear, fov: k.fov || 40, off: k.off ?? off, ease: k.ease || 'inOutCubic' });
         }
         bear = K[K.length - 1].bear; return;
       }
@@ -43,8 +44,8 @@ export class Kamera {
       if (i === 0 && (D.gaya?.pembuka ?? 'superhero') === 'superhero') {   // terjun superhero: makin cepat, tembus awan, rem dekat, lalu naik
         const wt = a.wilayah_t ?? (a.t0 + 2.3), tl = D.gaya?.mendarat_t ?? 1.85;
         const sp = D.gaya?.spiral ?? 220;   // derajat putaran selama terjun
-        push(0, { x: fx, z: fz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 0, bear: -sp, fov: 58, off: 0 });
-        push(tl - 0.3, { x: fx, z: fz, d: 0.3 * R, tilt: 30, bear: -18, fov: 66, off: 0, ease: 'inCubic' });
+        push(0, { x: fx, z: fz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 38, bear: -sp, fov: 58, off: 0 });
+        push(tl - 0.3, { x: fx, z: fz, d: 0.42 * R, tilt: 52, bear: -18, fov: 66, off: 0, ease: 'inCubic' });
         push(tl, { x: fx, z: fz, d: 0.26 * R, tilt: 54, bear: 0, fov: 40, off: 0, ease: 'outCubic' });
         push(Math.max(tl + 0.8, wt - 0.2), { x: fx, z: fz, d: 0.33 * R, tilt: 58, bear: 38, fov: 40, off: 0, ease: 'inOutSine' });
         push(Math.max(tl + 2.2, wt + 1.4), { x: fx, z: fz - 0.05 * R, d: 2.6 * R, tilt: 44, bear: 70, off, ease: 'inOutCubic' });
