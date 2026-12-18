@@ -519,6 +519,7 @@
   "hentak": 0.4,
   "goyang": 0.5,
   "spiral": 220,
-  "slowmo_pin": false
+  "slowmo_pin": false,
+  "judul_preset": "C"
  }
 }
