@@ -132,6 +132,21 @@ dua gelombang kejut, hentakan kamera — lalu naik memperlihatkan seluruh wilaya
 Pin selalu tampil di semua sudut (yang diredam di bidikan rendah hanya sorot & pendarnya); pakai `angkat_km` kecil (±0,06)
 agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar acak (`bangunan_tepi_km` 1,0).
 
+### Orbit spiral & slow-motion
+- Terjun superhero berputar `spiral` derajat (bawaan 220°) sambil turun, lalu terus mengorbit pelan saat naik.
+- Slow-motion = waktu kamera diperlambat lalu mengejar (tetap sinkron dengan narasi): otomatis saat mendarat
+  (`slowmo_mendarat`, laju 0,28 selama 0,9 dtk); tambahan `"slowmo": [{"t": 31.2, "durasi": 0.8, "laju": 0.3}]`;
+  `slowmo_pin: true` = melambat tiap pin mendarat. Suara "lambat" (dengung turun) ikut otomatis.
+- Orbit di adegan peta: beri `arah` kunci kamera yang bergeser 50–90° dengan `"ease": "inOutSine"`.
+
+### Polaroid foto lokasi
+Per adegan `"foto": [{"gambar": "foto/tugu.jpg", "pemicu": "Tugu!", "judul": "TUGU JOGJA", "kredit": "FOTO: … (CC BY-SA)", "y": 760, "durasi": 3.2, "sisi": 1}]`
+→ polaroid jatuh berputar, selotip, judul, kredit, Ken Burns, keluar melayang; suara kibas + jepret.
+Utamakan foto asli berlisensi (Wikimedia/Openverse sering memblokir server cloud dengan HTTP 429 — jangan diakali; minta
+user mengirim foto, atau unduh dari komputer sendiri). Cadangan: **potret 3D** dari mesin sendiri
+`node render3d.mjs <proyek> --potret potret.json` (`[{keluar, t, penanda|lon/lat, jarak_km, miring, arah, fov, siang}]`,
+pin disembunyikan, landmark tampil) dengan kredit jujur "VISUAL 3D".
+
 ### Gerak kamera tenang (jangan "ngebut" / bergetar tanpa sebab)
 - Guncang hanya saat pin mendarat **dan** kamera tidak sedang bidikan rendah (pin disembunyikan di bidikan rendah).
   Judul tidak mengguncang lagi (`guncang_judul: true` untuk menyalakan), pil tidak menghentak (`hentak_pil: true`).
@@ -139,7 +154,7 @@ agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar
 - `kamera3d`: beri jeda ≥3 dtk antar kunci, pakai `"ease": "inOutSine"`; hindari kunci < 1 dtk sebelum akhir adegan.
 
 ## Audio
-`python3 audio3d.py <proyek>` = VO + musik + efek. `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
+`python3 audio3d.py <proyek>` = VO + musik + efek; musik pelan (`--musik 0.32`), turun ±15 dB saat narator bicara (`--duck 0.82`) dan TETAP rendah di jeda pendek antarkalimat; efek juga mengalah ke narator (`--efek 0.7`). `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
 pakai ini kalau user bilang suara tertutup musik. `--tanpa-musik` (efek tetap), `--tanpa-efek` (musik tetap).
 
 ## Kartu ilustrasi rekonstruksi 3D (tanpa AI, tanpa hak cipta)

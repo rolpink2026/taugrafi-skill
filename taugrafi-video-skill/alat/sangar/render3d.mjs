@@ -79,6 +79,16 @@ if (opt('ilustrasi')) {   // kartu ilustrasi 3D dari spek JSON: [{keluar, objek,
   await browser.close(); server.close(); process.exit(0);
 }
 
+if (opt('potret')) {   // potret 3D dari spek [{keluar, t, penanda|lon/lat, jarak_km, miring, arah, fov}]
+  const specs = JSON.parse(fs.readFileSync(path.resolve(PROJ, opt('potret')), 'utf8'));
+  const { browser, page } = await buka('[w0]');
+  for (const sp of specs) {
+    const url = await page.evaluate(s => window.renderPotret(s), sp), f = path.resolve(PROJ, sp.keluar);
+    fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'base64')); console.log('potret', sp.keluar);
+  }
+  await browser.close(); server.close(); process.exit(0);
+}
+
 if (opt('still')) {
   const { browser, page } = await buka('[w0]');
   const info = await page.evaluate(() => ({ INFO: window.INFO, SFX: window.SFX }));

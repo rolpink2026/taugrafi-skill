@@ -80,6 +80,12 @@ def sfx_bank():
         st = rng.uniform(0.15, 1.5); i = int(st * SR); u = tt(rng.uniform(0.004, 0.015))
         crk[i:i + len(u)] += hp(rng.standard_normal(len(u)), 3000) * rng.uniform(0.2, 0.7) * np.exp(-st * 1.2)
     B['ledak'] = norm(boom + crk, 0.95)
+    # slow-motion: dengung turun dalam + napas
+    t = tt(1.1); B['lambat'] = norm(sweep(320, 60, 1.1) * np.sin(np.pi * t / 1.1) * 0.6 + 0.5 * lp(rng.standard_normal(len(t)), 500) * np.sin(np.pi * t / 1.1) ** 2, 0.7)
+    # jepret kamera (polaroid)
+    t = tt(0.25); x = np.zeros(len(t)); x[:int(0.012 * SR)] += hp(rng.standard_normal(int(0.012 * SR)), 2000) * 0.9
+    i2 = int(0.09 * SR); x[i2:i2 + int(0.02 * SR)] += hp(rng.standard_normal(int(0.02 * SR)), 1500) * 0.7
+    B['jepret'] = norm(x + 0.2 * lp(rng.standard_normal(len(t)), 800) * np.exp(-t * 18), 0.7)
     t = tt(0.05); B['klik'] = norm(hp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 160) + 0.5 * np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 120), 0.8)
     return B
 
@@ -164,12 +170,15 @@ def main():
     env = np.sqrt(lfilter([1 / 2400], [1, -1 + 1 / 2400], vo ** 2))     # RMS ~50 ms
     env = env / (np.percentile(env[env > 1e-4], 95) + 1e-9)
     duck = np.clip(env, 0, 1)
-    g = lfilter([0.0006], [1, -0.9994], duck)                           # rilis halus
+    from scipy.ndimage import maximum_filter1d
+    tahan = maximum_filter1d(duck, size=int(0.6 * SR), origin=-int(0.25 * SR))  # tahan musik tetap rendah di jeda pendek antarkalimat
+    g = lfilter([0.002], [1, -0.998], tahan)                                     # transisi halus (±10 ms)
     mus = musik(float(arg('bpm', 110))) if '--tanpa-musik' not in sys.argv else np.zeros((2, N))
-    mus *= (0.5 * (1 - 0.62 * np.clip(g * 1.6, 0, 1)))[None, :]
+    MUS = float(arg('musik', 0.32)); DUCK = float(arg('duck', 0.82))     # narator jelas: musik pelan, turun ±15 dB saat VO
+    mus *= (MUS * (1 - DUCK * np.clip(g * 1.6, 0, 1)))[None, :]
     sfx = np.zeros((2, N)); B = sfx_bank()
     vol = {'menukik': .55, 'dentum': .7, 'kilau': .3, 'radar': .38, 'whoosh': .42, 'kibas': .32, 'hantam': .6, 'pop': .42, 'ding': .32,
-           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6}
+           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6, 'lambat': .5, 'jepret': .45}
     cues = json.load(open(os.path.join(PROJ, 'sfx3d.json')))
     for c in cues:
         s = B.get(c['j']);
@@ -180,7 +189,8 @@ def main():
     if '--hanya-vo' in sys.argv:          # suara narator 100%, tanpa musik & efek
         mus *= 0; sfx *= 0
     elif '--tanpa-efek' in sys.argv: sfx *= 0
-    mix = mus + sfx * 0.8 + np.stack([vo, vo]) * 1.0
+    sfx *= (1 - 0.45 * np.clip(g * 1.6, 0, 1))[None, :]                  # efek juga mengalah ke narator
+    mix = mus + sfx * float(arg('efek', 0.7)) + np.stack([vo, vo]) * 1.0
     mix = mix[:, :int(T * SR)]
     fo = int(0.5 * SR); mix[:, -fo:] *= np.linspace(1, 0, fo)[None, :]
     tmp = os.path.join(PROJ, 'audio3d_raw.f32')

@@ -7,6 +7,16 @@ export class Kamera {
   constructor(D, peta, lap) {
     this.D = D; this.peta = peta; this.lap = lap;
     this.C = peta.C; this.R = peta.R; this.keys = this.auto();
+    // slow-motion: [{t, durasi, laju}] -> kamera melambat (laju 0,25 = 4x lebih lambat) lalu mengejar di detik berikutnya
+    const G = D.gaya || {}, sm = [...(G.slowmo || [])];
+    if ((G.pembuka ?? 'superhero') === 'superhero' && G.slowmo_mendarat !== false) sm.push({ t: (G.mendarat_t ?? 1.85) - 0.2, durasi: 0.9, laju: 0.28 });
+    for (const a of D.adegan) for (const g of a.gumpalan || []) if (G.slowmo_pin && g.t > a.t0 + 0.2) sm.push({ t: g.t - 0.1, durasi: 0.5, laju: 0.4 });
+    const dt = 1 / 240, N = Math.ceil((D.T + 2) / dt) + 1, tab = new Float32Array(N);
+    const v = t => { let s = 1; for (const w of sm) { const u = (t - w.t) / w.durasi, kej = (t - w.t - w.durasi) / (w.durasi * 1.4);
+      if (u >= 0 && u <= 1) s -= (1 - w.laju) * Math.sin(Math.PI * u);                                   // melambat
+      if (kej >= 0 && kej <= 1) s += (1 - w.laju) * Math.sin(Math.PI * kej) / 1.4; } return s; };          // mengejar (luas sama)
+    for (let i = 1; i < N; i++) tab[i] = tab[i - 1] + v(i * dt) * dt;
+    this.slowmo = sm; this.tmap = t => { const f = clamp(t, 0, (N - 1) * dt) / dt, i = Math.floor(f); return i >= N - 1 ? tab[N - 1] + (t - (N - 1) * dt) : tab[i] + (tab[i + 1] - tab[i]) * (f - i); };
     this.cam = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.3, 5000);
   }
   at(lon, lat) { return this.peta.xz(lon, lat); }
@@ -32,11 +42,12 @@ export class Kamera {
       const [fx, fz] = fok(a);
       if (i === 0 && (D.gaya?.pembuka ?? 'superhero') === 'superhero') {   // terjun superhero: makin cepat, tembus awan, rem dekat, lalu naik
         const wt = a.wilayah_t ?? (a.t0 + 2.3), tl = D.gaya?.mendarat_t ?? 1.85;
-        push(0, { x: fx, z: fz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 0, bear: -25, fov: 58, off: 0 });
-        push(tl - 0.3, { x: fx, z: fz, d: 0.3 * R, tilt: 30, bear: -8, fov: 62, off: 0, ease: 'inCubic' });
+        const sp = D.gaya?.spiral ?? 220;   // derajat putaran selama terjun
+        push(0, { x: fx, z: fz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 0, bear: -sp, fov: 58, off: 0 });
+        push(tl - 0.3, { x: fx, z: fz, d: 0.3 * R, tilt: 30, bear: -18, fov: 66, off: 0, ease: 'inCubic' });
         push(tl, { x: fx, z: fz, d: 0.26 * R, tilt: 54, bear: 0, fov: 40, off: 0, ease: 'outCubic' });
-        push(Math.max(tl + 0.8, wt - 0.2), { x: fx, z: fz, d: 0.33 * R, tilt: 56, bear: 6, fov: 40, off: 0, ease: 'inOutSine' });
-        push(Math.max(tl + 2.2, wt + 1.4), { x: fx, z: fz - 0.05 * R, d: 2.6 * R, tilt: 44, bear: 12, off, ease: 'inOutCubic' });
+        push(Math.max(tl + 0.8, wt - 0.2), { x: fx, z: fz, d: 0.33 * R, tilt: 58, bear: 38, fov: 40, off: 0, ease: 'inOutSine' });
+        push(Math.max(tl + 2.2, wt + 1.4), { x: fx, z: fz - 0.05 * R, d: 2.6 * R, tilt: 44, bear: 70, off, ease: 'inOutCubic' });
         push(a.t1 - 0.3, { x: fx, z: fz - 0.08 * R, d: 2.9 * R, tilt: 50, bear: 16, off, ease: 'inOutSine' });
         bear = 16; return;
       }
@@ -89,7 +100,7 @@ export class Kamera {
   }
   // pasang kamera pada waktu t; hentak = daftar waktu hentakan zoom
   pose(t, hentak = [], guncang = [], gempa = []) {
-    const p = this.param(t), cam = this.cam, s = p.d / 40;
+    const p = this.param(this.tmap ? this.tmap(t) : t), cam = this.cam, s = p.d / 40;
     const G = this.D.gaya || {}, kh = G.hentak ?? 0.4, kg = p.tilt > 68 ? 0 : (G.guncang ?? 0.5), kn = G.goyang ?? 0.5;   // bidikan rendah: pin disembunyikan -> tanpa guncang
     let fov = p.fov; for (const h of hentak) fov -= 3.2 * kh * pulse(t - h, 0.9);
     let jy = 0; for (const g of guncang) { const lt = t - g; if (lt > 0 && lt < 0.6) jy += kg * 0.012 * p.d * Math.exp(-lt * 9) * Math.sin(lt * 46); }

@@ -32,6 +32,10 @@ export class Hamparan {
     this.oc = document.createElement('canvas'); this.oc.width = W; this.oc.height = 300; this.og = this.oc.getContext('2d');
     this.kw = (this.D.kata_kunci || []).map(s => s.toLowerCase()).sort((a, b) => b.length - a.length);
     this.prepSub(); this.prepPeta();
+    this.foto = {};                     // polaroid lokasi: gambar dimuat sekali
+    for (const a of this.D.adegan) for (const f of a.foto || []) if (!this.foto[f.gambar]) {
+      try { this.foto[f.gambar] = await createImageBitmap(await (await fetch(this.base + f.gambar)).blob()); } catch (e) { console.log('[sangar] foto gagal ' + f.gambar); }
+    }
   }
 
   // ---------------------------------------------------------------- persiapan
@@ -121,6 +125,7 @@ export class Hamparan {
       ps.forEach((p, i) => this.pil(t, a, p, ps[i + 1] ? ps[i + 1].t : null));
     }
     this.subtitle(t);
+    this.polaroid(t);
     this.transisi(t);
     this.kembangApi(t);
     this.cta(t, F);
@@ -368,6 +373,29 @@ export class Hamparan {
         g.fillStyle = aktif ? '#151515' : (o.kunci ? '#ffd84a' : '#ffffff');
         g.fillText(o.w, o.x, 0);
       });
+      g.restore();
+    }
+  }
+
+  polaroid(t) {   // foto lokasi: jatuh berputar masuk, selotip, judul tulisan tangan, kredit kecil; keluar melayang ke samping
+    const g = this.g;
+    for (const a of this.D.adegan) for (const [i, f] of (a.foto || []).entries()) {
+      const img = this.foto[f.gambar], d = f.durasi ?? 3.2, lt = t - f.t; if (!img || lt < 0 || lt > d + 0.5) continue;
+      const kin = spring(lt, 1.8, 0.48), kout = prog(t, f.t + d, 0.45, E.inCubic), sisi = f.sisi ?? (i % 2 ? 1 : -1);
+      const w = f.lebar || 560, h = w * 0.78, x = (f.x ?? (540 + sisi * 120)) + kout * sisi * 900, y = (f.y ?? 620) + (1 - Math.min(1, kin)) * -260;
+      const rot = (f.miring ?? sisi * -5) * Math.PI / 180 + (1 - Math.min(1, kin)) * sisi * 0.5 + kout * sisi * 0.6;
+      g.save(); g.translate(x, y); g.rotate(rot); g.scale(0.85 + 0.15 * Math.min(1.1, kin), 0.85 + 0.15 * Math.min(1.1, kin)); g.globalAlpha = clamp(lt / 0.12) * (1 - kout);
+      g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 30; g.shadowOffsetY = 14;
+      g.fillStyle = '#fbf8f1'; g.fillRect(-w / 2 - 18, -h / 2 - 18, w + 36, h + 110); g.shadowColor = 'transparent';
+      const ar = img.width / img.height, car = w / h; let sw = img.width, sh = img.height, sx = 0, sy = 0;
+      if (ar > car) { sw = img.height * car; sx = (img.width - sw) / 2; } else { sh = img.width / car; sy = (img.height - sh) / 2; }
+      const kb = 1 + 0.06 * clamp(lt / d);     // Ken Burns kecil
+      g.save(); g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.clip();
+      g.drawImage(img, sx, sy, sw, sh, -w / 2 * kb, -h / 2 * kb, w * kb, h * kb); g.restore();
+      g.fillStyle = 'rgba(255,236,160,0.78)'; g.save(); g.translate(0, -h / 2 - 16); g.rotate(-0.06); g.fillRect(-70, -16, 140, 32); g.restore();   // selotip
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '40px "TG Tebal"'; g.fillStyle = '#1d1d1d'; g.fillText(f.judul || '', 0, h / 2 + 44);
+      if (f.kredit) { g.font = '17px "TG Semi"'; g.fillStyle = '#6b6b6b'; g.fillText(f.kredit, 0, h / 2 + 80); }
       g.restore();
     }
   }

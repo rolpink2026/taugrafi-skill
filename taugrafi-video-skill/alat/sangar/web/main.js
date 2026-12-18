@@ -76,7 +76,7 @@ async function mulai() {
   }
   // efek suara (dibaca audio3d.py)
   const sfx = (t, j, v = 1) => { if (t >= 0 && t < D.T) SFX.push({ t: +t.toFixed(3), j, v }); };
-  sfx(0.0, 'menukik'); sfx(superhero ? tMendarat - 0.05 : 1.55, 'dentum', superhero ? 1 : 0.7); sfx(wt, 'kilau'); sfx(wt + 0.6, 'radar', 0.8);
+  sfx(0.0, 'menukik'); for (const w of kam.slowmo || []) sfx(w.t - 0.05, 'lambat', 0.9); sfx(superhero ? tMendarat - 0.05 : 1.55, 'dentum', superhero ? 1 : 0.7); sfx(wt, 'kilau'); sfx(wt + 0.6, 'radar', 0.8);
   A.forEach((a, i) => {
     if (i > 0) sfx(a.t0 - 0.12, 'whoosh');
     if (a.kartu) sfx((a.kartu_t ?? a.t0 + 0.05) + 0.02, 'kibas', 0.8);
@@ -84,6 +84,7 @@ async function mulai() {
     if (a.judul && a.judul_t != null) { sfx(a.judul_t + 0.08, 'hantam'); sfx(a.judul_t + 0.5, 'kilau', 0.7); }
     for (const p of a.pils) { sfx(p.t, 'pop'); sfx(p.t + 0.06, 'ding', 0.6); }
     if (a.gempa_t != null) sfx(a.gempa_t - 0.05, 'gempa');
+    for (const f of a.foto || []) sfx(f.t, 'kibas', 0.9), sfx(f.t + 0.35, 'jepret', 0.8);
     if (a.kembang_api_t != null) for (let b = 0; b < 7; b++) { sfx(a.kembang_api_t + b * 0.5, 'roket', 0.6); sfx(a.kembang_api_t + b * 0.5 + 0.35, 'ledak', 0.8); }
     for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { sfx(g.t - 0.45, 'jatuh', 0.7); sfx(g.t, 'dug'); if (g.label !== false) sfx(g.t + 0.42, 'pop', 0.7); }
     if (a.sungai_t != null) sfx(a.sungai_t, 'air', 0.8);
@@ -166,6 +167,23 @@ async function mulai() {
   }
 
   window.renderAt = async (t, q = 0.92) => render(t).toDataURL('image/jpeg', q);
+  // potret 3D (untuk polaroid): {t, penanda|lon/lat, jarak_km, miring, arah, fov} -> JPEG tanpa teks
+  window.renderPotret = async (P) => {
+    const simpan = kam.keys, tm = kam.tmap; const pn = P.penanda && D.peta.penanda[P.penanda];
+    const [x, z] = pn ? peta.xz(...pn.lonlat) : peta.xz(P.lon, P.lat);
+    kam.keys = [{ t: 0, x, z, d: P.jarak_km, tilt: P.miring, bear: P.arah, fov: P.fov || 38, off: 0, ease: 'lin' }]; kam.tmap = null;
+    const S = suasana(P.t); if (P.siang) Object.assign(S, { malam: 0, malamDalam: 0, neonDalam: 0, neonLuar: 0, radar: [0, 0, 1e5, 1] });
+    kam.pose(P.t, [], [], []); peta.tick(P.t, kam.cam, S); lap.tick(P.t, kam.cam, S);
+    for (const Q of Object.values(lap.pins)) Q.grp.visible = Q.dot.visible = Q.glow.visible = Q.beam.visible = false;   // potret tanpa pin
+    for (const b of peta.uni.uBlob.value) b.w = 0; for (const r of peta.uni.uRing.value) r.w = 0;
+    for (const M of lap.model || []) { M.g.visible = true; M.g.scale.setScalar(M.k); }                                  // landmark selalu tampil
+    if (lap.batas) { lap.batas.visible = lap.batasHalo.visible = lap.batasArus.visible = lap.tirai.visible = !P.siang; }
+    mb.uniforms.uInvVP.value.copy(VP.multiplyMatrices(kam.cam.projectionMatrix, kam.cam.matrixWorldInverse)).invert(); mb.uniforms.uPrevVP.value.copy(VP);
+    tsH.uniforms.uAmt.value = 0; tsV.uniforms.uAmt.value = 0; kartu.tick(-10, 0);
+    composer.render(); kam.keys = simpan; kam.tmap = tm;
+    if (lap.batas) lap.batas.visible = lap.batasHalo.visible = lap.batasArus.visible = lap.tirai.visible = true;
+    return renderer.domElement.toDataURL('image/jpeg', 0.93);
+  };
   window.INFO = { T: D.T, FPS, N: Math.round(D.T * FPS), muat_ms: Math.round(performance.now() - t0), kunci: kam.keys.length };
   window.SFX = SFX;
   log('siap dalam', window.INFO.muat_ms, 'ms');

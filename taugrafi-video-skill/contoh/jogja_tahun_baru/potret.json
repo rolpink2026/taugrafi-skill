@@ -1,0 +1,51 @@
+[
+ {
+  "keluar": "foto/tugu.jpg",
+  "t": 20.0,
+  "penanda": "TUGU",
+  "jarak_km": 0.28,
+  "miring": 78,
+  "arah": 205,
+  "fov": 40,
+  "siang": true
+ },
+ {
+  "keluar": "foto/malioboro.jpg",
+  "t": 20.0,
+  "penanda": "MALIOBORO",
+  "jarak_km": 0.55,
+  "miring": 77,
+  "arah": 182,
+  "fov": 42,
+  "siang": true
+ },
+ {
+  "keluar": "foto/titik_nol.jpg",
+  "t": 20.0,
+  "penanda": "TITIK NOL",
+  "jarak_km": 0.45,
+  "miring": 74,
+  "arah": 140,
+  "fov": 42,
+  "siang": true
+ },
+ {
+  "keluar": "foto/alun_kidul.jpg",
+  "t": 20.0,
+  "penanda": "ALUN-ALUN KIDUL",
+  "jarak_km": 0.6,
+  "miring": 70,
+  "arah": 10,
+  "fov": 42,
+  "siang": true
+ },
+ {
+  "keluar": "foto/bukit_bintang.jpg",
+  "t": 50.0,
+  "penanda": "KERATON",
+  "jarak_km": 13.2,
+  "miring": 84,
+  "arah": 288,
+  "fov": 28
+ }
+]

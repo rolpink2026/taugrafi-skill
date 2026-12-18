@@ -206,7 +206,7 @@
      "penanda": "TUGU",
      "jarak_km": 4.5,
      "miring": 50,
-     "arah": 182,
+     "arah": 160,
      "ease": "inOutSine"
     },
     {
@@ -214,7 +214,7 @@
      "penanda": "KERATON",
      "jarak_km": 3.6,
      "miring": 58,
-     "arah": 192,
+     "arah": 215,
      "ease": "inOutSine"
     }
    ]
@@ -255,7 +255,7 @@
      "penanda": "TUGU",
      "jarak_km": 2.2,
      "miring": 70,
-     "arah": 12,
+     "arah": -20,
      "ease": "inOutSine"
     },
     {
@@ -263,7 +263,7 @@
      "penanda": "TUGU",
      "jarak_km": 1.25,
      "miring": 74,
-     "arah": 32,
+     "arah": 40,
      "fov": 30,
      "ease": "inOutSine"
     },
@@ -272,9 +272,19 @@
      "penanda": "TUGU",
      "jarak_km": 1.05,
      "miring": 74,
-     "arah": 55,
+     "arah": 95,
      "fov": 28,
      "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/tugu.jpg",
+     "pemicu": "Tugu!",
+     "judul": "TUGU JOGJA",
+     "kredit": "VISUAL 3D",
+     "y": 760,
+     "durasi": 3.2
     }
    ]
   },
@@ -317,8 +327,8 @@
      "pemicu": 0.5,
      "penanda": "MALIOBORO",
      "jarak_km": 1.8,
-     "miring": 78,
-     "arah": 186,
+     "miring": 76,
+     "arah": 170,
      "fov": 34,
      "ease": "inOutSine"
     },
@@ -327,7 +337,7 @@
      "penanda": "TITIK NOL",
      "jarak_km": 2.2,
      "miring": 70,
-     "arah": 202,
+     "arah": 215,
      "fov": 36,
      "ease": "inOutSine"
     },
@@ -336,8 +346,27 @@
      "penanda": "TITIK NOL",
      "jarak_km": 2.8,
      "miring": 62,
-     "arah": 220,
+     "arah": 250,
      "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/malioboro.jpg",
+     "pemicu": "Malioboro",
+     "judul": "JALAN MALIOBORO",
+     "kredit": "VISUAL 3D",
+     "y": 760,
+     "durasi": 2.6
+    },
+    {
+     "gambar": "foto/titik_nol.jpg",
+     "pemicu": "Sejak",
+     "judul": "TITIK NOL KILOMETER",
+     "kredit": "VISUAL 3D",
+     "y": 760,
+     "durasi": 2.8,
+     "sisi": 1
     }
    ]
   },
@@ -393,6 +422,25 @@
      "fov": 32,
      "ease": "inOutSine"
     }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/alun_kidul.jpg",
+     "pemicu": "Alun-Alun",
+     "judul": "ALUN-ALUN KIDUL",
+     "kredit": "VISUAL 3D",
+     "y": 760,
+     "durasi": 2.4
+    },
+    {
+     "gambar": "foto/bukit_bintang.jpg",
+     "pemicu": "Bukit",
+     "judul": "BUKIT BINTANG, PATUK",
+     "kredit": "VISUAL 3D",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": 1
+    }
    ]
   },
   {
@@ -419,7 +467,7 @@
      "penanda": "TITIK NOL",
      "jarak_km": 7,
      "miring": 45,
-     "arah": 200,
+     "arah": 190,
      "ease": "inOutSine"
     },
     {
@@ -427,7 +475,7 @@
      "penanda": "TITIK NOL",
      "jarak_km": 14,
      "miring": 32,
-     "arah": 222,
+     "arah": 280,
      "ease": "inOutSine"
     }
    ]
@@ -457,6 +505,8 @@
   "cahaya": "meriah",
   "guncang": 0.5,
   "hentak": 0.4,
-  "goyang": 0.5
+  "goyang": 0.5,
+  "spiral": 220,
+  "slowmo_pin": false
  }
 }
