@@ -104,6 +104,7 @@ export class Hamparan {
       g.save(); g.translate(W / 2 + dx, H / 2 + dy); g.rotate(rot); g.scale(1.06, 1.06); g.drawImage(src, -W / 2, -H / 2, W, H); g.restore();
     } else g.drawImage(src, 0, 0, W, H);
     this.awanPembuka(t);
+    if (F.superhero != null) this.garisKecepatan(t, F.superhero);
     this.hud(t, F);
     this.labelPeta(t, F);
     this.labelWilayah(t, F);
@@ -129,8 +130,36 @@ export class Hamparan {
     return this.cv;
   }
 
+  garisKecepatan(t, tl) {   // terjun superhero: garis kecepatan memusat + kilat & gelombang kejut saat mendarat
+    const g = this.g, cx = 540, cy = 960;
+    if (t > 0.35 && t < tl) {
+      const k = (t - 0.35) / (tl - 0.35), a = Math.pow(k, 1.6);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+      for (let i = 0; i < 90; i++) {
+        const an = hash(i * 7.31) * Math.PI * 2, ph = (hash(i * 2.17) + t * (2.5 + 4 * k)) % 1;
+        const r0 = 180 + ph * 1100, r1 = r0 + 90 + 420 * a;
+        g.globalAlpha = a * 0.55 * (0.4 + 0.6 * hash(i * 3.3)) * Math.sin(ph * Math.PI);
+        g.strokeStyle = i % 3 ? '#dff6ff' : '#ffe2a8'; g.lineWidth = 1.5 + 3 * hash(i * 5.1);
+        g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); g.stroke();
+      }
+      g.restore();
+    }
+    const lt = t - tl;
+    if (lt >= 0 && lt < 1.2) {
+      g.save();
+      if (lt < 0.35) { g.globalAlpha = 0.75 * (1 - lt / 0.35); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); }
+      for (const [dl, col] of [[0, '255,236,190'], [0.12, '120,230,255']]) {
+        const u = lt - dl; if (u < 0 || u > 1) continue;
+        const r = 60 + 900 * E.outCubic(u);
+        g.globalAlpha = (1 - u) * 0.9; g.strokeStyle = `rgba(${col},1)`; g.lineWidth = 26 * (1 - u) + 2;
+        g.beginPath(); g.ellipse(cx, cy + 120, r, r * 0.42, 0, 0, Math.PI * 2); g.stroke();
+      }
+      g.restore();
+    }
+  }
+
   awanPembuka(t) {
-    const d = this.G.awan_pembuka ?? 1.35; if (t > d) return;
+    const d = this.G.awan_pembuka ?? ((this.G.pembuka ?? 'superhero') === 'superhero' ? 0.55 : 1.35); if (t > d) return;
     const g = this.g, k = t / d;
     g.save();
     g.globalAlpha = 0.95 * (1 - E.outCubic(clamp(k / 0.55))); g.fillStyle = '#eef4fa'; g.fillRect(0, 0, W, H);

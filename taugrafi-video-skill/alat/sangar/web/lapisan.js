@@ -206,8 +206,7 @@ export class Lapisan {
     let bi = 0;
     for (const P of Object.values(this.pins)) {
       if (P.t === null || t < P.t - 0.6) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; P.labelA = 0; continue; }
-      const tampak = this.rendah > 0.04;   // bidikan rendah: pin disembunyikan, landmark 3D jadi penanda
-      P.grp.visible = P.dot.visible = P.glow.visible = tampak; P.beam.visible = tampak;
+      P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = true;   // pin selalu tampil (sorot & pendar saja yang diredam di bidikan rendah)
       const lt = t - P.t, dist = cam.position.distanceTo(P.base), sc = clamp(dist / 19, 0.02 * this.R, 6) * (this.G.pin_skala || 1);
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
@@ -236,7 +235,7 @@ export class Lapisan {
       }
       // label muncul +0,45 dtk sesudah mendarat (dalam jendela adegan yang memakainya)
       let la = 0; for (const [a0, a1, on, tg] of P.label) if (on && t >= a0 && t < a1) la = prog(t, Math.max(tg, a0) + 0.4, 0.35);
-      P.labelA = la * clamp(this.rendah * 2);
+      P.labelA = la;
     }
     for (; bi < 6; bi++) { U.uBlob.value[bi].w = 0; U.uRing.value[bi].w = 0; }
     // percikan cahaya saat pin mendarat

@@ -125,6 +125,13 @@ Kesan kabut juga bisa datang dari awan putih di atas kota dan ambien malam yang 
 | `bersih` (bawaan) | 0,27 / 0,40 | 0,24 / 1,18 | 0,75 / 0,58 | 1,2 / 0,18 | jernih, malam pekat |
 `"cahaya_timpa": {...}` untuk mengubah satu-dua nilai di atas preset.
 
+### Pembuka terjun superhero (bawaan, `"pembuka": "superhero"`; `"lama"` = menukik biasa)
+Kamera mulai ±7R di atas (`terjun_dari`), meluncur makin cepat (garis kecepatan memusat, FOV 58→62), menembus gugus awan
+yang sengaja ditaruh di jalur terjun, rem mendadak ±0,26R di atas fokus adegan 0 pada `mendarat_t` (1,85 dtk) — kilat putih,
+dua gelombang kejut, hentakan kamera — lalu naik memperlihatkan seluruh wilayah saat batas digambar.
+Pin selalu tampil di semua sudut (yang diredam di bidikan rendah hanya sorot & pendarnya); pakai `angkat_km` kecil (±0,06)
+agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar acak (`bangunan_tepi_km` 1,0).
+
 ### Gerak kamera tenang (jangan "ngebut" / bergetar tanpa sebab)
 - Guncang hanya saat pin mendarat **dan** kamera tidak sedang bidikan rendah (pin disembunyikan di bidikan rendah).
   Judul tidak mengguncang lagi (`guncang_judul: true` untuk menyalakan), pil tidak menghentak (`hentak_pil: true`).

@@ -40,7 +40,7 @@
      -7.78291
     ],
     "warna": "emas",
-    "angkat_km": 0.15,
+    "angkat_km": 0.06,
     "gumpal": 0.45
    },
    "MALIOBORO": {
@@ -262,7 +262,7 @@
      "pemicu": "warga",
      "penanda": "TUGU",
      "jarak_km": 1.25,
-     "miring": 80,
+     "miring": 74,
      "arah": 32,
      "fov": 30,
      "ease": "inOutSine"
@@ -271,7 +271,7 @@
      "pemicu": 10.8,
      "penanda": "TUGU",
      "jarak_km": 1.05,
-     "miring": 81,
+     "miring": 74,
      "arah": 55,
      "fov": 28,
      "ease": "inOutSine"
@@ -451,7 +451,7 @@
    110.3655,
    -7.7975
   ],
-  "bangunan_radius_km": 2.6,
+  "bangunan_radius_km": 3.0,
   "bangunan_luar_km": 4.5,
   "awan3d": true,
   "cahaya": "meriah",

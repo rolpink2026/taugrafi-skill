@@ -30,7 +30,17 @@ export class Kamera {
         bear = K[K.length - 1].bear; return;
       }
       const [fx, fz] = fok(a);
-      if (i === 0) {   // menukik dari langit ke wilayah
+      if (i === 0 && (D.gaya?.pembuka ?? 'superhero') === 'superhero') {   // terjun superhero: makin cepat, tembus awan, rem dekat, lalu naik
+        const wt = a.wilayah_t ?? (a.t0 + 2.3), tl = D.gaya?.mendarat_t ?? 1.85;
+        push(0, { x: fx, z: fz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 0, bear: -25, fov: 58, off: 0 });
+        push(tl - 0.3, { x: fx, z: fz, d: 0.3 * R, tilt: 30, bear: -8, fov: 62, off: 0, ease: 'inCubic' });
+        push(tl, { x: fx, z: fz, d: 0.26 * R, tilt: 54, bear: 0, fov: 40, off: 0, ease: 'outCubic' });
+        push(Math.max(tl + 0.8, wt - 0.2), { x: fx, z: fz, d: 0.33 * R, tilt: 56, bear: 6, fov: 40, off: 0, ease: 'inOutSine' });
+        push(Math.max(tl + 2.2, wt + 1.4), { x: fx, z: fz - 0.05 * R, d: 2.6 * R, tilt: 44, bear: 12, off, ease: 'inOutCubic' });
+        push(a.t1 - 0.3, { x: fx, z: fz - 0.08 * R, d: 2.9 * R, tilt: 50, bear: 16, off, ease: 'inOutSine' });
+        bear = 16; return;
+      }
+      if (i === 0) {   // menukik dari langit ke wilayah (gaya lama: pembuka "lama")
         push(0, { x: fx, z: fz, d: 14 * R, tilt: 0, bear: -38, fov: 42, off: 0 });
         push(1.75, { x: fx, z: fz, d: 5.0 * R, tilt: 20, bear: -16, off: 0.05, ease: 'outExpo' });
         push(a.t1 - 0.3, { x: fx, z: fz - 0.08 * R, d: 2.9 * R, tilt: 50, bear: 16, off, ease: 'inOutSine' });

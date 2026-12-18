@@ -65,6 +65,8 @@ async function mulai() {
   const iPeta = A.map(a => !a.kartu);
   const hentak = [], guncang = [], SFX = [];
   const gempa = A.filter(a => a.gempa_t != null).map(a => ({ t: a.gempa_t, d: a.gempa_durasi || 1.8, kuat: a.gempa_kuat || 1 }));
+  const superhero = (G.pembuka ?? 'superhero') === 'superhero', tMendarat = G.mendarat_t ?? 1.85;
+  if (superhero) gempa.push({ t: tMendarat, d: 0.9, kuat: 0.55 });   // hentakan mendarat
   const sungaiT = A.find(a => a.sungai_t != null)?.sungai_t ?? null;
   const sungaiA = sungaiT != null ? A.find(a => a.sungai_t != null) : null;
   for (const a of A) {
@@ -74,7 +76,7 @@ async function mulai() {
   }
   // efek suara (dibaca audio3d.py)
   const sfx = (t, j, v = 1) => { if (t >= 0 && t < D.T) SFX.push({ t: +t.toFixed(3), j, v }); };
-  sfx(0.0, 'menukik'); sfx(1.55, 'dentum', 0.7); sfx(wt, 'kilau'); sfx(wt + 0.6, 'radar', 0.8);
+  sfx(0.0, 'menukik'); sfx(superhero ? tMendarat - 0.05 : 1.55, 'dentum', superhero ? 1 : 0.7); sfx(wt, 'kilau'); sfx(wt + 0.6, 'radar', 0.8);
   A.forEach((a, i) => {
     if (i > 0) sfx(a.t0 - 0.12, 'whoosh');
     if (a.kartu) sfx((a.kartu_t ?? a.t0 + 0.05) + 0.02, 'kibas', 0.8);
@@ -157,6 +159,7 @@ async function mulai() {
       pins: Object.values(lap.pins), sungai: sungaiLab.map(s => ({ ...s, a: sa })), pusatWilayah,
       neonA: S.neonDalam * aPeta, radarLewat: xz => radarLewat(S, xz),
       kreditA: Math.max(1 - smooth(6, 6.6, t), aPeta * (1 - cta)),
+      superhero: superhero ? tMendarat : null,
       guncang: gempa.reduce((m, g) => { const lt = t - g.t; return lt > 0 && lt < g.d ? Math.max(m, g.kuat * Math.exp(-lt * 1.9) * clamp(lt / 0.05)) : m; }, 0),
     };
     return ham.draw(t, renderer.domElement, F);

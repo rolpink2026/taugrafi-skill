@@ -230,6 +230,15 @@ export class Peta {
         s.renderOrder = 5; scene.add(s); this.clouds.push(s);
       }
     }
+    // terjun superhero: satu gugus awan tepat di jalur terjun supaya kamera menembus awan
+    if (((G.pembuka ?? 'superhero') === 'superhero') && this.D.adegan[0]) {
+      const f = this.D.adegan[0].fokus, [fx, fz] = f ? this.xz(f.lon, f.lat) : C, alt = (G.awan_tinggi ?? 1.5) * this.EX;
+      for (let k = 0; k < 7; k++) {
+        const m = new THREE.SpriteMaterial({ map: TX[k % 4], transparent: true, depthWrite: false, opacity: 0, fog: true }), s = new THREE.Sprite(m), w = 1.4 + r() * 1.2;
+        s.scale.set(w * 1.6, w, 1); s.userData = { x: fx + (r() - 0.5) * 2.2, z: fz + (r() - 0.5) * 1.8, y: alt + (r() - 0.5) * 0.4, o: 0.85, w, kota: 0.6 };
+        s.renderOrder = 5; scene.add(s); this.clouds.push(s);
+      }
+    }
     this.awanSpan = span;
     // bintang di kubah langit (ikut skala langit)
     const NS = 1800, pos = new Float32Array(NS * 3), sz = new Float32Array(NS), rs = rng(5);

@@ -303,6 +303,9 @@ def bangunan_osm(ext, pusat_lonlat, cfg):
                     bx = ((x + gx / ex) / 2 ** z - Xc) * KM; bz = ((y + gy / ex) / 2 ** z - Yc) * KM
                     dd = math.hypot(bx - fx, bz - fz)
                     if dd > r_out or (dd > r_in and area < 200): continue
+                    # tepi lingkaran dibuat memudar acak (tidak membentuk piringan tegas dari atas)
+                    tepi = cfg.get("bangunan_tepi_km", 1.0)
+                    if area < 200 and dd > r_in - tepi and ((math.sin(bx * 12.9898 + bz * 78.233) * 43758.5453) % 1) > (r_in - dd) / tepi: continue
                     pts = dp([tuple(q) for q in ring[:-1]] + [tuple(ring[0])], 0.6 / mpx)
                     pts = pts[:-1] if len(pts) > 1 and pts[0] == pts[-1] else pts
                     if len(pts) < 3: continue
