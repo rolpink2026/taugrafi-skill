@@ -293,11 +293,14 @@ export class Hamparan {
     const out = prog(t, this.akhir(a) - 0.3, 0.28, E.inCubic); if (out >= 1) return;
     const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : 400);
     og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, 300);
-    og.font = `${size}px "TG Judul"`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';
+    const klasik = this.G.judul_gaya === 'klasik';      // bawaan: modern (Poppins ExtraBold, outline putih); 'klasik' = Playfair emas
+    og.font = klasik ? `${size}px "TG Judul"` : `${Math.round(size * 0.9)}px "TG Tebal"`; og.textBaseline = 'middle'; og.textAlign = 'left'; og.lineJoin = 'round';
+    if (!klasik) og.letterSpacing = '1px';
     const s = a.judul, full = og.measureText(s).width, k = Math.min(1, (W - 90) / full);
     const chars = [...s], xs = chars.map((_, i) => og.measureText(chars.slice(0, i).join('')).width);
     const gr = og.createLinearGradient(0, 150 - size * 0.5, 0, 150 + size * 0.5);
-    gr.addColorStop(0, EMAS[0]); gr.addColorStop(0.45, EMAS[1]); gr.addColorStop(1, EMAS[2]);
+    const WJ = klasik ? EMAS : (this.G.judul_warna || ['#ffe44d', '#ffb21f', '#ff6a1a']);
+    gr.addColorStop(0, WJ[0]); gr.addColorStop(0.5, WJ[1]); gr.addColorStop(1, WJ[2]);
     og.save(); og.translate(540, 150); og.scale(k, k); og.translate(-full / 2, 0);
     chars.forEach((ch, i) => {
       if (ch === ' ') return;
@@ -307,7 +310,11 @@ export class Hamparan {
       og.save(); og.globalAlpha = al; og.translate(xs[i] + og.measureText(ch).width / 2, up);
       og.rotate((1 - E.outCubic(p)) * (hash(i * 7) - 0.5) * 0.8); og.scale(sc, sc);
       og.shadowColor = 'rgba(0,0,0,0.6)'; og.shadowBlur = 14; og.shadowOffsetY = 7;
-      og.lineWidth = 12; og.strokeStyle = '#1b1204'; og.strokeText(ch, -og.measureText(ch).width / 2, 0);
+      if (klasik) { og.lineWidth = 12; og.strokeStyle = '#1b1204'; og.strokeText(ch, -og.measureText(ch).width / 2, 0); }
+      else {        // outline putih tebal + bayangan gelap lembut supaya tetap terbaca di peta terang
+        og.lineWidth = 13; og.strokeStyle = 'rgba(10,14,26,0.55)'; og.strokeText(ch, -og.measureText(ch).width / 2, 3);
+        og.shadowColor = 'transparent'; og.lineWidth = 10; og.strokeStyle = this.G.judul_garis || '#ffffff'; og.strokeText(ch, -og.measureText(ch).width / 2, 0);
+      }
       og.shadowColor = 'transparent'; og.fillStyle = gr; og.fillText(ch, -og.measureText(ch).width / 2, 0);
       og.restore();
     });

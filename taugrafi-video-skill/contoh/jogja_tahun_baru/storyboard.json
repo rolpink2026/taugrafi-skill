@@ -388,7 +388,7 @@
      "pemicu": "lampu",
      "penanda": "MALIOBORO",
      "jarak_km": 13.4,
-     "miring": 82,
+     "miring": 84,
      "arah": 280,
      "fov": 34,
      "ease": "inOutSine"

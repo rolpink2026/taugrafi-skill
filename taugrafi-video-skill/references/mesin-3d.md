@@ -149,6 +149,10 @@ user mengirim foto, atau unduh dari komputer sendiri). Cadangan: **potret 3D** d
 `node render3d.mjs <proyek> --potret potret.json` (`[{keluar, t, penanda|lon/lat, jarak_km, miring, arah, fov, siang}]`,
 pin disembunyikan, landmark tampil) dengan kredit jujur "VISUAL 3D".
 
+### Judul
+Bawaan modern: Poppins ExtraBold, isian kuning→oranye, **outline putih** tebal + bayangan gelap lembut (`judul_warna`,
+`judul_garis`). `"judul_gaya": "klasik"` = Playfair serif emas (user menilai terlalu kaku/kuno).
+
 ### Gerak kamera tenang (jangan "ngebut" / bergetar tanpa sebab)
 - Guncang hanya saat pin mendarat **dan** kamera tidak sedang bidikan rendah (pin disembunyikan di bidikan rendah).
   Judul tidak mengguncang lagi (`guncang_judul: true` untuk menyalakan), pil tidak menghentak (`hentak_pil: true`).
