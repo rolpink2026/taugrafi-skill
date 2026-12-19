@@ -154,6 +154,13 @@ agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar
   20–30 km untuk ikhtisar provinsi) dan geser `arah` 90–120° antar kunci dengan `"ease": "inOutSine"` supaya putarannya jelas.
 - Setiap tempat yang disebut narasi WAJIB punya penanda sendiri (pin menancap saat namanya diucapkan).
 
+### Kamera: otomatis vs manual (JEBAKAN)
+- **Adegan 0 TANPA `kamera3d`** = pembuka otomatis: terjun superhero dari langit, spiral (`spiral` 220°), tembus awan, slow-mo mendarat, lalu orbit.
+  Arahkan pendaratan dengan `"fokus": {"lon":..,"lat":..}` di adegan 0 dan atur jarak sesudah mendarat dengan `"pembuka_jauh"` di blok `3d`
+  (pengali; bawaan 1 = 2,6×R; wilayah luas seperti kabupaten pakai 0,3).
+- **`kamera3d` di adegan mana pun MENIMPA kamera otomatis adegan itu.** Di adegan 0 ini mematikan terjun, spiral, dan slow-mo (siapkan3d.py memberi [PERINGATAN]).
+- Adegan lain boleh manual (orbit: `radius_km`+`tinggi_km`, geser `arah` ≥90° antar kunci).
+
 ### Polaroid foto lokasi
 Per adegan `"foto": [{"gambar": "foto/tugu.jpg", "pemicu": "Tugu!", "judul": "TUGU JOGJA", "kredit": "FOTO: … (CC BY-SA)", "y": 760, "durasi": 3.2, "sisi": 1}]`
 → polaroid jatuh berputar, selotip, judul, kredit, Ken Burns, keluar melayang; suara kibas + jepret.

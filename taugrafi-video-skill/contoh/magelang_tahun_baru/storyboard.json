@@ -99,24 +99,6 @@
      }
     ]
    },
-   "kamera3d": [
-    {
-     "pemicu": 0.2,
-     "penanda": "BOROBUDUR",
-     "radius_km": 6.0,
-     "tinggi_km": 3.4,
-     "arah": 150,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 7.5,
-     "penanda": "BOROBUDUR",
-     "radius_km": 6.5,
-     "tinggi_km": 3.8,
-     "arah": 260,
-     "ease": "inOutSine"
-    }
-   ],
    "foto": [
     {
      "gambar": "foto/p_borobudur.jpg",
@@ -127,7 +109,11 @@
      "durasi": 3.4,
      "sisi": 1
     }
-   ]
+   ],
+   "fokus": {
+    "lon": 110.2038,
+    "lat": -7.6079
+   }
   },
   {
    "vo": "Pertama, Alun-Alun Kota Magelang. Panggung musik dibuka sejak sore, dan menjelang tengah malam, ada doa bersama lintas agama. Kembang api? Belum pasti.",
@@ -451,6 +437,7 @@
    "bloom_ambang": 1.15,
    "neon_terang": 0.7,
    "arus_terang": 0.55
-  }
+  },
+  "pembuka_jauh": 0.3
  }
 }

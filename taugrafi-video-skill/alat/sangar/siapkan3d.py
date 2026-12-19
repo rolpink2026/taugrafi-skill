@@ -148,6 +148,8 @@ def dem_grid(ext, zd, gw, name):
     print(f"DEM {name}: {gw}x{gh}, z{zd}, tinggi {H.min():.0f}..{H.max():.0f} m")
     return dict(dem=name, gw=gw, gh=gh)
 
+if SB["adegan"] and SB["adegan"][0].get("kamera3d") and (SB.get("3d", {}).get("pembuka", "superhero") == "superhero"):
+    print("[PERINGATAN] adegan 0 punya kamera3d manual -> terjun superhero, spiral & slow-mo mendarat MATI. Hapus kamera3d di adegan 0 (pakai \"fokus\": {lon,lat} dan \"pembuka_jauh\") bila ingin pembuka itu.")
 pk = SB["peta"]; mos = sorted((tile_ext(m) for m in pk["mosaic"]), key=lambda e: e["z"])
 far, near = mos[0], mos[-1]
 cfg3 = SB.get("3d", {})
