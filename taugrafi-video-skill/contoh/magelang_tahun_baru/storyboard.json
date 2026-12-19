@@ -428,7 +428,7 @@
   "guncang": 0.5,
   "hentak": 0.4,
   "goyang": 0.5,
-  "spiral": 220,
+  "spiral": 300,
   "slowmo_pin": false,
   "judul_preset": "J",
   "acuan": true,
@@ -439,11 +439,14 @@
    "arus_terang": 0.55
   },
   "pembuka_jauh": 0.3,
-  "terjun_dari": 3.4,
-  "mendarat_t": 3.8,
+  "terjun_dari": 22,
+  "mendarat_t": 5.2,
   "terjun_fokus": {
    "lon": 110.2145,
    "lat": -7.5136
-  }
+  },
+  "bumi": true,
+  "terjun_miring": 62,
+  "terjun_fov": 50
  }
 }

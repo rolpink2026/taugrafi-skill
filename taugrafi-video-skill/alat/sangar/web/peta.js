@@ -138,8 +138,8 @@ export class Peta {
         uniforms: { ...this.uni, map: { value: L.tex }, uMask: { value: isNear ? this.maskTex() : null }, uMaskOn: { value: isNear ? 1 : 0 },
                     uNeonTex: { value: isNear && neon ? neon.lebar : null }, uNeonDet: { value: isNear && neon ? neon.rinci : null },
                     uDetBox: { value: this.detBox || new THREE.Vector4() }, uNeonOn: { value: isNear && neon ? 1 : 0 },
-                    uEdge: { value: isNear && this.far ? 0.035 : 0 } },
-        vertexShader: VS, fragmentShader: FS, transparent: isNear && !!this.far, depthWrite: true,
+                    uEdge: { value: isNear && this.far ? 0.035 : (!isNear && G.bumi ? 0.28 : 0) } },
+        vertexShader: VS, fragmentShader: FS, transparent: (isNear && !!this.far) || (!isNear && !!G.bumi), depthWrite: true,
       });
       const mesh = new THREE.Mesh(g, m); mesh.renderOrder = isNear ? 1 : 0; mesh.frustumCulled = false;
       scene.add(mesh); this.meshes.push(mesh);
@@ -276,9 +276,12 @@ export class Peta {
     U.uNightOut.value = nt; U.uNightIn.value = opt.malamDalam ?? nt;
     U.uNeonIn.value = opt.neonDalam || 0; U.uNeonOut.value = opt.neonLuar || 0;
     if (opt.radar) { U.uRevC.value.set(opt.radar[0], opt.radar[1]); U.uRevR.value = opt.radar[2]; U.uRevBase.value = opt.radar[3] ?? 0; }
+    const BM = this.bumi && this.bumi.on ? this.bumi : null, spk = BM ? BM.angkasa(cam.position.y) : 0;
+    if (BM) { const fk = 1 / (1 + Math.max(0, cam.position.y - 30) / 20), den = (this.D.gaya.kabut_rapat || 0.0042) * fk; U.uFogDen.value = den; if (this.scene && this.scene.fog) this.scene.fog.density = den; }
     this.fogCol.copy(this.dayFog).lerp(this.nightFog, nt);
     if (this.scene && this.scene.fog) this.scene.fog.color.copy(this.fogCol);
     this.sky.material.uniforms.top.value.copy(this.daySky).lerp(this.nightSky, nt);
+    if (BM) { this.sky.material.uniforms.top.value.lerp(this.nightSky, spk); this.sky.material.uniforms.hor.value = this.fogCol.clone().lerp(this.nightSky, spk * 0.92); }
     U.uCloud.value = 1 - 0.8 * nt; U.uSat.value = 1.1 - 0.2 * nt;
     // awan melayang pelan; opasitas per adegan
     const sp = this.awanSpan, ang = (this.D.gaya || {}).awan_angin ?? 0.012 * this.R;
@@ -291,7 +294,7 @@ export class Peta {
       if ((this.D.gaya || {}).cahaya === 'meriah') s.material.color.setRGB(1 - 0.78 * nt + 0.55 * kota, 1 - 0.76 * nt + 0.30 * kota, 1 - 0.62 * nt + 0.12 * kota);
       else s.material.color.setRGB(1 - 0.86 * nt + 0.30 * kota, 1 - 0.85 * nt + 0.17 * kota, 1 - 0.74 * nt + 0.08 * kota);
     }
-    if (this.bintang) this.bintang.material.uniforms.uA.value = Math.max(0, nt - 0.25) / 0.75;
+    if (this.bintang) this.bintang.material.uniforms.uA.value = Math.max(Math.max(0, nt - 0.25) / 0.75, spk);
     // debu cahaya di sekitar kamera (dibungkus dalam kotak 8 km)
     const P = this.dust.geometry.attributes.position, B = Math.max(1.5, 0.42 * this.R), c = cam.position;
     for (let i = 0; i < this.dustN; i++) {

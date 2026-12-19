@@ -161,6 +161,14 @@ agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar
 - **`kamera3d` di adegan mana pun MENIMPA kamera otomatis adegan itu.** Di adegan 0 ini mematikan terjun, spiral, dan slow-mo (siapkan3d.py memberi [PERINGATAN]).
 - Adegan lain boleh manual (orbit: `radius_km`+`tinggi_km`, geser `arah` ≥90° antar kunci).
 
+### Bumi dari angkasa (opsional, `"bumi": true`)
+Pembuka superhero dari luar angkasa: bola bumi (citra dunia Esri z4, `alat/sangar/aset/bumi_dunia_z4.jpg`; salin ke folder proyek sebagai `bumi.jpg`)
++ awan prosedural + cahaya atmosfer di tepi bumi (`web/bumi.js`). Langit memudar ke hitam + bintang dan kabut menipis seiring ketinggian.
+Atur terjunnya: `terjun_dari` (×R; kabupaten ±22 → mulai ±125 km, 40 → ±330 km), `terjun_miring` (derajat dari vertikal; 62 seimbang, 80 = horizon melengkung terlihat),
+`spiral` (derajat putaran), `terjun_fov`, `mendarat_t`; garis batas: `wilayah_pemicu` ≈ 1,5 supaya digambar saat ketinggian 50–80 km.
+Tepi peta jauh dipudarkan otomatis ke bumi. Kandidat yang sudah dicoba untuk Magelang: A(22/62/300/5,2) B(40/80/360/6,0) C(14/50/540/4,5) D(30/25/90/5,5) E(28/70/420/7,0).
+Teksturnya dibuat: `TILES=esri python3 alat/tiles.py tmp bumi.jpg 4 -179.99 85 179.99 -85` (kredit tetap "Citra: Esri"; server NASA diblokir dari cloud).
+
 ### Polaroid foto lokasi
 Per adegan `"foto": [{"gambar": "foto/tugu.jpg", "pemicu": "Tugu!", "judul": "TUGU JOGJA", "kredit": "FOTO: … (CC BY-SA)", "y": 760, "durasi": 3.2, "sisi": 1}]`
 → polaroid jatuh berputar, selotip, judul, kredit, Ken Burns, keluar melayang; suara kibas + jepret.
