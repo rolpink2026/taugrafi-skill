@@ -438,6 +438,7 @@
    "neon_terang": 0.7,
    "arus_terang": 0.55
   },
-  "pembuka_jauh": 0.3
+  "pembuka_jauh": 0.3,
+  "terjun_dari": 1.5
  }
 }

@@ -157,7 +157,7 @@ agar pin tetap di dalam bingkai bidikan rendah. Tepi lingkaran gedung 3D memudar
 ### Kamera: otomatis vs manual (JEBAKAN)
 - **Adegan 0 TANPA `kamera3d`** = pembuka otomatis: terjun superhero dari langit, spiral (`spiral` 220°), tembus awan, slow-mo mendarat, lalu orbit.
   Arahkan pendaratan dengan `"fokus": {"lon":..,"lat":..}` di adegan 0 dan atur jarak sesudah mendarat dengan `"pembuka_jauh"` di blok `3d`
-  (pengali; bawaan 1 = 2,6×R; wilayah luas seperti kabupaten pakai 0,3).
+  (pengali; bawaan 1 = 2,6×R; wilayah luas seperti kabupaten pakai 0,3). **Titik awal terjun** = `terjun_dari` × R (bawaan 7): untuk wilayah luas turunkan (kabupaten ≈1,5) sampai ketinggian awal ±15 km seperti draf 9; kalau lebih tinggi dari cakupan mosaik/DEM, peta tampak seperti kertas melayang di ruang kosong.
 - **`kamera3d` di adegan mana pun MENIMPA kamera otomatis adegan itu.** Di adegan 0 ini mematikan terjun, spiral, dan slow-mo (siapkan3d.py memberi [PERINGATAN]).
 - Adegan lain boleh manual (orbit: `radius_km`+`tinggi_km`, geser `arah` ≥90° antar kunci).
 
