@@ -44,7 +44,8 @@ export class Kamera {
       if (i === 0 && (D.gaya?.pembuka ?? 'superhero') === 'superhero') {   // terjun superhero: makin cepat, tembus awan, rem dekat, lalu naik
         const wt = a.wilayah_t ?? (a.t0 + 2.3), tl = D.gaya?.mendarat_t ?? 1.85;
         const sp = D.gaya?.spiral ?? 220, jauh = D.gaya?.pembuka_jauh ?? 1;   // pembuka_jauh: pengali jarak sesudah mendarat (wilayah besar: 0,3)   // derajat putaran selama terjun
-        push(0, { x: fx, z: fz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 38, bear: -sp, fov: 58, off: 0 });
+        const tf = D.gaya?.terjun_fokus, [sx, sz] = tf ? this.at(tf.lon, tf.lat) : [fx, fz];   // terjun_fokus: mulai dari atas titik ini (pusat wilayah) lalu meluncur ke fokus
+        push(0, { x: sx, z: sz, d: (D.gaya?.terjun_dari ?? 7) * R, tilt: 38, bear: -sp, fov: 58, off: 0 });
         push(tl - 0.3, { x: fx, z: fz, d: 0.42 * R, tilt: 52, bear: -18, fov: 66, off: 0, ease: 'inCubic' });
         push(tl, { x: fx, z: fz, d: 0.26 * R, tilt: 54, bear: 0, fov: 40, off: 0, ease: 'outCubic' });
         push(Math.max(tl + 0.8, wt - 0.2), { x: fx, z: fz, d: 0.33 * R, tilt: 58, bear: 38, fov: 40, off: 0, ease: 'inOutSine' });

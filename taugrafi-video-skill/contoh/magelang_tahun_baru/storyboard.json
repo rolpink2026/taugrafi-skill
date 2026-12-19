@@ -72,8 +72,8 @@
    "wav": "vo/0_hook.wav",
    "kartu": null,
    "radar": true,
-   "wilayah_pemicu": "pusat",
-   "label_wilayah_pemicu": "pusat",
+   "wilayah_pemicu": 0.0,
+   "label_wilayah_pemicu": 0.8,
    "judul": "2 RIBU BALON HARAPAN!",
    "judul_pemicu": "Tahun",
    "pil": [
@@ -95,7 +95,7 @@
     "gumpalan": [
      {
       "penanda": "BOROBUDUR",
-      "pemicu": "Borobudur,"
+      "pemicu": "sekitar"
      }
     ]
    },
@@ -439,6 +439,11 @@
    "arus_terang": 0.55
   },
   "pembuka_jauh": 0.3,
-  "terjun_dari": 1.5
+  "terjun_dari": 3.4,
+  "mendarat_t": 3.8,
+  "terjun_fokus": {
+   "lon": 110.2145,
+   "lat": -7.5136
+  }
  }
 }
