@@ -7,6 +7,8 @@ export class Kamera {
   constructor(D, peta, lap) {
     this.D = D; this.peta = peta; this.lap = lap;
     this.C = peta.C; this.R = peta.R; this.keys = this.auto();
+    // kamera_mdpl: tinggi dasar kamera dikunci per kunci (mdpl) lalu diinterpolasi halus, tidak mengikuti naik-turun tanah di bawahnya
+    if ((D.gaya || {}).kamera_mdpl) for (const k of this.keys) k.hy = peta.h(k.x, k.z);
     // slow-motion: [{t, durasi, laju}] -> kamera melambat (laju 0,25 = 4x lebih lambat) lalu mengejar di detik berikutnya
     const G = D.gaya || {}, sm = [...(G.slowmo || [])];
     if ((G.pembuka ?? 'superhero') === 'superhero' && G.slowmo_mendarat !== false) sm.push({ t: (G.mendarat_t ?? 1.85) - 0.2, durasi: 0.9, laju: 0.28 });
@@ -97,7 +99,8 @@ export class Kamera {
     if (i >= K.length - 1 || t <= K[0].t) { const k = t <= K[0].t ? K[0] : K[K.length - 1]; return { ...k }; }
     const a = K[i], b = K[i + 1], u = (E[b.ease] || E.inOutSine)(clamp((t - a.t) / Math.max(1e-3, b.t - a.t)));
     return { x: lerp(a.x, b.x, u), z: lerp(a.z, b.z, u), d: Math.exp(lerp(Math.log(a.d), Math.log(b.d), u)),
-             tilt: lerp(a.tilt, b.tilt, u), bear: lerp(a.bear, b.bear, u), fov: lerp(a.fov, b.fov, u), off: lerp(a.off, b.off, u) };
+             tilt: lerp(a.tilt, b.tilt, u), bear: lerp(a.bear, b.bear, u), fov: lerp(a.fov, b.fov, u), off: lerp(a.off, b.off, u),
+             hy: a.hy != null ? lerp(a.hy, b.hy, u) : undefined };
   }
   // pasang kamera pada waktu t; hentak = daftar waktu hentakan zoom
   pose(t, hentak = [], guncang = [], gempa = []) {
@@ -114,7 +117,7 @@ export class Kamera {
     }
     const x = p.x + fbm1(t * 0.31) * 0.3 * s * kn + gx, z = p.z + fbm1(t * 0.27 + 5) * 0.3 * s * kn + gz;
     const tilt = deg(clamp(p.tilt + fbm1(t * 0.23 + 9) * 0.6 * kn, 0.01, 84)), bear = deg(p.bear + fbm1(t * 0.2 + 3) * 0.7 * kn);
-    const ty = this.peta.h(x, z);
+    const ty = p.hy ?? this.peta.h(x, z);
     const f = new THREE.Vector3(Math.sin(tilt) * Math.sin(bear), -Math.cos(tilt), -Math.sin(tilt) * Math.cos(bear));
     const pos = new THREE.Vector3(x, ty, z).addScaledVector(f, -p.d); pos.y += jy;
     const g = this.peta.h(pos.x, pos.z) + Math.max(0.06, 0.05 * this.R); if (pos.y < g) pos.y = g;

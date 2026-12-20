@@ -212,6 +212,13 @@ Pil terakhir harus muncul ≥2 dtk sebelum kartu follow (3 dtk terakhir), jika t
   Judul tidak mengguncang lagi (`guncang_judul: true` untuk menyalakan), pil tidak menghentak (`hentak_pil: true`).
 - `guncang` 0,5, `hentak` 0,4 (zoom kecil), `goyang` 0,5 (getar tangan) — 0 = mati.
 - `kamera3d`: beri jeda ≥3 dtk antar kunci, pakai `"ease": "inOutSine"`; hindari kunci < 1 dtk sebelum akhir adegan.
+- **Daerah berbukit: `"kamera_mdpl": true`** (blok `3d`, bawaan mati). Tanpa ini tinggi kamera mengikuti tanah di titik bidik,
+  jadi saat kamera melintas punggungan/lembah kamera ikut naik-turun. Dengan ini tinggi dasar dikunci di tiap kunci (mdpl)
+  lalu diinterpolasi halus. Dipakai contoh `kaligesing_kecamatan` (Menoreh).
+- **Pin hilang di bidikan rendah**: kemiringan > 68° menyembunyikan pin. Adegan yang menjelaskan sebuah titik: `miring` ≤ 60,
+  satu pin utama di tengah, kamera tiba ±0,5 dtk setelah adegan mulai (kunci pertama `pemicu` 0.5) dan berangkat 1 dtk sebelum
+  adegan selesai (kunci terakhir `durasi_adegan - 1`), pin mendarat di awal adegan (`gumpalan.pemicu` 0.6).
+- Layar 9:16 sempit ke samping: dua pin yang berjajar timur–barat ditaruh berbaris ke arah dalam (atur `arah`).
 
 ## Audio
 `python3 audio3d.py <proyek>` = VO + musik + efek; musik pelan (`--musik 0.32`), turun ±15 dB saat narator bicara (`--duck 0.82`) dan TETAP rendah di jeda pendek antarkalimat; efek juga mengalah ke narator (`--efek 0.7`). `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
