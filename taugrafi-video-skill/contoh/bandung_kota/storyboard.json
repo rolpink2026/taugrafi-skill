@@ -1,0 +1,500 @@
+{
+ "judul_video": "Malam Tahun Baru 2027 di Bandung",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap · Data: Radar Bandung, Hasanah.id, detikJabar (Des 2026); rating: Google Maps",
+ "label_wilayah": "KOTA BANDUNG",
+ "kata_kunci": [
+  "Pasupati",
+  "Gasibu",
+  "pusat perayaan",
+  "Braga",
+  "Alun-Alun",
+  "Car Free Night",
+  "Summarecon",
+  "Tropical Glow",
+  "kembang api",
+  "revitalisasi",
+  "petasan",
+  "16 titik",
+  "ATCS",
+  "parkir",
+  "tahun baru"
+ ],
+ "peta": {
+  "mosaic": [
+   "mosaic_esri_z13.jpg",
+   "mosaic_esri_z15.jpg"
+  ],
+  "wilayah": "data/kota.json",
+  "kamera": {
+   "lon": 107.62,
+   "lat": -6.92,
+   "zoom": 13
+  },
+  "penanda": {
+   "PASUPATI": {
+    "lonlat": [
+     107.604,
+     -6.8995
+    ],
+    "warna": "merah",
+    "gumpal": 0.45
+   },
+   "GASIBU": {
+    "lonlat": [
+     107.619,
+     -6.9022
+    ],
+    "warna": "hijau",
+    "gumpal": 0.45
+   },
+   "BRAGA": {
+    "lonlat": [
+     107.6096,
+     -6.918
+    ],
+    "warna": "emas",
+    "gumpal": 0.45
+   },
+   "ALUN-ALUN": {
+    "lonlat": [
+     107.6069,
+     -6.9219
+    ],
+    "warna": "pink",
+    "gumpal": 0.5
+   },
+   "SUMMARECON": {
+    "lonlat": [
+     107.698,
+     -6.9551
+    ],
+    "warna": "tosca",
+    "gumpal": 0.8
+   }
+  },
+  "rute": [],
+  "model": []
+ },
+ "adegan": [
+  {
+   "vo": "Malam tahun baru 2027 di Bandung: Pasupati ditutup total, Gasibu masih direvitalisasi, dan tidak ada satu pusat perayaan! Jadi, ke mana kamu pergi?",
+   "wav": "vo/0_hook.wav",
+   "kartu": null,
+   "radar": true,
+   "wilayah_pemicu": "Bandung:",
+   "label_wilayah_pemicu": "Bandung:",
+   "judul": "MALAM TAHUN BARU 2027",
+   "judul_pemicu": "Malam",
+   "pil": [
+    {
+     "teks": "BANDUNG · 31 DESEMBER 2026",
+     "warna": "oranye",
+     "pemicu": "Bandung:"
+    },
+    {
+     "teks": "TIDAK ADA SATU PUSAT PERAYAAN",
+     "warna": "merah",
+     "pemicu": "tidak"
+    }
+   ],
+   "peta": {
+    "lon": 107.607,
+    "lat": -6.915,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "PASUPATI",
+      "pemicu": "Pasupati"
+     },
+     {
+      "penanda": "GASIBU",
+      "pemicu": "Gasibu"
+     }
+    ]
+   }
+  },
+  {
+   "vo": "Braga, rating 4,7 dari 2,1 ribu ulasan. Suasananya klasik, tapi jalannya pendek, dan tahun lalu ribuan orang berdesakan di sana.",
+   "wav": "vo/1_braga.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "JALAN BRAGA",
+   "judul_pemicu": "Braga,",
+   "pil": [
+    {
+     "teks": "RATING 4,7 · 2,1 RB ULASAN",
+     "warna": "emas",
+     "pemicu": "rating"
+    },
+    {
+     "teks": "TAHUN LALU RIBUAN ORANG BERDESAKAN",
+     "warna": "merah",
+     "pemicu": "berdesakan"
+    }
+   ],
+   "peta": {
+    "lon": 107.6096,
+    "lat": -6.918,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "BRAGA",
+      "pemicu": "Braga,"
+     }
+    ]
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_braga.jpg",
+     "pemicu": "Suasananya",
+     "judul": "JALAN BRAGA",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "penanda": "BRAGA",
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": -40,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "pendek,",
+     "penanda": "BRAGA",
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 70,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 8.0,
+     "penanda": "BRAGA",
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 200,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Alun-Alun Kota Bandung, rating 4,6 dari 119 ribu ulasan. Rencananya, Car Free Night mulai jam delapan malam, jadi kendaraan tidak bisa masuk.",
+   "wav": "vo/2_alun.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "ALUN-ALUN KOTA BANDUNG",
+   "judul_pemicu": "Alun-Alun",
+   "pil": [
+    {
+     "teks": "RATING 4,6 · ±119 RB ULASAN",
+     "warna": "pink",
+     "pemicu": "rating"
+    },
+    {
+     "teks": "CAR FREE NIGHT 20.00 (RENCANA)",
+     "warna": "biru",
+     "pemicu": "Car"
+    }
+   ],
+   "peta": {
+    "lon": 107.6069,
+    "lat": -6.9219,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "ALUN-ALUN",
+      "pemicu": "Alun-Alun"
+     }
+    ]
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_alun.jpg",
+     "pemicu": "Rencananya,",
+     "judul": "ALUN-ALUN BANDUNG",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "penanda": "ALUN-ALUN",
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 150,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "Rencananya,",
+     "penanda": "ALUN-ALUN",
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 250,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 9.5,
+     "penanda": "ALUN-ALUN",
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 340,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Mau konser dan kembang api? Summarecon Mall Bandung punya Tropical Glow 2027, rating 4,7, sampai sekitar jam setengah dua pagi.",
+   "wav": "vo/3_summarecon.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "TROPICAL GLOW 2027",
+   "judul_pemicu": "Mau",
+   "pil": [
+    {
+     "teks": "KONSER + KEMBANG API · GEDEBAGE",
+     "warna": "tosca",
+     "pemicu": "Summarecon"
+    },
+    {
+     "teks": "SAMPAI ±01.30 WIB · RATING 4,7",
+     "warna": "ungu",
+     "pemicu": "rating"
+    }
+   ],
+   "peta": {
+    "lon": 107.698,
+    "lat": -6.9551,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "SUMMARECON",
+      "pemicu": "Summarecon"
+     }
+    ]
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_summarecon.jpg",
+     "pemicu": "Tropical",
+     "judul": "TROPICAL GLOW 2027",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "penanda": "SUMMARECON",
+     "radius_km": 3.4,
+     "tinggi_km": 1.6,
+     "arah": 200,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "Summarecon",
+     "penanda": "SUMMARECON",
+     "radius_km": 3.0,
+     "tinggi_km": 1.4,
+     "arah": 260,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 9.0,
+     "penanda": "SUMMARECON",
+     "radius_km": 3.4,
+     "tinggi_km": 1.7,
+     "arah": 350,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Gasibu depan Gedung Sate, rating 4,6 dari hampir 29 ribu ulasan, tapi lapangannya sedang ditutup untuk revitalisasi.",
+   "wav": "vo/4_gasibu.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "GASIBU SEDANG DITUTUP",
+   "judul_pemicu": "Gasibu",
+   "pil": [
+    {
+     "teks": "RATING 4,6 · ±29 RB ULASAN",
+     "warna": "hijau",
+     "pemicu": "rating"
+    },
+    {
+     "teks": "REVITALISASI SAMPAI ±AWAL 2027",
+     "warna": "oranye",
+     "pemicu": "ditutup"
+    }
+   ],
+   "peta": {
+    "lon": 107.619,
+    "lat": -6.9022,
+    "zoom": 15,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_gasibu.jpg",
+     "pemicu": "tapi",
+     "judul": "GASIBU",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "penanda": "GASIBU",
+     "radius_km": 2.4,
+     "tinggi_km": 1.1,
+     "arah": 30,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "tapi",
+     "penanda": "GASIBU",
+     "radius_km": 2.4,
+     "tinggi_km": 1.1,
+     "arah": 130,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 8.0,
+     "penanda": "GASIBU",
+     "radius_km": 2.4,
+     "tinggi_km": 1.1,
+     "arah": 230,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Flyover Pasupati ditutup total jam sepuluh sampai dua belas malam. Petasan dilarang, dan kembang api wajib berizin.",
+   "wav": "vo/5_aturan.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "ATURAN POLISI",
+   "judul_pemicu": "Flyover",
+   "pil": [
+    {
+     "teks": "PASUPATI TUTUP TOTAL 22.00–24.00",
+     "warna": "merah",
+     "pemicu": "ditutup"
+    },
+    {
+     "teks": "PETASAN DILARANG · KEMBANG API WAJIB IZIN",
+     "warna": "oranye",
+     "pemicu": "Petasan"
+    }
+   ],
+   "peta": {
+    "lon": 107.604,
+    "lat": -6.8995,
+    "zoom": 15,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_pasupati.jpg",
+     "pemicu": "Flyover",
+     "judul": "FLYOVER PASUPATI",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "penanda": "PASUPATI",
+     "radius_km": 2.4,
+     "tinggi_km": 1.1,
+     "arah": 60,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "Petasan",
+     "penanda": "PASUPATI",
+     "radius_km": 2.4,
+     "tinggi_km": 1.1,
+     "arah": 170,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 8.5,
+     "penanda": "PASUPATI",
+     "radius_km": 2.4,
+     "tinggi_km": 1.1,
+     "arah": 260,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Pantau 16 titik rawan macet lewat ATCS Kota Bandung, datang lebih sore, dan parkir di tempat resmi. Kamu tim Braga, tim Alun-Alun, atau tim mal?",
+   "wav": "vo/6_penutup.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "PANTAU 16 TITIK RAWAN MACET",
+   "judul_pemicu": "Pantau",
+   "kembang_api_pemicu": "Kamu",
+   "pil": [
+    {
+     "teks": "ATCS KOTA BANDUNG · DATANG LEBIH SORE",
+     "warna": "biru",
+     "pemicu": "ATCS"
+    },
+    {
+     "teks": "TULIS JAWABANMU DI KOMENTAR",
+     "warna": "oranye",
+     "pemicu": "tim"
+    }
+   ],
+   "peta": {
+    "lon": 107.63,
+    "lat": -6.93,
+    "zoom": 12
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "lon": 107.63,
+     "lat": -6.93,
+     "radius_km": 20,
+     "tinggi_km": 12,
+     "arah": 200,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 9.0,
+     "lon": 107.63,
+     "lat": -6.93,
+     "radius_km": 24,
+     "tinggi_km": 15,
+     "arah": 300,
+     "ease": "inOutSine"
+    }
+   ]
+  }
+ ],
+ "3d": {
+  "acuan": true,
+  "bangunan_pusat": [
+   107.6075,
+   -6.9195
+  ]
+ }
+}
