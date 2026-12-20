@@ -172,7 +172,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.0,
+     "pemicu": 7.5,
      "penanda": "BRAGA",
      "radius_km": 2.6,
      "tinggi_km": 1.3,
@@ -308,7 +308,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 9.0,
+     "pemicu": 7.0,
      "penanda": "SUMMARECON",
      "radius_km": 3.4,
      "tinggi_km": 1.7,
@@ -371,7 +371,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.0,
+     "pemicu": 7.2,
      "penanda": "GASIBU",
      "radius_km": 2.4,
      "tinggi_km": 1.1,
@@ -434,7 +434,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.5,
+     "pemicu": 5.2,
      "penanda": "PASUPATI",
      "radius_km": 2.4,
      "tinggi_km": 1.1,
@@ -460,7 +460,7 @@
     {
      "teks": "TULIS JAWABANMU DI KOMENTAR",
      "warna": "oranye",
-     "pemicu": "tim"
+     "pemicu": "parkir"
     }
    ],
    "peta": {
