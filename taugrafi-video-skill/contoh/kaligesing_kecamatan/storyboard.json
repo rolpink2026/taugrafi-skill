@@ -1,0 +1,451 @@
+{
+ "judul_video": "Durian Kaligesing, Purworejo",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap · Data: detikJateng, Radar Purworejo, Wiradesa; rating: Google Maps (data pengguna) · Foto: ilustrasi AI",
+ "label_wilayah": "KEC. KALIGESING",
+ "kata_kunci": [
+  "durian",
+  "Kaligesing",
+  "Tlogoguwo",
+  "Candra",
+  "Kaligono",
+  "Sugeng",
+  "Basar",
+  "Hulosobo",
+  "inden",
+  "Desember",
+  "hambar",
+  "rem",
+  "berliku",
+  "Menoreh",
+  "Segatol"
+ ],
+ "peta": {
+  "mosaic": [
+   "mosaic_esri_z13.jpg",
+   "mosaic_esri_z15.jpg"
+  ],
+  "wilayah": "data/kec.json",
+  "kamera": {
+   "lon": 110.09,
+   "lat": -7.73,
+   "zoom": 13
+  },
+  "penanda": {
+   "TYO DURIAN": {
+    "lonlat": [
+     110.12889,
+     -7.74736
+    ],
+    "warna": "emas",
+    "gumpal": 0.3
+   },
+   "BU SUGENG": {
+    "lonlat": [
+     110.08117,
+     -7.73326
+    ],
+    "warna": "hijau",
+    "gumpal": 0.3
+   }
+  },
+  "rute": [],
+  "model": []
+ },
+ "adegan": [
+  {
+   "vo": "Musim durian sudah tiba! Di Kaligesing, Purworejo, lapak durian lokal berjajar di jalur berbukit Menoreh. Tapi, mampir ke mana dulu?",
+   "wav": "vo/0_hook.wav",
+   "kartu": null,
+   "radar": true,
+   "wilayah_pemicu": "Kaligesing,",
+   "label_wilayah_pemicu": "Kaligesing,",
+   "judul": "DURIAN KALIGESING",
+   "judul_pemicu": "Musim",
+   "pil": [
+    {
+     "teks": "KALIGESING · PURWOREJO",
+     "warna": "oranye",
+     "pemicu": "Kaligesing,"
+    },
+    {
+     "teks": "LAPAK DURIAN LOKAL DI PERBUKITAN MENOREH",
+     "warna": "hijau",
+     "pemicu": "lapak"
+    }
+   ],
+   "peta": {
+    "lon": 110.09,
+    "lat": -7.732,
+    "zoom": 13,
+    "gumpalan": []
+   }
+  },
+  {
+   "vo": "Dari arah Jogja, gerbang pertamanya Desa Tlogoguwo. Tyo Durian di sini punya rating 4,7 dari 167 ulasan.",
+   "wav": "vo/1_tlogoguwo.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "DESA TLOGOGUWO",
+   "judul_pemicu": "Dari",
+   "pil": [
+    {
+     "teks": "GERBANG DARI ARAH JOGJA",
+     "warna": "biru",
+     "pemicu": "gerbang"
+    },
+    {
+     "teks": "TYO DURIAN · RATING 4,7 · 167 ULASAN",
+     "warna": "emas",
+     "pemicu": "rating"
+    }
+   ],
+   "peta": {
+    "lon": 110.1289,
+    "lat": -7.7474,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "TYO DURIAN",
+      "pemicu": "Tyo"
+     }
+    ]
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_lapak.jpg",
+     "pemicu": "Tyo",
+     "judul": "TYO DURIAN",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": -40,
+     "ease": "inOutSine",
+     "penanda": "TYO DURIAN"
+    },
+    {
+     "pemicu": "Tyo",
+     "radius_km": 2.3,
+     "tinggi_km": 1.2,
+     "arah": 60,
+     "ease": "inOutSine",
+     "penanda": "TYO DURIAN"
+    },
+    {
+     "pemicu": 7.0,
+     "radius_km": 2.6,
+     "tinggi_km": 1.4,
+     "arah": 160,
+     "ease": "inOutSine",
+     "penanda": "TYO DURIAN"
+    }
+   ]
+  },
+  {
+   "vo": "Dekat perbatasan Kulon Progo, Lapak Candra di Pertigaan Segatol berani mengganti durian yang tidak manis.",
+   "wav": "vo/2_candra.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "LAPAK CANDRA",
+   "judul_pemicu": "Dekat",
+   "pil": [
+    {
+     "teks": "PERTIGAAN SEGATOL · TLOGOGUWO",
+     "warna": "ungu",
+     "pemicu": "Lapak"
+    },
+    {
+     "teks": "TIDAK MANIS? DIGANTI",
+     "warna": "merah",
+     "pemicu": "mengganti"
+    }
+   ],
+   "peta": {
+    "lon": 110.135,
+    "lat": -7.745,
+    "zoom": 15,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_terbelah.jpg",
+     "pemicu": "Segatol",
+     "judul": "LAPAK CANDRA",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 3.0,
+     "tinggi_km": 1.5,
+     "arah": 170,
+     "ease": "inOutSine",
+     "lon": 110.134,
+     "lat": -7.744
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 2.8,
+     "tinggi_km": 1.4,
+     "arah": 260,
+     "ease": "inOutSine",
+     "lon": 110.134,
+     "lat": -7.744
+    }
+   ]
+  },
+  {
+   "vo": "Masuk ke Kaligono, salah satu sentra durian Kaligesing. Durian Bu Sugeng punya rating 4,5 dan buka 24 jam.",
+   "wav": "vo/3_kaligono.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "SENTRA KALIGONO",
+   "judul_pemicu": "Masuk",
+   "pil": [
+    {
+     "teks": "SALAH SATU SENTRA DURIAN KALIGESING",
+     "warna": "hijau",
+     "pemicu": "sentra"
+    },
+    {
+     "teks": "BU SUGENG · RATING 4,5 · BUKA 24 JAM",
+     "warna": "emas",
+     "pemicu": "rating"
+    }
+   ],
+   "peta": {
+    "lon": 110.0812,
+    "lat": -7.7333,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "BU SUGENG",
+      "pemicu": "Sugeng"
+     }
+    ]
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_gazebo.jpg",
+     "pemicu": "Sugeng",
+     "judul": "DURIAN BU SUGENG",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 200,
+     "ease": "inOutSine",
+     "penanda": "BU SUGENG"
+    },
+    {
+     "pemicu": "Sugeng",
+     "radius_km": 2.3,
+     "tinggi_km": 1.2,
+     "arah": 290,
+     "ease": "inOutSine",
+     "penanda": "BU SUGENG"
+    },
+    {
+     "pemicu": 7.0,
+     "radius_km": 2.6,
+     "tinggi_km": 1.4,
+     "arah": 20,
+     "ease": "inOutSine",
+     "penanda": "BU SUGENG"
+    }
+   ]
+  },
+  {
+   "vo": "Lalu di Desa Hulosobo, ada durian Mbah Basar dari pohon berumur sekitar seabad. Pembelinya sering harus inden!",
+   "wav": "vo/4_basar.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "DURIAN MBAH BASAR",
+   "judul_pemicu": "Lalu",
+   "pil": [
+    {
+     "teks": "DESA HULOSOBO",
+     "warna": "tosca",
+     "pemicu": "Hulosobo,"
+    },
+    {
+     "teks": "POHON SEKITAR SEABAD · SERING INDEN",
+     "warna": "oranye",
+     "pemicu": "Pembelinya"
+    }
+   ],
+   "peta": {
+    "lon": 110.09,
+    "lat": -7.725,
+    "zoom": 13,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_kebun.jpg",
+     "pemicu": "pohon",
+     "judul": "DURIAN MBAH BASAR",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 6.5,
+     "tinggi_km": 3.8,
+     "arah": 250,
+     "ease": "inOutSine",
+     "lon": 110.09,
+     "lat": -7.728
+    },
+    {
+     "pemicu": 6.5,
+     "radius_km": 6.0,
+     "tinggi_km": 3.4,
+     "arah": 330,
+     "ease": "inOutSine",
+     "lon": 110.09,
+     "lat": -7.728
+    }
+   ]
+  },
+  {
+   "vo": "Panen raya biasanya Desember sampai Januari, bertepatan dengan musim hujan. Minta buka dan cicipi dulu, biar tidak dapat yang hambar.",
+   "wav": "vo/5_tips.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "KAPAN KE SINI?",
+   "judul_pemicu": "Panen",
+   "pil": [
+    {
+     "teks": "PANEN RAYA BIASANYA DES–JAN",
+     "warna": "hijau",
+     "pemicu": "Panen"
+    },
+    {
+     "teks": "MINTA BUKA & CICIPI DULU",
+     "warna": "merah",
+     "pemicu": "Minta"
+    }
+   ],
+   "peta": {
+    "lon": 110.09,
+    "lat": -7.733,
+    "zoom": 14,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_keranjang.jpg",
+     "pemicu": "musim",
+     "judul": "MUSIM PANEN",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 4.0,
+     "tinggi_km": 2.2,
+     "arah": 30,
+     "ease": "inOutSine",
+     "lon": 110.095,
+     "lat": -7.735
+    },
+    {
+     "pemicu": 7.5,
+     "radius_km": 3.6,
+     "tinggi_km": 2.0,
+     "arah": 120,
+     "ease": "inOutSine",
+     "lon": 110.095,
+     "lat": -7.735
+    }
+   ]
+  },
+  {
+   "vo": "Jalurnya menanjak dan berliku, jadi cek rem sebelum berangkat. Kamu tim Tlogoguwo atau tim Kaligono? Tulis di komentar!",
+   "wav": "vo/6_penutup.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "CEK REM DULU!",
+   "judul_pemicu": "Jalurnya",
+   "pil": [
+    {
+     "teks": "JALUR MENANJAK & BERLIKU",
+     "warna": "oranye",
+     "pemicu": "menanjak"
+    },
+    {
+     "teks": "TULIS JAWABANMU DI KOMENTAR",
+     "warna": "biru",
+     "pemicu": "berangkat."
+    }
+   ],
+   "peta": {
+    "lon": 110.09,
+    "lat": -7.73,
+    "zoom": 12
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "lon": 110.09,
+     "lat": -7.73,
+     "radius_km": 12,
+     "tinggi_km": 7,
+     "arah": 200,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 7.5,
+     "lon": 110.09,
+     "lat": -7.73,
+     "radius_km": 14,
+     "tinggi_km": 8.5,
+     "arah": 290,
+     "ease": "inOutSine"
+    }
+   ]
+  }
+ ],
+ "3d": {
+  "acuan": "kabupaten_polaroid",
+  "bangunan_pusat": [
+   110.09,
+   -7.735
+  ],
+  "mode": "siang",
+  "cahaya": "bersih",
+  "tilt_shift": 0.5,
+  "awan_tebal": 0.4,
+  "terjun_dari": 7,
+  "pembuka_jauh": 1,
+  "pohon": true,
+  "pohon_skala": 3.2
+ }
+}
