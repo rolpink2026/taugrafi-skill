@@ -26,7 +26,7 @@
    "goyang": 0.5,
    "spiral": 220,
    "slowmo_pin": false,
-   "judul_preset": "C"
+   "judul_preset": "J"
   },
   "sumbu_filosofi": {
    "_contoh": "contoh/jogja_sumbu (jogja_sumbu_filosofi_kirim.mp4: siang->neon, kartu ilustrasi 3D, judul serif emas, guncang kuat)",
@@ -81,7 +81,7 @@
    "goyang": 0.5,
    "spiral": 220,
    "slowmo_pin": false,
-   "judul_preset": "C",
+   "judul_preset": "J",
    "cahaya_timpa": {
     "bloom_malam": 0.6,
     "bloom_ambang": 1.15,

@@ -5,6 +5,5 @@ Turunan `nye_jogja` untuk **wilayah luas (kabupaten)**: silau diturunkan (`cahay
 (`"foto"`, kredit "ILUSTRASI AI"), terjun superhero dengan titik awal diturunkan (`terjun_dari` 1,5) dan jarak sesudah mendarat dikecilkan (`pembuka_jauh` 0,3).
 Tidak ada kamera3d di adegan 0 (supaya terjun tetap hidup); `fokus` Borobudur; garis batas mulai digambar `wilayah_pemicu` 1,0.
 
-**PENTING:** `pembuka_jauh` BELUM didukung engine (satu baris di `web/kamera.js`, pengali jarak pada dua `push` terakhir pembuka superhero).
-Tanpa itu kamera sesudah mendarat mundur ±25 km. Tambahkan baris itu hanya dengan izin user. Gaya ini belum dirender ulang untuk uji kesetaraan.
+`pembuka_jauh` (pengali jarak sesudah mendarat, satu baris di `web/kamera.js`) ditambahkan atas izin user. Judul bawaan gaya ini **J** (kuning); draf 4 asli memakai C.
 Aset peta (mosaik z15 + z13 Esri, `data/kab.json`) tidak disimpan; buat dengan `TILES=esri alat/tiles.py`.

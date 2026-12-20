@@ -6,9 +6,9 @@ Tanya user mau gaya yang mana bila belum jelas.
 
 | `"acuan"` | Contoh / video | Ciri |
 |---|---|---|
-| `true` / tidak diisi → **`nye_jogja`** (bawaan) | `contoh/jogja_tahun_baru` = draf 9 Malam Tahun Baru Jogja | malam neon penuh, cahaya meriah, gedung OSM 3D + awan 3D, terjun superhero + orbit spiral 220°, judul **preset C** (Fredoka pink pastel, outline putih), label di tiap pin, guncang halus (0,5/0,4/0,5) |
+| `true` / tidak diisi → **`nye_jogja`** (bawaan) | `contoh/jogja_tahun_baru` = draf 9 Malam Tahun Baru Jogja | malam neon penuh, cahaya meriah, gedung OSM 3D + awan 3D, terjun superhero + orbit spiral 220°, judul **preset J** (Fredoka kuning-oranye, outline putih; bawaan sejak pink C dinilai tidak kelihatan — draf 9 asli memakai C, `contoh/jogja_tahun_baru` tetap menulis C di storyboard), label di tiap pin, guncang halus (0,5/0,4/0,5) |
 | `"sumbu_filosofi"` | `contoh/jogja_sumbu` = `jogja_sumbu_filosofi_kirim.mp4` | **campur**: siang satelit → senja → neon, cocok untuk **sejarah** dengan **kartu ilustrasi 3D/foto arsip** di atas peta, judul **serif emas** (`judul_gaya` klasik, y 520), pembuka menukik lama, tanpa gedung/awan 3D, guncang & hentak kuat, judul & pil menghentak, pin hilang di bidikan rendah (landmark 3D jadi penanda) |
-| `"kabupaten_polaroid"` | `contoh/magelang_kabupaten` = Magelang draf 4 | turunan `nye_jogja` untuk **wilayah luas/kabupaten**: silau diturunkan, pin kecil, **polaroid ilustrasi AI** per tempat, terjun superhero dengan jarak disesuaikan (`terjun_dari` 1,5, `pembuka_jauh` 0,3 — belum ada di engine). Judul preset C |
+| `"kabupaten_polaroid"` | `contoh/magelang_kabupaten` = Magelang draf 4 | turunan `nye_jogja` untuk **wilayah luas/kabupaten**: silau diturunkan, pin kecil, **polaroid ilustrasi AI** per tempat, terjun superhero dengan jarak disesuaikan (`terjun_dari` 1,5, `pembuka_jauh` 0,3). Judul preset J |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 
 Uji kesetaraan: proyek lama dirender ulang dengan gaya bernamanya → still identik dengan video aslinya.
@@ -164,7 +164,7 @@ user mengirim foto, atau unduh dari komputer sendiri). Cadangan: **potret 3D** d
 pin disembunyikan, landmark tampil) dengan kredit jujur "VISUAL 3D".
 
 ### Judul
-Preset A–I: `"judul_preset": "C"` (font di `alat/sangar/fonts_pilihan/`, contoh visual di `panduan/index.html`):
+Preset A–J (bawaan gaya acuan: **J**): `"judul_preset": "C"` (font di `alat/sangar/fonts_pilihan/`, contoh visual di `panduan/index.html`):
 A Poppins kuning-oranye/putih · B Fredoka putih/pink · C Fredoka pink pastel/putih · D Baloo 2 kuning/ungu · E Baloo 2 putih/biru ·
 F Lilita One cyan/navy · G Nunito Black putih/oranye · H Chewy kuning/merah · I Paytone One putih/tosca ·
 **J Fredoka kuning-oranye/putih** (pilihan user untuk NYE Jogja: pink pastel C "tidak kelihatan"). Tanya user preset mana sebelum render.
