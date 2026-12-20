@@ -8,16 +8,19 @@
   "Tlogoguwo",
   "Candra",
   "Kaligono",
+  "Komplong",
   "Sugeng",
+  "Somongari",
   "Basar",
   "Hulosobo",
   "inden",
   "Desember",
   "hambar",
   "rem",
-  "berliku",
-  "Menoreh",
-  "Segatol"
+  "Wahid",
+  "Tata",
+  "Cafe",
+  "Waud"
  ],
  "peta": {
   "mosaic": [
@@ -37,7 +40,31 @@
      -7.74736
     ],
     "warna": "emas",
-    "gumpal": 0.3
+    "gumpal": 0.18
+   },
+   "TATA DUREN": {
+    "lonlat": [
+     110.10664,
+     -7.73021
+    ],
+    "warna": "oranye",
+    "gumpal": 0.18
+   },
+   "GROSIR WAHID": {
+    "lonlat": [
+     110.12298,
+     -7.73439
+    ],
+    "warna": "merah",
+    "gumpal": 0.18
+   },
+   "KOMPLONG": {
+    "lonlat": [
+     110.09464,
+     -7.73549
+    ],
+    "warna": "ungu",
+    "gumpal": 0.18
    },
    "BU SUGENG": {
     "lonlat": [
@@ -45,7 +72,23 @@
      -7.73326
     ],
     "warna": "hijau",
-    "gumpal": 0.3
+    "gumpal": 0.18
+   },
+   "KALIHARJO": {
+    "lonlat": [
+     110.0698,
+     -7.7392
+    ],
+    "warna": "pink",
+    "gumpal": 0.18
+   },
+   "SOMONGARI": {
+    "lonlat": [
+     110.06067,
+     -7.76219
+    ],
+    "warna": "tosca",
+    "gumpal": 0.18
    }
   },
   "rute": [],
@@ -53,7 +96,7 @@
  },
  "adegan": [
   {
-   "vo": "Musim durian sudah tiba! Di Kaligesing, Purworejo, lapak durian lokal berjajar di jalur berbukit Menoreh. Tapi, mampir ke mana dulu?",
+   "vo": "Musim durian sudah tiba! Di Kaligesing, Purworejo, ada belasan lapak durian lokal di jalur perbukitan Menoreh. Ini peta lengkapnya, dari arah Jogja sampai Somongari!",
    "wav": "vo/0_hook.wav",
    "kartu": null,
    "radar": true,
@@ -68,20 +111,20 @@
      "pemicu": "Kaligesing,"
     },
     {
-     "teks": "LAPAK DURIAN LOKAL DI PERBUKITAN MENOREH",
+     "teks": "BELASAN LAPAK DURIAN LOKAL",
      "warna": "hijau",
-     "pemicu": "lapak"
+     "pemicu": "belasan"
     }
    ],
    "peta": {
     "lon": 110.09,
-    "lat": -7.732,
+    "lat": -7.735,
     "zoom": 13,
     "gumpalan": []
    }
   },
   {
-   "vo": "Dari arah Jogja, gerbang pertamanya Desa Tlogoguwo. Tyo Durian di sini punya rating 4,7 dari 167 ulasan.",
+   "vo": "Dari arah Jogja, gerbang pertamanya Desa Tlogoguwo. Tyo Durian di sini punya rating 4,7 dari 167 ulasan, paling banyak di jalur masuk ini.",
    "wav": "vo/1_tlogoguwo.wav",
    "kartu": null,
    "radar": false,
@@ -132,25 +175,80 @@
     },
     {
      "pemicu": "Tyo",
-     "radius_km": 2.3,
-     "tinggi_km": 1.2,
-     "arah": 60,
+     "radius_km": 2.3400000000000003,
+     "tinggi_km": 1.1960000000000002,
+     "arah": 50,
      "ease": "inOutSine",
      "penanda": "TYO DURIAN"
     },
     {
-     "pemicu": 7.0,
+     "pemicu": 6.0,
      "radius_km": 2.6,
-     "tinggi_km": 1.4,
-     "arah": 160,
+     "tinggi_km": 1.3780000000000001,
+     "arah": 140,
      "ease": "inOutSine",
      "penanda": "TYO DURIAN"
     }
    ]
   },
   {
+   "vo": "Di jalur yang sama, ada Pusat Durian Kaligesing dengan parkir mobil yang luas, lalu lapak Tata Duren dan Grosir Durian Wahid.",
+   "wav": "vo/2_tlogoguwo2.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "JALUR TLOGOGUWO",
+   "judul_pemicu": "Di",
+   "pil": [
+    {
+     "teks": "PUSAT DURIAN KALIGESING · PARKIR LUAS",
+     "warna": "ungu",
+     "pemicu": "Pusat"
+    },
+    {
+     "teks": "TATA DUREN · GROSIR DURIAN WAHID",
+     "warna": "oranye",
+     "pemicu": "Tata"
+    }
+   ],
+   "peta": {
+    "lon": 110.115,
+    "lat": -7.732,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "TATA DUREN",
+      "pemicu": "Tata"
+     },
+     {
+      "penanda": "GROSIR WAHID",
+      "pemicu": "Wahid."
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 3.6,
+     "tinggi_km": 1.8,
+     "arah": 150,
+     "ease": "inOutSine",
+     "lon": 110.115,
+     "lat": -7.733
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 3.6,
+     "tinggi_km": 1.9080000000000001,
+     "arah": 330,
+     "ease": "inOutSine",
+     "lon": 110.115,
+     "lat": -7.733
+    }
+   ]
+  },
+  {
    "vo": "Dekat perbatasan Kulon Progo, Lapak Candra di Pertigaan Segatol berani mengganti durian yang tidak manis.",
-   "wav": "vo/2_candra.wav",
+   "wav": "vo/3_candra.wav",
    "kartu": null,
    "radar": false,
    "judul": "LAPAK CANDRA",
@@ -189,25 +287,25 @@
      "pemicu": 0.3,
      "radius_km": 3.0,
      "tinggi_km": 1.5,
-     "arah": 170,
+     "arah": 200,
      "ease": "inOutSine",
-     "lon": 110.134,
-     "lat": -7.744
+     "lon": 110.136,
+     "lat": -7.742
     },
     {
      "pemicu": 6.0,
-     "radius_km": 2.8,
-     "tinggi_km": 1.4,
-     "arah": 260,
+     "radius_km": 3.0,
+     "tinggi_km": 1.59,
+     "arah": 380,
      "ease": "inOutSine",
-     "lon": 110.134,
-     "lat": -7.744
+     "lon": 110.136,
+     "lat": -7.742
     }
    ]
   },
   {
-   "vo": "Masuk ke Kaligono, salah satu sentra durian Kaligesing. Durian Bu Sugeng punya rating 4,5 dan buka 24 jam.",
-   "wav": "vo/3_kaligono.wav",
+   "vo": "Masuk ke Kaligono, salah satu sentra durian Kaligesing. Mau makan santai? Durian Cafe di Kedungrante menyediakan kursi payung dengan udara yang sejuk.",
+   "wav": "vo/4_kaligono.wav",
    "kartu": null,
    "radar": false,
    "judul": "SENTRA KALIGONO",
@@ -219,9 +317,172 @@
      "pemicu": "sentra"
     },
     {
-     "teks": "BU SUGENG · RATING 4,5 · BUKA 24 JAM",
+     "teks": "DURIAN CAFE · KEDUNGRANTE",
+     "warna": "tosca",
+     "pemicu": "Cafe"
+    }
+   ],
+   "peta": {
+    "lon": 110.09,
+    "lat": -7.733,
+    "zoom": 14,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_gazebo.jpg",
+     "pemicu": "Cafe",
+     "judul": "DURIAN CAFE",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 3.2,
+     "tinggi_km": 1.6,
+     "arah": 230,
+     "ease": "inOutSine",
+     "lon": 110.09,
+     "lat": -7.733
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 3.2,
+     "tinggi_km": 1.6960000000000002,
+     "arah": 410,
+     "ease": "inOutSine",
+     "lon": 110.09,
+     "lat": -7.733
+    }
+   ]
+  },
+  {
+   "vo": "Di jalur utama, Grosir Durian Komplong melayani grosir dan eceran, dan buka 24 jam.",
+   "wav": "vo/5_komplong.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "GROSIR KOMPLONG",
+   "judul_pemicu": "Di",
+   "pil": [
+    {
+     "teks": "GROSIR & ECERAN",
+     "warna": "ungu",
+     "pemicu": "grosir"
+    },
+    {
+     "teks": "BUKA 24 JAM",
+     "warna": "emas",
+     "pemicu": "buka"
+    }
+   ],
+   "peta": {
+    "lon": 110.0946,
+    "lat": -7.7355,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "KOMPLONG",
+      "pemicu": "Komplong"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 2.6,
+     "tinggi_km": 1.3,
+     "arah": 300,
+     "ease": "inOutSine",
+     "penanda": "KOMPLONG"
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 2.6,
+     "tinggi_km": 1.3780000000000001,
+     "arah": 480,
+     "ease": "inOutSine",
+     "penanda": "KOMPLONG"
+    }
+   ]
+  },
+  {
+   "vo": "Mau beli langsung ke petani? Wahid Durian di Jetis punya puluhan pohon sendiri, dan ada juga kebun Endy Werdidadi di Sawahan.",
+   "wav": "vo/6_petani.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "BELI KE PETANI",
+   "judul_pemicu": "Mau",
+   "pil": [
+    {
+     "teks": "WAHID DURIAN · JETIS · PULUHAN POHON",
+     "warna": "hijau",
+     "pemicu": "Wahid"
+    },
+    {
+     "teks": "KEBUN ENDY WERDIDADI · SAWAHAN",
+     "warna": "tosca",
+     "pemicu": "kebun"
+    }
+   ],
+   "peta": {
+    "lon": 110.083,
+    "lat": -7.733,
+    "zoom": 15,
+    "gumpalan": []
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_keranjang.jpg",
+     "pemicu": "puluhan",
+     "judul": "KEBUN PETANI",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 2.8,
+     "tinggi_km": 1.4,
+     "arah": 20,
+     "ease": "inOutSine",
+     "lon": 110.084,
+     "lat": -7.733
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 2.8,
+     "tinggi_km": 1.484,
+     "arah": 200,
+     "ease": "inOutSine",
+     "lon": 110.084,
+     "lat": -7.733
+    }
+   ]
+  },
+  {
+   "vo": "Masih di Sawahan, Durian Bu Sugeng punya rating 4,5 dari 105 ulasan, dan juga buka 24 jam.",
+   "wav": "vo/7_sugeng.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "DURIAN BU SUGENG",
+   "judul_pemicu": "Masih",
+   "pil": [
+    {
+     "teks": "RATING 4,5 · 105 ULASAN",
      "warna": "emas",
      "pemicu": "rating"
+    },
+    {
+     "teks": "BUKA 24 JAM",
+     "warna": "hijau",
+     "pemicu": "buka"
     }
    ],
    "peta": {
@@ -235,47 +496,83 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/p_gazebo.jpg",
-     "pemicu": "Sugeng",
-     "judul": "DURIAN BU SUGENG",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": 1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.3,
      "radius_km": 2.6,
      "tinggi_km": 1.3,
-     "arah": 200,
+     "arah": 110,
      "ease": "inOutSine",
      "penanda": "BU SUGENG"
     },
     {
-     "pemicu": "Sugeng",
-     "radius_km": 2.3,
-     "tinggi_km": 1.2,
-     "arah": 290,
-     "ease": "inOutSine",
-     "penanda": "BU SUGENG"
-    },
-    {
-     "pemicu": 7.0,
+     "pemicu": 6.0,
      "radius_km": 2.6,
-     "tinggi_km": 1.4,
-     "arah": 20,
+     "tinggi_km": 1.3780000000000001,
+     "arah": 290,
      "ease": "inOutSine",
      "penanda": "BU SUGENG"
     }
    ]
   },
   {
+   "vo": "Geser ke Kaliharjo, ada Durian Mas Waud. Lebih ke selatan, Kebun Durian Somongari cuma buka di akhir pekan.",
+   "wav": "vo/8_somongari.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "KALIHARJO & SOMONGARI",
+   "judul_pemicu": "Geser",
+   "pil": [
+    {
+     "teks": "DURIAN MAS WAUD · KALIHARJO",
+     "warna": "pink",
+     "pemicu": "Waud."
+    },
+    {
+     "teks": "KEBUN SOMONGARI · BUKA AKHIR PEKAN",
+     "warna": "tosca",
+     "pemicu": "Somongari"
+    }
+   ],
+   "peta": {
+    "lon": 110.066,
+    "lat": -7.75,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "KALIHARJO",
+      "pemicu": "Kaliharjo,"
+     },
+     {
+      "penanda": "SOMONGARI",
+      "pemicu": "Somongari"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 5.0,
+     "tinggi_km": 2.8,
+     "arah": 200,
+     "ease": "inOutSine",
+     "lon": 110.066,
+     "lat": -7.75
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 5.0,
+     "tinggi_km": 2.968,
+     "arah": 380,
+     "ease": "inOutSine",
+     "lon": 110.066,
+     "lat": -7.75
+    }
+   ]
+  },
+  {
    "vo": "Lalu di Desa Hulosobo, ada durian Mbah Basar dari pohon berumur sekitar seabad. Pembelinya sering harus inden!",
-   "wav": "vo/4_basar.wav",
+   "wav": "vo/9_basar.wav",
    "kartu": null,
    "radar": false,
    "judul": "DURIAN MBAH BASAR",
@@ -306,7 +603,7 @@
      "kredit": "ILUSTRASI AI",
      "y": 760,
      "durasi": 3.4,
-     "sisi": -1
+     "sisi": 1
     }
    ],
    "kamera3d": [
@@ -316,8 +613,8 @@
      "tinggi_km": 3.8,
      "arah": 250,
      "ease": "inOutSine",
-     "lon": 110.09,
-     "lat": -7.728
+     "lon": 110.1,
+     "lat": -7.715
     },
     {
      "pemicu": 6.5,
@@ -325,14 +622,14 @@
      "tinggi_km": 3.4,
      "arah": 330,
      "ease": "inOutSine",
-     "lon": 110.09,
-     "lat": -7.728
+     "lon": 110.1,
+     "lat": -7.715
     }
    ]
   },
   {
    "vo": "Panen raya biasanya Desember sampai Januari, bertepatan dengan musim hujan. Minta buka dan cicipi dulu, biar tidak dapat yang hambar.",
-   "wav": "vo/5_tips.wav",
+   "wav": "vo/10_tips.wav",
    "kartu": null,
    "radar": false,
    "judul": "KAPAN KE SINI?",
@@ -355,17 +652,6 @@
     "zoom": 14,
     "gumpalan": []
    },
-   "foto": [
-    {
-     "gambar": "foto/p_keranjang.jpg",
-     "pemicu": "musim",
-     "judul": "MUSIM PANEN",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": 1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.3,
@@ -377,10 +663,10 @@
      "lat": -7.735
     },
     {
-     "pemicu": 7.5,
-     "radius_km": 3.6,
-     "tinggi_km": 2.0,
-     "arah": 120,
+     "pemicu": 6.0,
+     "radius_km": 4.0,
+     "tinggi_km": 2.3320000000000003,
+     "arah": 210,
      "ease": "inOutSine",
      "lon": 110.095,
      "lat": -7.735
@@ -388,8 +674,54 @@
    ]
   },
   {
-   "vo": "Jalurnya menanjak dan berliku, jadi cek rem sebelum berangkat. Kamu tim Tlogoguwo atau tim Kaligono? Tulis di komentar!",
-   "wav": "vo/6_penutup.wav",
+   "vo": "Pilih yang tangkainya masih segar dan kulitnya tidak retak. Siapkan juga uang tunai, buat jaga-jaga kalau sinyal susah.",
+   "wav": "vo/11_pilih.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "TIPS ANTI ZONK",
+   "judul_pemicu": "Pilih",
+   "pil": [
+    {
+     "teks": "TANGKAI SEGAR · KULIT TIDAK RETAK",
+     "warna": "hijau",
+     "pemicu": "tangkainya"
+    },
+    {
+     "teks": "SIAPKAN UANG TUNAI",
+     "warna": "emas",
+     "pemicu": "tunai,"
+    }
+   ],
+   "peta": {
+    "lon": 110.11,
+    "lat": -7.74,
+    "zoom": 14,
+    "gumpalan": []
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.3,
+     "radius_km": 3.4,
+     "tinggi_km": 1.6,
+     "arah": 120,
+     "ease": "inOutSine",
+     "lon": 110.11,
+     "lat": -7.74
+    },
+    {
+     "pemicu": 6.0,
+     "radius_km": 3.4,
+     "tinggi_km": 1.6960000000000002,
+     "arah": 300,
+     "ease": "inOutSine",
+     "lon": 110.11,
+     "lat": -7.74
+    }
+   ]
+  },
+  {
+   "vo": "Jalurnya menanjak dan berliku, jadi cek rem sebelum berangkat. Kamu tim Tlogoguwo, tim Kaligono, atau tim Somongari? Tulis di komentar!",
+   "wav": "vo/12_penutup.wav",
    "kartu": null,
    "radar": false,
    "judul": "CEK REM DULU!",
@@ -408,23 +740,23 @@
    ],
    "peta": {
     "lon": 110.09,
-    "lat": -7.73,
+    "lat": -7.735,
     "zoom": 12
    },
    "kamera3d": [
     {
      "pemicu": 0.2,
      "lon": 110.09,
-     "lat": -7.73,
+     "lat": -7.735,
      "radius_km": 12,
      "tinggi_km": 7,
      "arah": 200,
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.5,
+     "pemicu": 8.0,
      "lon": 110.09,
-     "lat": -7.73,
+     "lat": -7.735,
      "radius_km": 14,
      "tinggi_km": 8.5,
      "arah": 290,

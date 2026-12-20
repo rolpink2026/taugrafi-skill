@@ -1,11 +1,15 @@
 [
  [
   "hook",
-  "Musim durian sudah tiba! Di Kaligesing, Purworejo, lapak durian lokal berjajar di jalur berbukit Menoreh. Tapi, mampir ke mana dulu?"
+  "Musim durian sudah tiba! Di Kaligesing, Purworejo, ada belasan lapak durian lokal di jalur perbukitan Menoreh. Ini peta lengkapnya, dari arah Jogja sampai Somongari!"
  ],
  [
   "tlogoguwo",
-  "Dari arah Jogja, gerbang pertamanya Desa Tlogoguwo. Tyo Durian di sini punya rating 4,7 dari 167 ulasan."
+  "Dari arah Jogja, gerbang pertamanya Desa Tlogoguwo. Tyo Durian di sini punya rating 4,7 dari 167 ulasan, paling banyak di jalur masuk ini."
+ ],
+ [
+  "tlogoguwo2",
+  "Di jalur yang sama, ada Pusat Durian Kaligesing dengan parkir mobil yang luas, lalu lapak Tata Duren dan Grosir Durian Wahid."
  ],
  [
   "candra",
@@ -13,7 +17,23 @@
  ],
  [
   "kaligono",
-  "Masuk ke Kaligono, salah satu sentra durian Kaligesing. Durian Bu Sugeng punya rating 4,5 dan buka 24 jam."
+  "Masuk ke Kaligono, salah satu sentra durian Kaligesing. Mau makan santai? Durian Cafe di Kedungrante menyediakan kursi payung dengan udara yang sejuk."
+ ],
+ [
+  "komplong",
+  "Di jalur utama, Grosir Durian Komplong melayani grosir dan eceran, dan buka 24 jam."
+ ],
+ [
+  "petani",
+  "Mau beli langsung ke petani? Wahid Durian di Jetis punya puluhan pohon sendiri, dan ada juga kebun Endy Werdidadi di Sawahan."
+ ],
+ [
+  "sugeng",
+  "Masih di Sawahan, Durian Bu Sugeng punya rating 4,5 dari 105 ulasan, dan juga buka 24 jam."
+ ],
+ [
+  "somongari",
+  "Geser ke Kaliharjo, ada Durian Mas Waud. Lebih ke selatan, Kebun Durian Somongari cuma buka di akhir pekan."
  ],
  [
   "basar",
@@ -24,7 +44,11 @@
   "Panen raya biasanya Desember sampai Januari, bertepatan dengan musim hujan. Minta buka dan cicipi dulu, biar tidak dapat yang hambar."
  ],
  [
+  "pilih",
+  "Pilih yang tangkainya masih segar dan kulitnya tidak retak. Siapkan juga uang tunai, buat jaga-jaga kalau sinyal susah."
+ ],
+ [
   "penutup",
-  "Jalurnya menanjak dan berliku, jadi cek rem sebelum berangkat. Kamu tim Tlogoguwo atau tim Kaligono? Tulis di komentar!"
+  "Jalurnya menanjak dan berliku, jadi cek rem sebelum berangkat. Kamu tim Tlogoguwo, tim Kaligono, atau tim Somongari? Tulis di komentar!"
  ]
 ]
