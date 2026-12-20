@@ -1,0 +1,447 @@
+{
+ "judul_video": "Malam Tahun Baru di Magelang",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap · Data: detikJateng, Metro Times, TIMES (tahun baru 2025/26)",
+ "label_wilayah": "KABUPATEN & KOTA MAGELANG",
+ "kata_kunci": [
+  "2 ribu balon",
+  "Borobudur",
+  "tengah malam",
+  "empat titik",
+  "Alun-Alun",
+  "Kembang api",
+  "250 seniman",
+  "berbaju putih",
+  "Grand Artos",
+  "tiga titik rawan macet",
+  "Ketep Pass",
+  "Merapi",
+  "19 ribu 500",
+  "tahun baru"
+ ],
+ "peta": {
+  "mosaic": [
+   "mosaic_esri_z13.jpg",
+   "mosaic_esri_z15.jpg"
+  ],
+  "wilayah": "data/kab.json",
+  "kamera": {
+   "lon": 110.25,
+   "lat": -7.55,
+   "zoom": 13
+  },
+  "penanda": {
+   "BOROBUDUR": {
+    "lonlat": [
+     110.2038,
+     -7.6079
+    ],
+    "warna": "emas",
+    "gumpal": 0.22
+   },
+   "ALUN-ALUN": {
+    "lonlat": [
+     110.2182,
+     -7.4771
+    ],
+    "warna": "merah",
+    "gumpal": 0.22
+   },
+   "GRAND ARTOS": {
+    "lonlat": [
+     110.2246,
+     -7.5054
+    ],
+    "warna": "pink",
+    "gumpal": 0.22
+   },
+   "KETEP PASS": {
+    "lonlat": [
+     110.3815,
+     -7.4953
+    ],
+    "warna": "tosca",
+    "gumpal": 0.22
+   }
+  },
+  "rute": [],
+  "model": []
+ },
+ "adegan": [
+  {
+   "vo": "Tahun lalu, malam tahun baru di Borobudur, sekitar 2 ribu balon harapan dilepas tepat tengah malam! Tapi itu baru satu dari empat titik ramai di Magelang.",
+   "wav": "vo/0_hook.wav",
+   "kartu": null,
+   "radar": true,
+   "wilayah_pemicu": 1.0,
+   "label_wilayah_pemicu": 1.6,
+   "judul": "2 RIBU BALON HARAPAN!",
+   "judul_pemicu": "Tahun",
+   "pil": [
+    {
+     "teks": "BOROBUDUR · TAHUN BARU 2026",
+     "warna": "emas",
+     "pemicu": "Borobudur,"
+    },
+    {
+     "teks": "4 TITIK RAMAI DI MAGELANG",
+     "warna": "oranye",
+     "pemicu": "empat"
+    }
+   ],
+   "peta": {
+    "lon": 110.2038,
+    "lat": -7.6079,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "BOROBUDUR",
+      "pemicu": "Borobudur,"
+     }
+    ]
+   },
+   "foto": [
+    {
+     "gambar": "foto/p_borobudur.jpg",
+     "pemicu": "balon",
+     "judul": "BOROBUDUR",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ],
+   "fokus": {
+    "lon": 110.2038,
+    "lat": -7.6079
+   }
+  },
+  {
+   "vo": "Pertama, Alun-Alun Kota Magelang. Panggung musik dibuka sejak sore, dan menjelang tengah malam, ada doa bersama lintas agama. Kembang api? Belum pasti.",
+   "wav": "vo/1_alun.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "ALUN-ALUN KOTA MAGELANG",
+   "judul_pemicu": "Pertama,",
+   "pil": [
+    {
+     "teks": "PANGGUNG MUSIK SEJAK SORE",
+     "warna": "merah",
+     "pemicu": "Panggung"
+    },
+    {
+     "teks": "DOA LINTAS AGAMA · KEMBANG API BELUM PASTI",
+     "warna": "pink",
+     "pemicu": "doa"
+    }
+   ],
+   "peta": {
+    "lon": 110.2182,
+    "lat": -7.4771,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "ALUN-ALUN",
+      "pemicu": "Alun-Alun"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "penanda": "ALUN-ALUN",
+     "radius_km": 3.6,
+     "tinggi_km": 2.55,
+     "arah": -40,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "doa",
+     "penanda": "ALUN-ALUN",
+     "radius_km": 3.4,
+     "tinggi_km": 2.38,
+     "arah": 70,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 9.0,
+     "penanda": "ALUN-ALUN",
+     "radius_km": 3.8,
+     "tinggi_km": 3.06,
+     "arah": 220,
+     "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_alun.jpg",
+     "pemicu": "Panggung",
+     "judul": "ALUN-ALUN MAGELANG",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ]
+  },
+  {
+   "vo": "Kedua, Candi Borobudur. Acaranya gratis, sekitar 250 seniman tampil, dan pengunjung diminta berbaju putih. Tanpa kembang api... balonnya yang jadi bintang!",
+   "wav": "vo/2_borobudur.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "CANDI BOROBUDUR",
+   "judul_pemicu": "Kedua,",
+   "pil": [
+    {
+     "teks": "ACARA GRATIS · ±250 SENIMAN",
+     "warna": "emas",
+     "pemicu": "gratis,"
+    },
+    {
+     "teks": "BERBAJU PUTIH · TANPA KEMBANG API",
+     "warna": "biru",
+     "pemicu": "putih."
+    }
+   ],
+   "peta": {
+    "lon": 110.2038,
+    "lat": -7.6079,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "BOROBUDUR",
+      "pemicu": "Candi"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "penanda": "BOROBUDUR",
+     "radius_km": 4.2,
+     "tinggi_km": 3.06,
+     "arah": 200,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "seniman",
+     "penanda": "BOROBUDUR",
+     "radius_km": 4.0,
+     "tinggi_km": 2.72,
+     "arah": 290,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 9.5,
+     "penanda": "BOROBUDUR",
+     "radius_km": 4.6,
+     "tinggi_km": 3.4,
+     "arah": 20,
+     "ease": "inOutSine"
+    }
+   ]
+  },
+  {
+   "vo": "Ketiga, kawasan Grand Artos di Mertoyudan. Polisi menjaga titik kumpul ini, dan jalannya masuk tiga titik rawan macet.",
+   "wav": "vo/3_artos.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "GRAND ARTOS",
+   "judul_pemicu": "Ketiga,",
+   "pil": [
+    {
+     "teks": "TITIK KUMPUL DIJAGA POLRESTA",
+     "warna": "pink",
+     "pemicu": "Polisi"
+    },
+    {
+     "teks": "1 DARI 3 TITIK RAWAN MACET",
+     "warna": "oranye",
+     "pemicu": "tiga"
+    }
+   ],
+   "peta": {
+    "lon": 110.2246,
+    "lat": -7.5054,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "GRAND ARTOS",
+      "pemicu": "Grand"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "penanda": "GRAND ARTOS",
+     "radius_km": 3.8,
+     "tinggi_km": 2.55,
+     "arah": 120,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "macet.",
+     "penanda": "GRAND ARTOS",
+     "radius_km": 3.8,
+     "tinggi_km": 2.55,
+     "arah": 250,
+     "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_artos.jpg",
+     "pemicu": "Polisi",
+     "judul": "GRAND ARTOS",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": -1
+    }
+   ]
+  },
+  {
+   "vo": "Keempat, Ketep Pass, di antara Merapi dan Merbabu. Selama libur tahun baru lalu, hampir 19 ribu 500 orang datang ke sana!",
+   "wav": "vo/4_ketep.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "KETEP PASS",
+   "judul_pemicu": "Keempat,",
+   "pil": [
+    {
+     "teks": "±19.500 PENGUNJUNG · LIBUR NATARU",
+     "warna": "tosca",
+     "pemicu": "hampir"
+    }
+   ],
+   "peta": {
+    "lon": 110.3815,
+    "lat": -7.4953,
+    "zoom": 13,
+    "gumpalan": [
+     {
+      "penanda": "KETEP PASS",
+      "pemicu": "Ketep"
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "penanda": "KETEP PASS",
+     "radius_km": 6.0,
+     "tinggi_km": 3.0,
+     "arah": 200,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": "hampir",
+     "penanda": "KETEP PASS",
+     "radius_km": 5.2,
+     "tinggi_km": 2.6,
+     "arah": 260,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 8.0,
+     "penanda": "KETEP PASS",
+     "radius_km": 5.6,
+     "tinggi_km": 2.8,
+     "arah": 340,
+     "ease": "inOutSine"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/p_ketep.jpg",
+     "pemicu": "Selama",
+     "judul": "KETEP PASS",
+     "kredit": "ILUSTRASI AI",
+     "y": 760,
+     "durasi": 3.4,
+     "sisi": 1
+    }
+   ]
+  },
+  {
+   "vo": "Jadi, kamu tim kota, tim candi, atau tim gunung?",
+   "wav": "vo/5_penutup.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "KOTA, CANDI, ATAU GUNUNG?",
+   "judul_pemicu": "Jadi,",
+   "kembang_api_pemicu": "kota,",
+   "pil": {
+    "teks": "TULIS JAWABANMU DI KOMENTAR",
+    "warna": "biru",
+    "pemicu": "Jadi,"
+   },
+   "peta": {
+    "lon": 110.28,
+    "lat": -7.54,
+    "zoom": 11
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.2,
+     "lon": 110.28,
+     "lat": -7.54,
+     "radius_km": 24,
+     "tinggi_km": 15,
+     "arah": 200,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 6.0,
+     "lon": 110.28,
+     "lat": -7.54,
+     "radius_km": 28,
+     "tinggi_km": 18,
+     "arah": 300,
+     "ease": "inOutSine"
+    }
+   ]
+  }
+ ],
+ "3d": {
+  "mode": "neon",
+  "relief": 1.7,
+  "osm_zoom": 14,
+  "neon": true,
+  "warna_batas": "#5fe8ff",
+  "warna_batas_halo": "#1aa8ff",
+  "warna_tirai": "#3fc8ff",
+  "redup": 0.75,
+  "puncak_min": 99999,
+  "kota_maks": 0,
+  "sederhana": 0.0004,
+  "cta_durasi": 3.4,
+  "bangunan": true,
+  "bangunan_pusat": [
+   110.2182,
+   -7.4771
+  ],
+  "bangunan_radius_km": 3.0,
+  "bangunan_luar_km": 4.5,
+  "awan3d": true,
+  "cahaya": "meriah",
+  "guncang": 0.5,
+  "hentak": 0.4,
+  "goyang": 0.5,
+  "spiral": 300,
+  "slowmo_pin": false,
+  "judul_preset": "C",
+  "acuan": "kabupaten_polaroid",
+  "cahaya_timpa": {
+   "bloom_malam": 0.6,
+   "bloom_ambang": 1.15,
+   "neon_terang": 0.7,
+   "arus_terang": 0.55
+  },
+  "pembuka_jauh": 0.3,
+  "terjun_dari": 1.5,
+  "bumi": true,
+  "terjun_miring": 62,
+  "terjun_fov": 50
+ }
+}

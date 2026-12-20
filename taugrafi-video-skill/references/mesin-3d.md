@@ -8,6 +8,7 @@ Tanya user mau gaya yang mana bila belum jelas.
 |---|---|---|
 | `true` / tidak diisi → **`nye_jogja`** (bawaan) | `contoh/jogja_tahun_baru` = draf 9 Malam Tahun Baru Jogja | malam neon penuh, cahaya meriah, gedung OSM 3D + awan 3D, terjun superhero + orbit spiral 220°, judul **preset C** (Fredoka pink pastel, outline putih), label di tiap pin, guncang halus (0,5/0,4/0,5) |
 | `"sumbu_filosofi"` | `contoh/jogja_sumbu` = `jogja_sumbu_filosofi_kirim.mp4` | **campur**: siang satelit → senja → neon, cocok untuk **sejarah** dengan **kartu ilustrasi 3D/foto arsip** di atas peta, judul **serif emas** (`judul_gaya` klasik, y 520), pembuka menukik lama, tanpa gedung/awan 3D, guncang & hentak kuat, judul & pil menghentak, pin hilang di bidikan rendah (landmark 3D jadi penanda) |
+| `"kabupaten_polaroid"` | `contoh/magelang_kabupaten` = Magelang draf 4 | turunan `nye_jogja` untuk **wilayah luas/kabupaten**: silau diturunkan, pin kecil, **polaroid ilustrasi AI** per tempat, terjun superhero dengan jarak disesuaikan (`terjun_dari` 1,5, `pembuka_jauh` 0,3 — belum ada di engine). Judul preset C |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 
 Uji kesetaraan: proyek lama dirender ulang dengan gaya bernamanya → still identik dengan video aslinya.
