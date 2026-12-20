@@ -38,46 +38,6 @@
    "zoom": 13
   },
   "penanda": {
-   "TYO DURIAN": {
-    "lonlat": [
-     110.12889,
-     -7.74736
-    ],
-    "warna": "emas",
-    "gumpal": 0.22
-   },
-   "TATA DUREN": {
-    "lonlat": [
-     110.10664,
-     -7.73021
-    ],
-    "warna": "oranye",
-    "gumpal": 0.22
-   },
-   "GROSIR WAHID": {
-    "lonlat": [
-     110.12298,
-     -7.73439
-    ],
-    "warna": "merah",
-    "gumpal": 0.22
-   },
-   "KALIHARJO": {
-    "lonlat": [
-     110.0698,
-     -7.7392
-    ],
-    "warna": "pink",
-    "gumpal": 0.22
-   },
-   "SOMONGARI": {
-    "lonlat": [
-     110.06067,
-     -7.76219
-    ],
-    "warna": "tosca",
-    "gumpal": 0.22
-   },
    "TUGU JOGJA": {
     "lonlat": [
      110.3671,
@@ -94,21 +54,61 @@
     "warna": "biru",
     "gumpal": 0.22
    },
-   "KEDUNGRANTE": {
+   "1 · TYO DURIAN": {
+    "lonlat": [
+     110.12889,
+     -7.74736
+    ],
+    "warna": "emas",
+    "gumpal": 0.18
+   },
+   "2 · GROSIR WAHID": {
+    "lonlat": [
+     110.12298,
+     -7.73439
+    ],
+    "warna": "merah",
+    "gumpal": 0.18
+   },
+   "3 · TATA DUREN": {
+    "lonlat": [
+     110.10664,
+     -7.73021
+    ],
+    "warna": "oranye",
+    "gumpal": 0.18
+   },
+   "4 · KEDUNGRANTE": {
     "lonlat": [
      110.09464,
      -7.73549
     ],
     "warna": "ungu",
-    "gumpal": 0.22
+    "gumpal": 0.18
    },
-   "SAWAHAN": {
+   "5 · SAWAHAN": {
     "lonlat": [
      110.08117,
      -7.73326
     ],
     "warna": "hijau",
-    "gumpal": 0.22
+    "gumpal": 0.18
+   },
+   "6 · KALIHARJO": {
+    "lonlat": [
+     110.0698,
+     -7.7392
+    ],
+    "warna": "pink",
+    "gumpal": 0.18
+   },
+   "7 · SOMONGARI": {
+    "lonlat": [
+     110.06067,
+     -7.76219
+    ],
+    "warna": "tosca",
+    "gumpal": 0.18
    }
   },
   "rute": [
@@ -1507,12 +1507,12 @@
       -7.74745
      ]
     ],
-    "warna": "#ffd23f",
-    "terang": 3.2,
-    "lebar": 6,
+    "warna": "#fff06a",
+    "terang": 4.0,
+    "lebar": 11,
     "adegan": 1,
     "pemicu": "Jogja,",
-    "durasi": 8.8
+    "durasi": 9.16
    },
    {
     "titik": [
@@ -2893,17 +2893,12 @@
       -7.73946
      ]
     ],
-    "warna": "#ff8a3d",
-    "terang": 3.0,
-    "lebar": 4,
-    "adegan": 2,
-    "pemicu": "Gerbang",
-    "durasi": 5.0,
-    "putus": [
-     0.05,
-     0.03
-    ],
-    "alir": 0.6
+    "warna": "#fff06a",
+    "terang": 4.0,
+    "lebar": 10,
+    "adegan": 1,
+    "pemicu": "Semua",
+    "durasi": 3.2
    }
   ],
   "model": []
@@ -2938,7 +2933,7 @@
    }
   },
   {
-   "vo": "Dari Jogja, lewat Jalan Godean sampai Kenteng di Nanggulan, lalu menanjak ke Perbukitan Menoreh. Sekitar 28 kilometer, kamu sudah masuk Kaligesing.",
+   "vo": "Dari Jogja, lewat Jalan Godean sampai Kenteng di Nanggulan, lalu menanjak ke Perbukitan Menoreh. Sekitar 28 kilometer, kamu sudah masuk Kaligesing. Semua lapaknya berjajar di sepanjang jalan utama ini, dari Tlogoguwo sampai Somongari.",
    "kartu": null,
    "radar": false,
    "judul": "LEWAT MANA?",
@@ -2967,6 +2962,34 @@
      {
       "penanda": "KENTENG",
       "pemicu": "Kenteng"
+     },
+     {
+      "penanda": "1 · TYO DURIAN",
+      "pemicu": 10.64
+     },
+     {
+      "penanda": "2 · GROSIR WAHID",
+      "pemicu": 11.09
+     },
+     {
+      "penanda": "3 · TATA DUREN",
+      "pemicu": 11.54
+     },
+     {
+      "penanda": "4 · KEDUNGRANTE",
+      "pemicu": 11.99
+     },
+     {
+      "penanda": "5 · SAWAHAN",
+      "pemicu": 12.44
+     },
+     {
+      "penanda": "6 · KALIHARJO",
+      "pemicu": 12.89
+     },
+     {
+      "penanda": "7 · SOMONGARI",
+      "pemicu": 13.34
      }
     ]
    },
@@ -2982,31 +3005,49 @@
      "lat": -7.783
     },
     {
-     "pemicu": 3.6,
+     "pemicu": "Kenteng",
      "jarak_km": 10,
-     "miring": 55,
+     "miring": 52,
      "arah": 250,
      "ease": "inOutSine",
      "lon": 110.214,
      "lat": -7.7535
     },
     {
-     "pemicu": 6.6,
-     "jarak_km": 6,
-     "miring": 58,
-     "arah": 240,
+     "pemicu": "Menoreh.",
+     "jarak_km": 7,
+     "miring": 55,
+     "arah": 245,
      "ease": "inOutSine",
      "lon": 110.16,
      "lat": -7.745
     },
     {
-     "pemicu": 9.6,
-     "jarak_km": 3.5,
-     "miring": 58,
-     "arah": 230,
+     "pemicu": 9.16,
+     "jarak_km": 5,
+     "miring": 55,
+     "arah": 240,
      "ease": "inOutSine",
      "lon": 110.129,
      "lat": -7.7474
+    },
+    {
+     "pemicu": 10.34,
+     "jarak_km": 15,
+     "miring": 38,
+     "arah": 250,
+     "ease": "inOutSine",
+     "lon": 110.098,
+     "lat": -7.742
+    },
+    {
+     "pemicu": 14.95,
+     "jarak_km": 14,
+     "miring": 40,
+     "arah": 262,
+     "ease": "inOutSine",
+     "lon": 110.098,
+     "lat": -7.742
     }
    ]
   },
@@ -3035,7 +3076,7 @@
     "zoom": 15,
     "gumpalan": [
      {
-      "penanda": "TYO DURIAN",
+      "penanda": "1 · TYO DURIAN",
       "pemicu": 0.6
      }
     ]
@@ -3054,19 +3095,27 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 2.76,
-     "miring": 50,
+     "jarak_km": 5.06,
+     "miring": 45,
      "arah": -30,
      "ease": "inOutSine",
-     "penanda": "TYO DURIAN"
+     "penanda": "1 · TYO DURIAN"
+    },
+    {
+     "pemicu": 4.28,
+     "jarak_km": 2.4200000000000004,
+     "miring": 55,
+     "arah": 5,
+     "ease": "inOutSine",
+     "penanda": "1 · TYO DURIAN"
     },
     {
      "pemicu": 8.51,
-     "jarak_km": 2.04,
-     "miring": 58,
-     "arah": 40,
+     "jarak_km": 1.9800000000000002,
+     "miring": 57,
+     "arah": 30,
      "ease": "inOutSine",
-     "penanda": "TYO DURIAN"
+     "penanda": "1 · TYO DURIAN"
     }
    ]
   },
@@ -3095,11 +3144,11 @@
     "zoom": 14,
     "gumpalan": [
      {
-      "penanda": "TATA DUREN",
+      "penanda": "3 · TATA DUREN",
       "pemicu": 0.6
      },
      {
-      "penanda": "GROSIR WAHID",
+      "penanda": "2 · GROSIR WAHID",
       "pemicu": 1.3
      }
     ]
@@ -3107,21 +3156,21 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "lon": 110.1148,
-     "lat": -7.7323,
-     "jarak_km": 4.6,
-     "miring": 48,
+     "jarak_km": 6.5,
+     "miring": 45,
      "arah": 255,
-     "ease": "inOutSine"
+     "ease": "inOutSine",
+     "lon": 110.1148,
+     "lat": -7.7323
     },
     {
      "pemicu": 6.74,
-     "lon": 110.1148,
-     "lat": -7.7323,
-     "jarak_km": 4.0,
-     "miring": 52,
+     "jarak_km": 4.2,
+     "miring": 50,
      "arah": 285,
-     "ease": "inOutSine"
+     "ease": "inOutSine",
+     "lon": 110.1148,
+     "lat": -7.7323
     }
    ]
   },
@@ -3164,8 +3213,8 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 3.0,
-     "miring": 52,
+     "jarak_km": 5.0,
+     "miring": 46,
      "arah": 250,
      "ease": "inOutSine",
      "lon": 110.1297,
@@ -3173,9 +3222,9 @@
     },
     {
      "pemicu": 5.3,
-     "jarak_km": 2.4,
-     "miring": 56,
-     "arah": 300,
+     "jarak_km": 2.6,
+     "miring": 55,
+     "arah": 295,
      "ease": "inOutSine",
      "lon": 110.1297,
      "lat": -7.7474
@@ -3207,7 +3256,7 @@
     "zoom": 14,
     "gumpalan": [
      {
-      "penanda": "KEDUNGRANTE",
+      "penanda": "4 · KEDUNGRANTE",
       "pemicu": 0.6
      }
     ]
@@ -3226,19 +3275,27 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 3.2199999999999998,
-     "miring": 50,
+     "jarak_km": 5.9799999999999995,
+     "miring": 45,
      "arah": 230,
      "ease": "inOutSine",
-     "penanda": "KEDUNGRANTE"
+     "penanda": "4 · KEDUNGRANTE"
+    },
+    {
+     "pemicu": 4.29,
+     "jarak_km": 2.8600000000000003,
+     "miring": 55,
+     "arah": 265,
+     "ease": "inOutSine",
+     "penanda": "4 · KEDUNGRANTE"
     },
     {
      "pemicu": 8.53,
-     "jarak_km": 2.38,
-     "miring": 58,
-     "arah": 300,
+     "jarak_km": 2.3400000000000003,
+     "miring": 57,
+     "arah": 290,
      "ease": "inOutSine",
-     "penanda": "KEDUNGRANTE"
+     "penanda": "4 · KEDUNGRANTE"
     }
    ]
   },
@@ -3270,19 +3327,27 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 2.3,
-     "miring": 50,
+     "jarak_km": 3.6,
+     "miring": 45,
      "arah": 300,
      "ease": "inOutSine",
-     "penanda": "KEDUNGRANTE"
+     "penanda": "4 · KEDUNGRANTE"
+    },
+    {
+     "pemicu": 3.0,
+     "jarak_km": 2.2,
+     "miring": 55,
+     "arah": 335,
+     "ease": "inOutSine",
+     "penanda": "4 · KEDUNGRANTE"
     },
     {
      "pemicu": 5.01,
-     "jarak_km": 1.7,
-     "miring": 58,
-     "arah": 370,
+     "jarak_km": 1.8,
+     "miring": 57,
+     "arah": 360,
      "ease": "inOutSine",
-     "penanda": "KEDUNGRANTE"
+     "penanda": "4 · KEDUNGRANTE"
     }
    ]
   },
@@ -3311,7 +3376,7 @@
     "zoom": 15,
     "gumpalan": [
      {
-      "penanda": "SAWAHAN",
+      "penanda": "5 · SAWAHAN",
       "pemicu": 0.6
      }
     ]
@@ -3330,19 +3395,27 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 2.9899999999999998,
-     "miring": 50,
+     "jarak_km": 5.52,
+     "miring": 45,
      "arah": 20,
      "ease": "inOutSine",
-     "penanda": "SAWAHAN"
+     "penanda": "5 · SAWAHAN"
     },
     {
-     "pemicu": 6.85,
-     "jarak_km": 2.21,
-     "miring": 58,
-     "arah": 90,
+     "pemicu": 3.53,
+     "jarak_km": 2.64,
+     "miring": 55,
+     "arah": 55,
      "ease": "inOutSine",
-     "penanda": "SAWAHAN"
+     "penanda": "5 · SAWAHAN"
+    },
+    {
+     "pemicu": 6.84,
+     "jarak_km": 2.16,
+     "miring": 57,
+     "arah": 80,
+     "ease": "inOutSine",
+     "penanda": "5 · SAWAHAN"
     }
    ]
   },
@@ -3374,19 +3447,27 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 2.3,
-     "miring": 50,
+     "jarak_km": 3.6,
+     "miring": 45,
      "arah": 100,
      "ease": "inOutSine",
-     "penanda": "SAWAHAN"
+     "penanda": "5 · SAWAHAN"
+    },
+    {
+     "pemicu": 3.72,
+     "jarak_km": 2.2,
+     "miring": 55,
+     "arah": 135,
+     "ease": "inOutSine",
+     "penanda": "5 · SAWAHAN"
     },
     {
      "pemicu": 7.27,
-     "jarak_km": 1.7,
-     "miring": 58,
-     "arah": 170,
+     "jarak_km": 1.8,
+     "miring": 57,
+     "arah": 160,
      "ease": "inOutSine",
-     "penanda": "SAWAHAN"
+     "penanda": "5 · SAWAHAN"
     }
    ]
   },
@@ -3415,11 +3496,11 @@
     "zoom": 14,
     "gumpalan": [
      {
-      "penanda": "KALIHARJO",
+      "penanda": "6 · KALIHARJO",
       "pemicu": 0.6
      },
      {
-      "penanda": "SOMONGARI",
+      "penanda": "7 · SOMONGARI",
       "pemicu": "Somongari"
      }
     ]
@@ -3429,16 +3510,16 @@
      "pemicu": 0.5,
      "lon": 110.0698,
      "lat": -7.7392,
-     "jarak_km": 3.4,
-     "miring": 25,
+     "jarak_km": 4.2,
+     "miring": 28,
      "arah": 160,
      "ease": "inOutSine"
     },
     {
      "pemicu": "Somongari",
-     "penanda": "SOMONGARI",
-     "jarak_km": 3.0,
-     "miring": 50,
+     "penanda": "7 · SOMONGARI",
+     "jarak_km": 3.2,
+     "miring": 48,
      "arah": 220,
      "ease": "inOutSine"
     },
@@ -3448,7 +3529,7 @@
      "miring": 48,
      "arah": 270,
      "ease": "inOutSine",
-     "penanda": "SOMONGARI"
+     "penanda": "7 · SOMONGARI"
     }
    ]
   },
@@ -3491,8 +3572,8 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 6.5,
-     "miring": 45,
+     "jarak_km": 7.5,
+     "miring": 42,
      "arah": 250,
      "ease": "inOutSine",
      "lon": 110.088,
@@ -3500,8 +3581,8 @@
     },
     {
      "pemicu": 6.1,
-     "jarak_km": 5.5,
-     "miring": 50,
+     "jarak_km": 5.8,
+     "miring": 48,
      "arah": 310,
      "ease": "inOutSine",
      "lon": 110.088,
@@ -3537,8 +3618,8 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 7.0,
-     "miring": 45,
+     "jarak_km": 9.0,
+     "miring": 40,
      "arah": 30,
      "ease": "inOutSine",
      "lon": 110.1,
@@ -3546,8 +3627,8 @@
     },
     {
      "pemicu": 7.79,
-     "jarak_km": 6.0,
-     "miring": 50,
+     "jarak_km": 7.5,
+     "miring": 44,
      "arah": 90,
      "ease": "inOutSine",
      "lon": 110.1,
@@ -3583,21 +3664,21 @@
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "lon": 110.088,
-     "lat": -7.731,
-     "jarak_km": 5.5,
+     "jarak_km": 6.0,
      "miring": 45,
      "arah": 120,
-     "ease": "inOutSine"
+     "ease": "inOutSine",
+     "lon": 110.088,
+     "lat": -7.731
     },
     {
      "pemicu": 6.3,
-     "lon": 110.088,
-     "lat": -7.731,
-     "jarak_km": 4.8,
+     "jarak_km": 5.0,
      "miring": 50,
      "arah": 180,
-     "ease": "inOutSine"
+     "ease": "inOutSine",
+     "lon": 110.088,
+     "lat": -7.731
     }
    ]
   },
@@ -3629,18 +3710,18 @@
     {
      "pemicu": 0.4,
      "lon": 110.1,
-     "lat": -7.738,
+     "lat": -7.742,
      "jarak_km": 14,
-     "miring": 55,
+     "miring": 40,
      "arah": 200,
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.28,
+     "pemicu": 11.29,
      "lon": 110.1,
-     "lat": -7.738,
+     "lat": -7.742,
      "jarak_km": 18,
-     "miring": 50,
+     "miring": 38,
      "arah": 290,
      "ease": "inOutSine"
     }
@@ -3656,7 +3737,7 @@
   "mode": "siang",
   "cahaya": "bersih",
   "tilt_shift": 0.5,
-  "awan_tebal": 0.4,
+  "awan_tebal": 0.2,
   "terjun_dari": 7,
   "pembuka_jauh": 1,
   "pohon": true,

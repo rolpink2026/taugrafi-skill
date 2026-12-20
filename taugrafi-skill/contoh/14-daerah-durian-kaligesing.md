@@ -1,5 +1,5 @@
 # Contoh Daerah — Durian Kaligesing, Purworejo
-±120 dtk (versi panjang, permintaan user: boleh 2 menit) · 268 kata · 7 angka · gaya video: `kabupaten_polaroid` + mode siang + pohon 3D (contoh: `taugrafi-video-skill/contoh/kaligesing_kecamatan`)
+±126 dtk (versi panjang, permintaan user: boleh 2 menit) · 280 kata · 7 angka · gaya video: `kabupaten_polaroid` + mode siang + pohon 3D (contoh: `taugrafi-video-skill/contoh/kaligesing_kecamatan`)
 
 ## Fakta & Sumber
 | Klaim | Status | Sumber |
@@ -25,7 +25,7 @@
 
 ## Naskah VO
 [Hook] Musim durian sudah tiba! Di Kaligesing, Purworejo, ada belasan lapak durian lokal di jalur perbukitan Menoreh. Ini peta lengkapnya, dari arah Jogja sampai Somongari!
-[Rute] Dari Jogja, lewat Jalan Godean sampai Kenteng di Nanggulan, lalu menanjak ke Perbukitan Menoreh. Sekitar 28 kilometer, kamu sudah masuk Kaligesing.
+[Rute] Dari Jogja, lewat Jalan Godean sampai Kenteng di Nanggulan, lalu menanjak ke Perbukitan Menoreh. Sekitar 28 kilometer, kamu sudah masuk Kaligesing. Semua lapaknya berjajar di sepanjang jalan utama ini, dari Tlogoguwo sampai Somongari.
 [Tlogoguwo] Gerbang pertamanya Desa Tlogoguwo. Tyo Durian di sini punya rating 4,7 dari 167 ulasan, paling banyak di jalur masuk ini.
 [Tlogoguwo2] Di jalur yang sama, ada Pusat Durian Kaligesing dengan parkir mobil yang luas, lalu lapak Tata Duren dan Grosir Durian Wahid.
 [Candra] Dekat perbatasan Kulon Progo, Lapak Candra di Pertigaan Segatol berani mengganti durian yang tidak manis.
@@ -39,10 +39,11 @@
 [Pilih] Pilih yang tangkainya masih segar dan kulitnya tidak retak. Siapkan juga uang tunai, buat jaga-jaga kalau sinyal susah.
 [Penutup] Jalurnya menanjak dan berliku, jadi cek rem sebelum berangkat. Kamu tim Tlogoguwo, tim Kaligono, atau tim Somongari? Tulis di komentar!
 
-`cek_naskah --jenis daerah`: 268 kata (di atas target 115–135 karena user minta durasi 2 menit), 7 angka (2,6/100 kata).
+`cek_naskah --jenis daerah`: 280 kata (di atas target 115–135 karena user minta durasi 2 menit), 7 angka (2,6/100 kata).
 
 ## Storyboard (ringkas)
-14 adegan: Hook (terjun 18 km → batas kecamatan) · Lewat mana? (garis rute emas Tugu Jogja → Jl. Godean → Kenteng → Tlogoguwo, kamera mengikuti garis) · Tlogoguwo (pin TYO DURIAN) · Jalur Tlogoguwo (pin TATA DUREN, GROSIR WAHID; Pusat Durian tanpa pin) · Lapak Candra (tanpa pin) · Sentra Kaligono (Durian Cafe) · Grosir Komplong (pin) · Beli ke Petani (Wahid Durian Jetis, kebun Endy) · Bu Sugeng (pin) · Kaliharjo & Somongari (pin desa KALIHARJO, pin SOMONGARI) · Mbah Basar (tanpa pin) · Kapan ke sini · Tips anti zonk · Penutup.
+14 adegan (draf 5): rute kuning terang tetap tampil sepanjang video; di akhir adegan rute kamera naik tinggi dan 7 pin bernomor (1 · TYO DURIAN … 7 · SOMONGARI) jatuh berurutan di sepanjang jalan (peta ikhtisar); tiap lokasi dibuka dari jauh lalu maju ke pin utama.
+ Hook (terjun 18 km → batas kecamatan) · Lewat mana? (garis rute emas Tugu Jogja → Jl. Godean → Kenteng → Tlogoguwo, kamera mengikuti garis) · Tlogoguwo (pin TYO DURIAN) · Jalur Tlogoguwo (pin TATA DUREN, GROSIR WAHID; Pusat Durian tanpa pin) · Lapak Candra (tanpa pin) · Sentra Kaligono (Durian Cafe) · Grosir Komplong (pin) · Beli ke Petani (Wahid Durian Jetis, kebun Endy) · Bu Sugeng (pin) · Kaliharjo & Somongari (pin desa KALIHARJO, pin SOMONGARI) · Mbah Basar (tanpa pin) · Kapan ke sini · Tips anti zonk · Penutup.
 Garis jalan utama Tlogoguwo → Kaligono → Kaliharjo (oranye putus-putus mengalir) tampil sejak adegan Tlogoguwo. Kamera tiba di lokasi ±0,5 dtk setelah adegan mulai, pin langsung jatuh, kamera berangkat 1 dtk sebelum adegan selesai; pola bergantian: menukik rendah, dolly rendah, crane naik.
 Polaroid ilustrasi AI di 5 adegan (lapak, durian terbelah, gazebo, keranjang, kebun).
 
