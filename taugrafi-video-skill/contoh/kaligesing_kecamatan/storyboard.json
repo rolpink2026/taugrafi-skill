@@ -29,7 +29,7 @@
  "peta": {
   "mosaic": [
    "mosaic_esri_z13.jpg",
-   "mosaic_esri_z15.jpg"
+   "mosaic_esri_z15_lebar.jpg"
   ],
   "wilayah": "data/kec.json",
   "kamera": {

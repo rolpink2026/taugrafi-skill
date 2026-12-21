@@ -157,7 +157,8 @@ export class Lapisan {
       if (r.halo === false) h.visible = false;
       if (r.putus) a.computeLineDistances();
       this.scene.add(a); this.scene.add(h);
-      const ikon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC('#ffffff', 4), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const ikon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC('#ffffff', 4), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+      ikon.renderOrder = 9;   // kepala rute selalu di atas permukaan peta (citra detail bisa menutupinya)
       this.scene.add(ikon);
       return { r, a, h, p3, ikon, c0: a.material.color.clone() };
     });
