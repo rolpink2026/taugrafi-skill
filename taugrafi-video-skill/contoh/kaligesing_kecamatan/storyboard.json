@@ -2996,58 +2996,103 @@
    "wav": "vo/1_rute.wav",
    "kamera3d": [
     {
-     "pemicu": 0.4,
-     "jarak_km": 9,
-     "miring": 50,
-     "arah": 260,
-     "ease": "inOutSine",
-     "lon": 110.367,
-     "lat": -7.783
-    },
-    {
-     "pemicu": "Kenteng",
-     "jarak_km": 10,
+     "pemicu": 0.43,
+     "lon": 110.36718,
+     "lat": -7.78283,
+     "jarak_km": 6.5,
      "miring": 52,
-     "arah": 250,
-     "ease": "inOutSine",
-     "lon": 110.214,
-     "lat": -7.7535
+     "arah": 255,
+     "ease": "lin"
     },
     {
-     "pemicu": "Menoreh.",
-     "jarak_km": 7,
-     "miring": 55,
-     "arah": 245,
-     "ease": "inOutSine",
-     "lon": 110.16,
-     "lat": -7.745
+     "pemicu": 1.28,
+     "lon": 110.35818,
+     "lat": -7.78285,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
     },
     {
-     "pemicu": 9.16,
-     "jarak_km": 5,
-     "miring": 55,
-     "arah": 240,
-     "ease": "inOutSine",
-     "lon": 110.129,
-     "lat": -7.7474
+     "pemicu": 2.47,
+     "lon": 110.33023,
+     "lat": -7.77702,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 3.66,
+     "lon": 110.28834,
+     "lat": -7.76571,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 4.76,
+     "lon": 110.24226,
+     "lat": -7.75603,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 5.86,
+     "lon": 110.19613,
+     "lat": -7.75043,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 7.05,
+     "lon": 110.16005,
+     "lat": -7.7423,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 8.24,
+     "lon": 110.13723,
+     "lat": -7.74699,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 9.34,
+     "lon": 110.12891,
+     "lat": -7.74745,
+     "jarak_km": 6.5,
+     "miring": 52,
+     "arah": 255,
+     "ease": "lin"
     },
     {
      "pemicu": 10.34,
+     "lon": 110.098,
+     "lat": -7.742,
      "jarak_km": 15,
      "miring": 38,
      "arah": 250,
-     "ease": "inOutSine",
-     "lon": 110.098,
-     "lat": -7.742
+     "ease": "inOutSine"
     },
     {
      "pemicu": 14.95,
+     "lon": 110.098,
+     "lat": -7.742,
      "jarak_km": 14,
      "miring": 40,
      "arah": 262,
-     "ease": "inOutSine",
-     "lon": 110.098,
-     "lat": -7.742
+     "ease": "inOutSine"
     }
    ]
   },
