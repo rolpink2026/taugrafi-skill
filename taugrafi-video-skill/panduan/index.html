@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panduan taugrafi video skill</title>
-<meta name="claude:search" content="Panduan bergambar kemampuan skill pembuat video peta 3D: terjun superhero, kota neon dengan gedung 3D, pin lokasi, orbit kamera, slow-motion, polaroid, preset judul A sampai I, preset cahaya, pilihan suara, dan cara memintanya. Halaman gelap bergaya peta malam dengan galeri bingkai video vertikal.">
+<meta name="claude:search" content="Panduan bergambar kemampuan skill pembuat video peta 3D: terjun superhero, kota neon dengan gedung 3D, pin lokasi, orbit kamera, slow-motion, polaroid, kartu info bintang, rute dari kota asal, 4 gaya acuan, preset judul A sampai I, preset cahaya, pilihan suara, dan cara memintanya. Halaman gelap bergaya peta malam dengan galeri bingkai video vertikal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -94,6 +94,18 @@ th{color:var(--sub);font-weight:600}
 <div class="galeri"><figure><img src="gambar/sumbu_7.jpg" alt="Kartu ilustrasi Tugu Golong Gilig" loading="lazy"><figcaption><b>Kartu ilustrasi 3D</b>dulu vs sekarang, penggaris tinggi</figcaption></figure><figure><img src="gambar/sumbu_13.jpg" alt="Tugu patah gempa 1867" loading="lazy"><figcaption><b>Rekonstruksi peristiwa</b>Tugu patah diguncang gempa 1867</figcaption></figure><figure><img src="gambar/sumbu_30.jpg" alt="Garis sumbu Tugu ke Keraton" loading="lazy"><figcaption><b>Garis sumbu</b>neon emas Tugu – Keraton – Krapyak</figcaption></figure><figure><img src="gambar/sumbu_48.jpg" alt="Kartu VS penutup" loading="lazy"><figcaption><b>Penutup VS</b>Tugu atau Krapyak?</figcaption></figure></div>
 </div></section>
 
+<section class="band" id="acuan3"><div class="in">
+<h2>Gaya acuan 3: "Kabupaten Polaroid" (malam neon, wilayah luas)</h2>
+<p>Gaya Magelang draf 4. Pilih dengan <code>"acuan": "kabupaten_polaroid"</code>: turunan gaya 1 untuk kabupaten/wilayah luas, silau diturunkan, pin kecil, polaroid ilustrasi AI per tempat, terjun superhero dengan jarak disesuaikan (<code>terjun_dari</code> 1,5, <code>pembuka_jauh</code> 0,3), judul preset J.</p>
+<div class="galeri"><figure><img src="gambar/magelang_6.jpg" alt="Polaroid Borobudur" loading="lazy"><figcaption><b>Polaroid per tempat</b>ilustrasi berlabel di atas peta neon</figcaption></figure><figure><img src="gambar/magelang_12.jpg" alt="Kota Magelang dari atas" loading="lazy"><figcaption><b>Wilayah luas</b>kabupaten tetap terbaca</figcaption></figure><figure><img src="gambar/magelang_34.jpg" alt="Pin Grand Artos" loading="lazy"><figcaption><b>Pin + gumpalan</b>silau diturunkan</figcaption></figure><figure><img src="gambar/magelang_48.jpg" alt="Ketep Pass" loading="lazy"><figcaption><b>Tempat di luar kota</b>pin kecil, kamera menahan</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="acuan4" style="background:var(--bg2)"><div class="in">
+<h2>Gaya acuan 4: "Jalur Kuliner" (siang, rute + kartu info)</h2>
+<p>Gaya video final <b>Durian Kaligesing</b>. Pilih dengan <code>"acuan": "jalur_kuliner"</code>: citra satelit siang + pohon 3D, awan tipis, terjun superhero dari ±18 km, dan <code>kamera_mdpl</code> supaya kamera tidak naik-turun mengikuti bukit. Cocok untuk <b>berburu kuliner atau tempat wisata di daerah berbukit</b>. Resep storyboardnya (lihat <code>contoh/kaligesing_kecamatan</code>): garis rute kuning dari kota asal yang diikuti kamera, peta ikhtisar dengan pin bernomor, satu pin utama per adegan, dan <b>kartu info</b> dengan bintang rating yang menancap satu per satu, angka menghitung naik, chip jam buka, serta cap stempel.</p>
+<div class="galeri"><figure><img src="gambar/kuliner_16.jpg" alt="Kamera mengikuti ujung garis rute" loading="lazy"><figcaption><b>Rute dari kota asal</b>kamera mengikuti bola cahaya di ujung garis</figcaption></figure><figure><img src="gambar/kuliner_24.jpg" alt="Peta ikhtisar pin bernomor" loading="lazy"><figcaption><b>Peta ikhtisar</b>7 pin bernomor di sepanjang jalan</figcaption></figure><figure><img src="gambar/kuliner_31.jpg" alt="Kartu info bintang menancap" loading="lazy"><figcaption><b>Kartu info</b>bintang menancap, rating & ulasan menghitung naik</figcaption></figure><figure><img src="gambar/kuliner_47.jpg" alt="Cap stempel GARANSI" loading="lazy"><figcaption><b>Cap stempel</b>GARANSI!, 24 JAM, INDEN! menghantam kartu</figcaption></figure></div>
+</div></section>
+
 <section class="band" id="alur" style="background:var(--bg2)"><div class="in">
 <h2>Alur kerja: draf dulu, final belakangan</h2>
 <p>Setiap video melewati draf yang dicek user sebelum memakai suara berbayar.</p>
@@ -142,6 +154,8 @@ th{color:var(--sub);font-weight:600}
 <tr><td>Bidikan rendah menatap landmark</td><td><code>"penanda": "TUGU", "jarak_km": 2.36, "miring": 83</code></td></tr>
 <tr><td>Guncang hanya saat pin mendarat & terlihat</td><td><code>guncang</code>, <code>hentak</code>, <code>goyang</code> (0 = mati)</td></tr>
 <tr><td>Gempa</td><td><code>"gempa_pemicu": "gempa"</code></td></tr>
+<tr><td>Ketinggian dikunci mdpl (daerah berbukit, tidak naik-turun ikut tanah)</td><td><code>"kamera_mdpl": true</code></td></tr>
+<tr><td>Kamera mengikuti ujung garis rute</td><td>kunci <code>kamera3d</code> di posisi ujung garis, <code>"ease": "lin"</code></td></tr>
 </tbody></table></div>
 </div>
 <div class="galeri" style="grid-template-columns:repeat(2,minmax(0,1fr))">
@@ -207,6 +221,8 @@ const G=[
 ['polaroid','Polaroid foto','foto lokasi jatuh berputar dengan judul & kredit','"foto": [...]'],
 ['kembangapi','Ledakan cahaya','ornamen perayaan + suara roket & dentuman','"kembang_api_pemicu"'],
 ['kartu','Kartu 3D','foto/ilustrasi masuk berputar, Ken Burns, kilau','"kartu": "…"'],
+['kartuinfo','Kartu info lokasi','bintang menancap, rating & ulasan menghitung naik, chip, cap stempel','"info": [{"rating": 4.7, …}]'],
+['ikhtisar','Peta ikhtisar bernomor','semua pin jatuh berurutan di sepanjang rute','"1 · NAMA" + "gumpalan"'],
 ['durian','Skala kabupaten','mesin yang sama untuk kabupaten (contoh Durian Simimang)','otomatis dari batas wilayah'],
 ];
 document.getElementById('galeri').innerHTML=G.map(([f,j,k,c])=>`<figure><img src="gambar/${f}.jpg" alt="${j}" loading="lazy"><figcaption><b>${j}</b>${k}<br><code>${c}</code></figcaption></figure>`).join('');

@@ -3988,19 +3988,10 @@
   }
  ],
  "3d": {
-  "acuan": "kabupaten_polaroid",
+  "acuan": "jalur_kuliner",
   "bangunan_pusat": [
    110.09,
    -7.735
-  ],
-  "mode": "siang",
-  "cahaya": "bersih",
-  "tilt_shift": 0.5,
-  "awan_tebal": 0.2,
-  "terjun_dari": 7,
-  "pembuka_jauh": 1,
-  "pohon": true,
-  "pohon_skala": 3.2,
-  "kamera_mdpl": true
+  ]
  }
 }
