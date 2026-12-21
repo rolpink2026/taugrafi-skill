@@ -80,6 +80,7 @@ Yang perlu dicari untuk **daerah (B)**:
 
 ### 3. Tulis naskah (standar Tau Grafi)
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
+- **Gaya bicara bawaan "Cerita Teman"** (sejak 21-12-2026, pasangan suara Citra sonic-3.6): kalimat 5–14 kata, 2–4 tanya-jawab sendiri, kalimat pertama berakhir ?/!, angka ditulis huruf & dibulatkan (maks 1 per kalimat), seru 1–3 kali, partikel tanpa koma, tanpa "halo guys". Rincian di `references/gaya-bahasa.md`.
 - Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`
 - **Tentukan panjang secara otomatis** dengan aturan di `references/kalibrasi.md` (beat inti dulu,
   4 beat tambahan diuji dengan syarat, lalu jenis panjang), dan tulis alasannya.

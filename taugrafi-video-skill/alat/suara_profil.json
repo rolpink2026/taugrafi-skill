@@ -1,0 +1,26 @@
+{
+ "_catatan": "Profil suara VO. tts.py memakai 'bawaan' kecuali TTS_PROFIL=<nama> atau TTS_PROFIL=lama (cara lama: CARTESIA_* + rapatkan jeda). Variabel CARTESIA_MODEL/CARTESIA_SPEED/CARTESIA_EMOSI tetap bisa menimpa.",
+ "bawaan": "citra_cerita_teman",
+ "profil": {
+  "citra_cerita_teman": {
+   "_asal": "Disetujui user 21-12-2026 untuk video berikutnya. Gaya bicara pasangan: taugrafi-skill/references/gaya-bahasa.md bagian 'Cerita Teman'.",
+   "final": {
+    "mesin": "cartesia",
+    "model": "sonic-3.6",
+    "nama": "Citra (cewek; ramah, muda, gesit)",
+    "voice_id": "74546efd-3ac5-4c41-ba59-4756227f429a",
+    "bahasa": "id",
+    "speed": 1.1,
+    "pitch": 0,
+    "emosi": null,
+    "sample_rate": 44100,
+    "lufs": -16.0,
+    "puncak_db": -1.5
+   },
+   "jeda": {"?": 0.58, ".": 0.45, "!": 0.45},
+   "antar_baris": 0.5,
+   "draf": {"mesin": "gadis", "suara": "id-ID-GadisNeural", "tempo": 1.42, "cadangan": "gtts", "tempo_cadangan": 1.32},
+   "samakan_draf": {"aktif": true, "batas": [0.94, 1.18]}
+  }
+ }
+}

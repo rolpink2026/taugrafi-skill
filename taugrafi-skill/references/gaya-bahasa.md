@@ -1,5 +1,23 @@
 # Gaya Bahasa Tau Grafi
 
+## Gaya bicara BAWAAN (sejak 21-12-2026): "Cerita Teman"
+Disetujui user, berpasangan dengan profil suara `citra_cerita_teman` (Cartesia sonic-3.6, Citra, speed 1,1;
+`taugrafi-video-skill/alat/suara_profil.json`). Berlaku untuk semua jenis (A/B/C) kecuali user minta gaya lain.
+- Seperti **teman yang sudah pernah ke sana**, bicara ke **satu orang** ("kamu").
+- **Satu kalimat satu hal, 5–14 kata**, bisa diucapkan sekali napas.
+- **2–4 kali bertanya lalu dijawab sendiri** ("Bensinnya cukup nggak? Cukup, asal isi penuh di Wates.").
+- Kalimat disambung dengan **soalnya, terus, nah, jadi**.
+- **Kalimat pertama berakhir `?` atau `!`**, jangan titik.
+- Tanda seru **1–3 kali saja** dalam satu naskah.
+- **Angka ditulis huruf dan dibulatkan** ("tiga puluh ribu", "sekitar dua jam"), **maksimal satu per kalimat**.
+  (Ini menggantikan aturan "angka ditulis seperti diucapkan" di bawah: tulis langsung dengan huruf.)
+- **Sapaan/partikel tanpa koma**: "Tunggu sebentar dik", "Aman kok", "Gas aja ya" (bukan "Tunggu sebentar, dik").
+- **Tanpa teriak, tanpa "halo guys", tanpa pujian berlebihan** ("keren banget parah", "wajib banget pokoknya").
+- Tanda baca menentukan jeda suara final: `?` 0,58 dtk, `.`/`!` 0,45 dtk, antar baris 0,5 dtk. Jadi pakai titik
+  untuk memisahkan hal, koma hanya di dalam satu hal.
+Cek: `python3 alat/cek_naskah.py naskah.md --jenis ... --gaya cerita_teman` (bawaan sejak 21-12-2026).
+
+
 ## Nada
 - Bahasa Indonesia santai, seperti teman satu tongkrongan anak motor yang sudah pernah
   lewat rutenya. Menyapa penonton dengan **"kamu"**.

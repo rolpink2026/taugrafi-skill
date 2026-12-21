@@ -253,7 +253,16 @@ suasana sesuai adegan), ubah ke JPG 1200×900 lewat Chromium, pasang di `foto` (
 **Jangan biarkan adegan tanpa gambar**: user menilai video tanpa foto membosankan.
 
 ## Suara
-VO final: Cartesia sonic-3, suara "Citra - Interactive Agent" (alternatif Safira) (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
+**Profil bawaan sejak 21-12-2026: `citra_cerita_teman`** (`alat/suara_profil.json`): Cartesia **sonic-3.6**, Citra
+(voice id 74546efd-3ac5-4c41-ba59-4756227f429a), speed 1,1, emosi tidak diatur, WAV 44,1 kHz 16-bit, −16 LUFS / puncak −1,5 dB.
+Final digenerate **per kalimat**, sunyi awal/akhir dipotong, jeda minimal `?` 0,58 dtk · `.`/`!` 0,45 dtk, lalu tiap baris
+**disamakan panjangnya dengan draf** (atempo 0,94–1,18×) → timing video draf tetap berlaku untuk final (tak perlu sinkron ulang).
+Draf: suara Gadis (Edge TTS id-ID-GadisNeural, tempo 1,42); di server cloud Edge TTS (WebSocket) tidak lewat proxy → otomatis gTTS
+1,32. Panjang draf tersimpan di `vo/_draf_durasi.json`. Storyboard baru: `"jeda_antar_adegan": 0.5` (antar baris 0,5 dtk).
+Kunci: `TTS_KUNCI=CARTESIA_API_KEY_TIGA` (nama variabel, bukan nilainya). Cara lama: `TTS_PROFIL=lama`.
+Naskah memakai gaya bicara "Cerita Teman" (`taugrafi-skill/references/gaya-bahasa.md`).
+
+Riwayat (cara lama, `TTS_PROFIL=lama`): VO final: Cartesia sonic-3, suara "Citra - Interactive Agent" (alternatif Safira) (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
 Angka dieja otomatis, jeda > 0,4 dtk dirapatkan jadi 0,32 dtk (tempo Tau Grafi ±2,6 kata/dtk). gTTS hanya cadangan.
 Gaya bercerita/dramatis: `TTS_JEDA=0.5 TTS_JEDA_MAKS=0.7` (jeda dramatis dipertahankan), `CARTESIA_EMOSI=excited`,
 `CARTESIA_SPEED=0.86`. Suara laki-laki: `CARTESIA_VOICE=Andi` (ekspresif, cocok sejarah/acara) atau `Galang` (kalem).
