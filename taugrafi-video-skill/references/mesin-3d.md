@@ -245,6 +245,12 @@ merender kartu 1520×1120 dari model 3D (`web/model3d.js`) dengan langit, plaza,
 ```
 Beri `kartu_label: "ILUSTRASI REKONSTRUKSI 3D"`. Tidak memakai kuota Canva.
 
+### Ilustrasi SVG datar untuk polaroid/kartu info
+Kalau tidak ada foto asli berlisensi dan kuota Canva tidak boleh dipakai: gambar ilustrasi SVG sendiri per tempat (ciri khas tempat,
+suasana sesuai adegan), ubah ke JPG 1200×900 lewat Chromium, pasang di `foto` (polaroid di awal adegan) dan `info[].foto`
+(kartu muncul sesudah polaroid keluar). Contoh lengkap: `contoh/borobudur_magelang/ilustrasi_svg/buat_svg.py`. Kredit "ILUSTRASI".
+**Jangan biarkan adegan tanpa gambar**: user menilai video tanpa foto membosankan.
+
 ## Suara
 VO final: Cartesia sonic-3, suara "Citra - Interactive Agent" (alternatif Safira) (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
 Angka dieja otomatis, jeda > 0,4 dtk dirapatkan jadi 0,32 dtk (tempo Tau Grafi ±2,6 kata/dtk). gTTS hanya cadangan.

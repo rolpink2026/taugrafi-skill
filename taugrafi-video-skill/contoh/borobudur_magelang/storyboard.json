@@ -2418,7 +2418,7 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Bukit Rhema (Gereja Ayam)",
      "lokasi": "Kembanglimus, Borobudur",
      "nomor": 1,
@@ -2435,8 +2435,10 @@
        "teks": "View Menoreh"
       }
      ],
-     "durasi": 8.49,
-     "y": 940
+     "durasi": 6.49,
+     "y": 940,
+     "foto": "foto/s_rhema.jpg",
+     "kredit": "ILUSTRASI"
     }
    ],
    "kamera3d": [
@@ -2463,6 +2465,17 @@
      "arah": 260,
      "ease": "inOutSine",
      "penanda": "1 · BUKIT RHEMA"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_rhema.jpg",
+     "pemicu": 0.5,
+     "judul": "BUKIT RHEMA",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": 1
     }
    ]
   },
@@ -2499,7 +2512,7 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Candi Borobudur",
      "lokasi": "Praba Carita · Storylight Festival",
      "nomor": 2,
@@ -2517,8 +2530,10 @@
        "teks": "Sampai 21.00"
       }
      ],
-     "durasi": 11.74,
-     "y": 940
+     "durasi": 9.71,
+     "y": 940,
+     "foto": "foto/s_candi.jpg",
+     "kredit": "ILUSTRASI"
     }
    ],
    "kamera3d": [
@@ -2545,6 +2560,17 @@
      "arah": 80,
      "ease": "inOutSine",
      "penanda": "2 · CANDI BOROBUDUR"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_candi.jpg",
+     "pemicu": 0.5,
+     "judul": "PRABA CARITA",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": -1
     }
    ]
   },
@@ -2576,7 +2602,7 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Museum & Kampung Seni Borobudur",
      "lokasi": "Kujon, Borobudur",
      "nomor": 3,
@@ -2594,8 +2620,10 @@
        "teks": "±20 desa tampil"
       }
      ],
-     "durasi": 8.19,
-     "y": 940
+     "durasi": 6.19,
+     "y": 940,
+     "foto": "foto/s_kampung.jpg",
+     "kredit": "ILUSTRASI"
     }
    ],
    "kamera3d": [
@@ -2622,6 +2650,17 @@
      "arah": 360,
      "ease": "inOutSine",
      "penanda": "3 · KAMPUNG SENI"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_kampung.jpg",
+     "pemicu": 0.5,
+     "judul": "SRAWUNG BOROBUDUR",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": 1
     }
    ]
   },
@@ -2654,15 +2693,15 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Armada Town Square (Artos)",
      "lokasi": "Mertoyudan, Magelang",
      "nomor": 4,
      "warna": "pink",
      "rating": 4.5,
      "ulasan": 27300,
-     "foto": "foto/p_artos.jpg",
-     "kredit": "ILUSTRASI AI",
+     "foto": "foto/s_artos.jpg",
+     "kredit": "ILUSTRASI",
      "baris": [
       {
        "ikon": "kalender",
@@ -2673,7 +2712,7 @@
        "teks": "Kembang api"
       }
      ],
-     "durasi": 6.76,
+     "durasi": 4.75,
      "y": 940
     }
    ],
@@ -2701,6 +2740,17 @@
      "arah": 200,
      "ease": "inOutSine",
      "penanda": "4 · ARTOS MALL"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_artos.jpg",
+     "pemicu": 0.5,
+     "judul": "ARTOS NEW YEAR UPRISE",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": -1
     }
    ]
   },
@@ -2732,7 +2782,7 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Atria Hotel Magelang",
      "lokasi": "Kamis, 31 Desember 2026",
      "nomor": 5,
@@ -2757,8 +2807,10 @@
        "teks": "Inap Rp1,3 jt"
       }
      ],
-     "durasi": 6.57,
-     "y": 940
+     "durasi": 4.57,
+     "y": 940,
+     "foto": "foto/s_atria.jpg",
+     "kredit": "ILUSTRASI"
     }
    ],
    "kamera3d": [
@@ -2785,6 +2837,17 @@
      "arah": 120,
      "ease": "inOutSine",
      "penanda": "5 · ATRIA HOTEL"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_atria.jpg",
+     "pemicu": 0.5,
+     "judul": "YOUNG NIGHT PARTY",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": 1
     }
    ]
   },
@@ -2816,7 +2879,7 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Taman Kyai Langgeng",
      "lokasi": "Kota Magelang",
      "nomor": 6,
@@ -2842,8 +2905,10 @@
        "teks": "Balita gratis"
       }
      ],
-     "durasi": 8.05,
-     "y": 940
+     "durasi": 6.05,
+     "y": 940,
+     "foto": "foto/s_tkl.jpg",
+     "kredit": "ILUSTRASI"
     }
    ],
    "kamera3d": [
@@ -2870,6 +2935,17 @@
      "arah": 310,
      "ease": "inOutSine",
      "penanda": "6 · TAMAN KYAI LANGGENG"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_tkl.jpg",
+     "pemicu": 0.5,
+     "judul": "AURORA LIGHTING",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": -1
     }
    ]
   },
@@ -2901,15 +2977,15 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Alun-Alun Kota Magelang",
      "lokasi": "Magelang Tengah",
      "nomor": 7,
      "warna": "biru",
      "rating": 4.6,
      "ulasan": 22200,
-     "foto": "foto/p_alun.jpg",
-     "kredit": "ILUSTRASI AI",
+     "foto": "foto/s_alun.jpg",
+     "kredit": "ILUSTRASI",
      "cap": "BELUM PASTI",
      "baris": [
       {
@@ -2921,7 +2997,7 @@
        "teks": "Tanpa tiket"
       }
      ],
-     "durasi": 7.19,
+     "durasi": 5.19,
      "y": 940
     }
    ],
@@ -2949,6 +3025,17 @@
      "arah": 390,
      "ease": "inOutSine",
      "penanda": "7 · ALUN-ALUN"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_alun.jpg",
+     "pemicu": 0.5,
+     "judul": "ALUN-ALUN MAGELANG",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": 1
     }
    ]
   },
@@ -2980,7 +3067,7 @@
    },
    "info": [
     {
-     "pemicu": 0.9,
+     "pemicu": 3.3,
      "nama": "Punthuk Setumbu",
      "lokasi": "Karangrejo, Borobudur",
      "nomor": 8,
@@ -2997,8 +3084,10 @@
        "teks": "Tiket ±Rp20 rb"
       }
      ],
-     "durasi": 8.19,
-     "y": 940
+     "durasi": 6.19,
+     "y": 940,
+     "foto": "foto/s_punthuk.jpg",
+     "kredit": "ILUSTRASI"
     }
    ],
    "kamera3d": [
@@ -3025,6 +3114,17 @@
      "arah": 140,
      "ease": "inOutSine",
      "penanda": "8 · PUNTHUK SETUMBU"
+    }
+   ],
+   "foto": [
+    {
+     "gambar": "foto/s_punthuk.jpg",
+     "pemicu": 0.5,
+     "judul": "SUNRISE PUNTHUK",
+     "kredit": "ILUSTRASI",
+     "y": 760,
+     "durasi": 2.6,
+     "sisi": -1
     }
    ]
   },
@@ -3083,22 +3183,51 @@
    },
    "kamera3d": [
     {
-     "pemicu": 0.5,
-     "jarak_km": 26,
-     "miring": 24,
-     "arah": 10,
-     "ease": "inOutSine",
-     "lon": 110.2,
-     "lat": -7.545
+     "pemicu": 0.4,
+     "penanda": "2 · CANDI BOROBUDUR",
+     "jarak_km": 9,
+     "miring": 45,
+     "arah": 20,
+     "off": -0.12,
+     "ease": "inOutSine"
     },
     {
-     "pemicu": 5.44,
-     "jarak_km": 25,
-     "miring": 27,
-     "arah": 20,
-     "ease": "inOutSine",
-     "lon": 110.2,
-     "lat": -7.545
+     "pemicu": 5.24,
+     "penanda": "6 · TAMAN KYAI LANGGENG",
+     "jarak_km": 9,
+     "miring": 45,
+     "arah": 10,
+     "off": -0.12,
+     "ease": "inOutSine"
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.5,
+     "durasi": 5.24,
+     "y": 940,
+     "nama": "Tips Musim Hujan",
+     "lokasi": "31 Des 2026 – 1 Jan 2027",
+     "warna": "biru",
+     "cap": "MUSIM HUJAN!",
+     "baris": [
+      {
+       "ikon": "cek",
+       "teks": "Cek cuaca dulu"
+      },
+      {
+       "ikon": "keranjang",
+       "teks": "Bawa jas hujan"
+      },
+      {
+       "ikon": "jam",
+       "teks": "Berangkat lebih awal"
+      },
+      {
+       "ikon": "pin",
+       "teks": "Waspada kabut"
+      }
+     ]
     }
    ]
   },
@@ -3157,24 +3286,63 @@
    },
    "kamera3d": [
     {
-     "pemicu": 0.5,
-     "jarak_km": 26,
-     "miring": 24,
-     "arah": 10,
-     "ease": "inOutSine",
-     "lon": 110.2,
-     "lat": -7.545
+     "pemicu": 0.3,
+     "penanda": "4 · ARTOS MALL",
+     "jarak_km": 8,
+     "miring": 45,
+     "arah": 200,
+     "off": -0.12,
+     "ease": "inOutSine"
     },
     {
-     "pemicu": 10.38,
-     "jarak_km": 25,
-     "miring": 27,
-     "arah": 20,
-     "ease": "inOutSine",
+     "pemicu": 5.59,
+     "penanda": "2 · CANDI BOROBUDUR",
+     "jarak_km": 8,
+     "miring": 45,
+     "arah": 230,
+     "off": -0.12,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 10.57,
      "lon": 110.2,
-     "lat": -7.545
+     "lat": -7.545,
+     "jarak_km": 24,
+     "miring": 30,
+     "arah": 250,
+     "ease": "inOutSine"
     }
-   ]
+   ],
+   "info": [
+    {
+     "pemicu": 0.4,
+     "durasi": 6.47,
+     "y": 940,
+     "nama": "Tim mana kamu?",
+     "lokasi": "Tulis di komentar!",
+     "warna": "oranye",
+     "cap": "KOMEN!",
+     "baris": [
+      {
+       "ikon": "pin",
+       "teks": "2 · Lampu Borobudur"
+      },
+      {
+       "ikon": "pin",
+       "teks": "4 · Kembang api Artos"
+      },
+      {
+       "ikon": "pin",
+       "teks": "8 · Sunrise Punthuk"
+      },
+      {
+       "ikon": "cek",
+       "teks": "Simpan videonya"
+      }
+     ]
+    }
+   ],
+   "kembang_api_pemicu": 0.3
   }
  ],
  "3d": {
