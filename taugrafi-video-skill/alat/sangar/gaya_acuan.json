@@ -129,6 +129,48 @@
    "pohon": true,
    "pohon_skala": 3.2,
    "kamera_mdpl": true
+  },
+  "rute_festival": {
+   "_contoh": "contoh/borobudur_magelang (Tahun Baru 2027 Borobudur & Magelang final: jalur_kuliner untuk kabupaten, pin/riak diperkecil, suasana per adegan sore→malam→fajar, polaroid + kartu ilustrasi SVG)",
+   "mode": "siang",
+   "relief": 1.7,
+   "osm_zoom": 14,
+   "neon": true,
+   "warna_batas": "#5fe8ff",
+   "warna_batas_halo": "#1aa8ff",
+   "warna_tirai": "#3fc8ff",
+   "redup": 0.75,
+   "puncak_min": 99999,
+   "kota_maks": 0,
+   "sederhana": 0.0004,
+   "cta_durasi": 3.4,
+   "bangunan": true,
+   "bangunan_radius_km": 3.0,
+   "bangunan_luar_km": 4.5,
+   "awan3d": true,
+   "cahaya": "bersih",
+   "guncang": 0.5,
+   "hentak": 0.4,
+   "goyang": 0.5,
+   "spiral": 220,
+   "slowmo_pin": false,
+   "judul_preset": "J",
+   "cahaya_timpa": {
+    "bloom_malam": 0.6,
+    "bloom_ambang": 1.15,
+    "neon_terang": 0.7,
+    "arus_terang": 0.55
+   },
+   "terjun_dari": 1.5,
+   "pembuka_jauh": 0.12,
+   "tilt_shift": 0.5,
+   "awan_tebal": 0.2,
+   "pohon": true,
+   "pohon_skala": 3.2,
+   "kamera_mdpl": true,
+   "pin_min": 0.005,
+   "pin_skala": 0.7,
+   "riak_skala": 0.25
   }
  }
 }

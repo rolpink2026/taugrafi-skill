@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panduan taugrafi video skill</title>
-<meta name="claude:search" content="Panduan bergambar kemampuan skill pembuat video peta 3D: terjun superhero, kota neon dengan gedung 3D, pin lokasi, orbit kamera, slow-motion, polaroid, kartu info bintang, rute dari kota asal, 4 gaya acuan, preset judul A sampai I, preset cahaya, pilihan suara, dan cara memintanya. Halaman gelap bergaya peta malam dengan galeri bingkai video vertikal.">
+<meta name="claude:search" content="Panduan bergambar kemampuan skill pembuat video peta 3D: terjun superhero, kota neon dengan gedung 3D, pin lokasi, orbit kamera, slow-motion, polaroid, kartu info bintang, rute dari kota asal, 5 gaya acuan, preset judul A sampai I, preset cahaya, pilihan suara, dan cara memintanya. Halaman gelap bergaya peta malam dengan galeri bingkai video vertikal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -104,6 +104,12 @@ th{color:var(--sub);font-weight:600}
 <h2>Gaya acuan 4: "Jalur Kuliner" (siang, rute + kartu info)</h2>
 <p>Gaya video final <b>Durian Kaligesing</b>. Pilih dengan <code>"acuan": "jalur_kuliner"</code>: citra satelit siang + pohon 3D, awan tipis, terjun superhero dari ±18 km, dan <code>kamera_mdpl</code> supaya kamera tidak naik-turun mengikuti bukit. Cocok untuk <b>berburu kuliner atau tempat wisata di daerah berbukit</b>. Resep storyboardnya (lihat <code>contoh/kaligesing_kecamatan</code>): garis rute kuning dari kota asal yang diikuti kamera, peta ikhtisar dengan pin bernomor, satu pin utama per adegan, dan <b>kartu info</b> dengan bintang rating yang menancap satu per satu, angka menghitung naik, chip jam buka, serta cap stempel.</p>
 <div class="galeri"><figure><img src="gambar/kuliner_16.jpg" alt="Kamera mengikuti ujung garis rute" loading="lazy"><figcaption><b>Rute dari kota asal</b>kamera mengikuti bola cahaya di ujung garis</figcaption></figure><figure><img src="gambar/kuliner_24.jpg" alt="Peta ikhtisar pin bernomor" loading="lazy"><figcaption><b>Peta ikhtisar</b>7 pin bernomor di sepanjang jalan</figcaption></figure><figure><img src="gambar/kuliner_31.jpg" alt="Kartu info bintang menancap" loading="lazy"><figcaption><b>Kartu info</b>bintang menancap, rating & ulasan menghitung naik</figcaption></figure><figure><img src="gambar/kuliner_47.jpg" alt="Cap stempel GARANSI" loading="lazy"><figcaption><b>Cap stempel</b>GARANSI!, 24 JAM, INDEN! menghantam kartu</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="acuan5"><div class="in">
+<h2>Gaya acuan 5: "Rute Festival" (acara se-kabupaten, sore → malam → fajar)</h2>
+<p>Gaya video final <b>Tahun Baru 2027 Borobudur &amp; Magelang</b>. Pilih dengan <code>"acuan": "rute_festival"</code>: turunan Jalur Kuliner untuk acara yang tersebar di satu kabupaten. Terjun langsung mendarat di landmark utama, pin dan riak diperkecil supaya tidak menutupi peta kabupaten, dan suasana tiap adegan mengikuti jam acara (sore, malam, sampai fajar). Resep storyboardnya (lihat <code>contoh/borobudur_magelang</code>): orbit dekat landmark dengan kartu ringkasan, rute diikuti kamera lalu peta ikhtisar dengan pin bernomor, tiap tempat dibuka <b>polaroid ilustrasi SVG</b> lalu <b>kartu info bergambar</b>, dan tips serta penutup juga diberi kartu. <b>Tidak ada adegan kosong.</b></p>
+<div class="galeri"><figure><img src="gambar/festival_9.jpg" alt="Orbit Candi Borobudur dengan kartu ringkasan" loading="lazy"><figcaption><b>Landmark + kartu ringkasan</b>pin di atas kartu, cap 2027!</figcaption></figure><figure><img src="gambar/festival_21.jpg" alt="Rute dan peta ikhtisar" loading="lazy"><figcaption><b>Rute se-kabupaten</b>±28 km, lalu pin bernomor</figcaption></figure><figure><img src="gambar/festival_25.jpg" alt="Polaroid ilustrasi SVG" loading="lazy"><figcaption><b>Polaroid ilustrasi SVG</b>tanpa AI, bebas hak cipta</figcaption></figure><figure><img src="gambar/festival_60.jpg" alt="Kartu info malam" loading="lazy"><figcaption><b>Suasana malam</b>kartu bergambar + kembang api</figcaption></figure></div>
 </div></section>
 
 <section class="band" id="alur" style="background:var(--bg2)"><div class="in">
@@ -221,6 +227,7 @@ const G=[
 ['polaroid','Polaroid foto','foto lokasi jatuh berputar dengan judul & kredit','"foto": [...]'],
 ['kembangapi','Ledakan cahaya','ornamen perayaan + suara roket & dentuman','"kembang_api_pemicu"'],
 ['kartu','Kartu 3D','foto/ilustrasi masuk berputar, Ken Burns, kilau','"kartu": "…"'],
+['ilustrasisvg','Ilustrasi SVG','polaroid & foto kartu digambar sendiri, tanpa AI dan bebas hak cipta','buat_svg.py → "foto" + "info[].foto"'],
 ['kartuinfo','Kartu info lokasi','bintang menancap, rating & ulasan menghitung naik, chip, cap stempel','"info": [{"rating": 4.7, …}]'],
 ['ikhtisar','Peta ikhtisar bernomor','semua pin jatuh berurutan di sepanjang rute','"1 · NAMA" + "gumpalan"'],
 ['durian','Skala kabupaten','mesin yang sama untuk kabupaten (contoh Durian Simimang)','otomatis dari batas wilayah'],

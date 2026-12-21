@@ -3346,15 +3346,10 @@
   }
  ],
  "3d": {
-  "acuan": "jalur_kuliner",
+  "acuan": "rute_festival",
   "bangunan_pusat": [
    110.2182,
    -7.4771
-  ],
-  "terjun_dari": 1.5,
-  "pembuka_jauh": 0.12,
-  "pin_min": 0.005,
-  "pin_skala": 0.7,
-  "riak_skala": 0.25
+  ]
  }
 }
