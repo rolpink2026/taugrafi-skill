@@ -221,6 +221,12 @@ Pil terakhir harus muncul ≥2 dtk sebelum kartu follow (3 dtk terakhir), jika t
   adegan selesai (kunci terakhir `durasi_adegan - 1`), pin mendarat di awal adegan (`gumpalan.pemicu` 0.6).
 - Layar 9:16 sempit ke samping: dua pin yang berjajar timur–barat ditaruh berbaris ke arah dalam (atur `arah`).
 
+## Waktu kata (whisper) & tawa
+`siapkan3d.py` menyejajarkan kata pakai faster-whisper dengan teks VO sebagai prompt. Bunyi non-ucapan (mis. `[laughter]` Cartesia)
+bisa membuat whisper berhalusinasi ("Terima kasih sudah menonton") sehingga subtitle telat lalu kata dijejalkan di akhir.
+Pengaman otomatis: bila < 60% kata cocok, adegan itu diulang tanpa prompt (dicetak `[info] adegan N: kata cocok ...`).
+Cek subtitle adegan bertawa di lembar still sebelum render penuh.
+
 ## Audio
 `python3 audio3d.py <proyek>` = VO + musik + efek; musik pelan (`--musik 0.32`), turun ±15 dB saat narator bicara (`--duck 0.82`) dan TETAP rendah di jeda pendek antarkalimat; efek juga mengalah ke narator (`--efek 0.7`). `--hanya-vo` = **suara narator saja (100%, tanpa backsound/efek)** —
 pakai ini kalau user bilang suara tertutup musik. `--tanpa-musik` (efek tetap), `--tanpa-efek` (musik tetap).

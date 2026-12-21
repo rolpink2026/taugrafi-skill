@@ -54,11 +54,18 @@ def kata_proporsional(s):
 
 def kata_whisper(model, s):
     pcm = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", s["wav"], "-f", "f32le", "-ac", "1", "-ar", "16000", "-"]), np.float32)
-    segs, _ = model.transcribe(pcm, language="id", word_timestamps=True, beam_size=5,
-                               initial_prompt=s["vo"])
-    rec = [(w.word.strip(), w.start, w.end) for sg in segs for w in (sg.words or [])]
-    toks = s["vo"].split()
-    A = [norm(x) for x in toks]; B = [norm(x[0]) for x in rec]
+    toks = s["vo"].split(); A = [norm(x) for x in toks]
+    def dengar(prompt):
+        segs, _ = model.transcribe(pcm, language="id", word_timestamps=True, beam_size=5, initial_prompt=prompt)
+        rec = [(w.word.strip(), w.start, w.end) for sg in segs for w in (sg.words or [])]
+        cocok = sum(b.size for b in difflib.SequenceMatcher(None, A, [norm(x[0]) for x in rec], autojunk=False).get_matching_blocks())
+        return rec, cocok
+    rec, cocok = dengar(s["vo"])
+    if cocok < 0.6 * len(toks):   # whisper bisa berhalusinasi ("Terima kasih sudah menonton") karena prompt, mis. ada tawa [laughter]
+        rec2, cocok2 = dengar(None)
+        print(f"[info] adegan {s['i']}: kata cocok {cocok}/{len(toks)} dengan prompt -> ulang tanpa prompt: {cocok2}/{len(toks)}")
+        if cocok2 > cocok: rec = rec2
+    B = [norm(x[0]) for x in rec]
     tm = [None] * len(toks)
     for blk in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
         for k in range(blk.size): tm[blk.a + k] = (rec[blk.b + k][1], rec[blk.b + k][2])
