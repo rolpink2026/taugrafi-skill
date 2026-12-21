@@ -2126,7 +2126,7 @@
     "warna": "#fff06a",
     "terang": 4.0,
     "lebar": 10,
-    "adegan": 1,
+    "adegan": 2,
     "pemicu": "Mulai",
     "durasi": 6.46,
     "naik": 0.25
@@ -2136,7 +2136,7 @@
  },
  "adegan": [
   {
-   "vo": "Malam Tahun Baru 2027 di Borobudur dan Magelang bakal jauh lebih meriah! Selama libur Nataru, Candi Borobudur menargetkan sekitar 87 ribu kunjungan. Ini rute lengkapnya, dari sore sampai sunrise pertama!",
+   "vo": "Malam Tahun Baru 2027 di Borobudur dan Magelang bakal jauh lebih meriah!",
    "wav": "vo/0_hook.wav",
    "kartu": null,
    "radar": true,
@@ -2149,7 +2149,30 @@
      "teks": "BOROBUDUR & MAGELANG",
      "warna": "oranye",
      "pemicu": "Borobudur"
-    },
+    }
+   ],
+   "peta": {
+    "lon": 110.2038,
+    "lat": -7.6079,
+    "zoom": 15,
+    "gumpalan": [
+     {
+      "penanda": "2 · CANDI BOROBUDUR",
+      "pemicu": "Borobudur"
+     }
+    ]
+   },
+   "kembang_api_pemicu": "meriah!",
+   "info": []
+  },
+  {
+   "vo": "Selama libur Nataru, Candi Borobudur menargetkan sekitar 87 ribu kunjungan. Ini rute lengkapnya, dari sore sampai sunrise pertama!",
+   "wav": "vo/1_target.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": "CANDI BOROBUDUR",
+   "judul_pemicu": "Selama",
+   "pil": [
     {
      "teks": "TARGET ±87 RIBU KUNJUNGAN",
      "warna": "emas",
@@ -2157,24 +2180,14 @@
     }
    ],
    "peta": {
-    "lon": 110.205,
-    "lat": -7.565,
-    "zoom": 12,
-    "gumpalan": [
-     {
-      "penanda": "2 · CANDI BOROBUDUR",
-      "pemicu": "Candi"
-     },
-     {
-      "penanda": "7 · ALUN-ALUN",
-      "pemicu": "ini"
-     }
-    ]
+    "lon": 110.2038,
+    "lat": -7.6079,
+    "zoom": 15,
+    "gumpalan": []
    },
-   "kembang_api_pemicu": "meriah!",
    "info": [
     {
-     "pemicu": "Selama",
+     "pemicu": 1.0,
      "durasi": 6.0,
      "y": 940,
      "nama": "Rute Tahun Baru 2027",
@@ -2200,11 +2213,40 @@
       }
      ]
     }
+   ],
+   "kamera3d": [
+    {
+     "pemicu": 0.4,
+     "penanda": "2 · CANDI BOROBUDUR",
+     "jarak_km": 2.2,
+     "miring": 50,
+     "arah": 200,
+     "ease": "inOutSine",
+     "off": -0.15
+    },
+    {
+     "pemicu": 5.0,
+     "penanda": "2 · CANDI BOROBUDUR",
+     "jarak_km": 1.5,
+     "miring": 56,
+     "arah": 250,
+     "ease": "inOutSine",
+     "off": -0.15
+    },
+    {
+     "pemicu": "sore",
+     "penanda": "2 · CANDI BOROBUDUR",
+     "jarak_km": 1.6,
+     "miring": 55,
+     "arah": 290,
+     "ease": "inOutSine",
+     "off": -0.15
+    }
    ]
   },
   {
    "vo": "Mulai dari perbukitan barat Borobudur, turun ke candi, lalu naik ke Mertoyudan, sampai pusat Kota Magelang. Ada delapan titik di sepanjang jalur ini, kita lihat satu per satu!",
-   "wav": "vo/1_rute.wav",
+   "wav": "vo/2_rute.wav",
    "kartu": null,
    "radar": false,
    "judul": "RUTE MALAM TAHUN BARU",
@@ -2350,7 +2392,7 @@
   },
   {
    "vo": "Sore tanggal 31, mampir dulu ke Bukit Rhema, si Gereja Ayam. Bukanya sampai jam tujuh malam, pas buat ngopi sambil menikmati Perbukitan Menoreh.",
-   "wav": "vo/2_rhema.wav",
+   "wav": "vo/3_rhema.wav",
    "kartu": null,
    "radar": false,
    "judul": "BUKIT RHEMA",
@@ -2426,7 +2468,7 @@
   },
   {
    "vo": "Turun ke Candi Borobudur. Khusus Nataru, ada Praba Carita, Borobudur Storylight Festival, dengan lampu lotus dan tari Soreng sampai jam sembilan malam. Tapi ingat, bangunan candinya tetap tutup jam lima sore.",
-   "wav": "vo/3_candi.wav",
+   "wav": "vo/4_candi.wav",
    "kartu": null,
    "radar": false,
    "judul": "PRABA CARITA",
@@ -2508,7 +2550,7 @@
   },
   {
    "vo": "Tepat malam pergantian tahun, Museum dan Kampung Seni Borobudur di Kujon menggelar Srawung Borobudur. Masuknya gratis, bareng seniman dari sekitar dua puluh desa.",
-   "wav": "vo/4_kampung.wav",
+   "wav": "vo/5_kampung.wav",
    "kartu": null,
    "radar": false,
    "judul": "SRAWUNG BOROBUDUR",
@@ -2585,7 +2627,7 @@
   },
   {
    "vo": "Mau konser dan kembang api? Geser ke Artos Mall di Mertoyudan. Artos New Year Uprise menghadirkan panggung hiburan dan pesta kembang api.",
-   "wav": "vo/5_artos.wav",
+   "wav": "vo/6_artos.wav",
    "kartu": null,
    "radar": false,
    "judul": "ARTOS NEW YEAR UPRISE",
@@ -2664,7 +2706,7 @@
   },
   {
    "vo": "Suka pesta di dalam ruangan? Atria Hotel Magelang menggelar Young Night Party mulai jam sepuluh malam, tiketnya mulai seratus lima ribu rupiah.",
-   "wav": "vo/6_atria.wav",
+   "wav": "vo/7_atria.wav",
    "kartu": null,
    "radar": false,
    "judul": "YOUNG NIGHT PARTY",
@@ -2748,7 +2790,7 @@
   },
   {
    "vo": "Bawa anak? Taman Kyai Langgeng punya Aurora Lighting, buka jam lima sore sampai sebelas malam. Tiket dewasa tiga puluh lima ribu, balita gratis.",
-   "wav": "vo/7_tkl.wav",
+   "wav": "vo/8_tkl.wav",
    "kartu": null,
    "radar": false,
    "judul": "AURORA LIGHTING",
@@ -2833,7 +2875,7 @@
   },
   {
    "vo": "Alun-Alun Kota Magelang buka dua puluh empat jam dan tanpa tiket. Tapi tahun lalu kembang api di sini dibatalkan, dan tahun ini belum ada kepastian.",
-   "wav": "vo/8_alun.wav",
+   "wav": "vo/9_alun.wav",
    "kartu": null,
    "radar": false,
    "judul": "ALUN-ALUN MAGELANG",
@@ -2912,7 +2954,7 @@
   },
   {
    "vo": "Besok paginya, kejar sunrise pertama 2027 di Punthuk Setumbu. Datang sebelum jam lima, ada siluet Borobudur, Merapi, dan Merbabu.",
-   "wav": "vo/9_punthuk.wav",
+   "wav": "vo/10_punthuk.wav",
    "kartu": null,
    "radar": false,
    "judul": "SUNRISE PERTAMA 2027",
@@ -2988,7 +3030,7 @@
   },
   {
    "vo": "Ingat, Desember sedang musim hujan. Cek cuaca, bawa jas hujan, dan siap-siap kabut tebal.",
-   "wav": "vo/10_tips.wav",
+   "wav": "vo/11_tips.wav",
    "kartu": null,
    "radar": false,
    "judul": "MUSIM HUJAN!",
@@ -3062,7 +3104,7 @@
   },
   {
    "vo": "Kamu tim lampu Borobudur, tim kembang api Artos, atau tim sunrise? Tulis di komentar, dan simpan video ini buat hari-H!",
-   "wav": "vo/11_penutup.wav",
+   "wav": "vo/12_penutup.wav",
    "kartu": null,
    "radar": false,
    "judul": "TIM MANA KAMU?",
@@ -3142,7 +3184,7 @@
    -7.4771
   ],
   "terjun_dari": 1.5,
-  "pembuka_jauh": 0.3,
+  "pembuka_jauh": 0.12,
   "pin_min": 0.005,
   "pin_skala": 0.7,
   "riak_skala": 0.25

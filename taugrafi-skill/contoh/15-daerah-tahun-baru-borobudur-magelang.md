@@ -20,8 +20,9 @@
 **Dikoreksi/dibuang dari bahan user:** "diserbu 87 ribu wisatawan" → target ±87 ribu kunjungan; jam reguler Kampung Seni 06.00–18.00 (tidak ada sumber resmi) dibuang; "ditutup pesta kembang api" → "ada pesta kembang api"; nama "Aurora The Magical Lighting Night" → "Aurora Lighting"; air mancur bukan "pengganti" kembang api (memang tetap ada); jam Kedai Bukit Rhema tidak disebut; tiket Punthuk "15 ribu" tidak ditemukan.
 
 ## Naskah VO
-[Hook] Malam Tahun Baru 2027 di Borobudur dan Magelang bakal jauh lebih meriah! Selama libur Nataru, Candi Borobudur menargetkan sekitar 87 ribu kunjungan. Ini rute lengkapnya, dari sore sampai sunrise pertama!
-[Rute] Mulai dari perbukitan barat Borobudur, turun ke candi, lalu naik ke Mertoyudan, sampai pusat Kota Magelang. Semua titiknya ada di sepanjang jalur ini.
+[Hook] Malam Tahun Baru 2027 di Borobudur dan Magelang bakal jauh lebih meriah!
+[Target] Selama libur Nataru, Candi Borobudur menargetkan sekitar 87 ribu kunjungan. Ini rute lengkapnya, dari sore sampai sunrise pertama!
+[Rute] Mulai dari perbukitan barat Borobudur, turun ke candi, lalu naik ke Mertoyudan, sampai pusat Kota Magelang. Ada delapan titik di sepanjang jalur ini, kita lihat satu per satu!
 [Rhema] Sore tanggal 31, mampir dulu ke Bukit Rhema, si Gereja Ayam. Bukanya sampai jam tujuh malam, pas buat ngopi sambil menikmati Perbukitan Menoreh.
 [Candi] Turun ke Candi Borobudur. Khusus Nataru, ada Praba Carita, Borobudur Storylight Festival, dengan lampu lotus dan tari Soreng sampai jam sembilan malam. Tapi ingat, bangunan candinya tetap tutup jam lima sore.
 [Kampung] Tepat malam pergantian tahun, Museum dan Kampung Seni Borobudur di Kujon menggelar Srawung Borobudur. Masuknya gratis, bareng seniman dari sekitar dua puluh desa.
@@ -34,7 +35,7 @@
 [Penutup] Kamu tim lampu Borobudur, tim kembang api Artos, atau tim sunrise? Tulis di komentar, dan simpan video ini buat hari-H!
 
 ## Storyboard (ringkas)
-Hook terjun ke Kab. Magelang → rute kuning Bukit Rhema → Candi → Kujon → Artos → Atria → TKL → Alun-Alun (±28 km, kamera mengikuti ujung garis) → peta ikhtisar 8 pin bernomor → tiap lokasi: pin utama + kartu info (bintang menancap, chip jam/harga, cap PERDANA!/GRATIS!/BALITA GRATIS/BELUM PASTI) dengan suasana senja (Bukit Rhema), malam (Candi s.d. Alun-Alun, kembang api ornamen di Artos), fajar/senja (Punthuk Setumbu) → tips musim hujan → penutup.
+Hook terjun mendarat di Candi Borobudur (kembang api) → adegan Target: orbit dekat Candi, pin di atas kartu ringkasan (`off` −0,15) → rute kuning Bukit Rhema → Candi → Kujon → Artos → Atria → TKL → Alun-Alun (±28 km, kamera mengikuti ujung garis) → peta ikhtisar 8 pin bernomor → tiap lokasi: pin utama + kartu info (bintang menancap, chip jam/harga, cap PERDANA!/GRATIS!/BALITA GRATIS/BELUM PASTI) dengan suasana senja (Bukit Rhema), malam (Candi s.d. Alun-Alun, kembang api ornamen di Artos), fajar/senja (Punthuk Setumbu) → tips musim hujan → penutup.
 
 ## Caption
 🎆 Tahun Baru 2027 di Borobudur & Magelang, ini rute lengkapnya dari sore sampai sunrise pertama!
