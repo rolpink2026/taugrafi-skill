@@ -33,6 +33,24 @@ function dalam(pt, ring) {   // titik dalam poligon (km)
   } return c;
 }
 
+function star(g, cx, cy, r, fillCol, line, frac = 1) {   // bintang 5 sudut; frac = bagian terisi dari kiri (rating 4,7 -> bintang ke-5 terisi 70%)
+  const P = new Path2D(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.46 : r, an = -Math.PI / 2 + i * Math.PI / 5; i ? P.lineTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr) : P.moveTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); }
+  P.closePath(); g.save(); if (frac < 1) { g.beginPath(); g.rect(cx - r, cy - r, 2 * r * frac, 2 * r); g.clip(); }
+  g.fillStyle = fillCol; g.fill(P); if (line) { g.lineWidth = 2.5; g.strokeStyle = line; g.stroke(P); } g.restore();
+}
+function ikonInfo(g, jenis, x, y, col) {   // ikon chip kartu info: jam, parkir, cek, pohon, kalender, uang, pin, keranjang
+  g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 3.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (jenis === 'jam') { g.beginPath(); g.arc(x, y, 14, 0, 7); g.stroke(); g.beginPath(); g.moveTo(x, y - 8); g.lineTo(x, y); g.lineTo(x + 7, y + 4); g.stroke(); }
+  else if (jenis === 'parkir') { rrect(g, x - 14, y - 14, 28, 28, 6); g.fill(); g.fillStyle = '#fff'; g.font = '22px "TG Tebal"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', x, y + 1); }
+  else if (jenis === 'cek') { g.beginPath(); g.arc(x, y, 14, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x - 2, y + 6); g.lineTo(x + 8, y - 6); g.stroke(); }
+  else if (jenis === 'pohon') { g.beginPath(); g.moveTo(x, y - 15); g.lineTo(x + 12, y + 6); g.lineTo(x - 12, y + 6); g.closePath(); g.fill(); g.fillRect(x - 3, y + 5, 6, 9); }
+  else if (jenis === 'kalender') { rrect(g, x - 14, y - 12, 28, 26, 5); g.stroke(); g.fillRect(x - 14, y - 12, 28, 8); g.beginPath(); g.moveTo(x - 7, y - 17); g.lineTo(x - 7, y - 9); g.moveTo(x + 7, y - 17); g.lineTo(x + 7, y - 9); g.stroke(); }
+  else if (jenis === 'uang') { rrect(g, x - 16, y - 10, 32, 20, 4); g.stroke(); g.beginPath(); g.arc(x, y, 5, 0, 7); g.stroke(); }
+  else if (jenis === 'keranjang') { g.beginPath(); g.moveTo(x - 15, y - 4); g.lineTo(x + 15, y - 4); g.lineTo(x + 10, y + 13); g.lineTo(x - 10, y + 13); g.closePath(); g.fill(); g.beginPath(); g.arc(x, y - 4, 9, Math.PI, 0); g.stroke(); }
+  else { g.beginPath(); g.arc(x, y - 4, 10, Math.PI, 0); g.lineTo(x, y + 14); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - 4, 4, 0, 7); g.fill(); }   // pin
+  g.restore();
+}
+
 export class Hamparan {
   constructor(D, base, peta) { this.D = D; this.base = base; this.peta = peta; this.G = D.gaya || {}; }
 
@@ -54,6 +72,9 @@ export class Hamparan {
     this.foto = {};                     // polaroid lokasi: gambar dimuat sekali
     for (const a of this.D.adegan) for (const f of a.foto || []) if (!this.foto[f.gambar]) {
       try { this.foto[f.gambar] = await createImageBitmap(await (await fetch(this.base + f.gambar)).blob()); } catch (e) { console.log('[sangar] foto gagal ' + f.gambar); }
+    }
+    for (const a of this.D.adegan) for (const f of a.info || []) if (f.foto && !this.foto[f.foto]) {   // kartu info: foto (opsional)
+      try { this.foto[f.foto] = await createImageBitmap(await (await fetch(this.base + f.foto)).blob()); } catch (e) { console.log('[sangar] foto info gagal ' + f.foto); }
     }
   }
 
@@ -145,6 +166,7 @@ export class Hamparan {
     }
     this.subtitle(t);
     this.polaroid(t);
+    this.info(t);
     this.transisi(t);
     this.kembangApi(t);
     this.cta(t, F);
@@ -439,6 +461,100 @@ export class Hamparan {
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.font = '40px "TG Tebal"'; g.fillStyle = '#1d1d1d'; g.fillText(f.judul || '', 0, h / 2 + 44);
       if (f.kredit) { g.font = '17px "TG Semi"'; g.fillStyle = '#6b6b6b'; g.fillText(f.kredit, 0, h / 2 + 80); }
+      g.restore();
+    }
+  }
+
+  // kartu info lokasi (opsional, adegan.info = [{pemicu, nama, lokasi, nomor, warna, rating, ulasan, baris:[{ikon,teks}], cap, foto, kredit, durasi, y}])
+  // masuk pegas dari bawah, kilau menyapu, nomor pin meletup, bintang jatuh berputar lalu MENANCAP satu per satu (percikan + riak),
+  // angka rating & ulasan menghitung naik, chip info muncul bergantian, cap stempel menghantam (kartu bergetar); keluar meluncur ke samping
+  info(t) {
+    const g = this.g;
+    for (const a of this.D.adegan) for (const f of a.info || []) {
+      const d = f.durasi ?? 4.6, lt = t - f.t; if (lt < 0 || lt > d + 0.6) continue;
+      const col = warna(f.warna || 'oranye'), img = f.foto ? this.foto[f.foto] : null;
+      const kin = spring(lt, 1.6, 0.5), kout = prog(t, f.t + d, 0.5, E.inCubic);
+      const w = f.lebar || 960, pw = img ? 232 : 0, rows = Math.ceil((f.baris || []).length / 2), hasR = f.rating != null;
+      const h = Math.max(img ? 272 : 0, 112 + (hasR ? 78 : 0) + rows * 62 + 20);
+      const capT = f.t + 2.35, capHit = f.cap ? pulse(t - capT - 0.16, 0.35) : 0;
+      const x0 = 540 - w / 2 + 8 * capHit * Math.sin(t * 90) - kout * 1150, y0 = (f.y ?? 1000) + (1 - Math.min(1, kin)) * 560;
+      g.save(); g.globalAlpha = clamp(lt / 0.15) * (1 - kout);
+      g.translate(540, y0 + h / 2); g.rotate((1 - Math.min(1, kin)) * 0.1 - kout * 0.12); g.translate(-540, -(y0 + h / 2));
+      g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
+      rrect(g, x0, y0, w, h, 30); g.fillStyle = 'rgba(255,253,247,0.97)'; g.fill(); g.shadowColor = 'transparent';
+      g.save(); rrect(g, x0, y0, w, h, 30); g.clip();
+      g.fillStyle = col; g.fillRect(x0, y0, 12, h);                                       // garis aksen kiri
+      if (img) {
+        const px = x0 + 26, py = y0 + 20, ph = h - 40, ar = img.width / img.height, car = pw / ph;
+        let sw = img.width, sh = img.height, sx0 = 0, sy0 = 0;
+        if (ar > car) { sw = img.height * car; sx0 = (img.width - sw) / 2; } else { sh = img.width / car; sy0 = (img.height - sh) / 2; }
+        const kb = 1 + 0.08 * clamp(lt / d);
+        g.save(); rrect(g, px, py, pw, ph, 20); g.clip();
+        g.drawImage(img, sx0, sy0, sw, sh, px + pw / 2 - pw / 2 * kb, py + ph / 2 - ph / 2 * kb, pw * kb, ph * kb);
+        if (f.kredit) { g.font = '15px "TG Semi"'; const kw = g.measureText(f.kredit).width + 18; rrect(g, px + pw / 2 - kw / 2, py + ph - 32, kw, 24, 12); g.fillStyle = 'rgba(8,12,20,0.72)'; g.fill();
+          g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(f.kredit, px + pw / 2, py + ph - 19.5); }
+        g.restore();
+      }
+      const sw2 = prog(t, f.t + 0.45, 0.7, E.inOutSine);                                // kilau menyapu
+      if (sw2 > 0 && sw2 < 1) { const sx1 = x0 - 200 + sw2 * (w + 400), gr = g.createLinearGradient(sx1 - 120, 0, sx1 + 120, 0);
+        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x0, y0, w, h); }
+      g.restore();
+      if (f.nomor != null) {                                                               // nomor pin meletup di pojok foto
+        const k = spring(lt - 0.3, 2.2, 0.45), r = 34 * Math.max(0, Math.min(1.25, k)), bx = x0 + (img ? 34 : 50), by = y0 + (img ? 26 : 58);
+        if (r > 0) { g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 12; g.fillStyle = col; g.beginPath(); g.arc(bx, by, r, 0, 7); g.fill();
+          g.shadowColor = 'transparent'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = `${Math.round(r * 1.15)}px "TG Tebal"`;
+          g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(f.nomor), bx, by + 2); g.restore(); }
+      }
+      const tx = x0 + (img ? pw + 54 : (f.nomor != null ? 104 : 44)), tw = x0 + w - 30 - tx;
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      let fs = 44; g.font = `${fs}px "TG Tebal"`; while (g.measureText(f.nama || '').width > tw && fs > 28) { fs -= 2; g.font = `${fs}px "TG Tebal"`; }
+      g.fillStyle = '#1b1b1b'; g.fillText(f.nama || '', tx, y0 + 64);
+      if (f.lokasi) { g.font = '25px "TG Semi"'; g.fillStyle = '#6a6a6a'; g.fillText(f.lokasi, tx, y0 + 100); }
+      let yy = y0 + 118;
+      if (hasR) {                                                                          // rating: angka menghitung naik + bintang menancap
+        const rv = Math.min(5, f.rating), cnt = rv * E.outCubic(prog(t, f.t + 0.5, 0.9));
+        g.font = '58px "TG Tebal"'; g.fillStyle = '#1b1b1b'; g.fillText(cnt.toFixed(1).replace('.', ','), tx, yy + 56);
+        const s0 = tx + 112, sz = 25;
+        for (let i = 0; i < 5; i++) {
+          const ti = f.t + 0.55 + i * 0.17, u = t - ti, cx = s0 + i * 58 + 25, cy = yy + 36, fill = clamp(rv - i);
+          star(g, cx, cy, sz, '#d9d4c7', null, 1);
+          if (u < 0 || fill <= 0) continue;
+          const fall = clamp(u / 0.22), yS = cy - (1 - E.inCubic(fall)) * 260, rot = (1 - fall) * 5.5;
+          const sq = u > 0.22 ? 1 + 0.45 * Math.exp(-(u - 0.22) * 10) * Math.sin((u - 0.22) * 34) : 1;
+          g.save(); g.translate(cx, yS); g.rotate(rot); g.scale(1 / Math.sqrt(sq), sq); g.translate(-cx, -yS);
+          star(g, cx, yS, sz * (1 + 0.3 * (1 - fall)), '#ffc21f', '#b77800', fill); g.restore();
+          if (u > 0.22 && u < 0.8) {
+            const v = (u - 0.22) / 0.58; g.save(); g.globalAlpha *= 1 - v; g.strokeStyle = '#ffb000'; g.lineWidth = 4;
+            for (let p = 0; p < 8; p++) { const an = p / 8 * 6.283 + i; g.beginPath(); g.moveTo(cx + Math.cos(an) * (sz + 5 + v * 18), cy + Math.sin(an) * (sz + 5 + v * 18));
+              g.lineTo(cx + Math.cos(an) * (sz + 14 + v * 40), cy + Math.sin(an) * (sz + 14 + v * 40)); g.stroke(); }
+            g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, sz + v * 30, 0, 7); g.stroke(); g.restore();
+          }
+        }
+        if (f.ulasan != null) { const n = Math.round(f.ulasan * E.outCubic(prog(t, f.t + 0.7, 1.1)));
+          g.font = '24px "TG Semi"'; g.fillStyle = '#6a6a6a'; g.fillText(`(${fmtRibu(n)})`, s0 + 296, yy + 46); }
+        yy += 78;
+      }
+      (f.baris || []).forEach((b, j) => {                                                  // chip info muncul bergantian
+        const k = spring(t - (f.t + 1.45 + j * 0.2), 2.4, 0.5); if (k <= 0) return;
+        const cw = (tw - 14) / 2, cx = tx + (j % 2) * (cw + 14), cy = yy + Math.floor(j / 2) * 62;
+        g.save(); g.translate(cx + cw / 2, cy + 25); g.scale(Math.min(1.15, k), Math.min(1.15, k)); g.translate(-(cx + cw / 2), -(cy + 25));
+        rrect(g, cx, cy, cw, 50, 25); g.fillStyle = rgba(col, 0.14); g.fill(); g.lineWidth = 2.5; g.strokeStyle = rgba(col, 0.55); g.stroke();
+        ikonInfo(g, b.ikon, cx + 30, cy + 25, col);
+        g.font = '23px "TG Semi"'; g.fillStyle = '#262626'; g.textBaseline = 'middle';
+        let tt = b.teks; while (g.measureText(tt).width > cw - 66 && tt.length > 4) tt = tt.slice(0, -2) + '…';
+        g.fillText(tt, cx + 54, cy + 26); g.restore();
+      });
+      if (f.cap && t > capT) {                                                             // cap stempel menghantam
+        const u = t - capT, k = clamp(u / 0.18), sc = 2.6 - 1.6 * E.outCubic(k), qx = x0 + w - 150, qy = y0 - 6;
+        g.save(); g.translate(qx, qy); g.rotate(-0.18); g.scale(sc, sc); g.globalAlpha *= clamp(u / 0.08);
+        g.font = '32px "TG Tebal"'; const cw = g.measureText(f.cap).width + 44;
+        rrect(g, -cw / 2, -32, cw, 64, 12); g.fillStyle = 'rgba(255,253,247,0.92)'; g.fill();
+        g.lineWidth = 6; g.strokeStyle = '#e0283c'; g.stroke(); g.lineWidth = 2.5; rrect(g, -cw / 2 + 9, -23, cw - 18, 46, 8); g.stroke();
+        g.fillStyle = '#e0283c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(f.cap, 0, 2); g.restore();
+        if (u > 0.16 && u < 0.7) { const v = (u - 0.16) / 0.54; g.save(); g.globalAlpha *= (1 - v) * 0.8; g.fillStyle = '#e0283c';
+          for (let p = 0; p < 12; p++) { const an = p / 12 * 6.283; g.beginPath(); g.arc(qx + Math.cos(an) * (80 + v * 90), qy + Math.sin(an) * (40 + v * 60), 4 * (1 - v) + 1, 0, 7); g.fill(); }
+          g.restore(); }
+      }
       g.restore();
     }
   }

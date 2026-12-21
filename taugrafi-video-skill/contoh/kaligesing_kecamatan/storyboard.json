@@ -3081,17 +3081,6 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/p_lapak.jpg",
-     "pemicu": "Tyo",
-     "judul": "TYO DURIAN",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": 1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.5,
@@ -3116,6 +3105,31 @@
      "arah": 30,
      "ease": "inOutSine",
      "penanda": "1 · TYO DURIAN"
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.9,
+     "durasi": 7.51,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Tyo Durian Kaligesing 2",
+     "lokasi": "Kalilo, Tlogoguwo",
+     "nomor": 1,
+     "warna": "emas",
+     "rating": 4.7,
+     "ulasan": 167,
+     "foto": "foto/p_lapak.jpg",
+     "baris": [
+      {
+       "ikon": "jam",
+       "teks": "07.00–19.00"
+      },
+      {
+       "ikon": "pin",
+       "teks": "Masuk dari Jogja"
+      }
+     ]
     }
    ]
   },
@@ -3172,6 +3186,53 @@
      "lon": 110.1148,
      "lat": -7.7323
     }
+   ],
+   "info": [
+    {
+     "pemicu": 0.8,
+     "durasi": 2.67,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Pusat Durian Kaligesing",
+     "lokasi": "Dekat Goa Kiskendo, Tlogoguwo",
+     "warna": "ungu",
+     "rating": 4.2,
+     "ulasan": 13,
+     "foto": "foto/p_keranjang.jpg",
+     "baris": [
+      {
+       "ikon": "parkir",
+       "teks": "Parkir mobil luas"
+      },
+      {
+       "ikon": "cek",
+       "teks": "Ganti jika rusak"
+      }
+     ]
+    },
+    {
+     "pemicu": 3.87,
+     "durasi": 2.67,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Grosir Durian Wahid",
+     "lokasi": "Coco Leal, Tlogoguwo",
+     "nomor": 2,
+     "warna": "merah",
+     "rating": 3.7,
+     "ulasan": 13,
+     "foto": "foto/p_lapak.jpg",
+     "baris": [
+      {
+       "ikon": "jam",
+       "teks": "07.00–21.00"
+      },
+      {
+       "ikon": "keranjang",
+       "teks": "Grosir"
+      }
+     ]
+    }
    ]
   },
   {
@@ -3199,17 +3260,6 @@
     "zoom": 15,
     "gumpalan": []
    },
-   "foto": [
-    {
-     "gambar": "foto/p_terbelah.jpg",
-     "pemicu": "Segatol",
-     "judul": "LAPAK CANDRA",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": -1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.5,
@@ -3228,6 +3278,29 @@
      "ease": "inOutSine",
      "lon": 110.1297,
      "lat": -7.7474
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.9,
+     "durasi": 4.3,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Lapak Durian Candra",
+     "lokasi": "Pertigaan Segatol, Tlogoguwo",
+     "warna": "ungu",
+     "foto": "foto/p_terbelah.jpg",
+     "cap": "GARANSI!",
+     "baris": [
+      {
+       "ikon": "cek",
+       "teks": "Tidak manis? Diganti"
+      },
+      {
+       "ikon": "pin",
+       "teks": "Dekat perbatasan"
+      }
+     ]
     }
    ]
   },
@@ -3261,17 +3334,6 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/p_gazebo.jpg",
-     "pemicu": "Cafe",
-     "judul": "DURIAN CAFE",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": 1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.5,
@@ -3296,6 +3358,31 @@
      "arah": 290,
      "ease": "inOutSine",
      "penanda": "4 · KEDUNGRANTE"
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.9,
+     "durasi": 7.53,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Durian Cafe",
+     "lokasi": "Kedungrante, Kaligono",
+     "nomor": 4,
+     "warna": "tosca",
+     "rating": 5.0,
+     "ulasan": 28,
+     "foto": "foto/p_gazebo.jpg",
+     "baris": [
+      {
+       "ikon": "jam",
+       "teks": "08.00–22.00"
+      },
+      {
+       "ikon": "cek",
+       "teks": "Kursi payung, sejuk"
+      }
+     ]
     }
    ]
   },
@@ -3349,6 +3436,32 @@
      "ease": "inOutSine",
      "penanda": "4 · KEDUNGRANTE"
     }
+   ],
+   "info": [
+    {
+     "pemicu": 0.9,
+     "durasi": 4.01,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Grosir Durian Komplong",
+     "lokasi": "Kedungrante, Kaligono",
+     "nomor": 4,
+     "warna": "ungu",
+     "rating": 3.9,
+     "ulasan": 108,
+     "foto": "foto/p_keranjang.jpg",
+     "cap": "24 JAM",
+     "baris": [
+      {
+       "ikon": "jam",
+       "teks": "Buka 24 jam"
+      },
+      {
+       "ikon": "keranjang",
+       "teks": "Grosir & eceran"
+      }
+     ]
+    }
    ]
   },
   {
@@ -3381,17 +3494,6 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/p_keranjang.jpg",
-     "pemicu": "puluhan",
-     "judul": "KEBUN PETANI",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": -1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.5,
@@ -3416,6 +3518,49 @@
      "arah": 80,
      "ease": "inOutSine",
      "penanda": "5 · SAWAHAN"
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.8,
+     "durasi": 2.72,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Wahid Durian",
+     "lokasi": "Jetis, Kaligono",
+     "warna": "hijau",
+     "rating": 4.1,
+     "ulasan": 30,
+     "foto": "foto/p_kebun.jpg",
+     "baris": [
+      {
+       "ikon": "pohon",
+       "teks": "Puluhan pohon"
+      },
+      {
+       "ikon": "cek",
+       "teks": "Langsung petani"
+      }
+     ]
+    },
+    {
+     "pemicu": 3.92,
+     "durasi": 2.72,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Endy Werdidadi Farm",
+     "lokasi": "Sawahan, Kaligono",
+     "nomor": 5,
+     "warna": "hijau",
+     "rating": 5.0,
+     "ulasan": 20,
+     "foto": "foto/p_kebun.jpg",
+     "baris": [
+      {
+       "ikon": "pohon",
+       "teks": "Kebun durian"
+      }
+     ]
     }
    ]
   },
@@ -3468,6 +3613,27 @@
      "arah": 160,
      "ease": "inOutSine",
      "penanda": "5 · SAWAHAN"
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.9,
+     "durasi": 6.27,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Durian Bu Sugeng",
+     "lokasi": "Sawahan, Kaligono",
+     "nomor": 5,
+     "warna": "hijau",
+     "rating": 4.5,
+     "ulasan": 105,
+     "foto": "foto/p_terbelah.jpg",
+     "baris": [
+      {
+       "ikon": "jam",
+       "teks": "Buka 24 jam"
+      }
+     ]
     }
    ]
   },
@@ -3531,6 +3697,42 @@
      "ease": "inOutSine",
      "penanda": "7 · SOMONGARI"
     }
+   ],
+   "info": [
+    {
+     "pemicu": 0.8,
+     "durasi": 3.0,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Durian Mas Waud",
+     "lokasi": "Krajan, Kaliharjo",
+     "nomor": 6,
+     "warna": "pink",
+     "rating": 4.9,
+     "ulasan": 17,
+     "foto": "foto/p_lapak.jpg",
+     "baris": []
+    },
+    {
+     "pemicu": "Somongari",
+     "durasi": 3.2,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Kebun Durian Somongari",
+     "lokasi": "Krajan, Somongari",
+     "nomor": 7,
+     "warna": "tosca",
+     "rating": 4.8,
+     "ulasan": 5,
+     "foto": "foto/p_kebun.jpg",
+     "cap": "AKHIR PEKAN",
+     "baris": [
+      {
+       "ikon": "kalender",
+       "teks": "Sabtu–Minggu"
+      }
+     ]
+    }
    ]
   },
   {
@@ -3558,17 +3760,6 @@
     "zoom": 13,
     "gumpalan": []
    },
-   "foto": [
-    {
-     "gambar": "foto/p_kebun.jpg",
-     "pemicu": "pohon",
-     "judul": "DURIAN MBAH BASAR",
-     "kredit": "ILUSTRASI AI",
-     "y": 760,
-     "durasi": 3.4,
-     "sisi": 1
-    }
-   ],
    "kamera3d": [
     {
      "pemicu": 0.5,
@@ -3587,6 +3778,29 @@
      "ease": "inOutSine",
      "lon": 110.088,
      "lat": -7.748
+    }
+   ],
+   "info": [
+    {
+     "pemicu": 0.9,
+     "durasi": 5.1,
+     "y": 940,
+     "kredit": "ILUSTRASI AI",
+     "nama": "Durian Mbah Basar",
+     "lokasi": "Dusun Ngentak, Hulosobo",
+     "warna": "oranye",
+     "foto": "foto/p_kebun.jpg",
+     "cap": "INDEN!",
+     "baris": [
+      {
+       "ikon": "pohon",
+       "teks": "Pohon ±seabad"
+      },
+      {
+       "ikon": "keranjang",
+       "teks": "Cepat diborong"
+      }
+     ]
     }
    ]
   },

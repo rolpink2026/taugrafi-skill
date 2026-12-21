@@ -99,6 +99,7 @@ Per adegan:
 | `radar` | `false` | adegan peta tanpa gelombang radar ulang |
 | `kembang_api_pemicu` | `"pilih"` | 7 ledakan cahaya bergiliran ±3,5 dtk + suara roket/dentuman (ornamen perayaan; jangan klaim ada pesta kembang api resmi) |
 | `kamera3d` | `{"pemicu":"Dulu,", "penanda":"TUGU", "jarak_km":2.36, "miring":83, "arah":7.5, "fov":30}` | target bisa nama penanda; `jarak_km` untuk jarak pasti; `miring` 83 = bidikan rendah hampir mendatar |
+| `info` | `[{"pemicu": 0.9, "durasi": 5, "nama": "Tyo Durian", "lokasi": "Kalilo, Tlogoguwo", "nomor": 1, "warna": "emas", "rating": 4.7, "ulasan": 167, "baris": [{"ikon": "jam", "teks": "07.00–19.00"}], "cap": "GARANSI!", "foto": "foto/p.jpg", "kredit": "ILUSTRASI AI", "y": 940}]` | **kartu info lokasi** (bawah layar, pin tetap terlihat): masuk pegas + kilau, nomor pin meletup, **bintang jatuh berputar lalu menancap satu per satu** (percikan + riak, bintang terakhir terisi sebagian, mis. 4,7), angka rating & jumlah ulasan menghitung naik, chip (`ikon`: jam, parkir, cek, pohon, kalender, uang, keranjang, pin) muncul bergantian, `cap` = stempel merah menghantam (kartu bergetar). Suara otomatis: kibas, dug per bintang, ding, pop, hantam. Semua opsional; dua kartu per adegan boleh (pemicu berbeda). Foto asli hanya bila berlisensi/izin; selain itu ilustrasi berlabel. |
 
 Di `peta`:
 - `penanda.<NAMA>`: `gumpal` (pengali besar gumpalan, mis. 3 untuk gunung di bidikan luas), `angkat_km` (pin melayang di atas model).

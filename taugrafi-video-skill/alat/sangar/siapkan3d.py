@@ -346,6 +346,7 @@ for s in SC:
     if s.get("gempa_pemicu") is not None: a["gempa_t"] = waktu(s, s["gempa_pemicu"])
     if s.get("kembang_api_pemicu") is not None: a["kembang_api_t"] = waktu(s, s["kembang_api_pemicu"])
     if s.get("foto"): a["foto"] = [dict(f, t=waktu(s, f.get("pemicu"))) for f in s["foto"]]   # polaroid lokasi
+    if s.get("info"): a["info"] = [dict(f, t=waktu(s, f.get("pemicu"))) for f in s["info"]]   # kartu info lokasi (rating bintang, chip, cap)
     m = s.get("peta") or {}
     a["gumpalan"] = [dict(g, t=waktu(s, g.get("pemicu"))) for g in m.get("gumpalan", [])]
     if m.get("sungai"): a["sungai_t"] = waktu(s, m.get("sungai_pemicu"))
