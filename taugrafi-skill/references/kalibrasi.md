@@ -31,6 +31,10 @@ Untuk **daerah** (total ±125):
 Kalau naskah melewati anggaran, **potong fakta, jangan percepat bacaan**. Yang dipotong lebih dulu:
 angka sampingan, tahun yang tidak penting, nama dusun ketiga, dan peringatan generik.
 
+Untuk **daftar lokasi (Jenis C)**: **240–300 kata** (±100–130 dtk), angka 0,8–3,5 per 100 kata, total 2–10,
+9–14 beat, maks ±35 kata dan 2 angka per beat titik. Teruji: Durian Kaligesing 280 kata/7 angka,
+Tahun Baru Borobudur & Magelang 280 kata/4 angka. Struktur: `struktur-daftar.md`.
+
 ### Penentuan panjang otomatis (wajib ditulis alasannya)
 
 **Langkah 1. Mulai dari beat inti** (±190 kata): Hook, Jalur 1, Jalur 2, Titik berhenti,

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Cek naskah VO terhadap kalibrasi Tau Grafi (references/kalibrasi.md).
 
-Pakai:  python3 cek_naskah.py naskah.md [--jenis ringkas|rute1|etape|epik|daerah]
+Pakai:  python3 cek_naskah.py naskah.md [--jenis ringkas|rute1|etape|epik|daerah|daftar]
 Naskah: bagian "## Naskah VO", satu paragraf per beat diawali [Nama Beat] atau "1. **Nama Beat**:".
 Mencetak total kata, angka per 100 kata, kata per kalimat, panjang hook, angka per beat,
 serta peringatan bila keluar dari kalibrasi.
 """
 import re, sys
-BUD = {"ringkas": (180, 205, 3, 6.5), "rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5)}
+BUD = {"ringkas": (180, 205, 3, 6.5), "rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5), "daftar": (240, 300, 0.8, 3.5)}
 BEAT = [(r"^hook", 30), (r"persiapan", 20), (r"jalur 1|start", 62), (r"jalur 2", 36), (r"berhenti", 30), (r"sorotan|penyeberangan|etape", 45),
         (r"tiba|spot", 26), (r"aman", 32), (r"habis|biaya|modal", 38), (r"penutup", 24)]
-TOT = {"ringkas": (6, 13), "rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5)}
+TOT = {"ringkas": (6, 13), "rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5), "daftar": (2, 10)}
 p = sys.argv[1]; jenis = sys.argv[sys.argv.index("--jenis") + 1] if "--jenis" in sys.argv else None
 s = open(p).read()
 m = re.search(r"## Naskah VO[^\n]*(.*?)(\n## |\Z)", s, re.S); body = m.group(1) if m else s
@@ -20,6 +20,7 @@ if not beats:  # format "1. **Hook**: teks" / "**Hook**: teks" (satu beat per ba
 NUM = r"\d[\d.,]*"
 allt = " ".join(t for _, t in beats); w = allt.split(); n = len(re.findall(NUM, allt))
 sents = [x for x in re.split(r"[.?!]+", allt) if x.strip()]
+if not jenis and len(beats) >= 9 and 220 <= len(w) <= 320: jenis = "daftar"   # Jenis C: banyak beat titik
 if not jenis:
     jenis = "daerah" if len(w) < 200 else ("epik" if len(w) > 340 else "rute1")
 lo, hi, dlo, dhi = BUD[jenis]
@@ -36,6 +37,7 @@ for name, t in beats:
     k = len(re.findall(NUM, t)); kw = len(t.split())
     flag = ""
     if k > 2 and not re.search(r"habis|biaya|modal|etape|penyeberangan", name, re.I): flag = "  <- terlalu banyak angka untuk beat ini"
+    if jenis == "daftar" and kw > 35: warn.append(f"beat '{name}' {kw} kata (daftar: maks ±35 kata per titik)")
     for pat, mx in BEAT:
         if jenis == "rute1" and re.search(pat, name, re.I) and kw > mx:
             warn.append(f"beat '{name}' {kw} kata (anggaran maks {mx})"); break

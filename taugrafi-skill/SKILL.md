@@ -32,8 +32,9 @@ pertanyaan yang ada di kepala penonton: *lewat mana, aman nggak, habis berapa?* 
 |---|---|---|---|
 | **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 100–170 dtk | ringkas 180–200 · 1 pulau 240–270 · etape 250–280 · epik >1.000 km 380–420 kata |
 | **B. Keunikan Daerah** | Satu tempat, komoditas, hewan, kuliner, atau tradisi | ±55 dtk | 115–135 kata |
+| **C. Panduan Daftar Lokasi** | Beberapa tempat (lapak, spot acara, wisata) dalam satu kecamatan/kabupaten: lewat mana, di mana saja, apa bedanya | ±100–130 dtk | 240–300 kata |
 
-Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau ragu, tanyakan sekali.
+Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau user memberi **daftar beberapa tempat** di satu wilayah, pakai **C** (struktur: `references/struktur-daftar.md`). Kalau ragu, tanyakan sekali.
 Kecepatan VO: **2,2–2,7 kata/detik**.
 
 **Bulan tayang** (default: bulan sekarang) menentukan sorotan, peringatan, dan perlengkapan:
@@ -85,7 +86,7 @@ Yang perlu dicari untuk **daerah (B)**:
 - **Kalibrasi terukur** (anggaran kata per beat, kepadatan angka, panjang kalimat, sudut yang
   sering terlewat, hal yang bukan gaya Tau Grafi): `references/kalibrasi.md`
 - Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca semua contoh yang
-  jenisnya sama** (rute: 01–04 dan 08 ringkas, daerah: 05–06; daerah sejarah: 09 Sumbu Filosofi Jogja, buatan skill ini) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
+  jenisnya sama** (rute: 01–04 dan 08 ringkas, daerah: 05–06; daerah sejarah: 09 Sumbu Filosofi Jogja, buatan skill ini; daftar lokasi: 14 Durian Kaligesing dan 15 Tahun Baru Borobudur & Magelang) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
   Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
 - **Cek otomatis lalu revisi sampai lolos:** `python3 alat/cek_naskah.py naskah.md --jenis
   ringkas|rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
@@ -122,7 +123,7 @@ Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai 
 3. Kalau `taugrafi-video-skill` tidak terpasang, katakan ke user dan serahkan naskah + storyboard saja.
 
 ### 7. Cek sebelum diserahkan
-- [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib)
+- [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib). **Daftar**: momen + wilayah + "ini peta lengkapnya", lalu beat Rute dan Ikhtisar (jumlah titik)
 - [ ] Angka konkret di hook, jalur, dan "Habis berapa?" (beat lain boleh tanpa angka), **dan setiap angka ada di tabel Fakta & Sumber**
       dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±"); 🔵 asumsi hanya untuk makan/inap di "Habis berapa?"
 - [ ] Rute: **2 pilihan jalur** dengan plus dan minus, ada "Aman nggak?" dan "Habis berapa?"
@@ -139,7 +140,7 @@ Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai 
 ## Format keluaran
 
 ```markdown
-# [Judul Video] — Jenis: Rute / Daerah — Bulan tayang: [bulan] — Durasi: ±XX dtk (YYY kata)
+# [Judul Video] — Jenis: Rute / Daerah / Daftar — Bulan tayang: [bulan] — Durasi: ±XX dtk (YYY kata)
 
 ## Fakta & Sumber
 | # | Fakta | Nilai di naskah | Status | Sumber (penerbit, tanggal) | Catatan |
