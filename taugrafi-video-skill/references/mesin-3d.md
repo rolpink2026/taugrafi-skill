@@ -220,6 +220,8 @@ Pil terakhir harus muncul ≥2 dtk sebelum kartu follow (3 dtk terakhir), jika t
 - **Pin hilang di bidikan rendah**: kemiringan > 68° menyembunyikan pin. Adegan yang menjelaskan sebuah titik: `miring` ≤ 60,
   satu pin utama di tengah, kamera tiba ±0,5 dtk setelah adegan mulai (kunci pertama `pemicu` 0.5) dan berangkat 1 dtk sebelum
   adegan selesai (kunci terakhir `durasi_adegan - 1`), pin mendarat di awal adegan (`gumpalan.pemicu` 0.6).
+- **Wilayah luas (kabupaten, R ±20 km)**: semua efek pin ikut membesar. Pakai `"pin_min": 0.005`, `"pin_skala": 0.7`,
+  `gumpal` ±0,06, **`"riak_skala": 0.25`** (cincin sonar; bawaan 1) dan `rute[].naik` ±0,25 (bawaan 1,4 × tinggi angkat → garis tampak melayang).
 - Layar 9:16 sempit ke samping: dua pin yang berjajar timur–barat ditaruh berbaris ke arah dalam (atur `arah`).
 
 ## Waktu kata (whisper) & tawa

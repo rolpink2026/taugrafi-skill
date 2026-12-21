@@ -237,7 +237,8 @@ export class Lapisan {
         const r = 0.163 * this.R * (P.gumpal ?? 1) * E.outBack(clamp(lt / 0.55));
         U.uBlob.value[bi].set(P.base.x, P.base.z, Math.max(0, r), lt > 0 ? 0.25 + 0.75 * rendah : 0); U.uBlobCol.value[bi].copy(linC(P.col, 1));
         const rp = ((lt % 2.6) + 2.6) % 2.6, first = lt < 1.4 ? lt : rp;
-        U.uRing.value[bi].set(P.base.x, P.base.z, 0.021 * this.R + 0.37 * this.R * E.outCubic(clamp(first / 1.4)), lt > 0 ? (1 - clamp(first / 1.4)) * (lt < 1.4 ? 1.3 : 0.45) * rendah : 0);
+        const rk = this.G.riak_skala ?? 1;   // riak sonar: 0,3 untuk wilayah luas (kabupaten) supaya tidak menutupi peta
+        U.uRing.value[bi].set(P.base.x, P.base.z, (0.021 * this.R + 0.37 * this.R * E.outCubic(clamp(first / 1.4))) * rk, lt > 0 ? (1 - clamp(first / 1.4)) * (lt < 1.4 ? 1.3 : 0.45) * rendah : 0);
         U.uRingCol.value[bi].copy(linC(P.col, 1.2)); bi++;
       }
       // label muncul +0,45 dtk sesudah mendarat (dalam jendela adegan yang memakainya)

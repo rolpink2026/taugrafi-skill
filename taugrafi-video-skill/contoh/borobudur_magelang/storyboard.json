@@ -2128,7 +2128,8 @@
     "lebar": 10,
     "adegan": 1,
     "pemicu": "Mulai",
-    "durasi": 6.46
+    "durasi": 6.46,
+    "naik": 0.25
    }
   ],
   "model": []
@@ -2157,13 +2158,52 @@
    ],
    "peta": {
     "lon": 110.205,
-    "lat": -7.55,
+    "lat": -7.565,
     "zoom": 12,
-    "gumpalan": []
-   }
+    "gumpalan": [
+     {
+      "penanda": "2 · CANDI BOROBUDUR",
+      "pemicu": "Candi"
+     },
+     {
+      "penanda": "7 · ALUN-ALUN",
+      "pemicu": "ini"
+     }
+    ]
+   },
+   "kembang_api_pemicu": "meriah!",
+   "info": [
+    {
+     "pemicu": "Selama",
+     "durasi": 6.0,
+     "y": 940,
+     "nama": "Rute Tahun Baru 2027",
+     "lokasi": "Borobudur & Magelang",
+     "warna": "emas",
+     "cap": "2027!",
+     "baris": [
+      {
+       "ikon": "kalender",
+       "teks": "31 Des 2026"
+      },
+      {
+       "ikon": "pin",
+       "teks": "8 titik"
+      },
+      {
+       "ikon": "jam",
+       "teks": "Sore sampai sunrise"
+      },
+      {
+       "ikon": "cek",
+       "teks": "Target ±87 rb"
+      }
+     ]
+    }
+   ]
   },
   {
-   "vo": "Mulai dari perbukitan barat Borobudur, turun ke candi, lalu naik ke Mertoyudan, sampai pusat Kota Magelang. Semua titiknya ada di sepanjang jalur ini.",
+   "vo": "Mulai dari perbukitan barat Borobudur, turun ke candi, lalu naik ke Mertoyudan, sampai pusat Kota Magelang. Ada delapan titik di sepanjang jalur ini, kita lihat satu per satu!",
    "wav": "vo/1_rute.wav",
    "kartu": null,
    "radar": false,
@@ -2183,35 +2223,35 @@
     "gumpalan": [
      {
       "penanda": "1 · BUKIT RHEMA",
-      "pemicu": 7.16
-     },
-     {
-      "penanda": "2 · CANDI BOROBUDUR",
       "pemicu": 7.56
      },
      {
+      "penanda": "2 · CANDI BOROBUDUR",
+      "pemicu": 7.9
+     },
+     {
       "penanda": "3 · KAMPUNG SENI",
-      "pemicu": 7.96
+      "pemicu": 8.24
      },
      {
       "penanda": "4 · ARTOS MALL",
-      "pemicu": 8.36
+      "pemicu": 8.58
      },
      {
       "penanda": "5 · ATRIA HOTEL",
-      "pemicu": 8.76
+      "pemicu": 8.92
      },
      {
       "penanda": "6 · TAMAN KYAI LANGGENG",
-      "pemicu": 9.16
+      "pemicu": 9.26
      },
      {
       "penanda": "7 · ALUN-ALUN",
-      "pemicu": 9.56
+      "pemicu": 9.6
      },
      {
       "penanda": "8 · PUNTHUK SETUMBU",
-      "pemicu": 9.96
+      "pemicu": 9.94
      }
     ]
    },
@@ -2289,7 +2329,7 @@
      "lat": -7.4768
     },
     {
-     "pemicu": 6.86,
+     "pemicu": 7.16,
      "jarak_km": 26,
      "miring": 24,
      "arah": 10,
@@ -2298,10 +2338,10 @@
      "lat": -7.545
     },
     {
-     "pemicu": 8.77,
+     "pemicu": 10.94,
      "jarak_km": 25,
      "miring": 26,
-     "arah": 18,
+     "arah": 14,
      "ease": "inOutSine",
      "lon": 110.2,
      "lat": -7.545
@@ -2964,26 +3004,59 @@
     "lon": 110.2,
     "lat": -7.55,
     "zoom": 12,
-    "gumpalan": []
+    "gumpalan": [
+     {
+      "penanda": "1 · BUKIT RHEMA",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "2 · CANDI BOROBUDUR",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "3 · KAMPUNG SENI",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "4 · ARTOS MALL",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "5 · ATRIA HOTEL",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "6 · TAMAN KYAI LANGGENG",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "7 · ALUN-ALUN",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "8 · PUNTHUK SETUMBU",
+      "pemicu": 0.3
+     }
+    ]
    },
    "kamera3d": [
     {
      "pemicu": 0.5,
-     "jarak_km": 20,
-     "miring": 40,
-     "arah": 40,
+     "jarak_km": 26,
+     "miring": 24,
+     "arah": 10,
      "ease": "inOutSine",
      "lon": 110.2,
-     "lat": -7.55
+     "lat": -7.545
     },
     {
-     "pemicu": 5.25,
-     "jarak_km": 18,
-     "miring": 44,
-     "arah": 80,
+     "pemicu": 5.44,
+     "jarak_km": 25,
+     "miring": 27,
+     "arah": 20,
      "ease": "inOutSine",
      "lon": 110.2,
-     "lat": -7.55
+     "lat": -7.545
     }
    ]
   },
@@ -3004,26 +3077,60 @@
    "peta": {
     "lon": 110.2,
     "lat": -7.55,
-    "zoom": 12
+    "zoom": 12,
+    "gumpalan": [
+     {
+      "penanda": "1 · BUKIT RHEMA",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "2 · CANDI BOROBUDUR",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "3 · KAMPUNG SENI",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "4 · ARTOS MALL",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "5 · ATRIA HOTEL",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "6 · TAMAN KYAI LANGGENG",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "7 · ALUN-ALUN",
+      "pemicu": 0.3
+     },
+     {
+      "penanda": "8 · PUNTHUK SETUMBU",
+      "pemicu": 0.3
+     }
+    ]
    },
    "kamera3d": [
     {
-     "pemicu": 0.4,
-     "jarak_km": 18,
-     "miring": 42,
-     "arah": 80,
+     "pemicu": 0.5,
+     "jarak_km": 26,
+     "miring": 24,
+     "arah": 10,
      "ease": "inOutSine",
      "lon": 110.2,
-     "lat": -7.55
+     "lat": -7.545
     },
     {
-     "pemicu": 10.18,
-     "jarak_km": 24,
-     "miring": 38,
-     "arah": 150,
+     "pemicu": 10.38,
+     "jarak_km": 25,
+     "miring": 27,
+     "arah": 20,
      "ease": "inOutSine",
      "lon": 110.2,
-     "lat": -7.55
+     "lat": -7.545
     }
    ]
   }
@@ -3037,6 +3144,7 @@
   "terjun_dari": 1.5,
   "pembuka_jauh": 0.3,
   "pin_min": 0.005,
-  "pin_skala": 0.7
+  "pin_skala": 0.7,
+  "riak_skala": 0.25
  }
 }
