@@ -57,7 +57,7 @@ def tiga(k, ta, tb, tc, T, judul):
     return dict(jenis='kipas', pemicu=.35, durasi=round(T, 2), y=930, catatan='FOTO: YOUTUBE INFO BUDHE · SOLOPOS · DETIKFINANCE', isi=[
         dict(gambar=foto('pasar4'), judul=judul[0], sub='pagi-pagi di lereng Merapi', warna='oranye', fokus=[.5, .55], pemicu=ta, cap='RAMAI!'), dict(gambar=foto('wur'), judul=judul[1], sub='lesehan di Jatinom', warna='hijau', fokus=[.22, .62], pemicu=tb, cap='SANTAI!'),
         dict(gambar=foto('kota'), judul=judul[2], sub='tinggal parkir, langsung makan', warna='emas', fokus=[.72, .5], pemicu=tc, cap='PRAKTIS!')])
-s('tiga').update(judul='3 CARA MAKAN DURIAN', judul_pemicu=.1, pil=[pil('PILIH GAYAMU', 'oranye', round(l('tiga') - 2.6, 2))], peta=peta(JAT, 14),
+s('tiga').update(judul='3 CARA MAKAN DURIAN', judul_pemicu=.1, pil=[], peta=peta(JAT, 14),
   kamera3d=[dict(pemicu=.4, lon=JAT[0], lat=JAT[1], jarak_km=6, miring=48, arah=20, ease='inOutSine'), dict(pemicu=round(l('tiga') * .6, 2), lon=110.55, lat=-7.66, jarak_km=8, miring=44, arah=70, ease='inOutSine'), dict(pemicu=round(l('tiga') - .5, 2), lon=TENGAH[0], lat=TENGAH[1], jarak_km=26, miring=34, arah=62, ease='inOutSine')],
   popup=[tiga('tiga', tk('tiga', 'berburu', 3.4), tk('tiga', 'nongkrong', 6.0), tk('tiga', 'tinggal', 8.2), l('tiga') - .9, ('PASAR', 'KAMPUNG', 'PINGGIR JALAN'))])
 # ---------------- peta 18 lapak (dipakai juga sebagai intro)
@@ -132,14 +132,14 @@ s('kilat2').update(judul=None, pil=[], peta=peta((110.53, -7.655), 14, *[G(n, .3
 ta, T = tk('bonus', 'airnya', 3.6), l('bonus'); PG = 'UMBUL PONGGOK'
 s('bonus').update(judul='UMBUL PONGGOK', judul_pemicu=.2, pil=[pil('POLANHARJO · KLATEN', 'tosca', 'Umbul')], peta=peta(PIN[PG][0], 13, G(PG, .5)), kamera3d=[dict(pemicu=.6, penanda=PG, jarak_km=5, miring=46, arah=20, ease='inOutSine'), dict(pemicu=round(T - .8, 2), penanda=PG, jarak_km=3.2, miring=52, arah=70, ease='inOutSine')],
   foto=[dict(gambar=foto('ponggokatas'), pemicu=1.2, judul='UMBUL PONGGOK', kredit='MONGABAY INDONESIA', y=780, durasi=round(ta - 1.1, 2), sisi=1)],
-  popup=[layar('ponggok', ta + .15, 2.1, PG, 'Foto: Anton Wisuda / Mongabay Indonesia', fokus=[.6, .55], geser=.3)], info=[info(ta + 2.35, T - .3, nama='Umbul Ponggok', lokasi='Ponggok, Polanharjo', nomor=8, warna='tosca', rating=4.5, ulasan=23400, foto=foto('ponggokatas'), kredit='MONGABAY', baris=[dict(ikon='jam', teks='Sen–Jum 08–16'), dict(ikon='jam', teks='Sab–Min 07–17')])])
+  popup=[layar('ponggok', ta + .15, 2.1, PG, 'Foto: Anton Wisuda / Mongabay Indonesia', fokus=[.6, .55], geser=.3)], info=[info(ta + 2.35, T - .3, nama='Umbul Ponggok', lokasi='Ponggok, Polanharjo', warna='tosca', rating=4.5, ulasan=23400, foto=foto('ponggokatas'), kredit='MONGABAY', baris=[dict(ikon='jam', teks='Sen–Jum 08–16'), dict(ikon='jam', teks='Sab–Min 07–17')])])
 tq, T = tk('penutup', 'tulis', 4.8), l('penutup')
 s('penutup').update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[pil('TULIS DI KOMENTAR YA!', 'oranye', 'Tulis')], peta=peta(TENGAH, 13), kamera3d=[dict(pemicu=.4, lon=TENGAH[0], lat=TENGAH[1], jarak_km=15, miring=42, arah=-20 + IKK['arah'], ease='inOutSine'), dict(pemicu=round(tq + .6, 2), ease='inOutSine', **IKK), dict(pemicu=round(T + 2.8, 2), ease='inOutSine', **dict(IKK, jarak_km=IKK['jarak_km'] - 2, miring=IKK['miring'] + 3, arah=IKK['arah'] + 20))],
   popup=[tiga('penutup', tk('penutup', 'pasar', 1.4), tk('penutup', 'kampung', 2.4), tk('penutup', 'pinggir', 3.4), tq + .1, ('TIM PASAR', 'TIM KAMPUNG', 'PINGGIR JALAN')), dict(jenis='hujan', pemicu=round(tq + .6, 2), durasi=2.4, n=30)])
 for a in S:
     for q in a.get('popup', []):
         for k in [k for k, v in q.items() if v is None]: q.pop(k)
-INTRO = dict(adegan=NO['ikhtisar'], mundur=1.6, judul='BERBURU DURIAN!', teks='Mau berburu durian?|Ini delapan belas lapak|di Klaten, lengkap!', transisi='lingkaran', transisi_detik=.7, pusat=P7[4], warna='#ffd23f')
+INTRO = dict(adegan=NO['ikhtisar'], mundur=1.0, judul='BERBURU DURIAN!', teks='Mau berburu durian?|Ini delapan belas lapak|di Klaten, lengkap!', transisi='lingkaran', transisi_detik=.7, pusat=P7[4], warna='#ffd23f')
 SB = dict(intro=INTRO, judul_video='18 Lapak Durian Klaten', kredit='Citra: Esri · Peta: © OpenStreetMap (OpenFreeMap) · Batas: BIG · Rating: Google Maps · Foto: sumber tertera',
   label_wilayah='KAB. KLATEN', kata_kunci=['durian', 'Klaten', 'Jatinom', 'Randulanang', 'Merapi', 'Prambanan', 'Jogonalan', 'Karangnongko', 'Rosyid', 'Dalmi', 'Kembang', 'Aris', 'Wahyu', 'Wur', 'Kenzo', 'lotre', 'anyep', 'legit', 'manis', 'pahit', 'cicipi', 'dicicipi', 'tunai', 'gratis', 'smoothie', 'Jack', 'Sogirah', 'Sehono', 'Kebo', 'Ridho', 'Sunarni', 'Rara', 'Yani', 'LK', 'Wiji', 'Boby', 'Ponggok'],
   jeda_antar_adegan=JEDA, peta=dict(mosaic=['mosaic_esri_z13.jpg', 'mosaic_esri_z15.jpg'], wilayah='data/kab.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=12), penanda={k: dict(lonlat=v[0], warna=v[1], gumpal=.04) for k, v in PIN.items()}, rute=RUTE, model=[]),

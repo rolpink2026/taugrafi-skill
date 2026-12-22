@@ -1,7 +1,7 @@
 {
  "intro": {
   "adegan": 2,
-  "mundur": 1.6,
+  "mundur": 1.0,
   "judul": "BERBURU DURIAN!",
   "teks": "Mau berburu durian?|Ini delapan belas lapak|di Klaten, lengkap!",
   "transisi": "lingkaran",
@@ -5582,13 +5582,7 @@
    "radar": false,
    "judul": "3 CARA MAKAN DURIAN",
    "judul_pemicu": 0.1,
-   "pil": [
-    {
-     "teks": "PILIH GAYAMU",
-     "warna": "oranye",
-     "pemicu": 8.56
-    }
-   ],
+   "pil": [],
    "peta": {
     "lon": 110.5585,
     "lat": -7.653,
@@ -7457,7 +7451,6 @@
      "cap_y": -34,
      "nama": "Umbul Ponggok",
      "lokasi": "Ponggok, Polanharjo",
-     "nomor": 8,
      "warna": "tosca",
      "rating": 4.5,
      "ulasan": 23400,
