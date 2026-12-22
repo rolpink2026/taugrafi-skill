@@ -140,4 +140,28 @@ def b_paket():
         o = dari_bm("telinga", bm, merah); o.location = (px, py - .03, pz + .02); o.rotation_euler = (.35, s * -.25, 0); d = o.modifiers.new("t", "SOLIDIFY"); d.thickness = .016
     kotak(px, py - .05, pz + .02, .11, .10, .12, merah, bevel=.035)
 
+# ------------------------------------------------------------------ piala juara
+def emas_logam(nama="emas_logam", warna="#e8a91c", kasar=.24):
+    m = bahan(nama, hexl(warna), kasar, kilap=.6); m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = .72; return m
+def putar(profil, mat, sisi=72, nama="putar"):
+    """benda putar dari profil [(jari-jari, z), ...]"""
+    bm = bmesh.new(); C = [[bm.verts.new((r * math.cos(k * math.tau / sisi), r * math.sin(k * math.tau / sisi), z)) for k in range(sisi)] for r, z in profil]
+    for a, b in zip(C, C[1:]):
+        for k in range(sisi): bm.faces.new((a[k], a[(k + 1) % sisi], b[(k + 1) % sisi], b[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return dari_bm(nama, bm, mat)
+
+@benda("piala", arah=18, miring=74)
+def b_piala():
+    """piala emas dengan durian di atasnya."""
+    E = emas_logam(); kayu = bahan("alas_kayu", hexl("#4a2413"), .35, hexl("#6b3a1e"), 5, .12, 30, kilap=.6)
+    putar([(0, 0), (.62, 0), (.64, .03), (.64, .26), (.60, .30), (0, .30)], kayu); putar([(.655, .09), (.67, .10), (.67, .20), (.655, .21)], E)
+    putar([(0, .30), (.40, .30), (.42, .34), (.36, .40), (.18, .46), (.10, .56), (.085, .70), (.13, .76), (.15, .80), (.12, .84), (.20, .92), (.42, 1.08), (.56, 1.30), (.62, 1.56), (.66, 1.60), (.64, 1.63), (.58, 1.60), (.52, 1.34), (.38, 1.14), (0, 1.02)], E)
+    for s_ in (-1, 1):      # dua telinga
+        P = [Vector((s_ * x, 0, z)) for x, z in ((.58, 1.50), (.78, 1.55), (.93, 1.44), (.94, 1.26), (.82, 1.10), (.62, 1.03), (.44, 1.09))]; Q = []
+        for a, b, c, d in zip([P[0]] + P, P, P[1:], P[2:] + [P[-1]]):
+            for k in range(8): u = k / 8; Q.append(.5 * ((2 * b) + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
+        for a, b in zip(Q, Q[1:]): batang(a, b + (b - a) * .15, .052, .052, E, 14)
+    e = bpy.data.objects.new("e", None); bpy.context.collection.objects.link(e); e.location = (0, 0, 2.02); e.rotation_euler = (math.radians(6), math.radians(-7), .4); e.scale = (.56,) * 3
+    for o in durian(420, 2): o.parent = e
+
 if __name__ == "__main__": jalankan(sys.argv[1:])

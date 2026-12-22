@@ -21,6 +21,26 @@
    "antar_baris": 0.5,
    "draf": {"mesin": "gadis", "suara": "id-ID-GadisNeural", "tempo": 1.42, "cadangan": "gtts", "tempo_cadangan": 1.32},
    "samakan_draf": {"aktif": true, "batas": [0.94, 1.18]}
+  },
+  "galang_dokumenter": {
+   "_asal": "Suara laki-laki pilihan user 22-12-2026 untuk gaya Peta Diorama (TTS_PROFIL=galang_dokumenter). Satu-satunya suara laki-laki Indonesia di Cartesia saat itu; 'Andi' sudah dihapus. Semangat per adegan: emosi.json di proyek.",
+   "final": {
+    "mesin": "cartesia",
+    "model": "sonic-3.6",
+    "nama": "Galang (cowok; kalem, jelas)",
+    "voice_id": "04b567df-2923-4b0c-896b-4b7df0a07e1a",
+    "bahasa": "id",
+    "speed": 1.12,
+    "pitch": 0,
+    "emosi": "excited",
+    "sample_rate": 44100,
+    "lufs": -16.0,
+    "puncak_db": -1.5
+   },
+   "jeda": {"?": 0.42, ".": 0.32, "!": 0.32},
+   "antar_baris": 0.4,
+   "draf": {"mesin": "gtts", "tempo_cadangan": 1.32},
+   "samakan_draf": {"aktif": false}
   }
  }
 }

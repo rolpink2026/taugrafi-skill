@@ -3,10 +3,11 @@
  "merek": "@lewatsiniajah",
  "merek_sampul": "LEWAT SINI AJAH",
  "merek_x": 868,
- "kredit": "Citra: Esri · Batas wilayah: BIG · Titik: © kontributor OpenStreetMap · Benda 3D: buatan sendiri",
+ "kredit": "Citra: Esri · Batas: BIG · © OpenStreetMap · Data 2022: Distanbun Jateng · Benda 3D: buatan sendiri",
  "mulai": 0.12,
- "jeda_antar_adegan": 0.42,
+ "jeda_antar_adegan": 0.36,
  "ekor": 2.6,
+ "teks_y": 1535,
  "peta": {
   "mosaic": [
    "z09.jpg",
@@ -15,6 +16,10 @@
    "z14.jpg"
   ],
   "wilayah": {
+   "JATENG": {
+    "berkas": "data/jateng.geojson",
+    "warna": "biru"
+   },
    "KLATEN": {
     "berkas": "data/klaten.geojson",
     "warna": "emas"
@@ -73,134 +78,269 @@
    "dy": -10
   },
   "wilayah": "KLATEN",
-  "warna_garis": "#ff8a1f",
+  "warna_garis": "#ffb01f",
   "judul": [
-   "1.000+ POHON DURIAN",
-   "DI 1 DESA KLATEN!"
+   "NOMOR 1 DURIAN JATENG",
+   "KLATEN!"
   ],
-  "pin": [
-   "RANDULANANG"
+  "ukuran": [
+   104,
+   170
+  ],
+  "pin": [],
+  "stiker": [
+   {
+    "teks": "DATA|2022",
+    "x": 868,
+    "y": 1010,
+    "ukuran": 40,
+    "warna": "merah"
+   }
   ],
   "benda": [
    {
-    "gambar": "benda/pohon.png",
-    "ukuran": 700,
-    "y": 1340
+    "gambar": "benda/piala.png",
+    "ukuran": 800,
+    "y": 1290
    },
    {
     "gambar": "benda/durian_bagus.png",
-    "ukuran": 330,
-    "x": 800,
-    "y": 1560
+    "ukuran": 360,
+    "x": 835,
+    "y": 1545
    },
    {
     "gambar": "benda/durian_satu.png",
-    "ukuran": 290,
-    "x": 270,
-    "y": 1580,
+    "ukuran": 320,
+    "x": 235,
+    "y": 1560,
     "rot": -14
    }
   ]
  },
  "adegan": [
   {
-   "vo": "Cari durian di kaki Gunung Merapi? Banyak yang ngira isinya cuma pasir sama abu.",
+   "vo": "Siapa juara durian di Jawa Tengah? Tahun 2022, jawabannya Klaten! Seperempatnya dari sini.",
    "wav": "vo/0_hook.wav",
-   "efek": "abu",
-   "abu_pemicu": "pasir",
+   "jeda": 0.55,
+   "kilat": "Klaten-0.05",
+   "konfeti": [
+    "Klaten+0.2"
+   ],
    "kamera": {
     "dari": {
-     "pusat": "MERAPI",
-     "lebar_km": 215,
-     "dy": 110
+     "pusat": [
+      110.3,
+      -7.25
+     ],
+     "lebar_km": 345,
+     "dy": 30
     },
     "ke": {
-     "pusat": "MERAPI",
-     "lebar_km": 165,
-     "dy": 110
-    }
+     "pusat": "KLATEN",
+     "lebar_km": 58,
+     "dy": 250
+    },
+    "mulai": "Tahun",
+    "lama": 2.6
    },
-   "benda": [
+   "wilayah": [
     {
-     "gambar": "benda/gunung.png",
-     "di": "MERAPI",
-     "pemicu": -0.42,
-     "ukuran": 520,
-     "alas": "oranye"
+     "nama": "JATENG",
+     "warna": "biru",
+     "isi": 0.26,
+     "pemicu": -0.4
     },
     {
-     "gambar": "benda/durian_satu.png",
-     "di": "MERAPI",
-     "pemicu": "durian",
-     "ukuran": 250,
-     "dx": -300,
-     "dy": 170,
-     "masuk": "jatuh",
-     "alas": "hijau",
-     "fase": 1
+     "nama": "KLATEN",
+     "warna": "emas",
+     "isi": 0.42,
+     "pemicu": "jawabannya",
+     "redup_luar": 0.3
     }
    ],
-   "judul": {
-    "teks": "DURIAN DI KAKI MERAPI?",
-    "warna": "putih",
-    "pemicu": -1.1
-   },
-   "pil": [
+   "benda": [
     {
-     "teks": "ISINYA CUMA PASIR & ABU?",
-     "warna": "merah",
-     "pemicu": "cuma"
+     "gambar": "benda/durian.png",
+     "di": [
+      110.2,
+      -7.25
+     ],
+     "pemicu": -0.42,
+     "ukuran": 460,
+     "alas": "biru",
+     "sampai": "2022",
+     "keluar": "pop"
+    },
+    {
+     "gambar": "benda/piala.png",
+     "di": "KLATEN",
+     "pemicu": "Klaten",
+     "ukuran": 620,
+     "alas": "emas",
+     "masuk": "jatuh",
+     "dy": 70
     }
    ],
    "cap": [
     {
-     "tanda": "silang",
-     "di": "MERAPI",
-     "pemicu": "ngira",
-     "dx": -205,
-     "dy": -35,
-     "ukuran": 120
+     "teks": "?",
+     "di": [
+      109.15,
+      -7.35
+     ],
+     "pemicu": 0.35,
+     "gaya": "ledak",
+     "warna": "merah",
+     "ukuran": 70,
+     "sampai": "jawabannya"
     },
     {
-     "teks": "Emang ada?",
-     "di": "MERAPI",
-     "pemicu": "Banyak",
-     "gaya": "balon",
-     "dx": 255,
-     "dy": -330,
-     "ukuran": 44,
-     "ekor": -1
+     "teks": "?",
+     "di": [
+      110.75,
+      -6.62
+     ],
+     "pemicu": 0.6,
+     "gaya": "ledak",
+     "warna": "ungu",
+     "ukuran": 62,
+     "sampai": "jawabannya"
+    },
+    {
+     "teks": "?",
+     "di": [
+      111.25,
+      -7.35
+     ],
+     "pemicu": 0.85,
+     "gaya": "ledak",
+     "warna": "hijau",
+     "ukuran": 66,
+     "sampai": "jawabannya"
+    },
+    {
+     "teks": "2022",
+     "di": "KLATEN",
+     "pemicu": "2022",
+     "gaya": "ledak",
+     "warna": "oranye",
+     "ukuran": 120,
+     "dy": -40,
+     "sampai": "Klaten-0.05"
+    },
+    {
+     "teks": "NOMOR 1!",
+     "di": "KLATEN",
+     "pemicu": "Klaten+0.55",
+     "gaya": "ledak",
+     "warna": "merah",
+     "ukuran": 62,
+     "dx": 262,
+     "dy": -345
+    }
+   ],
+   "kilau": [
+    {
+     "di": "KLATEN",
+     "pemicu": "Klaten+0.5",
+     "jari": 330,
+     "n": 14,
+     "dy": -120
+    }
+   ],
+   "label": [
+    {
+     "teks": "JAWA TENGAH",
+     "di": [
+      110.2,
+      -7.25
+     ],
+     "warna": "biru",
+     "pemicu": 0.2,
+     "posisi": "bawah",
+     "sampai": "Tahun"
+    }
+   ],
+   "judul": [
+    {
+     "teks": "JUARA DURIAN JATENG?",
+     "warna": "putih",
+     "pemicu": -1.1
+    },
+    {
+     "teks": "KLATEN!",
+     "pemicu": "Klaten",
+     "ukuran": 130
+    }
+   ],
+   "pil": [
+    {
+     "teks": "{n}% DURIAN SE-JATENG",
+     "hitung": [
+      0,
+      25,
+      0.9
+     ],
+     "teks_akhir": "25% DURIAN SE-JATENG · DATA 2022",
+     "warna": "merah",
+     "pemicu": "Seperempatnya",
+     "y": 470
     }
    ],
    "teks_bawah": [
     {
-     "teks": "Cari *durian* di kaki Merapi?",
+     "teks": "Siapa *juara durian* Jawa Tengah?",
      "pemicu": -0.6
     },
     {
-     "teks": "Dikira cuma *pasir* sama *abu*",
-     "pemicu": "Banyak"
+     "teks": "Tahun *2022*, jawabannya...",
+     "pemicu": "Tahun"
+    },
+    {
+     "teks": "*Klaten!*",
+     "pemicu": "Klaten"
+    },
+    {
+     "teks": "*1 dari 4* durian Jateng dari sini",
+     "pemicu": "Seperempatnya"
     }
    ]
   },
   {
-   "vo": "Padahal di Klaten, ada satu desa yang pohon duriannya lebih dari seribu!",
+   "vo": "Iya, Klaten yang di kaki Gunung Merapi itu. Malah ada satu desa yang pohon duriannya lebih dari seribu!",
    "wav": "vo/1_balik.wav",
-   "kilat": true,
-   "jeda": 1.5,
+   "jeda": 1.3,
+   "cap": [
+    {
+     "teks": "Kok bisa?",
+     "di": "MERAPI",
+     "pemicu": "Merapi+0.1",
+     "gaya": "balon",
+     "dx": 330,
+     "dy": -230,
+     "ukuran": 48,
+     "ekor": -1,
+     "sampai": "Malah"
+    }
+   ],
+   "efek": "abu",
+   "abu_di": "MERAPI",
+   "abu_pemicu": 30,
    "kamera": {
     "ke": {
      "pusat": "RANDULANANG",
-     "lebar_km": 9.0,
-     "dy": 90
+     "lebar_km": 6.8,
+     "dy": 130
     },
-    "lama": 3.6
+    "mulai": "Malah",
+    "lama": 2.4
    },
    "wilayah": [
     {
      "nama": "KLATEN",
      "warna": "emas",
-     "isi": 0.17,
+     "isi": 0.2,
      "redup_luar": 0.34
     },
     {
@@ -208,7 +348,7 @@
      "warna": "pink",
      "isi": 0.12,
      "garis": 0.5,
-     "pemicu": 1.6
+     "pemicu": "Malah+1.2"
     },
     {
      "nama": "RANDULANANG",
@@ -219,15 +359,27 @@
    ],
    "benda": [
     {
+     "gambar": "benda/gunung.png",
+     "di": "MERAPI",
+     "pemicu": "Klaten+0.4",
+     "ukuran": 430,
+     "alas": "oranye",
+     "dx": 85,
+     "masuk": "jatuh",
+     "sampai": "Malah",
+     "keluar": "pop"
+    },
+    {
      "gambar": "benda/pohon.png",
      "di": [
       110.5568,
       -7.6512
      ],
      "pemicu": "pohon+0.00",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 0.0
+     "fase": 0.0,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -236,9 +388,10 @@
       -7.6538
      ],
      "pemicu": "pohon+0.09",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 0.7
+     "fase": 0.7,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -247,9 +400,10 @@
       -7.6486
      ],
      "pemicu": "pohon+0.18",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 1.4
+     "fase": 1.4,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -258,9 +412,10 @@
       -7.6512
      ],
      "pemicu": "pohon+0.27",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 2.0999999999999996
+     "fase": 2.0999999999999996,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -269,9 +424,10 @@
       -7.6564
      ],
      "pemicu": "pohon+0.36",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 2.8
+     "fase": 2.8,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -280,9 +436,10 @@
       -7.6564
      ],
      "pemicu": "pohon+0.45",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 3.5
+     "fase": 3.5,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -291,9 +448,10 @@
       -7.6564
      ],
      "pemicu": "pohon+0.54",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 4.199999999999999
+     "fase": 4.199999999999999,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -302,9 +460,10 @@
       -7.6616
      ],
      "pemicu": "pohon+0.63",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 4.8999999999999995
+     "fase": 4.8999999999999995,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -313,9 +472,10 @@
       -7.65
      ],
      "pemicu": "pohon+0.72",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 5.6
+     "fase": 5.6,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -324,9 +484,10 @@
       -7.653
      ],
      "pemicu": "pohon+0.81",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 6.3
+     "fase": 6.3,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -335,9 +496,10 @@
       -7.653
      ],
      "pemicu": "pohon+0.90",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 7.0
+     "fase": 7.0,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -346,9 +508,10 @@
       -7.6655
      ],
      "pemicu": "pohon+0.99",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 7.699999999999999
+     "fase": 7.699999999999999,
+     "longgar": true
     },
     {
      "gambar": "benda/pohon.png",
@@ -357,58 +520,74 @@
       -7.653
      ],
      "pemicu": "pohon+1.08",
-     "ukuran": 165,
+     "ukuran": 235,
      "alas": null,
-     "fase": 8.399999999999999
+     "fase": 8.399999999999999,
+     "longgar": true
     }
    ],
    "label": [
     {
+     "teks": "GUNUNG MERAPI",
+     "di": "MERAPI",
+     "warna": "oranye",
+     "pemicu": "Gunung",
+     "posisi": "bawah",
+     "sampai": "Malah"
+    },
+    {
      "teks": "KABUPATEN KLATEN",
      "di": [
-      110.6224,
-      -7.69
+      110.65,
+      -7.7
      ],
      "warna": "emas",
-     "pemicu": 0.45,
+     "pemicu": "Klaten",
      "posisi": "bawah",
-     "sampai": "yang"
+     "sampai": "Malah"
     }
    ],
-   "judul": {
-    "teks": "{n} POHON DURIAN",
-    "hitung": [
-     0,
-     1000,
-     1.5
-    ],
-    "teks_akhir": "1.000+ POHON DURIAN!",
-    "pemicu": "pohon"
-   },
+   "judul": [
+    {
+     "teks": "DI KAKI MERAPI",
+     "warna": "putih",
+     "pemicu": "kaki"
+    },
+    {
+     "teks": "{n} POHON DURIAN",
+     "hitung": [
+      0,
+      1000,
+      1.4
+     ],
+     "teks_akhir": "1.000+ POHON DURIAN!",
+     "pemicu": "pohon"
+    }
+   ],
    "pil": [
     {
      "teks": "DI SATU DESA SAJA!",
      "warna": "hijau",
-     "pemicu": "seribu"
+     "pemicu": "lebih"
     }
    ],
    "kilau": [
     {
      "di": "RANDULANANG",
      "pemicu": "seribu",
-     "jari": 300,
+     "jari": 330,
      "n": 14,
      "dy": -60
     }
    ],
    "teks_bawah": [
     {
-     "teks": "Padahal di *Klaten*...",
+     "teks": "Iya, di kaki *Gunung Merapi*",
      "pemicu": 0.2
     },
     {
-     "teks": "ada *satu desa* yang",
-     "pemicu": "ada"
+     "teks": "Malah ada *satu desa* yang",
+     "pemicu": "Malah"
     },
     {
      "teks": "pohon duriannya *lebih dari 1.000*!",
@@ -422,10 +601,10 @@
    "kamera": {
     "ke": {
      "pusat": "RANDULANANG",
-     "lebar_km": 6.2,
-     "dy": 70
+     "lebar_km": 5.4,
+     "dy": 130
     },
-    "lama": 3.6
+    "lama": 3.0
    },
    "wilayah": [
     {
@@ -447,7 +626,7 @@
      "warna": "kuning",
      "pemicu": "Randulanang",
      "posisi": "bawah",
-     "dy": 330
+     "dy": 345
     },
     {
      "teks": "KEC. JATINOM",
@@ -469,7 +648,7 @@
       -7.654
      ],
      "pemicu": "Randulanang+0.1",
-     "ukuran": 400,
+     "ukuran": 500,
      "alas": "emas",
      "sampai": "bukan",
      "keluar": "pop",
@@ -482,7 +661,7 @@
       -7.652
      ],
      "pemicu": "ladang",
-     "ukuran": 300,
+     "ukuran": 350,
      "alas": "hijau"
     },
     {
@@ -492,7 +671,7 @@
       -7.651
      ],
      "pemicu": "halaman",
-     "ukuran": 250,
+     "ukuran": 300,
      "alas": "oranye",
      "dx": -20
     },
@@ -503,10 +682,10 @@
       -7.651
      ],
      "pemicu": "rumah",
-     "ukuran": 210,
+     "ukuran": 250,
      "alas": null,
-     "dx": 140,
-     "dy": 30,
+     "dx": 165,
+     "dy": 40,
      "fase": 1,
      "longgar": true
     },
@@ -517,10 +696,10 @@
       -7.6625
      ],
      "pemicu": "rumah+0.3",
-     "ukuran": 250,
+     "ukuran": 300,
      "alas": "oranye",
-     "dx": 40,
-     "dy": 40
+     "dx": 20,
+     "dy": 70
     },
     {
      "gambar": "benda/pohon.png",
@@ -529,10 +708,10 @@
       -7.6625
      ],
      "pemicu": "warga",
-     "ukuran": 210,
+     "ukuran": 250,
      "alas": null,
-     "dx": 200,
-     "dy": 30,
+     "dx": 205,
+     "dy": 75,
      "fase": 2,
      "longgar": true
     }
@@ -546,9 +725,9 @@
      ],
      "pemicu": "Kecamatan-0.2",
      "gaya": "balon",
-     "dx": 165,
-     "dy": -320,
-     "ukuran": 40,
+     "dx": 190,
+     "dy": -405,
+     "ukuran": 46,
      "ekor": -1,
      "sampai": "bukan"
     }
@@ -558,6 +737,11 @@
     "pemicu": "Randulanang"
    },
    "pil": [
+    {
+     "teks": "KEC. JATINOM, KLATEN",
+     "warna": "ungu",
+     "pemicu": "Kecamatan"
+    },
     {
      "teks": "DARI LADANG SAMPAI HALAMAN",
      "warna": "oranye",
@@ -582,12 +766,12 @@
   {
    "vo": "Jadi makannya bisa langsung di rumah warga. Kalau duriannya hambar? Ada lapak yang berani langsung nuker.",
    "wav": "vo/3_warga.wav",
-   "jeda": 1.0,
+   "jeda": 1.5,
    "kamera": {
     "ke": {
      "pusat": "RANDULANANG",
-     "lebar_km": 5.0,
-     "dy": 60
+     "lebar_km": 4.6,
+     "dy": 100
     },
     "lama": 3.0
    },
@@ -609,29 +793,29 @@
      "gambar": "benda/rumah.png",
      "di": "RANDULANANG",
      "pemicu": "makannya",
-     "ukuran": 540,
+     "ukuran": 620,
      "alas": "oranye",
      "dx": -90,
-     "dy": -30
+     "dy": -10
     },
     {
      "gambar": "benda/warga.png",
      "di": "RANDULANANG",
      "pemicu": "warga",
-     "ukuran": 300,
+     "ukuran": 350,
      "alas": null,
      "dx": -300,
-     "dy": 275,
+     "dy": 300,
      "longgar": true
     },
     {
      "gambar": "benda/durian_hambar.png",
      "di": "RANDULANANG",
      "pemicu": "hambar",
-     "ukuran": 300,
+     "ukuran": 360,
      "alas": "merah",
      "dx": 290,
-     "dy": 235,
+     "dy": 290,
      "masuk": "jatuh",
      "sampai": "langsung#2",
      "keluar": "terbang_kanan"
@@ -640,10 +824,10 @@
      "gambar": "benda/durian_bagus.png",
      "di": "RANDULANANG",
      "pemicu": "langsung#2+0.28",
-     "ukuran": 330,
+     "ukuran": 370,
      "alas": "hijau",
-     "dx": 290,
-     "dy": 235,
+     "dx": 310,
+     "dy": 310,
      "masuk": "jatuh",
      "tinggi": 700,
      "fase": 3
@@ -655,9 +839,9 @@
      "di": "RANDULANANG",
      "pemicu": "warga+0.3",
      "gaya": "balon",
-     "dx": -70,
-     "dy": 70,
-     "ukuran": 38,
+     "dx": -60,
+     "dy": 75,
+     "ukuran": 42,
      "ekor": -1,
      "sampai": "Kalau+0.5"
     },
@@ -666,8 +850,8 @@
      "di": "RANDULANANG",
      "pemicu": "hambar+0.55",
      "dx": 285,
-     "dy": 40,
-     "ukuran": 56,
+     "dy": 55,
+     "ukuran": 66,
      "rot": -10,
      "sampai": "langsung#2"
     },
@@ -678,8 +862,8 @@
      "gaya": "ledak",
      "warna": "hijau",
      "dx": 255,
-     "dy": -85,
-     "ukuran": 52
+     "dy": -70,
+     "ukuran": 58
     }
    ],
    "kilau": [
@@ -687,8 +871,8 @@
      "di": "RANDULANANG",
      "pemicu": "langsung#2+0.7",
      "dx": 290,
-     "dy": 130,
-     "jari": 170,
+     "dy": 170,
+     "jari": 200,
      "n": 10
     }
    ],
@@ -740,8 +924,8 @@
    "kamera": {
     "ke": {
      "pusat": "RANDULANANG",
-     "lebar_km": 9.0,
-     "dy": 110
+     "lebar_km": 8.2,
+     "dy": 130
     },
     "lama": 3.0
    },
@@ -762,7 +946,7 @@
      "gambar": "benda/gunungan_diarak.png",
      "di": "RANDULANANG",
      "pemicu": "Gunungan-0.1",
-     "ukuran": 640,
+     "ukuran": 720,
      "alas": "pink",
      "dy": -30,
      "jalan": {
@@ -781,20 +965,20 @@
      "gambar": "benda/warga.png",
      "di": "RANDULANANG",
      "pemicu": "diperebutkan",
-     "ukuran": 350,
+     "ukuran": 390,
      "alas": null,
-     "dx": -285,
-     "dy": 265,
+     "dx": -290,
+     "dy": 290,
      "longgar": true
     },
     {
      "gambar": "benda/warga.png",
      "di": "RANDULANANG",
      "pemicu": "warga",
-     "ukuran": 330,
+     "ukuran": 370,
      "alas": null,
-     "dx": 300,
-     "dy": 285,
+     "dx": 305,
+     "dy": 310,
      "fase": 2,
      "longgar": true
     },
@@ -802,10 +986,10 @@
      "gambar": "benda/paket.png",
      "di": "RANDULANANG",
      "pemicu": "enam",
-     "ukuran": 230,
+     "ukuran": 270,
      "alas": null,
      "dx": 5,
-     "dy": 330,
+     "dy": 345,
      "masuk": "jatuh",
      "tinggi": 600,
      "sampai": "ludes",
@@ -818,9 +1002,9 @@
      "gambar": "benda/durian_satu.png",
      "di": "RANDULANANG",
      "pemicu": "diperebutkan",
-     "n": 16,
-     "ukuran": 105,
-     "dy": -300
+     "n": 18,
+     "ukuran": 125,
+     "dy": -340
     }
    ],
    "cap": [
@@ -830,18 +1014,18 @@
      "pemicu": "diperebutkan+0.25",
      "gaya": "ledak",
      "warna": "oranye",
-     "dx": 250,
-     "dy": -335,
-     "ukuran": 56,
+     "dx": 255,
+     "dy": -400,
+     "ukuran": 62,
      "sampai": "enam"
     },
     {
      "teks": "LUDES!",
      "di": "RANDULANANG",
      "pemicu": "ludes",
-     "ukuran": 112,
+     "ukuran": 126,
      "rot": -9,
-     "dy": 150
+     "dy": 160
     }
    ],
    "label": [
@@ -897,8 +1081,8 @@
    "kamera": {
     "ke": {
      "pusat": "KARANG",
-     "lebar_km": 15,
-     "dy": 90
+     "lebar_km": 13.5,
+     "dy": 120
     },
     "lama": 2.8
    },
@@ -926,19 +1110,19 @@
      "gambar": "benda/pohon.png",
      "di": "KARANG",
      "pemicu": "pengepul",
-     "ukuran": 470,
+     "ukuran": 560,
      "alas": "hijau",
      "dx": -130,
-     "dy": 0
+     "dy": 20
     },
     {
      "gambar": "benda/motor_keranjang.png",
      "di": "KARANG",
      "pemicu": 0.35,
-     "ukuran": 330,
+     "ukuran": 390,
      "alas": "biru",
-     "dx": 235,
-     "dy": 150,
+     "dx": 240,
+     "dy": 190,
      "jalan": {
       "dari": "RANDULANANG",
       "mulai": 0.35,
@@ -954,10 +1138,10 @@
      "gambar": "benda/durian_satu.png",
      "di": "KARANG",
      "pemicu": "jatuhan",
-     "ukuran": 190,
+     "ukuran": 220,
      "alas": null,
-     "dx": -15,
-     "dy": 165,
+     "dx": 0,
+     "dy": 215,
      "masuk": "jatuh",
      "tinggi": 330,
      "fase": 1,
@@ -967,10 +1151,10 @@
      "gambar": "benda/durian_satu.png",
      "di": "KARANG",
      "pemicu": "dipotong-0.3",
-     "ukuran": 170,
+     "ukuran": 210,
      "alas": null,
-     "dx": -330,
-     "dy": 175,
+     "dx": -285,
+     "dy": 235,
      "fase": 2,
      "longgar": true
     }
@@ -980,26 +1164,26 @@
      "tanda": "centang",
      "di": "KARANG",
      "pemicu": "jatuhan+0.75",
-     "dx": 65,
-     "dy": 60,
-     "ukuran": 100
+     "dx": 90,
+     "dy": 95,
+     "ukuran": 115
     },
     {
      "tanda": "silang",
      "di": "KARANG",
      "pemicu": "dipotong",
-     "dx": -265,
-     "dy": 75,
-     "ukuran": 100
+     "dx": -200,
+     "dy": 120,
+     "ukuran": 115
     },
     {
      "teks": "Nyari yang jatuh!",
      "di": "KARANG",
      "pemicu": "nyari",
      "gaya": "balon",
-     "dx": 235,
+     "dx": 225,
      "dy": -215,
-     "ukuran": 36,
+     "ukuran": 42,
      "ekor": 1,
      "sampai": "bukan"
     }
@@ -1058,12 +1242,12 @@
   {
    "vo": "Lanjut ke Kemalang, ada Pasar Kembang. Namanya kembang, tapi dikenalnya malah buat berburu durian!",
    "wav": "vo/6_pasar.wav",
-   "jeda": 0.9,
+   "jeda": 1.35,
    "kamera": {
     "ke": {
      "pusat": "PASAR KEMBANG",
-     "lebar_km": 15,
-     "dy": 110
+     "lebar_km": 13.5,
+     "dy": 130
     },
     "lama": 2.8
    },
@@ -1091,7 +1275,7 @@
      "gambar": "benda/bunga.png",
      "di": "PASAR KEMBANG",
      "pemicu": "Pasar",
-     "ukuran": 420,
+     "ukuran": 500,
      "alas": "pink",
      "sampai": "malah",
      "keluar": "terbang_kiri"
@@ -1100,17 +1284,17 @@
      "gambar": "benda/warung.png",
      "di": "PASAR KEMBANG",
      "pemicu": "malah+0.15",
-     "ukuran": 520,
+     "ukuran": 610,
      "alas": "oranye"
     },
     {
      "gambar": "benda/motor_keranjang.png",
      "di": "PASAR KEMBANG",
      "pemicu": 0.3,
-     "ukuran": 250,
+     "ukuran": 290,
      "alas": null,
-     "dx": -330,
-     "dy": 190,
+     "dx": -335,
+     "dy": 260,
      "jalan": {
       "dari": "KARANG",
       "mulai": 0.3,
@@ -1126,10 +1310,10 @@
      "gambar": "benda/durian.png",
      "di": "PASAR KEMBANG",
      "pemicu": "durian",
-     "ukuran": 240,
+     "ukuran": 290,
      "alas": null,
-     "dx": 310,
-     "dy": 235,
+     "dx": 320,
+     "dy": 270,
      "masuk": "jatuh",
      "fase": 1,
      "longgar": true
@@ -1141,9 +1325,9 @@
      "di": "PASAR KEMBANG",
      "pemicu": "Namanya",
      "gaya": "balon",
-     "dx": 215,
-     "dy": -330,
-     "ukuran": 44,
+     "dx": 225,
+     "dy": -385,
+     "ukuran": 50,
      "ekor": -1,
      "sampai": "malah"
     },
@@ -1154,8 +1338,8 @@
      "gaya": "ledak",
      "warna": "oranye",
      "dx": 265,
-     "dy": -255,
-     "ukuran": 60
+     "dy": -330,
+     "ukuran": 68
     }
    ],
    "sebar": [
@@ -1229,8 +1413,8 @@
       110.543,
       -7.648
      ],
-     "lebar_km": 20.5,
-     "dy": 70
+     "lebar_km": 19.5,
+     "dy": 110
     },
     "lama": 1.8
    },
@@ -1268,7 +1452,7 @@
       -7.657
      ],
      "pemicu": 0.15,
-     "ukuran": 470,
+     "ukuran": 560,
      "alas": "emas",
      "sampai": "Festival",
      "keluar": "pop"
@@ -1280,7 +1464,7 @@
       -7.629
      ],
      "pemicu": "Festival",
-     "ukuran": 330,
+     "ukuran": 360,
      "alas": "pink",
      "sorot": "Jatinom"
     },
@@ -1291,7 +1475,7 @@
       -7.686
      ],
      "pemicu": "durian",
-     "ukuran": 320,
+     "ukuran": 350,
      "alas": "biru",
      "sorot": "Karangnongko"
     },
@@ -1302,7 +1486,7 @@
       -7.64
      ],
      "pemicu": "Pasar",
-     "ukuran": 330,
+     "ukuran": 365,
      "alas": "oranye",
      "sorot": "Kemalang"
     }

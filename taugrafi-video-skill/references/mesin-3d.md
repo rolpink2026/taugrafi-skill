@@ -297,7 +297,7 @@ Naskah memakai gaya bicara "Cerita Teman" (`taugrafi-skill/references/gaya-bahas
 Riwayat (cara lama, `TTS_PROFIL=lama`): VO final: Cartesia sonic-3, suara "Citra - Interactive Agent" (alternatif Safira) (`alat/tts.py`, kunci dari `CARTESIA_API_KEY`, jangan ditulis di file).
 Angka dieja otomatis, jeda > 0,4 dtk dirapatkan jadi 0,32 dtk (tempo Tau Grafi ±2,6 kata/dtk). gTTS hanya cadangan.
 Gaya bercerita/dramatis: `TTS_JEDA=0.5 TTS_JEDA_MAKS=0.7` (jeda dramatis dipertahankan), `CARTESIA_EMOSI=excited`,
-`CARTESIA_SPEED=0.86`. Suara laki-laki: `CARTESIA_VOICE=Andi` (ekspresif, cocok sejarah/acara) atau `Galang` (kalem).
+`CARTESIA_SPEED=0.86`. Suara laki-laki: `TTS_PROFIL=galang_dokumenter` (Galang; "Andi" sudah dihapus Cartesia, dicek 22-12-2026).
 Naskah dramatis: kalimat pendek, pertanyaan retoris ("Tapi tahukah kamu?"), jeda "...", seruan di akhir beat — tetap patuh fakta.
 
 ## Gerak kamera otomatis

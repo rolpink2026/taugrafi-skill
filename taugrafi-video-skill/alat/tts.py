@@ -11,6 +11,7 @@ PROFIL SUARA (bawaan sejak 21-12-2026: alat/suara_profil.json -> "citra_cerita_t
          tiap baris disamakan panjangnya dengan draf (atempo, batas 0,94-1,18x), lalu -16 LUFS puncak -1,5 dB.
          Antar baris 0,5 dtk: isi "jeda_antar_adegan": 0.5 di storyboard (siapkan3d.py).
   Kunci: CARTESIA_API_KEY (atau TTS_KUNCI=NAMA_VARIABEL, mis. CARTESIA_API_KEY_TIGA).
+  Suara laki-laki: TTS_PROFIL=galang_dokumenter. Emosi per adegan: emosi.json {"hook": "excited"}. Buat sebagian baris saja: TTS_HANYA=hook,desa.
   Cara lama: TTS_PROFIL=lama.
 Baca scenes_vo.json [[kunci, teks], ...] -> vo/{i}_{kunci}.wav (48 kHz mono), cetak kata/detik.
 
@@ -23,7 +24,7 @@ Cartesia (sonic-3, bahasa Indonesia):
   CARTESIA_SPEED=1.0              tempo (opsional)
   CARTESIA_EMOSI=excited          emosi sonic-3 (opsional; dramatis/menggebu: excited)
   TTS_JEDA=0.32 TTS_JEDA_MAKS=0.4 jeda tengah dirapatkan; gaya bercerita/dramatis: TTS_JEDA=0.5 TTS_JEDA_MAKS=0.7
-  Suara laki-laki: CARTESIA_VOICE=Andi ("Andi - Dynamic Presenter", ekspresif) atau Galang (kalem)
+  Suara laki-laki: CARTESIA_VOICE=Galang (Andi sudah tidak ada di Cartesia per 22-12-2026)
   VO_FINAL=1                      WAJIB untuk memakai Cartesia (berbayar). Tanpa ini = gTTS gratis untuk DRAF.
                                   Aturan user: pakai Cartesia hanya sesudah video draf sudah di-oke-kan user.
 Angka ditulis jadi kata ("1867" -> "seribu delapan ratus enam puluh tujuh") agar tidak dibaca ala Inggris.
@@ -150,12 +151,12 @@ def draf_gadis(teks, out_mp3, suara):
         c = edge_tts.Communicate(teks, suara); await c.save(out_mp3)
     asyncio.run(go())
 
-def cartesia_profil(key, F, teks, out):
+def cartesia_profil(key, F, teks, out, emosi=None):
     body = {"model_id": os.environ.get("CARTESIA_MODEL", F["model"]), "transcript": teks, "language": F.get("bahasa", "id"),
             "voice": {"mode": "id", "id": F["voice_id"]},
             "output_format": {"container": "wav", "encoding": "pcm_s16le", "sample_rate": F.get("sample_rate", 44100)}}
     gc = {"speed": float(os.environ.get("CARTESIA_SPEED", F.get("speed", 1.0)))}
-    emo = os.environ.get("CARTESIA_EMOSI", F.get("emosi"))
+    emo = emosi or os.environ.get("CARTESIA_EMOSI", F.get("emosi"))
     if emo: gc["emotion"] = emo
     body["generation_config"] = gc
     req = urllib.request.Request("https://api.cartesia.ai/tts/bytes", data=json.dumps(body).encode(), method="POST",
@@ -192,13 +193,16 @@ def main_profil(Pf, scenes, kamus):
     # ---------------- FINAL (Cartesia per kalimat, jeda minimal, samakan dengan draf)
     print(f"TTS profil {Pf['_nama']}: FINAL Cartesia {os.environ.get('CARTESIA_MODEL', F['model'])} · {F['nama']} · speed {F.get('speed')} · {sr} Hz")
     lo, hi = Pf.get("samakan_draf", {}).get("batas", [0.94, 1.18]); aktif = Pf.get("samakan_draf", {}).get("aktif", True)
+    fe = os.path.join(P, "emosi.json"); EM = json.load(open(fe)) if os.path.exists(fe) else {}      # opsional: {"hook": "excited", "desa": "content"}
+    hanya = set(filter(None, os.environ.get("TTS_HANYA", "").split(",")))                             # opsional: buat baris ini saja (hemat kuota)
     for i, (k, t) in enumerate(scenes):
+        if hanya and k not in hanya: continue
         out = os.path.join(P, f"vo/{i}_{k}.wav"); kid = f"{i}_{k}"
         if kid not in dd and os.path.exists(out): dd[kid] = round(dur(out), 3)    # draf lama belum tercatat: ukur sebelum ditimpa
         segs, jeda = [], []
         for j, s in enumerate(kalimat(t)):
             raw = os.path.join(P, f"vo/{kid}_s{j}_raw.wav"); seg = os.path.join(P, f"vo/{kid}_s{j}.wav")
-            cartesia_profil(key, F, ucap(s, kamus), raw); potong(raw, seg, sr); segs.append(seg)
+            cartesia_profil(key, F, ucap(s, kamus), raw, EM.get(k)); potong(raw, seg, sr); segs.append(seg)
             jeda.append(J.get(s.strip()[-1], 0.45) if s.strip()[-1] in J else 0.35)
         jeda[-1] = 0.0
         S = sum(dur(x) for x in segs); Pz = sum(jeda); f = 1.0

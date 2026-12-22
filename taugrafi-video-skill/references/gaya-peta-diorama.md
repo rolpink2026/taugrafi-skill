@@ -58,28 +58,33 @@ Huruf di `fonts/`: Abril Fatface (judul), Poppins ExtraBold/Bold/SemiBold, Archi
 | cap menghantam (layar bergetar) | `"cap": [{"teks","di","pemicu","warna","rot","ukuran","sampai"}]` | HAMBAR!, LUDES! |
 | balon ucapan / stiker ledakan | cap + `"gaya": "balon"` (`ekor` −1/1) / `"gaya": "ledak"` | "Emang ada?", TUKAR!, REBUTAN! |
 | silang / centang | cap: `{"tanda": "silang" / "centang", "di", "pemicu"}` | bukan yang dipotong |
+| judul berganti di tengah adegan | `"judul"` boleh daftar: `[{…}, {"teks": "KLATEN!", "pemicu": "Klaten"}]` | tanya dulu, jawab kemudian |
+| kilat / kamera tepat di kata | `"kilat": "Klaten"`, `"kamera": {"mulai": "Tahun", …}` | menukik saat jawabannya disebut |
 | angka berlari | judul/pil: `"teks": "{n} POHON"`, `"hitung": [0,1000,1.5]`, `"teks_akhir"` | 1.000+, 6.000 paket |
 | bintang berkilau, konfeti, abu | `"kilau": [{"di","pemicu","jari"}]`, `"konfeti": ["kata"]`, `"efek": "abu"` + `"abu_pemicu"` | durian bagus, festival, Merapi |
 
-Satu adegan 2–4 aksi, masing-masing tepat di katanya; satu aksi besar pada satu waktu. `jeda` per adegan (detik) memberi napas sesudah aksi. `longgar: true` pada benda yang memang sengaja bertumpuk
+Satu adegan 2–4 aksi, masing-masing tepat di katanya; satu aksi besar pada satu waktu. `jeda` per adegan (detik) memberi napas sesudah aksi: cap di kata terakhir butuh jeda 1,3–1,5 supaya sempat terbaca. `longgar: true` pada benda yang memang sengaja bertumpuk
 supaya `cek` tidak menganggapnya tabrakan. `sampai` juga berlaku untuk label.
 
 ## Jangan jadi salinan
 Pola boleh sama, tetapi kalimat, judul penutup, warna wilayah, susunan sampul, dan letak tanda air dibuat berbeda dari video yang ditiru. Sebut "durian" (topiknya) di judul dan suara dalam 2 detik pertama.
 
 ## Ukuran baku (1080×1920, 30 fps)
-Judul y 340, 24 huruf/dtk · pil y 456, lalu +104 · benda 440–500 px (300 px bila tiga benda sekaligus) di y ±1050 · teks bawah y 1500 · muncul memantul 0,45 dtk, lewat 12% ·
+Judul y 340, 24 huruf/dtk · pil y 456, lalu +104 · benda utama 500–720 px, pendamping 290–390 px (±360 px bila tiga pilihan sekaligus) di y ±1050 · teks bawah y 1535 (`teks_y`) · muncul memantul 0,45 dtk, lewat 12% ·
 benda mengambang ±6 px tiap 3,7 dtk · kilat putih 0,27 dtk maksimal 2 kali (sesudah hook, sebelum penutup) · tanpa musik, hanya pop, desir, ketikan pelan · −14 LUFS.
-Lebar peta: provinsi 170–300 km, kabupaten 55–90 km, kecamatan 15–23 km, desa 8–13 km.
+Lebar peta: provinsi 170–300 km, kabupaten 55–90 km, kecamatan 15–23 km, desa 4,5–8 km supaya bendanya besar di layar HP.
+
+**Suara**: laki-laki = `TTS_PROFIL=galang_dokumenter`, perempuan = bawaan (Citra). Semangat per adegan ditulis di `emosi.json`. Kalimat di bawah 2,1 kata/detik dikencangkan dengan ffmpeg `atempo` 1,04–1,11 dari berkas yang ada, jangan dibuat ulang.
+**Klaim juara**: kalau peringkatnya sudah lewat, tahunnya wajib diucapkan dan ditulis ("Tahun 2022", stiker DATA 2022).
 
 ## Benda miniatur (`alat/diorama/miniatur.py`, `benda_*.py`)
 `env/bin/python miniatur.py benda --ukuran 900 --sampel 96 [nama …]` → PNG transparan, 1–4 menit per benda (uji dulu dengan `--ukuran 420 --sampel 24`, ±10 detik). PNG jadinya ada di `alat/diorama/benda/`, tinggal disalin ke proyek. Sudah ada: `durian`, `durian_satu`, `durian_bagus`, `durian_hambar`, `paket`, `pohon`,
-`gunung`, `bunga`, `rumah_kecil`, `warga`, `gunungan_diarak`, `rumah` (rumah Jawa dengan halaman penuh durian), `warung`, `gunungan`, `motor_keranjang`.
+`gunung`, `bunga`, `rumah_kecil`, `warga`, `gunungan_diarak`, `rumah` (rumah Jawa dengan halaman penuh durian), `warung`, `gunungan`, `motor_keranjang`, `piala` (piala emas berisi durian).
 Benda baru: fungsi ber-`@benda("nama")` di `benda_alam.py`, `benda_bangunan.py`, `benda_festival.py`, atau berkas `benda_*.py` baru (tambahkan ke baris impor di `miniatur.py`) memakai `kotak`, `batang`, `bahan`, `durian`, `salin`; cahaya dan kameranya sama untuk semua benda.
 Harus terbaca di lebar 280 px: sedikit bentuk besar, siluet jelas, warna hangat. Tanpa tulisan, merek, atau bendera.
 
 ## Sampul
-Blok `"sampul"`: `kamera`, `wilayah`, `judul` (dua baris: putih, lalu kuning), `pin`, `benda`. Baris 1 = kejutannya, baris 2 = tempatnya, **nama daerah harus ada** ("1.000+ POHON DURIAN / DI 1 DESA KLATEN!"). Bendanya jangan sama dengan sampul yang ditiru.
+Blok `"sampul"`: `kamera`, `wilayah`, `judul` (dua baris: putih, lalu kuning), `pin`, `benda`. Baris 1 = kejutannya, baris 2 = tempatnya, **nama daerah harus ada** ("1.000+ POHON DURIAN / DI 1 DESA KLATEN!"). Bendanya jangan sama dengan sampul yang ditiru. `stiker`: `[{"teks": "DATA|2022", "x", "y", "ukuran", "warna"}]` untuk tahun data.
 Semua yang penting di y 240–1680 supaya aman dipotong 3:4 di grid.
 
 ## Yang dijaga pemeriksa (`cek`)

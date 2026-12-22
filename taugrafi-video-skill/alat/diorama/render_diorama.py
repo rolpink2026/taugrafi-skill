@@ -158,7 +158,7 @@ def susun_kamera(S):
             if q is None: return bawaan
             c = titik(q["pusat"]) if "pusat" in q else bawaan[:2]; lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c[1])))); z = zoom_km(q["lebar_km"], lat) if "lebar_km" in q else bawaan[2]
             pw = 2 ** z * 256; return (c[0] - q.get("dx", 0) / pw, c[1] - q.get("dy", 0) / pw, z)       # dx, dy: letak pusat di layar relatif ke tengah
-        a = buka(k.get("dari"), akhir); b = buka(k.get("ke"), a); s["kam"] = (a, b, k.get("mulai", 0.0), k.get("lama", clamp(d - .4, 1.5, 7.5))); akhir = b
+        a = buka(k.get("dari"), akhir); b = buka(k.get("ke"), a); m = detik(s, k["mulai"]) - s["t0"] if isinstance(k.get("mulai"), str) else k.get("mulai", 0.0); s["kam"] = (a, b, m, k.get("lama", clamp(d - .4, 1.5, 7.5))); akhir = b
         if s["i"] == 0 and "dari" not in k: sys.exit("adegan 0 butuh kamera.dari")
 def kamera(s, t):
     a, b, m, l = s["kam"]; e = tengah3((t - s["t0"] - m) / l); z = a[2] + (b[2] - a[2]) * e; r = 2 ** (b[2] - a[2])
@@ -280,7 +280,8 @@ def siapkan():
     S = susun(); muat_peta(); susun_kamera(S)
     for s in S:
         s["wil"] = [dict(w, t=detik(s, w.get("pemicu"), .0)) for w in s.get("wilayah", [])]
-        J = s.get("judul"); s["jd"] = dict(J, t=detik(s, J.get("pemicu"), .35)) if J else None
+        J = s.get("judul"); J = J if isinstance(J, list) else [J] if J else []; s["jds"] = [dict(j, t=detik(s, j.get("pemicu"), .35)) for j in J]; s["jd"] = s["jds"][0] if J else None      # judul boleh daftar: berganti di tengah adegan
+        s["tk"] = detik(s, s["kilat"]) if isinstance(s.get("kilat"), str) else s["t0"] if s.get("kilat") else None                       # kilat: true = awal adegan, "kata" = saat kata itu
         s["pl"] = [dict(p, t=detik(s, p.get("pemicu"), .7 + .5 * i), y=p.get("y", (456 if J else 340) + 104 * i)) for i, p in enumerate(s.get("pil", []))]
         s["bd"] = [dict(b, t=detik(s, b.get("pemicu"), .8), uk=b.get("ukuran", 300), z_akhir=s["kam"][1][2]) for b in s.get("benda", [])]
         for b in s["bd"]:
@@ -357,7 +358,7 @@ def lapisan_peta(img, s, S, t, kam, hil):
             c.arc(x, y, 15 * e, 0, 7); c.set_source_rgba(0, 0, 0, .35); c.fill(); c.arc(x, y, 12 * e, 0, 7); c.set_source_rgb(1, 1, 1); c.fill(); c.arc(x, y, 7.5 * e, 0, 7); c.set_source_rgb(r, g, b); c.fill()
     _sf.flush()
     def topeng():
-        y = np.arange(H, dtype=np.float32); a = 1 - .80 * np.clip((620 - y) / 90, 0, 1) if s["jd"] or s["pl"] else np.ones(H); a = a * (1 - .60 * np.clip(1 - np.abs(y - SB.get("teks_y", 1500)) / 75, 0, 1) ** .5); return np.dstack([(np.repeat(a[:, None], W, 1) * 255).astype(np.uint8)] * 4)
+        y = np.arange(H, dtype=np.float32); a = 1 - .80 * np.clip((640 - y) / 270, 0, 1) if s["jd"] or s["pl"] else np.ones(H); a = a * (1 - .60 * np.clip(1 - np.abs(y - SB.get("teks_y", 1500)) / 75, 0, 1) ** .5); return np.dstack([(np.repeat(a[:, None], W, 1) * 255).astype(np.uint8)] * 4)
     ov = cv2.multiply(_ov, simpan(("tp", bool(s["jd"] or s["pl"])), topeng), scale=1 / 255); ia = 255 - ov[..., 3]; o = cv2.multiply(img, cv2.merge([ia, ia, ia]), scale=1 / 255); return cv2.add(o, cv2.cvtColor(ov[..., :3], cv2.COLOR_BGR2RGB))
 
 def vinyet():
@@ -423,7 +424,7 @@ def bingkai(S, t):
             for k in range(70):
                 w = ("#ffd23f", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#ffffff")[k % 6]; g = simpan(("kf", w), lambda: pra(Image.new("RGBA", (26, 14), rgb(w) + (255,)))); x0, y0, v, f = R.uniform(0, W), R.uniform(-900, -40), R.uniform(520, 900), R.uniform(0, 6.3); tempel(img, g, x0 + 50 * math.sin(u * 3 + f), y0 + v * u, abs(math.cos(u * 6 + f)) * .7 + .35, clamp((3 - u) / .6) * hil, u * 260 + f * 57)
     if s["jd"] and t > s["jd"]["t"]:                                     # judul diketik
-        J = s["jd"]; txt = isi_hitung(J, t); n = len(txt) if J.get("hitung") else min(len(txt), int((t - J["t"]) * SB.get("ketik_per_detik", 24)) + 1); w = rgb(KUNING if J.get("warna", "kuning") == "kuning" else PUTIH); im, sz, ox, oy = g_teks(txt, F_JUDUL, J.get("ukuran", 92), w, 3, maks=940)
+        J = [j for j in s["jds"] if j["t"] < t][-1]; txt = isi_hitung(J, t); n = len(txt) if J.get("hitung") else min(len(txt), int((t - J["t"]) * SB.get("ketik_per_detik", 24)) + 1); w = rgb(KUNING if J.get("warna", "kuning") == "kuning" else PUTIH); im, sz, ox, oy = g_teks(txt, F_JUDUL, J.get("ukuran", 92), w, 3, maks=940)
         def ketik():
             if n >= len(txt): return pra(im)
             q = im.copy(); x = int(ox + font(F_JUDUL, sz).getlength(txt[:n]) + 1); d = np.asarray(q).copy(); d[:, x:] = 0; return pra(Image.fromarray(d))
@@ -437,7 +438,7 @@ def bingkai(S, t):
         q = s["aj"]["teks"]; n = min(len(q), int((t - s["aj"]["t"]) * 24) + 1); im, sz, ox, oy = g_teks(q, F_SUB, 44, rgb(KUNING), 2, maks=900); d = np.asarray(im).copy(); d[:, int(ox + font(F_SUB, sz).getlength(q[:n]) + 1):] = 0 if n < len(q) else d[:, int(ox + font(F_SUB, sz).getlength(q[:n]) + 1):]; tempel(img, pra(Image.fromarray(d)), W / 2, s["aj"].get("y", 1280))
     tempel(img, simpan("merek", lambda: pra(g_teks(SB.get("merek", ""), F_SEMI, 27, (235, 235, 228), 0, (0, 2, 4, .6))[0])), SB.get("merek_x", 210), SB.get("merek_y", 186), 1, .78)
     tempel(img, simpan("kredit", lambda: pra(g_teks(SB.get("kredit", ""), F_SEMI, 19, (225, 228, 222), 0, (0, 1, 3, .7), maks=1010)[0])), W / 2, 1880, 1, .62)
-    if s.get("kilat") and t - s["t0"] < .27: k = .92 * (1 - (t - s["t0"]) / .27); img = cv2.addWeighted(img, 1 - k, np.full_like(img, 255), k, 0)
+    if s["tk"] is not None and 0 <= t - s["tk"] < .27: k = .92 * (1 - (t - s["tk"]) / .27); img = cv2.addWeighted(img, 1 - k, np.full_like(img, 255), k, 0)
     f = clamp((S[-1]["t1"] - t) / .40); return img if f >= 1 else (img * f).astype(np.uint8)
 
 # ------------------------------------------------------------------ suara: pop di unsur, desir di gerak besar
@@ -457,7 +458,9 @@ def bunyi(S):
         for c in s["kl"]: E.append((c["t"], "kilau", 1))
         for x in s["kf"]: E += [(x, "sapu", .9), (x + .1, "kilau", .8)]
         for c in s["sb"]: E += [(c["t"], "sapu", 1)] + [(c["t"] + k * .07, "pop", .45) for k in range(8)]
-        for J in [s["jd"]] + s["pl"]:
+        E += [(J["t"] + i / 24, "tik", .5) for J in s["jds"][1:] if not J.get("hitung") for i in range(0, len(J["teks"]), 2)]
+        if s["tk"] and s["tk"] > s["t0"]: E.append((s["tk"], "desir", 1))
+        for J in s["jds"] + s["pl"]:
             if J and J.get("hitung"): E += [(J["t"] + J["hitung"][2] * (k / 22) ** 1.5, "tik", 1.5) for k in range(22)] + [(J["t"] + J["hitung"][2], "kilau", .8)]
         for p in s["pn"]: E.append((p["t"], "sapu", .7))
         for k, J in (("jd", s["jd"]), ("aj", s["aj"])):
@@ -512,11 +515,11 @@ def cek(S):
                     ox, oy = min(a[3], b[3]) - max(a[1], b[1]), min(a[4], b[4]) - max(a[2], b[2])
                     if ox > 6 and oy > 6 and not (a[5] == b[5] == "benda" and a[0] == b[0]): catat(f"{a[0]} menabrak {b[0]}", t)
             t += .2
-        ev = sorted([s["t0"]] + [x["t"] for k in ("pl", "bd", "lb", "pn", "tb", "wil", "cp", "sb", "kl") for x in s[k]] + [b[k] for b in s["bd"] for k in ("t2", "ts") if k in b] + [b["jalan"]["t"] + b["jalan"].get("lama", 1.6) for b in s["bd"] if "jalan" in b] + ([s["jd"]["t"]] if s["jd"] else []) + ([s["aj"]["t"]] if s["aj"] else [])) + [s["t1"]]
+        ev = sorted([s["t0"]] + [x["t"] for k in ("pl", "bd", "lb", "pn", "tb", "wil", "cp", "sb", "kl") for x in s[k]] + [b[k] for b in s["bd"] for k in ("t2", "ts") if k in b] + [b["jalan"]["t"] + b["jalan"].get("lama", 1.6) for b in s["bd"] if "jalan" in b] + [j["t"] for j in s["jds"]] + ([s["aj"]["t"]] if s["aj"] else [])) + [s["t1"]]
         for a, b in zip(ev, ev[1:]):
             gerak = s["t0"] + s["kam"][2] + s["kam"][3]
             if b - max(a, min(b, gerak)) > 2.2 or b - a > 4.5: catat(f"adegan {s['i']}: tidak ada hal baru selama {b - a:.1f} dtk", a)
-        teks = " ".join([l["teks"] for l in s["lb"]] + [p["teks"] for p in s["pl"]] + ([s["jd"]["teks"]] if s["jd"] else [])).lower()
+        teks = " ".join([l["teks"] for l in s["lb"]] + [p["teks"] for p in s["pl"]] + [j["teks"] for j in s["jds"]]).lower()
         for n in SB["peta"].get("wajib_ditandai", []):
             if re.search(r"\b" + re.escape(n.lower()) + r"\b", s["vo"].lower()) and n.lower() not in teks: catat(f"adegan {s['i']}: '{n}' disebut tetapi tidak ditandai", s["t0"])
     for k, v in M.items(): print(f"[cek] {v[0]:.1f}" + (f"-{v[-1]:.1f}" if len(v) > 1 else "") + f"  {k}")
@@ -538,6 +541,7 @@ def sampul(keluar):
     y_ = c.get("judul_y", 400)
     for txt, w, sz in ((c["judul"][0], (255, 255, 255), c.get("ukuran", [104, 150])[0]), (c["judul"][1], rgb("#ffc91f"), c.get("ukuran", [104, 150])[1])):
         im, s_, *_ = g_teks(txt, SB.get("huruf", {}).get("sampul", "ArchivoBlack-Regular.ttf"), sz, w, 9, (0, 10, 12, .85), maks=990); tempel(img, pra(im), W / 2, y_); y_ += s_ * .62 + c.get("ukuran", [104, 150])[1] * .58
+    for k in c.get("stiker", []): tempel(img, g_ledak(k["teks"], pil_warna(k.get("warna", "merah")), k.get("ukuran", 44)), k["x"], k["y"], 1, 1, k.get("rot", -8))
     m = SB.get("merek_sampul");
     if m: im, w = g_pil(m, rgb(c.get("warna_merek", "#f26b1d")), sz=34, tinggi=70, r=35, tepi=5, pad=34); tempel(img, pra(im), W / 2, c.get("merek_y", 276))
     Image.fromarray(img).save(keluar, quality=94); print("sampul:", keluar)
