@@ -1,4 +1,4 @@
-# Arsip percobaan: "Kang Duren" dan "Bu Duren" (Durian Pekalongan)
+# Gaya 8 "Kang Duren" dan gaya 9 "Bu Duren" (Durian Pekalongan)
 
 User menilai hasilnya jelek (22-12-2026). Pakai hanya kalau namanya disebut.
 

@@ -1,0 +1,17 @@
+# Daftar gaya video (jawaban untuk "kita punya gaya apa saja?")
+
+| No | Nama (sebut ini) | Cocok untuk | Contoh video | Mesin / kunci |
+|---|---|---|---|---|
+| 1 | **Malam Tahun Baru** | acara malam di satu kota: neon, gedung 3D, terjun ala superhero | Tahun Baru Jogja (draf 9) | 3D, `nye_jogja` (bawaan mesin 3D) |
+| 2 | **Sumbu Filosofi** | sejarah dan budaya: siang ke neon, kartu ilustrasi 3D, judul emas | Sumbu Filosofi Jogja | 3D, `sumbu_filosofi` |
+| 3 | **Kabupaten Polaroid** | wilayah luas, tempat berjauhan: malam, foto polaroid | Tahun Baru Magelang (draf 4) | 3D, `kabupaten_polaroid` |
+| 4 | **Jalur Kuliner** | berburu kuliner + rute: siang, pohon 3D, kartu info | Durian Kaligesing | 3D, `jalur_kuliner` |
+| 5 | **Rute Festival** | acara tersebar se-kabupaten: sore, malam, sampai fajar | Tahun Baru Borobudur & Magelang | 3D, `rute_festival` |
+| 6 | **Jelajah Popup** | daftar tempat, penuh foto, intro cuplikan | Durian Candimulyo | 3D, `jelajah_popup` + `references/resep-jelajah-popup.md` |
+| 7 | **Peta Diorama** | satu daerah diceritakan singkat: peta datar, miniatur 3D | Durian Klaten | diorama, `contoh/klaten_durian/` |
+| 8 | **Kang Duren** | lucu: maskot durian bicara, suara laki-laki heboh | Durian Pekalongan | diorama, `contoh/pekalongan_durian/` |
+| 9 | **Bu Duren** | lucu: ibu-ibu pasar, dialog dua suara | Durian Pekalongan versi Ibu | diorama, `contoh/pekalongan_durian/ibu_pasar/` |
+
+Gaya 8 dan 9 dipakai hanya kalau user menyebut namanya (penilaian user 22-12-2026: "jelek semua").
+Mesin lama di luar daftar: Rute 2D "Lewat Sini Ajah" (`contoh/ciamis_drini/`) dan Daerah 2D (`contoh/durian_tg/`).
+Gaya baru: tambahkan di sini, di `panduan/index.html`, dan di `SKILL.md`.

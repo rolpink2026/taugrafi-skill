@@ -66,7 +66,7 @@ Huruf di `fonts/`: Abril Fatface (judul), Poppins ExtraBold/Bold/SemiBold, Archi
 Satu adegan 2–4 aksi, masing-masing tepat di katanya; satu aksi besar pada satu waktu. `jeda` per adegan (detik) memberi napas sesudah aksi: cap di kata terakhir butuh jeda 1,3–1,5 supaya sempat terbaca. `longgar: true` pada benda yang memang sengaja bertumpuk
 supaya `cek` tidak menganggapnya tabrakan. `sampai` juga berlaku untuk label.
 
-## Mode gokil (ARSIP PERCOBAAN, dua varian bernama)
+## Mode gokil: gaya 8 "Kang Duren" dan gaya 9 "Bu Duren"
 | Nama | Isi | Contoh |
 |---|---|---|
 | **Kang Duren** | maskot durian jadi pembawa acara, suara `gokil` | `contoh/pekalongan_durian/` |
