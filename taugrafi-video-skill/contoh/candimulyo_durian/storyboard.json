@@ -3231,7 +3231,7 @@
     {
      "jenis": "stiker",
      "teks": "KIRI!",
-     "pemicu": 8.43,
+     "pemicu": 7.88,
      "durasi": 1.2,
      "x": 300,
      "y": 760,
@@ -3454,6 +3454,7 @@
      "foto": "foto/giyarto.jpg",
      "kredit": "RADAR MAGELANG",
      "cap": "±90%",
+     "cap_y": -34,
      "baris": [
       {
        "ikon": "pohon",
@@ -3489,10 +3490,6 @@
      {
       "penanda": "PUSAT DURIAN",
       "pemicu": 0.4
-     },
-     {
-      "penanda": "BU SRI",
-      "pemicu": 1.2
      }
     ]
    },
@@ -3501,7 +3498,7 @@
      "pemicu": 0.5,
      "jarak_km": 3.0,
      "miring": 44,
-     "arah": 60,
+     "arah": 0,
      "ease": "inOutSine",
      "penanda": "PUSAT DURIAN"
     },
@@ -3509,7 +3506,7 @@
      "pemicu": 3.84,
      "jarak_km": 2.13,
      "miring": 52,
-     "arah": 95,
+     "arah": 30,
      "ease": "inOutSine",
      "penanda": "PUSAT DURIAN"
     },
@@ -3517,7 +3514,7 @@
      "pemicu": 7.53,
      "jarak_km": 1.7,
      "miring": 56,
-     "arah": 130,
+     "arah": 60,
      "ease": "inOutSine",
      "penanda": "PUSAT DURIAN"
     }
@@ -3546,6 +3543,7 @@
      "ulasan": 774,
      "foto": "foto/pusat.jpg",
      "cap": "TUNAI!",
+     "cap_y": -34,
      "baris": [
       {
        "ikon": "jam",
@@ -3684,6 +3682,11 @@
      {
       "penanda": "2 · MAS HARI",
       "pemicu": 0.6
+     },
+     {
+      "penanda": "BU SRI",
+      "pemicu": 0.35,
+      "label": false
      }
     ]
    },
@@ -3842,8 +3845,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/pikul.jpg",
-     "pemicu": 7.54,
-     "durasi": 3.1,
+     "pemicu": 8.49,
+     "durasi": 2.15,
      "penanda": "3 · PAK MAHMUDI",
      "kredit": "Foto: TelusuRI",
      "fokus": [
@@ -3855,8 +3858,8 @@
    ],
    "info": [
     {
-     "pemicu": 5.64,
-     "durasi": 2.02,
+     "pemicu": 5.59,
+     "durasi": 3.02,
      "y": 940,
      "nama": "Mahmudi Durian",
      "lokasi": "Suran, Surojoyo",
@@ -4149,7 +4152,7 @@
      "gambar": "foto/narti.jpg",
      "fokus": [
       0.42,
-      0.42
+      0.26
      ],
      "warna": "hijau",
      "isi": [
@@ -4414,6 +4417,7 @@
      "foto": "foto/pinus2.jpg",
      "kredit": "KOMPASIANA",
      "cap": "±RP3 RIBU",
+     "cap_y": -34,
      "baris": [
       {
        "ikon": "jam",

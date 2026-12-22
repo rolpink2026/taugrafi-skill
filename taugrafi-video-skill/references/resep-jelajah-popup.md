@@ -81,6 +81,10 @@ Penanda: `"1 · DRINI": {"lonlat": [110.577, -8.138], "warna": "biru", "gumpal":
 - **`y` selalu ditulis** untuk popup besar supaya tidak menutup judul adegan (y 400): `duel` 930, `kipas` 930, `cek` 935 dengan `tinggi_foto` 250,
   `kilat` 1015 dengan `tinggi_baris` 78. Kalau `duel` punya `judul` sendiri: `y` 900 dan judul adegan ditunda sampai duel selesai.
 - `"radar": false` di semua adegan selain hook (siang hari gelombangnya tidak terlihat, tetapi suaranya tetap berbunyi).
+- Stiker KANAN!/KIRI! muncul **sebelum** kamera meninggalkan tikungan (±0,6 detik sebelum kata "kanan"/"kiri"), bukan sesudahnya.
+- Kartu `info` tampil minimal 3 detik, supaya bintang dan chip-nya sempat terbaca sebelum foto berikutnya.
+- Dua pin berdekatan di adegan yang sama: pilih `arah` kamera yang membuatnya berdampingan, dan jangan jatuhkan pin tempat yang belum disebut.
+- Nama tempat panjang di kartu: `"cap_y": -34` supaya cap tidak menutupi namanya. Foto orang di `cek`: `fokus` y ±0,25 supaya kepala tidak terpotong.
 - Satu efek besar pada satu waktu: `layar` selesai dulu, baru kartu `info`.
 - Tiap tempat punya satu warna dan satu nomor yang sama di pin, gelembung, kartu, dan pil. Warna yang dikenal: `oranye`, `hijau`, `biru`, `merah`, `kuning`,
   `ungu`, `tosca`, `pink`, `emas`, `putih`, atau `#rrggbb`.

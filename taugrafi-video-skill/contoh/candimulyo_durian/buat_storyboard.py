@@ -68,7 +68,7 @@ for u in (.3, .5, .7, .85, 1):
 kam.append(dict(pemicu=round(L[2] - .1, 2), lon=IKH[0], lat=IKH[1], jarak_km=26, miring=26, arah=42, ease='inOutSine'))
 S[2].update(judul='LEWAT MANA?', judul_pemicu=.2, pil=[dict(teks='JL. MAGELANG · LURUS TERUS', warna='biru', pemicu='lurus'), dict(teks='LAMPU MERAH BLABAK · BELOK KANAN', warna='merah', pemicu=round(tb - .1, 2)), dict(teks='±500 M LAGI · BELOK KIRI', warna='biru', pemicu='setengah'), dict(teks='±42 KM · ±1 JAM DARI TUGU JOGJA', warna='emas', pemicu=round(tc, 2))],
   peta=dict(lon=110.28, lat=-7.6, zoom=12, gumpalan=[dict(penanda='TUGU JOGJA', pemicu=t0), dict(penanda='MUNTILAN', pemicu='Muntilan.'), dict(penanda='BLABAK', pemicu=round(tb - .3, 2))]), kamera3d=kam,
-  popup=[dict(jenis='stiker', teks='KANAN!', pemicu=round(tk_ - .05, 2), durasi=1.25, x=800, y=880, warna='merah', rot=.08), dict(jenis='stiker', teks='KIRI!', pemicu=round(tl - .05, 2), durasi=1.2, x=300, y=760, warna='biru', rot=-.1)])
+  popup=[dict(jenis='stiker', teks='KANAN!', pemicu=round(tk_ - .05, 2), durasi=1.25, x=800, y=880, warna='merah', rot=.08), dict(jenis='stiker', teks='KIRI!', pemicu=round(tl - .6, 2), durasi=1.2, x=300, y=760, warna='biru', rot=-.1)])
 # 3 ikhtisar lima titik + gelembung foto
 IK = [('gapura', 215, 10, 'emas'), ('gantung', -290, -330, 'merah'), ('mahmudi', -290, 30, 'hijau'), ('sadek', 215, 10, 'ungu'), ('pinus', 215, 30, 'tosca')]
 S[3].update(judul='5 TITIK PILIHAN', judul_y=300, judul_pemicu=.1, pil=[], peta=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13, gumpalan=[dict(penanda=p, pemicu=round(.1 + .32 * j, 2), **({'label': False} if j in (1, 2) else {})) for j, p in enumerate(LIMA)]),
@@ -78,25 +78,25 @@ S[3].update(judul='5 TITIK PILIHAN', judul_y=300, judul_pemicu=.1, pil=[], peta=
 tl4 = tk(4, 'jadi', 6.0)
 S[4].update(judul='KAMPUNG DURIAN', judul_pemicu=.2, pil=[dict(teks='DUSUN MANTENAN · DESA GIYANTI', warna='emas', pemicu='Kampung')], peta=dict(lon=110.2984, lat=-7.4869, zoom=15, gumpalan=[dict(penanda='1 · MANTENAN', pemicu=.3)]), kamera3d=orbit('1 · MANTENAN', L[4], -20, 45),
   popup=[layar('gapura', .95, 2.2, '1 · MANTENAN', 'Berita Magelang', utuh=True), layar('teras', round(tl4, 2), L[4] - tl4 - .1, '1 · MANTENAN', 'Berita Magelang', fokus=[.42, .6], geser=-.25)],
-  info=[info(3.0, tl4 + .2, nama='Kampung Durian Mantenan', lokasi='Desa Giyanti, Candimulyo', nomor=1, warna='emas', foto=foto('giyarto'), kredit='RADAR MAGELANG', cap='±90%', baris=[dict(ikon='pohon', teks='Petani durian'), dict(ikon='keranjang', teks='Pedagang durian')])])
+  info=[info(3.0, tl4 + .2, nama='Kampung Durian Mantenan', lokasi='Desa Giyanti, Candimulyo', nomor=1, warna='emas', foto=foto('giyarto'), kredit='RADAR MAGELANG', cap='±90%', cap_y=-34, baris=[dict(ikon='pohon', teks='Petani durian'), dict(ikon='keranjang', teks='Pedagang durian')])])
 # 5 Pusat Durian
-S[5].update(judul='PUSAT DURIAN', judul_pemicu=.2, pil=[dict(teks='ULASAN TERBANYAK · 774', warna='oranye', pemicu='ulasannya')], peta=dict(lon=110.2991, lat=-7.4874, zoom=15, gumpalan=[dict(penanda='PUSAT DURIAN', pemicu=.4), dict(penanda='BU SRI', pemicu=1.2)]), kamera3d=orbit('PUSAT DURIAN', L[5], 60, 130, 3.0, 1.7),
+S[5].update(judul='PUSAT DURIAN', judul_pemicu=.2, pil=[dict(teks='ULASAN TERBANYAK · 774', warna='oranye', pemicu='ulasannya')], peta=dict(lon=110.2991, lat=-7.4874, zoom=15, gumpalan=[dict(penanda='PUSAT DURIAN', pemicu=.4)]), kamera3d=orbit('PUSAT DURIAN', L[5], 0, 60, 3.0, 1.7),
   foto=[dict(gambar=foto('pusat'), pemicu=.7, judul='PUSAT DURIAN', kredit='RUMAH SOLAR JOGJA / YOUTUBE', y=760, durasi=2.4, sisi=1)],
-  info=[info(3.25, L[5] - .35, nama='Pusat Durian Candimulyo', lokasi='Mantenan, Giyanti', nomor=1, warna='oranye', rating=4.4, ulasan=774, foto=foto('pusat'), cap='TUNAI!', baris=[dict(ikon='jam', teks='08.00–19.00'), dict(ikon='uang', teks='Tunai saja')])])
+  info=[info(3.25, L[5] - .35, nama='Pusat Durian Candimulyo', lokasi='Mantenan, Giyanti', nomor=1, warna='oranye', rating=4.4, ulasan=774, foto=foto('pusat'), cap='TUNAI!', cap_y=-34, baris=[dict(ikon='jam', teks='08.00–19.00'), dict(ikon='uang', teks='Tunai saja')])])
 # 6 Pak Tohirin & Bu Narti
 S[6].update(judul='PAK TOHIRIN & BU NARTI', judul_pemicu=.2, pil=[dict(teks='WARUNG DI TERAS RUMAH · MANTENAN', warna='emas', pemicu='warung')], peta=dict(lon=110.30077, lat=-7.48601, zoom=15, gumpalan=[dict(penanda='PAK TOHIRIN', pemicu=.4)]), kamera3d=orbit('PAK TOHIRIN', L[6], 150, 215, 3.0, 1.7),
   popup=[layar('tohirin', .95, 2.6, 'PAK TOHIRIN', 'Radar Jogja', fokus=[.42, .6], geser=.3), dict(jenis='stiker', teks='25+ TAHUN!', pemicu='dua', durasi=2.0, x=900, y=880, fs=38, warna='merah', rot=.08)],
   info=[info(3.6, L[6] - .35, nama='Durian Pak Tohirin', lokasi='Mantenan, Giyanti', nomor=1, warna='emas', rating=4.5, ulasan=19, foto=foto('narti'), kredit='DETIKJATENG', baris=[dict(ikon='cek', teks='Jual 25 tahun lebih'), dict(ikon='uang', teks='Harga ikut ukuran')])])
 # 7 Mas Hari
-S[7].update(judul='DURIAN MAS HARI', judul_pemicu=.2, pil=[dict(teks='DESA SUROJOYO', warna='merah', pemicu='Surojoyo,')], peta=dict(lon=110.26856, lat=-7.49231, zoom=15, gumpalan=[dict(penanda='2 · MAS HARI', pemicu=.6)]), kamera3d=orbit('2 · MAS HARI', L[7], -30, 40),
+S[7].update(judul='DURIAN MAS HARI', judul_pemicu=.2, pil=[dict(teks='DESA SUROJOYO', warna='merah', pemicu='Surojoyo,')], peta=dict(lon=110.26856, lat=-7.49231, zoom=15, gumpalan=[dict(penanda='2 · MAS HARI', pemicu=.6), dict(penanda='BU SRI', pemicu=.35, label=False)]), kamera3d=orbit('2 · MAS HARI', L[7], -30, 40),
   foto=[dict(gambar=foto('gantung'), pemicu=.9, judul='LAPAK CANDIMULYO', kredit='KOMPAS.ID · FOTO SUASANA', y=760, durasi=2.3, sisi=-1)],
   info=[info(3.35, L[7] - .35, nama='Durian Mas Hari', lokasi='Surojoyo, Candimulyo', nomor=2, warna='merah', rating=4.9, ulasan=101, foto=foto('gantung'), kredit='FOTO SUASANA', cap='HAMPIR 5!', baris=[dict(ikon='jam', teks='06.34–00.34'), dict(ikon='cek', teks='100+ ulasan')])])
 # 8 Pak Mahmudi: panjat & dikerek
 tp, tt, ti = tk(8, 'pohon', 3.0), tk(8, 'terus', 5.4), tk(8, 'diikat', 7.5)
 S[8].update(judul='KEBUN PAK MAHMUDI', judul_pemicu=round(tp + .1, 2), pil=[dict(teks='DUSUN SURAN · SUROJOYO', warna='hijau', pemicu='kebun')], peta=dict(lon=110.26694, lat=-7.49139, zoom=15, gumpalan=[dict(penanda='3 · PAK MAHMUDI', pemicu=.35)]), kamera3d=orbit('3 · PAK MAHMUDI', L[8], 30, 100, 4.0, 2.1),
   popup=[layar('mahmudi', .8, tp - .8 + .2, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.52, .5], geser=.1), layar('panjat', round(tp + .15, 2), tt - tp, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.6, .45], zoom=1.02), dict(jenis='stiker', teks='30 METER!', pemicu='tiga', durasi=1.5, x=285, y=1040, fs=60, warna='hijau'),
-         layar('pikul', round(ti, 2), L[8] - ti - .1, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.62, .5], geser=.4)],
-  info=[info(round(tt + .1, 2), ti + .12, nama='Mahmudi Durian', lokasi='Suran, Surojoyo', nomor=3, warna='hijau', rating=4.4, ulasan=74, foto=foto('suran'), kredit='TELUSURI', baris=[dict(ikon='jam', teks='Buka 24 jam'), dict(ikon='uang', teks='Tunai saja')])])
+         layar('pikul', round(ti + .95, 2), L[8] - ti - 1.05, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.62, .5], geser=.4)],
+  info=[info(round(tt + .05, 2), ti + 1.07, nama='Mahmudi Durian', lokasi='Suran, Surojoyo', nomor=3, warna='hijau', rating=4.4, ulasan=74, foto=foto('suran'), kredit='TELUSURI', baris=[dict(ikon='jam', teks='Buka 24 jam'), dict(ikon='uang', teks='Tunai saja')])])
 # 9 Pak Sadek
 S[9].update(judul='DURIAN PAK SADEK', judul_pemicu=.2, pil=[dict(teks='MASUK TVRI JOGJA · JULI 2025', warna='ungu', pemicu='Pak')], peta=dict(lon=110.26806, lat=-7.51, zoom=15, gumpalan=[dict(penanda='4 · PAK SADEK', pemicu=.6)]), kamera3d=orbit('4 · PAK SADEK', L[9], 200, 265),
   foto=[dict(gambar=foto('sadek'), pemicu=.9, judul='KETAN & MENTEGA', kredit='TVRI YOGYAKARTA', y=760, durasi=2.3, sisi=1)],
@@ -110,7 +110,7 @@ S[11].update(judul='AWAS ANYEP!', judul_pemicu=.1, pil=[], peta=dict(lon=TENGAH[
   popup=[dict(jenis='lotre', pemicu=.4, durasi=round(L[11] - .8, 2), y=900, judul='DURIAN LOTRE', sub='1 pohon, rasanya bisa beda', hasil=['MANIS', 'MANIS', 'ANYEP'], henti=['pohon', 'manis,', 'anyep.'])])
 # 12 tips anti zonk
 S[12].update(judul='BIAR NGGAK ZONK', judul_pemicu=.1, pil=[], peta=dict(lon=110.2984, lat=-7.4869, zoom=14, gumpalan=[]), kamera3d=[dict(pemicu=.5, lon=110.2984, lat=-7.4869, jarak_km=5.0, miring=50, arah=110, ease='inOutSine'), dict(pemicu=round(L[12] - 1, 2), lon=110.302, lat=-7.482, jarak_km=4.0, miring=52, arah=170, ease='inOutSine')],
-  popup=[dict(jenis='cek', pemicu=.3, durasi=round(L[12] - .75, 2), y=935, tinggi_foto=250, judul='TIPS ANTI ZONK', gambar=foto('narti'), fokus=[.42, .42], warna='hijau', isi=[dict(teks='Minta dicicipi dulu', pemicu='dicicipi'), dict(teks='Sepakati: anyep boleh tukar', pemicu='ditukar.'), dict(teks='Datang hari biasa', pemicu='biasa,'), dict(teks='Bawa uang tunai', pemicu='antre.')])])
+  popup=[dict(jenis='cek', pemicu=.3, durasi=round(L[12] - .75, 2), y=935, tinggi_foto=250, judul='TIPS ANTI ZONK', gambar=foto('narti'), fokus=[.42, .26], warna='hijau', isi=[dict(teks='Minta dicicipi dulu', pemicu='dicicipi'), dict(teks='Sepakati: anyep boleh tukar', pemicu='ditukar.'), dict(teks='Datang hari biasa', pemicu='biasa,'), dict(teks='Bawa uang tunai', pemicu='antre.')])])
 # 13 daftar kilat: papan 8 lapak lain
 tm, tbt, ts = tk(13, 'di', 2.3), tk(13, 'di', 7.0, 1), tk(13, 'simpan', 12.0)
 def baris(nama, lokasi, warna, pemicu, rating, ulasan, jam=None, f=None, fk=None):
@@ -128,7 +128,7 @@ S[13].update(judul=None, pil=[], peta=dict(lon=110.30, lat=-7.492, zoom=14, gump
 # 14 Lembah Pinus
 S[14].update(judul='LEMBAH PINUS', judul_pemicu=.2, pil=[dict(teks='DESA SURODADI · CANDIMULYO', warna='tosca', pemicu='Lembah')], peta=dict(lon=110.31989, lat=-7.46419, zoom=15, gumpalan=[dict(penanda='5 · LEMBAH PINUS', pemicu=.3)]), kamera3d=orbit('5 · LEMBAH PINUS', L[14], 160, 215, 4.0, 2.2),
   popup=[layar('pinus', .9, 2.3, '5 · LEMBAH PINUS', 'Situs Desa Surodadi', fokus=[.4, .5], geser=.3)],
-  info=[info(3.15, L[14] - .3, nama='Lembah Pinus Magelang', lokasi='Tepus Wetan, Surodadi', nomor=5, warna='tosca', rating=4.7, ulasan=206, foto=foto('pinus2'), kredit='KOMPASIANA', cap='±RP3 RIBU', baris=[dict(ikon='jam', teks='08.00–17.00'), dict(ikon='uang', teks='Tiket ±Rp3 ribu')])])
+  info=[info(3.15, L[14] - .3, nama='Lembah Pinus Magelang', lokasi='Tepus Wetan, Surodadi', nomor=5, warna='tosca', rating=4.7, ulasan=206, foto=foto('pinus2'), kredit='KOMPASIANA', cap='±RP3 RIBU', cap_y=-34, baris=[dict(ikon='jam', teks='08.00–17.00'), dict(ikon='uang', teks='Tiket ±Rp3 ribu')])])
 # 15 penutup
 tq = tk(15, 'tulis', 6.6)
 S[15].update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[dict(teks='TULIS DI KOMENTAR YA!', warna='oranye', pemicu='Tulis')], peta=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13, gumpalan=[dict(penanda=p, pemicu=.3) for p in LIMA]),

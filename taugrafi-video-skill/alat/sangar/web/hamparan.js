@@ -549,7 +549,7 @@ export class Hamparan {
         g.fillText(tt, cx + 54, cy + 26); g.restore();
       });
       if (f.cap && t > capT) {                                                             // cap stempel menghantam
-        const u = t - capT, k = clamp(u / 0.18), sc = 2.6 - 1.6 * E.outCubic(k), qx = x0 + w - 150, qy = y0 - 6;
+        const u = t - capT, k = clamp(u / 0.18), sc = 2.6 - 1.6 * E.outCubic(k), qx = x0 + w - 150, qy = y0 - 6 + (f.cap_y ?? 0);
         g.save(); g.translate(qx, qy); g.rotate(-0.18); g.scale(sc, sc); g.globalAlpha *= clamp(u / 0.08);
         g.font = '32px "TG Tebal"'; const cw = g.measureText(f.cap).width + 44;
         rrect(g, -cw / 2, -32, cw, 64, 12); g.fillStyle = 'rgba(255,253,247,0.92)'; g.fill();
