@@ -100,6 +100,7 @@ async function mulai() {
   for (const r of D.peta.rute || []) if (r.t != null) sfx(r.t, r.putus ? 'kibas' : 'garis', r.putus ? 0.6 : 0.8);
   const ctaD = G.cta_durasi || 3.0;
   sfx(D.T - ctaD, 'whoosh'); sfx(D.T - ctaD + 1.35, 'klik'); sfx(D.T - ctaD + 1.4, 'ding'); sfx(D.T - ctaD + 1.42, 'kilau', 0.8);
+  for (const [pt, pj, pv] of ham.popup.suara()) sfx(pt, pj, pv);   // suara popup & efek foto
   SFX.sort((p, q) => p.t - q.t);
 
   // tingkat suasana per adegan: [malam luar, malam dalam, neon dalam, neon luar]; bisa ditimpa per adegan (a.suasana)

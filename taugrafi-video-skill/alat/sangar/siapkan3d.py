@@ -83,16 +83,27 @@ def kata_whisper(model, s):
         i = j
     return [[w, round(s["t0"] + a, 3), round(s["t0"] + max(b, a + 0.06), 3)] for w, (a, b) in zip(toks, tm)]
 
+# waktu kata disimpan per berkas suara (sidik isi wav + teks), jadi menyiapkan ulang tanpa ganti suara tidak mendengar ulang
+import hashlib
+SIMPAN = P("vo/_kata_simpan.json"); simpanan = {}
+if os.path.exists(SIMPAN):
+    try: simpanan = json.load(open(SIMPAN))
+    except Exception: simpanan = {}
+def sidik(s): return hashlib.sha1(open(P(s["wav"]), "rb").read() + s["vo"].encode()).hexdigest()
 model = None
-if "--tanpa-whisper" not in sys.argv:
+if "--tanpa-whisper" not in sys.argv and any(sidik(s) not in simpanan for s in SC):
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel("small", device="cpu", compute_type="int8")
     except Exception as e:
         print("[info] whisper tidak bisa dipakai, pakai perkiraan:", e)
 for s in SC:
-    s["kata"] = kata_whisper(model, s) if model else kata_proporsional(s)
-    print(f"adegan {s['i']}: {s['t0']:.2f}-{s['t1']:.2f}  {len(s['kata'])} kata  ({'whisper' if model else 'perkiraan'})")
+    asal, sd = "perkiraan", sidik(s)
+    if "--tanpa-whisper" not in sys.argv and sd in simpanan: asal = "simpanan"; s["kata"] = [[w, round(s["t0"] + a, 3), round(s["t0"] + b, 3)] for w, a, b in simpanan[sd]]
+    elif model: asal = "whisper"; s["kata"] = kata_whisper(model, s); simpanan[sd] = [[w, round(a - s["t0"], 3), round(b - s["t0"], 3)] for w, a, b in s["kata"]]
+    else: s["kata"] = kata_proporsional(s)
+    print(f"adegan {s['i']}: {s['t0']:.2f}-{s['t1']:.2f}  {len(s['kata'])} kata  ({asal})")
+if model: json.dump(simpanan, open(SIMPAN, "w"), ensure_ascii=False)
 
 def waktu(s, pemicu, geser=-0.12):
     """detik absolut saat frasa pemicu mulai diucapkan (atau angka detik dari awal adegan)."""
@@ -353,6 +364,19 @@ for s in SC:
     if s.get("gempa_pemicu") is not None: a["gempa_t"] = waktu(s, s["gempa_pemicu"])
     if s.get("kembang_api_pemicu") is not None: a["kembang_api_t"] = waktu(s, s["kembang_api_pemicu"])
     if s.get("foto"): a["foto"] = [dict(f, t=waktu(s, f.get("pemicu"))) for f in s["foto"]]   # polaroid lokasi
+    if s.get("judul_y"): a["judul_y"] = s["judul_y"]   # geser judul adegan ini (bawaan 400)
+    if s.get("popup"):   # popup & efek foto (web/popup.js): pemicu di tiap popup, di isi[], kiri, kanan
+        a["popup"] = []
+        for f in s["popup"]:
+            q = dict(f, t=waktu(s, f.get("pemicu")))
+            if f.get("henti"): q["henti"] = [round(waktu(s, x) - q["t"], 3) if isinstance(x, str) else x for x in f["henti"]]   # kata = berhenti tepat saat diucapkan
+            if f.get("isi"): q["isi"] = [dict(x, t=waktu(s, x.get("pemicu"))) for x in f["isi"]]
+            for k in ("kiri", "kanan"):
+                if f.get(k):
+                    q[k] = dict(f[k])
+                    if f[k].get("pemicu") is not None: q[k]["t"] = waktu(s, f[k]["pemicu"])
+                    if f[k].get("sampai") is not None: q[k]["t1"] = waktu(s, f[k]["sampai"])
+            a["popup"].append(q)
     if s.get("info"): a["info"] = [dict(f, t=waktu(s, f.get("pemicu"))) for f in s["info"]]   # kartu info lokasi (rating bintang, chip, cap)
     m = s.get("peta") or {}
     a["gumpalan"] = [dict(g, t=waktu(s, g.get("pemicu"))) for g in m.get("gumpalan", [])]

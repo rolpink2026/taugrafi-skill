@@ -86,6 +86,15 @@ def sfx_bank():
     t = tt(0.25); x = np.zeros(len(t)); x[:int(0.012 * SR)] += hp(rng.standard_normal(int(0.012 * SR)), 2000) * 0.9
     i2 = int(0.09 * SR); x[i2:i2 + int(0.02 * SR)] += hp(rng.standard_normal(int(0.02 * SR)), 1500) * 0.7
     B['jepret'] = norm(x + 0.2 * lp(rng.standard_normal(len(t)), 800) * np.exp(-t * 18), 0.7)
+    t = tt(0.30); n = bp(rng.standard_normal(len(t)), 2500, 11000); B['sabet'] = norm(n * np.exp(-((t - 0.13) / 0.05) ** 2) + 0.5 * sweep(5200, 1400, 0.30) * np.exp(-((t - 0.13) / 0.045) ** 2), 0.75)   # sabetan pisau
+    t = tt(0.42); x = np.zeros(len(t))                                                                      # krek: kulit durian terbelah
+    for k in range(26):
+        st = 0.30 * rng.random() ** 1.6; u = np.maximum(0, t - st); x += (t >= st) * rng.standard_normal(len(t)) * np.exp(-u * rng.uniform(90, 260)) * rng.uniform(0.4, 1)
+    B['krek'] = norm(lp(hp(x, 350), 7500) + 0.5 * sweep(210, 70, 0.42) * np.exp(-t * 16), 0.9)
+    t = tt(2.0); x = np.zeros(len(t)); st = 0.0                                                             # gulir: gulungan mesin slot melambat
+    while st < 1.95:
+        u = np.maximum(0, t - st); x += (t >= st) * np.sin(2 * np.pi * 1450 * u) * np.exp(-u * 210) * (1 - 0.35 * st); st += 0.045 + 0.05 * (st / 2.0) ** 2
+    B['gulir'] = norm(x, 0.45)
     t = tt(0.05); B['klik'] = norm(hp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 160) + 0.5 * np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 120), 0.8)
     return B
 
@@ -183,7 +192,7 @@ def main():
     mus *= (MUS * (1 - DUCK * np.clip(g * 1.6, 0, 1)))[None, :]
     sfx = np.zeros((2, N)); B = sfx_bank()
     vol = {'menukik': .55, 'dentum': .7, 'kilau': .3, 'radar': .38, 'whoosh': .42, 'kibas': .32, 'hantam': .6, 'pop': .42, 'ding': .32,
-           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6, 'lambat': .5, 'jepret': .45}
+           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6, 'lambat': .5, 'jepret': .45, 'sabet': .6, 'krek': .7, 'gulir': .4}
     cues = json.load(open(os.path.join(PROJ, 'sfx3d.json')))
     for c in cues:
         s = B.get(c['j']);

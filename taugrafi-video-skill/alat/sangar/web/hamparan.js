@@ -1,6 +1,7 @@
 // Lapisan 2D di atas render 3D: awan pembuka, judul kinetik, pil, subtitle karaoke, label (wilayah, pin, sungai,
 // gunung, kota), HUD peta (koordinat, kompas), transisi kilat, ajakan follow + kursor, kredit.
 import { E, clamp, prog, spring, warna, hash, pulse, lerp } from './util.js';
+import { Popup } from './popup.js';
 
 const W = 1080, H = 1920;
 const EMAS = ['#fff1a8', '#ffd23f', '#f2a100'];
@@ -69,6 +70,7 @@ export class Hamparan {
     this.oc = document.createElement('canvas'); this.oc.width = W; this.oc.height = 300; this.og = this.oc.getContext('2d');
     this.kw = (this.D.kata_kunci || []).map(s => s.toLowerCase()).sort((a, b) => b.length - a.length);
     this.prepSub(); this.prepPeta();
+    this.popup = new Popup(this.D, this.base); await this.popup.load();   // popup & efek foto (opsional)
     this.foto = {};                     // polaroid lokasi: gambar dimuat sekali
     for (const a of this.D.adegan) for (const f of a.foto || []) if (!this.foto[f.gambar]) {
       try { this.foto[f.gambar] = await createImageBitmap(await (await fetch(this.base + f.gambar)).blob()); } catch (e) { console.log('[sangar] foto gagal ' + f.gambar); }
@@ -152,6 +154,7 @@ export class Hamparan {
     this.hud(t, F);
     this.labelPeta(t, F);
     this.labelWilayah(t, F);
+    this.popup.bawah(g, t, F);
     if (F.kartu) {
       g.save(); g.globalAlpha = 0.75 * F.kartu.alpha; rrect(g, F.kartu.x - 92, F.kartu.y - 17, 184, 34, 17); g.fillStyle = 'rgba(8,12,20,0.75)'; g.fill(); g.restore();
       const lab = (F.kartu.a && F.kartu.a.kartu_label) || 'ILUSTRASI AI';
@@ -164,14 +167,15 @@ export class Hamparan {
       const ps = a.pils || (a.pil ? [a.pil] : []);
       ps.forEach((p, i) => this.pil(t, a, p, ps[i + 1] ? ps[i + 1].t : null));
     }
-    this.subtitle(t);
     this.polaroid(t);
     this.info(t);
+    this.popup.atas(g, t, F);
+    this.subtitle(t);
     this.transisi(t);
     this.kembangApi(t);
     this.cta(t, F);
     this.kredit(t, F);
-    const fade = Math.min(clamp(t / 0.3), clamp((D.T - t) / 0.45));
+    const fade = Math.min(this.popup.awal ? 1 : clamp(t / 0.3), clamp((D.T - t) / 0.45));
     if (fade < 1) { g.globalAlpha = 1 - fade; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
     return this.cv;
   }

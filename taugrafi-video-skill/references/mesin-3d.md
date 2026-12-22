@@ -166,6 +166,28 @@ user mengirim foto, atau unduh dari komputer sendiri). Cadangan: **potret 3D** d
 `node render3d.mjs <proyek> --potret potret.json` (`[{keluar, t, penanda|lon/lat, jarak_km, miring, arah, fov, siang}]`,
 pin disembunyikan, landmark tampil) dengan kredit jujur "VISUAL 3D".
 
+### Popup & efek foto (`web/popup.js`, opsional)
+Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Semua `pemicu` boleh kata di VO atau detik dari awal adegan. Suara efek otomatis.
+
+| `jenis` | Hasil | Kunci penting |
+|---|---|---|
+| `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus` |
+| `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `utuh: true` untuk foto mendatar yang tidak boleh terpotong |
+| `gelembung` | foto bundar bernomor menempel di pin (peta ikhtisar) | `gambar`, `penanda`, `nomor`, `dx`, `dy`, `r` |
+| `duel` | dua kartu foto bertabrakan, ledakan VS; yang disebut membesar | `judul`, `kiri`/`kanan`: `gambar`, `judul`, `sub`, `pemicu`, `sampai` |
+| `lotre` | mesin slot durian senang/sedih | `hasil` (3 kata), `henti` (kata atau detik), `judul`, `sub` |
+| `kipas` | kartu varietas; yang disebut maju ke depan | `isi[]`: `gambar`, `judul`, `sub`, `cap`, `pemicu`; `catatan` |
+| `cek` | daftar tips tercentang satu per satu | `judul`, `gambar`, `tinggi_foto`, `isi[]`: `teks`, `pemicu` |
+| `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
+| `hujan` | durian berjatuhan dan memantul | `durasi`, `n` |
+
+- Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).
+- `fokus: [x, y]` (0..1) menentukan bagian foto yang tampak di layar tegak. Judul ada di y≈400: jangan sampai menutupi wajah; tunda `judul_pemicu` atau pakai `judul_y` per adegan.
+- `layar` 2–2,6 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
+- Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
+- Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
+- Waktu kata disimpan di `vo/_kata_simpan.json`, jadi `siapkan3d.py` berikutnya hanya beberapa detik selama suaranya sama.
+
 ### Judul
 Preset A–J (bawaan gaya acuan: **J**): `"judul_preset": "C"` (font di `alat/sangar/fonts_pilihan/`, contoh visual di `panduan/index.html`):
 A Poppins kuning-oranye/putih · B Fredoka putih/pink · C Fredoka pink pastel/putih · D Baloo 2 kuning/ungu · E Baloo 2 putih/biru ·
