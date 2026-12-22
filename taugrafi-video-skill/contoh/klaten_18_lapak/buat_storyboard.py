@@ -144,7 +144,7 @@ s('kilat2').update(judul=None, pil=[], peta=peta((110.53, -7.655), 14, *[G(n, .3
 # ---------------- bonus & penutup
 ta, T = tk('bonus', 'airnya', 3.6), l('bonus'); PG = 'UMBUL PONGGOK'
 s('bonus').update(judul='UMBUL PONGGOK', judul_pemicu=.2, pil=[pil('POLANHARJO · KLATEN', 'tosca', 'Umbul')], peta=peta(PIN[PG][0], 13, G(PG, 2.0)), 
-popup=[layar('ponggok', ta + .15, 2.1, PG, 'Foto: Anton Wisuda / Mongabay Indonesia', fokus=[.6, .55], geser=.3)], info=[info(ta + 2.35, T - .3, nama='Umbul Ponggok', lokasi='Ponggok, Polanharjo', warna='tosca', rating=4.5, ulasan=23400, foto=foto('ponggokatas'), kredit='MONGABAY', baris=[dict(ikon='jam', teks='Sen–Jum 08–16'), dict(ikon='jam', teks='Sab–Min 07–17')])])
+popup=[layar('ponggok', ta + .15, 1.55, PG, 'Foto: Anton Wisuda / Mongabay Indonesia', fokus=[.6, .55], geser=.3)], info=[info(ta + 1.75, T - .25, nama='Umbul Ponggok', lokasi='Ponggok, Polanharjo', warna='tosca', rating=4.5, ulasan=23400, foto=foto('ponggokatas'), kredit='MONGABAY', baris=[dict(ikon='jam', teks='Sen–Jum 08–16'), dict(ikon='jam', teks='Sab–Min 07–17')])])
 tq, T = tk('penutup', 'tulis', 4.8), l('penutup')
 s('penutup').update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[pil('TULIS DI KOMENTAR YA!', 'oranye', 'Tulis')], peta=peta(TENGAH, 13), 
   popup=[tiga('penutup', tk('penutup', 'pasar', 1.4), tk('penutup', 'kampung', 2.4), tk('penutup', 'pinggir', 3.4), tq + .1, ('TIM PASAR', 'TIM KAMPUNG', 'PINGGIR JALAN')), dict(jenis='hujan', pemicu=round(tq + .6, 2), durasi=2.4, n=30)])

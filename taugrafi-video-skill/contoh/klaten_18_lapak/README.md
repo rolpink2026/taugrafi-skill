@@ -1,5 +1,7 @@
 # Contoh: 18 Lapak Durian Klaten (gaya Jelajah Popup, satu kabupaten)
 
+VO final: Citra (`citra_cerita_teman`), 2.428 huruf, sekali buat. Ucapan khusus: "LK" → "El Ka", "smoothie" → "smuti". Kalimat pembuka `atempo` 1,05 (menyamakan dengan draf membuatnya 1,18 dan terburu-buru). `kata.json` = waktu kata suara final.
+
 Turunan `candimulyo_durian` untuk tempat yang tersebar **satu kabupaten**. Naskah, fakta, dan caption: `taugrafi-skill/contoh/19-daftar-durian-klaten-18-lapak.md`. Sumber foto: `sumber_foto.md`.
 
 Yang beda dari Candimulyo:
