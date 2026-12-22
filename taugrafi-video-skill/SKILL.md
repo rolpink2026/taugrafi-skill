@@ -27,7 +27,7 @@ Kalau user minta video tapi **belum ada naskah**:
 2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
    menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
-3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
+3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3.6, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
    Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
    **Hemat kuota Cartesia**: selama draf pakai gTTS gratis (bawaan). Cartesia (`VO_FINAL=1`) HANYA sesudah user meng-oke-kan
@@ -40,7 +40,12 @@ Kalau user minta video tapi **belum ada naskah**:
 6. **Cek gambar diam dulu** (mode `still`), perbaiki tabrakan, baru render penuh (`render_all.sh`
    atau `render_daerah.py ... render`). Buat lembar kontak dan kirim ke user.
 
-Panduan bergambar semua kemampuan (preset judul A–I, cahaya, kamera, suara): `panduan/index.html`.
+7. **Intro cuplikan** (bawaan untuk video daftar lokasi/kuliner, pilihan user karena menahan penonton): ±6 detik potongan
+   paling menarik diulang di depan dengan judul & kalimat pembuka sendiri, lalu lingkaran membesar masuk ke video aslinya.
+   Isi blok `"intro"` di `storyboard.json`, lalu sesudah video utama jadi:
+   `python3 alat/sangar/intro_cuplikan.py <proyek> video_utama.mp4 keluar.mp4`. Rincian: `references/mesin-3d.md`.
+
+Panduan bergambar semua kemampuan (preset judul A–J, cahaya, kamera, suara): `panduan/index.html`.
 Mesin 3D: setelah langkah 1–5, `siapkan3d.py` → `render3d.mjs --still` (kirim lembar kontak) →
 `audio3d.py` → `render3d.mjs --render`. Rincian, opsi `"3d"`, dan suasana senja/malam neon: `references/mesin-3d.md`.
 

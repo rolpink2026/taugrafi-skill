@@ -15,6 +15,7 @@ Peringatan musim **boleh** (beat Tips), karena penonton benar-benar akan berangk
 
 | # | Beat | Waktu | Isi wajib |
 |---|---|---|---|
+| 0 | **Intro cuplikan** (bawaan) | ±6 dtk | Bagian paling ditunggu diulang di depan, biasanya ikhtisar dengan pin berfoto berjatuhan. Satu atau dua kalimat, 9–12 kata: momen + jumlah + tempat ("Lagi musim durian! Ini lima titik pilihan di Candimulyo, Magelang."). Jangan membocorkan jawaban hook. Lalu lingkaran membesar masuk ke hook (`taugrafi-video-skill`, `intro_cuplikan.py`). |
 | 1 | **Hook** | 0–12 dtk | Momen/musim + tempat + janji panduan: "Musim durian sudah tiba! Di [kecamatan], ada belasan lapak… Ini peta lengkapnya, dari [A] sampai [B]!" Boleh 1 angka besar yang terverifikasi (target kunjungan, jumlah lapak). Kalau hook panjang, pecah jadi 2 beat (Hook + Target) supaya layar tidak kosong |
 | 2 | **Rute** | 8–12 dtk | Lewat mana dari kota asal: 2–3 nama jalan/kota berurutan + jarak total ("Dari Jogja, lewat Jalan Godean sampai Kenteng… Sekitar 28 kilometer, kamu sudah masuk Kaligesing.") |
 | 3 | **Ikhtisar** | 3–5 dtk | Satu kalimat yang mengumumkan jumlah titik: "Ada delapan titik di sepanjang jalur ini, kita lihat satu per satu!" (layar: peta ikhtisar, pin bernomor jatuh berurutan) |

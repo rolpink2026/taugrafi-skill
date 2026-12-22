@@ -89,6 +89,13 @@ if (opt('potret')) {   // potret 3D dari spek [{keluar, t, penanda|lon/lat, jara
   await browser.close(); server.close(); process.exit(0);
 }
 
+if (opt('posisi')) {   // posisi pin di layar: --posisi "NAMA PIN" --detik 29.2 -> "posisi x y"
+  const { browser, page } = await buka('[w0]');
+  const q = await page.evaluate(([n, t]) => window.posisiPin(n, t), [opt('posisi'), parseFloat(opt('detik') || '0')]);
+  console.log(q && q.on ? `posisi ${q.x.toFixed(1)} ${q.y.toFixed(1)}` : 'pin tidak terlihat');
+  await browser.close(); server.close(); process.exit(0);
+}
+
 if (opt('still')) {
   const { browser, page } = await buka('[w0]');
   const info = await page.evaluate(() => ({ INFO: window.INFO, SFX: window.SFX }));

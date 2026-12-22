@@ -175,6 +175,7 @@ async function mulai() {
     return ham.draw(t, renderer.domElement, F);
   }
 
+  window.posisiPin = (nama, t) => { render(t); const p = Object.values(lap.pins).find(x => x.nama === nama); return p && p.head ? proj(p.head) : null; };   // titik pin di layar (transisi intro)
   window.renderAt = async (t, q = 0.92) => render(t).toDataURL('image/jpeg', q);
   // potret 3D (untuk polaroid): {t, penanda|lon/lat, jarak_km, miring, arah, fov} -> JPEG tanpa teks
   window.renderPotret = async (P) => {

@@ -136,6 +136,7 @@ export class Popup {
     g.lineWidth = 6; g.strokeStyle = col; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); penuh(g, img, x - r, y - r, 2 * r, 2 * r, 1.08 + 0.05 * Math.sin(t * 0.9), p.fokus); g.restore();
     const u = lt / 0.55; if (u < 1) { g.save(); g.globalAlpha = 1 - u; g.lineWidth = 8 * (1 - u) + 1; g.strokeStyle = col; g.beginPath(); g.arc(x, y, r + 20 + 80 * E.outCubic(u), 0, 7); g.stroke(); g.restore(); }
     if (p.nomor != null && s > 0.6) { g.save(); g.fillStyle = col; g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.arc(x - r * 0.72, y - r * 0.72, 27, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = '32px "TG Tebal"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(p.nomor), x - r * 0.72, y - r * 0.72 + 2); g.restore(); }
+    if (p.nama && s > 0.6) { g.save(); g.font = '23px "TG Tebal"'; const w = g.measureText(p.nama).width + 34, lx = clamp(x, w / 2 + 20, W - w / 2 - 20), ly = y + r + 12; g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 10; g.shadowOffsetY = 4; rr(g, lx - w / 2, ly, w, 42, 12); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent'; rr(g, lx - w / 2, ly, 8, 42, 4); g.fillStyle = col; g.fill(); g.fillStyle = '#26221b'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.nama, lx + 4, ly + 22); g.restore(); }   // label nama di bawah foto (pin berdempetan)
   }
 
   // ------------------------------------------------------------ duel VS

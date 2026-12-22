@@ -43,7 +43,7 @@
 [Penutup] Jadi, seratus ribu tadi mau kamu apakan? Tim satu yang pasti, atau tim empat untung-untungan? Tulis di komentar ya!
 
 ## Storyboard
-Intro cuplikan 6 detik: kamera mundur, lima pin berfoto jatuh → durian utuh terbelah → terjun ke Mantenan → duel Rp100 ribu (1 besar lawan 4 kecil) → rute Jogja–Blabak–Candimulyo dengan stiker KANAN!/KIRI! → 5 pin bernomor dengan gelembung foto → tiap lokasi: pin, foto, kartu info → kipas tiga varietas → mesin "Durian Lotre" → daftar tips tercentang → papan DAFTAR KILAT (8 lapak, pin Bateh jatuh) → Lembah Pinus → duel "Tim mana?" dan hujan durian.
+Intro cuplikan 6 detik: kamera mundur, lima pin berfoto jatuh → lingkaran membesar dari pin Mantenan → durian utuh terbelah → terjun ke Mantenan → duel Rp100 ribu (1 besar lawan 4 kecil) → rute Jogja–Blabak–Candimulyo dengan stiker KANAN!/KIRI! → 5 pin bernomor dengan gelembung foto → tiap lokasi: pin, foto, kartu info → kipas tiga varietas → mesin "Durian Lotre" → daftar tips tercentang → papan DAFTAR KILAT (8 lapak, pin Bateh jatuh) → Lembah Pinus → duel "Tim mana?" dan hujan durian.
 
 ## Caption
 Bawa Rp100 ribu ke kampung durian, kamu pilih yang mana? 🍈

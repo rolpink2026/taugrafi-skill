@@ -1,4 +1,14 @@
 {
+ "intro": {
+  "adegan": 3,
+  "mundur": 1.6,
+  "judul": "MUSIM DURIAN!",
+  "teks": "Lagi musim durian!|Ini lima titik pilihan|di Candimulyo, Magelang.",
+  "transisi": "lingkaran",
+  "transisi_detik": 0.7,
+  "pusat": "1 · MANTENAN",
+  "warna": "#ffd23f"
+ },
  "judul_video": "Durian Candimulyo, Magelang",
  "kredit": "Citra: Esri · Peta: © OpenStreetMap (OpenFreeMap) · Batas: BIG · Rating: Google Maps · Foto: sumber tertera",
  "label_wilayah": "KEC. CANDIMULYO",
@@ -1501,8 +1511,8 @@
     "lebar": 10,
     "naik": 0.25,
     "adegan": 2,
-    "pemicu": 0.3,
-    "durasi": 3.84
+    "pemicu": 0.24,
+    "durasi": 4.32
    },
    {
     "titik": [
@@ -1580,7 +1590,7 @@
     "lebar": 10,
     "naik": 0.25,
     "adegan": 2,
-    "pemicu": 4.76,
+    "pemicu": 5.24,
     "durasi": 1.0
    },
    {
@@ -2879,8 +2889,8 @@
     "lebar": 10,
     "naik": 0.25,
     "adegan": 2,
-    "pemicu": 8.14,
-    "durasi": 1.94
+    "pemicu": 8.28,
+    "durasi": 1.72
    }
   ],
   "model": []
@@ -2933,12 +2943,12 @@
    "kartu": null,
    "radar": false,
    "judul": "SERATUS RIBU?",
-   "judul_pemicu": 5.32,
+   "judul_pemicu": 5.24,
    "pil": [
     {
      "teks": "KEC. CANDIMULYO · KAB. MAGELANG",
      "warna": "oranye",
-     "pemicu": 5.52
+     "pemicu": 5.44
     }
    ],
    "peta": {
@@ -2958,7 +2968,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 4.92,
+     "pemicu": 4.84,
      "lon": 110.2984,
      "lat": -7.4869,
      "jarak_km": 3.0,
@@ -2967,7 +2977,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.2,
+     "pemicu": 8.19,
      "lon": 110.2885,
      "lat": -7.4945,
      "jarak_km": 13,
@@ -2980,7 +2990,7 @@
     {
      "jenis": "duel",
      "pemicu": 0.15,
-     "durasi": 4.87,
+     "durasi": 4.79,
      "judul": "RP100 RIBU",
      "y": 900,
      "kiri": {
@@ -3009,7 +3019,7 @@
     },
     {
      "jenis": "hujan",
-     "pemicu": 5.32,
+     "pemicu": 5.24,
      "durasi": 2.0,
      "n": 26
     }
@@ -3031,7 +3041,7 @@
     {
      "teks": "LAMPU MERAH BLABAK · BELOK KANAN",
      "warna": "merah",
-     "pemicu": 4.04
+     "pemicu": 4.46
     },
     {
      "teks": "±500 M LAGI · BELOK KIRI",
@@ -3041,7 +3051,7 @@
     {
      "teks": "±42 KM · ±1 JAM DARI TUGU JOGJA",
      "warna": "emas",
-     "pemicu": 9.78
+     "pemicu": 9.7
     }
    ],
    "peta": {
@@ -3051,7 +3061,7 @@
     "gumpalan": [
      {
       "penanda": "TUGU JOGJA",
-      "pemicu": 0.3
+      "pemicu": 0.24
      },
      {
       "penanda": "MUNTILAN",
@@ -3059,13 +3069,13 @@
      },
      {
       "penanda": "BLABAK",
-      "pemicu": 3.84
+      "pemicu": 4.26
      }
     ]
    },
    "kamera3d": [
     {
-     "pemicu": 0.3,
+     "pemicu": 0.24,
      "lon": 110.36718,
      "lat": -7.78283,
      "jarak_km": 6.5,
@@ -3083,7 +3093,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.38,
+     "pemicu": 1.45,
      "lon": 110.36292,
      "lat": -7.73682,
      "jarak_km": 8.5,
@@ -3092,7 +3102,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.91,
+     "pemicu": 2.05,
      "lon": 110.34242,
      "lat": -7.689,
      "jarak_km": 8.5,
@@ -3101,7 +3111,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.45,
+     "pemicu": 2.66,
      "lon": 110.31931,
      "lat": -7.63305,
      "jarak_km": 8,
@@ -3110,7 +3120,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.99,
+     "pemicu": 3.26,
      "lon": 110.28961,
      "lat": -7.58831,
      "jarak_km": 6.5,
@@ -3119,7 +3129,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.53,
+     "pemicu": 3.87,
      "lon": 110.25905,
      "lat": -7.56812,
      "jarak_km": 4.5,
@@ -3128,7 +3138,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.95,
+     "pemicu": 4.34,
      "lon": 110.25302,
      "lat": -7.55354,
      "jarak_km": 3.0,
@@ -3137,7 +3147,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 4.29,
+     "pemicu": 4.71,
      "lon": 110.2536,
      "lat": -7.5519,
      "jarak_km": 1.9,
@@ -3146,7 +3156,7 @@
      "ease": "outCubic"
     },
     {
-     "pemicu": 8.39,
+     "pemicu": 8.53,
      "lon": 110.2546,
      "lat": -7.551,
      "jarak_km": 1.8,
@@ -3155,7 +3165,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.72,
+     "pemicu": 8.8,
      "lon": 110.26157,
      "lat": -7.53571,
      "jarak_km": 3.2,
@@ -3164,7 +3174,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.11,
+     "pemicu": 9.14,
      "lon": 110.26854,
      "lat": -7.51292,
      "jarak_km": 4.6,
@@ -3173,7 +3183,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.5,
+     "pemicu": 9.48,
      "lon": 110.2818,
      "lat": -7.4948,
      "jarak_km": 5.0,
@@ -3182,7 +3192,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.79,
+     "pemicu": 9.74,
      "lon": 110.29449,
      "lat": -7.48975,
      "jarak_km": 4.6,
@@ -3191,7 +3201,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.08,
+     "pemicu": 10.0,
      "lon": 110.29828,
      "lat": -7.48677,
      "jarak_km": 4.2,
@@ -3200,7 +3210,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.75,
+     "pemicu": 12.73,
      "lon": 110.296,
      "lat": -7.477,
      "jarak_km": 26,
@@ -3213,7 +3223,7 @@
     {
      "jenis": "stiker",
      "teks": "KANAN!",
-     "pemicu": 5.21,
+     "pemicu": 5.69,
      "durasi": 1.25,
      "x": 800,
      "y": 880,
@@ -3223,7 +3233,7 @@
     {
      "jenis": "stiker",
      "teks": "KIRI!",
-     "pemicu": 8.29,
+     "pemicu": 8.43,
      "durasi": 1.2,
      "x": 300,
      "y": 760,
@@ -3252,11 +3262,13 @@
      },
      {
       "penanda": "2 · MAS HARI",
-      "pemicu": 0.42
+      "pemicu": 0.42,
+      "label": false
      },
      {
       "penanda": "3 · PAK MAHMUDI",
-      "pemicu": 0.74
+      "pemicu": 0.74,
+      "label": false
      },
      {
       "penanda": "4 · PAK SADEK",
@@ -3279,7 +3291,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 3.98,
+     "pemicu": 4.01,
      "lon": 110.296,
      "lat": -7.477,
      "jarak_km": 24,
@@ -3294,7 +3306,7 @@
      "gambar": "foto/gapura.jpg",
      "penanda": "1 · MANTENAN",
      "pemicu": 0.62,
-     "durasi": 3.51,
+     "durasi": 3.54,
      "dx": 215,
      "dy": 10,
      "r": 94,
@@ -3306,24 +3318,26 @@
      "gambar": "foto/gantung.jpg",
      "penanda": "2 · MAS HARI",
      "pemicu": 0.94,
-     "durasi": 3.19,
-     "dx": -150,
-     "dy": -190,
+     "durasi": 3.22,
+     "dx": -290,
+     "dy": -330,
      "r": 94,
      "warna": "merah",
-     "nomor": 2
+     "nomor": 2,
+     "nama": "2 · MAS HARI"
     },
     {
      "jenis": "gelembung",
      "gambar": "foto/mahmudi.jpg",
      "penanda": "3 · PAK MAHMUDI",
      "pemicu": 1.26,
-     "durasi": 2.87,
-     "dx": -200,
-     "dy": 90,
+     "durasi": 2.9,
+     "dx": -290,
+     "dy": 30,
      "r": 94,
      "warna": "hijau",
      "nomor": 3,
+     "nama": "3 · PAK MAHMUDI",
      "fokus": [
       0.6,
       0.4
@@ -3334,7 +3348,7 @@
      "gambar": "foto/sadek.jpg",
      "penanda": "4 · PAK SADEK",
      "pemicu": 1.58,
-     "durasi": 2.55,
+     "durasi": 2.58,
      "dx": 215,
      "dy": 10,
      "r": 94,
@@ -3346,7 +3360,7 @@
      "gambar": "foto/pinus.jpg",
      "penanda": "5 · LEMBAH PINUS",
      "pemicu": 1.9,
-     "durasi": 2.23,
+     "durasi": 2.26,
      "dx": 215,
      "dy": 30,
      "r": 94,
@@ -3390,7 +3404,7 @@
      "penanda": "1 · MANTENAN"
     },
     {
-     "pemicu": 4.2,
+     "pemicu": 4.21,
      "jarak_km": 2.93,
      "miring": 52,
      "arah": 12,
@@ -3398,7 +3412,7 @@
      "penanda": "1 · MANTENAN"
     },
     {
-     "pemicu": 8.32,
+     "pemicu": 8.35,
      "jarak_km": 2.1,
      "miring": 56,
      "arah": 45,
@@ -3419,8 +3433,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/teras.jpg",
-     "pemicu": 6.18,
-     "durasi": 3.04,
+     "pemicu": 6.46,
+     "durasi": 2.79,
      "penanda": "1 · MANTENAN",
      "kredit": "Foto: Berita Magelang",
      "fokus": [
@@ -3433,7 +3447,7 @@
    "info": [
     {
      "pemicu": 3.0,
-     "durasi": 3.38,
+     "durasi": 3.66,
      "y": 940,
      "nama": "Kampung Durian Mantenan",
      "lokasi": "Desa Giyanti, Candimulyo",
@@ -3582,7 +3596,7 @@
      "penanda": "PAK TOHIRIN"
     },
     {
-     "pemicu": 4.66,
+     "pemicu": 4.67,
      "jarak_km": 2.13,
      "miring": 52,
      "arah": 182,
@@ -3617,9 +3631,9 @@
      "teks": "25+ TAHUN!",
      "pemicu": "dua",
      "durasi": 2.0,
-     "x": 250,
-     "y": 600,
-     "fs": 50,
+     "x": 900,
+     "y": 880,
+     "fs": 38,
      "warna": "merah",
      "rot": 0.08
     }
@@ -3685,7 +3699,7 @@
      "penanda": "2 · MAS HARI"
     },
     {
-     "pemicu": 4.44,
+     "pemicu": 4.45,
      "jarak_km": 2.93,
      "miring": 52,
      "arah": 5,
@@ -3693,7 +3707,7 @@
      "penanda": "2 · MAS HARI"
     },
     {
-     "pemicu": 8.86,
+     "pemicu": 8.88,
      "jarak_km": 2.1,
      "miring": 56,
      "arah": 40,
@@ -3715,7 +3729,7 @@
    "info": [
     {
      "pemicu": 3.35,
-     "durasi": 6.16,
+     "durasi": 6.18,
      "y": 940,
      "nama": "Durian Mas Hari",
      "lokasi": "Surojoyo, Candimulyo",
@@ -3745,7 +3759,7 @@
    "kartu": null,
    "radar": false,
    "judul": "KEBUN PAK MAHMUDI",
-   "judul_pemicu": 2.88,
+   "judul_pemicu": 2.84,
    "pil": [
     {
      "teks": "DUSUN SURAN · SUROJOYO",
@@ -3774,7 +3788,7 @@
      "penanda": "3 · PAK MAHMUDI"
     },
     {
-     "pemicu": 4.82,
+     "pemicu": 4.83,
      "jarak_km": 2.73,
      "miring": 52,
      "arah": 65,
@@ -3782,7 +3796,7 @@
      "penanda": "3 · PAK MAHMUDI"
     },
     {
-     "pemicu": 9.72,
+     "pemicu": 9.74,
      "jarak_km": 2.1,
      "miring": 56,
      "arah": 100,
@@ -3795,7 +3809,7 @@
      "jenis": "layar",
      "gambar": "foto/mahmudi.jpg",
      "pemicu": 0.8,
-     "durasi": 2.18,
+     "durasi": 2.14,
      "penanda": "3 · PAK MAHMUDI",
      "kredit": "Foto: TelusuRI",
      "fokus": [
@@ -3807,8 +3821,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/panjat.jpg",
-     "pemicu": 2.93,
-     "durasi": 2.44,
+     "pemicu": 2.89,
+     "durasi": 2.8,
      "penanda": "3 · PAK MAHMUDI",
      "kredit": "Foto: TelusuRI",
      "fokus": [
@@ -3831,7 +3845,7 @@
      "jenis": "layar",
      "gambar": "foto/pikul.jpg",
      "pemicu": 7.54,
-     "durasi": 3.08,
+     "durasi": 3.1,
      "penanda": "3 · PAK MAHMUDI",
      "kredit": "Foto: TelusuRI",
      "fokus": [
@@ -3843,8 +3857,8 @@
    ],
    "info": [
     {
-     "pemicu": 5.32,
-     "durasi": 2.34,
+     "pemicu": 5.64,
+     "durasi": 2.02,
      "y": 940,
      "nama": "Mahmudi Durian",
      "lokasi": "Suran, Surojoyo",
@@ -3902,7 +3916,7 @@
      "penanda": "4 · PAK SADEK"
     },
     {
-     "pemicu": 3.84,
+     "pemicu": 3.83,
      "jarak_km": 2.93,
      "miring": 52,
      "arah": 232,
@@ -3910,7 +3924,7 @@
      "penanda": "4 · PAK SADEK"
     },
     {
-     "pemicu": 7.53,
+     "pemicu": 7.51,
      "jarak_km": 2.1,
      "miring": 56,
      "arah": 265,
@@ -3932,7 +3946,7 @@
    "info": [
     {
      "pemicu": 3.35,
-     "durasi": 4.83,
+     "durasi": 4.81,
      "y": 940,
      "nama": "Durian Pak Sadek",
      "lokasi": "Bogelan, Tegalsari",
@@ -3980,7 +3994,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 10.74,
+     "pemicu": 10.72,
      "lon": 110.285,
      "lat": -7.495,
      "jarak_km": 6.5,
@@ -3993,7 +4007,7 @@
     {
      "jenis": "kipas",
      "pemicu": 0.35,
-     "durasi": 10.94,
+     "durasi": 10.92,
      "y": 930,
      "catatan": "FOTO CONTOH · CIRI TIAP LAPAK BISA BEDA",
      "isi": [
@@ -4062,7 +4076,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.31,
+     "pemicu": 7.3,
      "lon": 110.292,
      "lat": -7.489,
      "jarak_km": 5.0,
@@ -4075,7 +4089,7 @@
     {
      "jenis": "lotre",
      "pemicu": 0.4,
-     "durasi": 7.51,
+     "durasi": 7.5,
      "y": 900,
      "judul": "DURIAN LOTRE",
      "sub": "1 pohon, rasanya bisa beda",
@@ -4117,7 +4131,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.34,
+     "pemicu": 8.35,
      "lon": 110.302,
      "lat": -7.482,
      "jarak_km": 4.0,
@@ -4130,7 +4144,7 @@
     {
      "jenis": "cek",
      "pemicu": 0.3,
-     "durasi": 8.59,
+     "durasi": 8.6,
      "y": 935,
      "tinggi_foto": 250,
      "judul": "TIPS ANTI ZONK",
@@ -4175,7 +4189,7 @@
     "gumpalan": [
      {
       "penanda": "BATEH",
-      "pemicu": 8.02
+      "pemicu": 8.12
      }
     ]
    },
@@ -4190,7 +4204,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.62,
+     "pemicu": 7.72,
      "penanda": "1 · MANTENAN",
      "jarak_km": 3.4,
      "miring": 50,
@@ -4199,7 +4213,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.82,
+     "pemicu": 8.92,
      "penanda": "BATEH",
      "jarak_km": 3.8,
      "miring": 48,
@@ -4208,7 +4222,7 @@
      "ease": "inOutCubic"
     },
     {
-     "pemicu": 14.2,
+     "pemicu": 14.15,
      "penanda": "BATEH",
      "jarak_km": 4.6,
      "miring": 46,
@@ -4222,15 +4236,15 @@
      "jenis": "layar",
      "gambar": "foto/lapaksri.jpg",
      "pemicu": 0.1,
-     "durasi": 2.42,
+     "durasi": 2.6,
      "penanda": "1 · MANTENAN",
      "kredit": "Foto: Rumah Solar Jogja / YouTube",
      "utuh": true
     },
     {
      "jenis": "kilat",
-     "pemicu": 2.17,
-     "durasi": 12.33,
+     "pemicu": 2.35,
+     "durasi": 12.1,
      "y": 1015,
      "tinggi_baris": 78,
      "judul": "DAFTAR KILAT",
@@ -4312,8 +4326,8 @@
     {
      "jenis": "stiker",
      "teks": "SIMPAN DULU!",
-     "pemicu": 12.4,
-     "durasi": 1.85,
+     "pemicu": 12.56,
+     "durasi": 1.64,
      "x": 838,
      "y": 452,
      "fs": 42,
@@ -4468,7 +4482,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 6.38,
+     "pemicu": 6.48,
      "lon": 110.296,
      "lat": -7.477,
      "jarak_km": 24,
@@ -4477,7 +4491,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.29,
+     "pemicu": 11.27,
      "lon": 110.296,
      "lat": -7.477,
      "jarak_km": 22,
@@ -4490,7 +4504,7 @@
     {
      "jenis": "duel",
      "pemicu": 0.35,
-     "durasi": 6.18,
+     "durasi": 6.28,
      "y": 930,
      "kiri": {
       "gambar": "foto/daging.jpg",
@@ -4518,7 +4532,7 @@
     },
     {
      "jenis": "hujan",
-     "pemicu": 6.98,
+     "pemicu": 7.08,
      "durasi": 2.2,
      "n": 30
     }

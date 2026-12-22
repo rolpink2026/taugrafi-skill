@@ -173,7 +173,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 |---|---|---|
 | `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus` |
 | `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `utuh: true` untuk foto mendatar yang tidak boleh terpotong |
-| `gelembung` | foto bundar bernomor menempel di pin (peta ikhtisar) | `gambar`, `penanda`, `nomor`, `dx`, `dy`, `r` |
+| `gelembung` | foto bundar bernomor menempel di pin (peta ikhtisar) | `gambar`, `penanda`, `nomor`, `dx`, `dy`, `r`, `nama` (label di bawah foto) |
 | `duel` | dua kartu foto bertabrakan, ledakan VS; yang disebut membesar | `judul`, `kiri`/`kanan`: `gambar`, `judul`, `sub`, `pemicu`, `sampai` |
 | `lotre` | mesin slot durian senang/sedih | `hasil` (3 kata), `henti` (kata atau detik), `judul`, `sub` |
 | `kipas` | kartu varietas; yang disebut maju ke depan | `isi[]`: `gambar`, `judul`, `sub`, `cap`, `pemicu`; `catatan` |
@@ -188,7 +188,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
 - `kilat`: maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
-- **Intro cuplikan:** kalau ada potongan yang lebih menarik dari pembukanya (mis. pin ikhtisar berjatuhan), ulang di depan video dengan kalimat pembuka baru, ±6 detik: `contoh/candimulyo_durian/buat_intro.py`. Jangan salin mentah, suaranya akan mulai di tengah kalimat.
+- **Intro cuplikan:** kalau ada potongan yang lebih menarik dari pembukanya (mis. pin ikhtisar berjatuhan), ulang di depan video, ±6 detik: `intro_cuplikan.py` (bagian di bawah). Jangan salin mentah, suaranya akan mulai di tengah kalimat.
 - `kredit` maks 109 huruf (satu baris); lebih dari itu ujungnya terpotong dan `siapkan3d.py` memberi peringatan. Dahulukan Esri & OpenStreetMap; sumber berita taruh di deskripsi IG.
 - Gambar uji sambil render penuh berjalan: satu proses saja, empat sekaligus pernah menghabiskan memori.
 - Waktu kata disimpan di `vo/_kata_simpan.json`, jadi `siapkan3d.py` berikutnya hanya beberapa detik selama suaranya sama.
@@ -310,3 +310,34 @@ Naskah dramatis: kalimat pendek, pertanyaan retoris ("Tapi tahukah kamu?"), jeda
 - Relief: AWS Terrain Tiles (Mapzen, data terbuka). Musik & efek suara disintesis sendiri (bebas hak cipta).
 - Tanpa GPU: SwiftShader di 4 CPU ±1,7 dtk/frame per worker; 3 worker optimal. Memori ±1 GB per worker.
 - Teks di layar memakai font proyek (`fonts/`): Playfair Display ExtraBold (judul), Poppins ExtraBold/SemiBold.
+
+## Intro cuplikan + transisi (`intro_cuplikan.py`)
+Disetujui user sebagai intro bawaan video daftar lokasi: penonton langsung melihat bagian yang paling ditunggu, baru videonya mulai.
+Potongan aslinya tetap ada di tempatnya. Blok `"intro"` di `storyboard.json` (diabaikan mesin lain):
+
+```json
+"intro": { "adegan": 3, "judul": "MUSIM DURIAN!", "pusat": "1 · MANTENAN",
+           "teks": "Lagi musim durian!|Ini lima titik pilihan|di Candimulyo, Magelang." }
+```
+
+| Kunci | Bawaan | Arti |
+|---|---|---|
+| `adegan` | wajib | nomor adegan yang dicuplik (dari 0). Pilih yang paling ramai: ikhtisar dengan pin berfoto berjatuhan |
+| `teks` | wajib | kalimat pembuka, 9–12 kata, sebut momen + jumlah + tempat; `\|` = ganti baris subtitle |
+| `judul` | judul adegan sebelumnya | judul untuk bagian sebelum adegan itu |
+| `mundur` | 1.6 | mulai sekian detik sebelum adegan, supaya kamera sempat mundur |
+| `transisi` | `lingkaran` | `lingkaran` membesar dari `pusat`, `tutup` mengecil ke `pusat`, `pudar`, `potong` |
+| `transisi_detik` | 0.7 | lama transisi; menumpuk dengan awal video, jadi durasinya tidak bertambah |
+| `pusat` | tengah layar | nama penanda atau `[x, y]` piksel |
+| `warna` | `#ffd23f` | warna cincin |
+
+Urutan: `siapkan3d.py` → `render3d.mjs --still` (menulis `sfx3d.json`) → `render3d.mjs --render utama.mp4 --bisu` →
+`intro_cuplikan.py <proyek> utama.mp4 keluar.mp4`. Alat ini membuat VO intro (aturan `tts.py` yang sama: gratis kecuali `VO_FINAL=1`),
+merender cuplikan, menyusun audio utuh (musik tidak terputus di sambungan), membuat transisi + efek suaranya, lalu menyambung.
+Uji cepat tanpa render penuh: render 2 detik pertama (`--dari 0 --sampai 2 --bisu`) dan pakai sebagai video utama.
+Mengulang hanya sambungannya: tambah `--pakai-cuplikan`. Hasil sudah dikompres untuk dikirim.
+
+- Subtitle intro tidak boleh melintasi pergantian adegan; alat menggeser waktu VO sendiri dan memberi peringatan kalau tidak muat.
+- Kalimat intro harus selesai sebelum transisi (jendela ±6 detik → VO maks ±4,8 detik).
+- Pin berdempetan di ikhtisar: matikan label pinnya (`"label": false` di `gumpalan`) dan beri `nama` pada `gelembung`, supaya namanya tampil di bawah foto.
+- Posisi pin di layar: `node render3d.mjs <proyek> --posisi "NAMA PIN" --detik 29.2`.
