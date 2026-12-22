@@ -139,7 +139,7 @@ s('penutup').update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[p
 for a in S:
     for q in a.get('popup', []):
         for k in [k for k, v in q.items() if v is None]: q.pop(k)
-INTRO = dict(adegan=NO['ikhtisar'], mundur=1.6, judul='BERBURU DURIAN!', teks='Mau berburu durian di Klaten?|Ini peta delapan belas|lapaknya, lengkap!', transisi='lingkaran', transisi_detik=.7, pusat=P7[4], warna='#ffd23f')
+INTRO = dict(adegan=NO['ikhtisar'], mundur=1.6, judul='BERBURU DURIAN!', teks='Mau berburu durian?|Ini delapan belas lapak|di Klaten, lengkap!', transisi='lingkaran', transisi_detik=.7, pusat=P7[4], warna='#ffd23f')
 SB = dict(intro=INTRO, judul_video='18 Lapak Durian Klaten', kredit='Citra: Esri · Peta: © OpenStreetMap (OpenFreeMap) · Batas: BIG · Rating: Google Maps · Foto: sumber tertera',
   label_wilayah='KAB. KLATEN', kata_kunci=['durian', 'Klaten', 'Jatinom', 'Randulanang', 'Merapi', 'Prambanan', 'Jogonalan', 'Karangnongko', 'Rosyid', 'Dalmi', 'Kembang', 'Aris', 'Wahyu', 'Wur', 'Kenzo', 'lotre', 'anyep', 'legit', 'manis', 'pahit', 'cicipi', 'dicicipi', 'tunai', 'gratis', 'smoothie', 'Jack', 'Sogirah', 'Sehono', 'Kebo', 'Ridho', 'Sunarni', 'Rara', 'Yani', 'LK', 'Wiji', 'Boby', 'Ponggok'],
   jeda_antar_adegan=JEDA, peta=dict(mosaic=['mosaic_esri_z13.jpg', 'mosaic_esri_z15.jpg'], wilayah='data/kab.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=12), penanda={k: dict(lonlat=v[0], warna=v[1], gumpal=.04) for k, v in PIN.items()}, rute=RUTE, model=[]),
