@@ -11,7 +11,8 @@ Isi blok "intro" di storyboard.json:
     "transisi": "lingkaran",          lingkaran = membesar dari titik `pusat`; tutup = mengecil ke `pusat`; pudar; potong
     "transisi_detik": 0.7,
     "pusat": "1 · MANTENAN",          nama penanda atau [x, y] piksel; bawaan tengah layar
-    "warna": "#ffd23f"
+    "warna": "#ffd23f",
+    "mbps": 14                        opsional; wajib untuk peta tajam (bawaan 5 Mbps meremukkan detail)
   }
 
 Pakai (sesudah siapkan3d.py dan video utama selesai dirender):
@@ -142,6 +143,7 @@ def transisi(a, b, out):
 siapkan()
 if siap_saja: sys.exit()
 ada = I + '/intro.mp4'; nI = round(G * FPS)
+MB = K.get('mbps')      # kualitas berkas akhir: kosong = 5 Mbps (cukup untuk peta lama); peta tajam butuh 14, kalau tidak jalan & atap remuk saat kamera bergerak
 hitung = lambda f: int(run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().strip(',') or 0)
 if '--pakai-cuplikan' not in sys.argv or not os.path.exists(ada):
     run(['node', 'render3d.mjs', I, '--render', ada, '--workers', '3', '--dari', f'{DARI:.4f}', '--sampai', f'{SAMPAI:.4f}'], cwd=SINI, stdout=open(I + '/render.log', 'w'), stderr=subprocess.STDOUT)
@@ -150,5 +152,5 @@ if NT: transisi(baca(ada, nI - NT, NT), baca(utama, 0, NT), I + '/transisi.mp4')
 F = f'[0:v]trim=end_frame={nI - NT},setpts=PTS-STARTPTS[a];[1:v]trim=start_frame={NT},setpts=PTS-STARTPTS[c];'
 F += '[2:v]setpts=PTS-STARTPTS[b];[a][b][c]concat=n=3:v=1:a=0[v]' if NT else '[a][c]concat=n=2:v=1:a=0[v]'
 run(['ffmpeg', '-v', 'error', '-y', '-i', ada, '-i', utama, *(['-i', I + '/transisi.mp4'] if NT else []), '-i', GB + '/audio3d.wav', '-filter_complex', F, '-map', '[v]', '-map', f'{3 if NT else 2}:a',
-     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-maxrate', '5M', '-bufsize', '10M', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', keluar])
+     '-c:v', 'libx264', *(['-preset', 'medium', '-crf', '20', '-maxrate', f'{MB}M', '-bufsize', f'{2 * MB}M'] if MB else ['-preset', 'veryfast', '-crf', '23', '-maxrate', '5M', '-bufsize', '10M']), '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', keluar])
 print('selesai:', keluar, hitung(keluar), 'frame')

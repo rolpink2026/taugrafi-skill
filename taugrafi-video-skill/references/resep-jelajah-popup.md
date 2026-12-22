@@ -79,6 +79,8 @@ Petanya harus setajam peta hybrid: atap rumah, sawah, dan garis jalan putih tran
 1. `mosaic` z14 + z16, `rinci` satu petak z18 per tempat (dan z16 untuk jalur rute), `"jalan_putih": true`.
 2. Blok `"3d"`: `"pohon": false, "bangunan": false, "tilt_shift": 0, "blur_gerak": 0.2, "terang": 1.4, "rona_wilayah": 0.12, "riak_skala": 0.018, "riak_lebar": 0.0005, "kilat_transisi": 0.3`.
 3. Kamera memakai `terbang`/`putar` dari `contoh/klaten_18_lapak/buat_storyboard.py`: rendah saat pindah, zoom dikunci setelah tiba.
+4. Blok `"intro"`: `"mbps": 14`, dan kirim berkas itu apa adanya (dikompres ulang = buram lagi).
+
 Candimulyo (contoh lama) belum memakai ini; jangan meniru peta dan kameranya, tiru popup dan susunan adegannya saja.
 
 ## Aturan yang membuatnya enak dilihat

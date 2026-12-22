@@ -111,6 +111,9 @@ User menolak draf Durian Klaten karena "petanya buram, kurang detail". Penyebabn
 - Rute: `"naik": 0.06, "kepala_naik": 0.06` supaya garis kuning dan cahayanya menempel di jalan, tidak melayang di sampingnya. Titik garis rapat (±20 m).
 - Memori ±3,5 GB per pekerja: 3 pekerja di mesin 16 GB sudah batasnya, jangan menjalankan alat berat lain. Kecepatan ±2,4 dtk/frame/pekerja.
 
+- **Kompresi berkas akhir ikut menentukan ketajaman**: isi `"mbps": 14` di blok `"intro"`. Bawaan 5 Mbps meremukkan atap dan garis jalan saat kamera bergerak. Jangan mengompres ulang berkas yang dikirim;
+  bandingkan satu frame saat kamera terbang dengan hasil render aslinya sebelum mengirim.
+
 ### Kamera antartempat: rendah, tidak ngebut, berhenti pas
 Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
 - **Zoom dikunci setelah tiba**: 1,7 km, miring 50, `off` −0,07 (pin di atas kartu). Sesudah itu kamera hanya berputar pelan 24–42°.
