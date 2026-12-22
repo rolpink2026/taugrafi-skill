@@ -66,7 +66,14 @@ Huruf di `fonts/`: Abril Fatface (judul), Poppins ExtraBold/Bold/SemiBold, Archi
 Satu adegan 2–4 aksi, masing-masing tepat di katanya; satu aksi besar pada satu waktu. `jeda` per adegan (detik) memberi napas sesudah aksi: cap di kata terakhir butuh jeda 1,3–1,5 supaya sempat terbaca. `longgar: true` pada benda yang memang sengaja bertumpuk
 supaya `cek` tidak menganggapnya tabrakan. `sampai` juga berlaku untuk label.
 
-## Mode gokil (kalau user minta lucu, semangat, heboh)
+## Mode gokil (ARSIP PERCOBAAN, dua varian bernama)
+| Nama | Isi | Contoh |
+|---|---|---|
+| **Kang Duren** | maskot durian jadi pembawa acara, suara `gokil` | `contoh/pekalongan_durian/` |
+| **Bu Duren** | maskot ibu-ibu pasar, dialog dua suara, suara `ibu_pasar` | `contoh/pekalongan_durian/ibu_pasar/` |
+
+**Penilaian user 22-12-2026: "jelek semua".** Jangan dipakai atau ditawarkan sebagai pilihan utama; pakai hanya kalau user menyebut namanya. Permintaan "Peta Diorama" tanpa nama = gaya Klaten (`contoh/klaten_durian/`), tanpa maskot.
+
 Contoh: `contoh/pekalongan_durian/`. **Maskot durian jadi pembawa acara**, mulutnya mengikuti suara, dan tiap kalimat adalah satu lelucon yang bisa dilihat.
 
 | Alat | Tulis di storyboard | Dipakai untuk |

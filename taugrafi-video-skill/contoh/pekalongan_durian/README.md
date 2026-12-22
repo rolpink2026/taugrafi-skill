@@ -1,9 +1,11 @@
-# Contoh: Durian Pekalongan (Peta Diorama, mode gokil)
+# Arsip percobaan: "Kang Duren" dan "Bu Duren" (Durian Pekalongan)
+
+User menilai hasilnya jelek (22-12-2026). Pakai hanya kalau namanya disebut.
 
 Maskot durian jadi pembawa acara, mulutnya mengikuti suara. Suaranya gratis (`alat/vo_lokal.py`, suara rancangan "gokil").
 Naskah, sumber fakta, rambu, dan caption: `taugrafi-skill/contoh/18-daerah-durian-pekalongan.md`. Aturan: `references/gaya-peta-diorama.md` bagian "Mode gokil".
 
-**Dua versi**: folder ini = maskot durian (suara `gokil`); `ibu_pasar/` = maskot ibu-ibu pasar yang cerewet, dialog dua suara (`vo_lokal.py --suara ibu_pasar`). Data peta dan bendanya sama.
+**Dua versi**: folder ini = "Kang Duren", maskot durian (suara `gokil`); `ibu_pasar/` = "Bu Duren", maskot ibu-ibu pasar yang cerewet, dialog dua suara (`vo_lokal.py --suara ibu_pasar`). Data peta dan bendanya sama.
 
 Membuat ulang di folder proyek:
 1. salin `data/` ke proyek (dibuat dengan `batas.py data Pekalongan --kec "Doro,Karanganyar" --desa "Lolong@Karanganyar,Rogoselo@Doro"`, sekali lagi untuk `"Kota Pekalongan"`, dan `--prov "Jawa Tengah"` yang diganti nama jadi `jateng`)
