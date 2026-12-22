@@ -50,7 +50,7 @@ gambar durian, atau kalimat Tau Grafi. Aturan gambarnya: `taugrafi-video-skill/r
 - Ini beda dengan Cerita Teman (kalimat 5–14 kata, tanya-jawab). Data tidak menunjukkan gaya kalimat ini penyebab ramainya, jadi suara akun boleh tetap Cerita Teman, kerangkanya yang dipakai.
 
 ## Jangan ditiru
-Klaim tanpa sumber ("data BPS", "ribuan ton", "legendaris"); jawaban bocor di layar sebelum diucapkan; tempat disebut tetapi tidak ditandai; layar beku 3–7 detik;
+Klaim tanpa sumber atau basi: "Klaten juara menurut data BPS" hanya benar untuk 2022 (data 2024: nomor 17); "ribuan ton", "legendaris"; jawaban bocor di layar sebelum diucapkan; tempat disebut tetapi tidak ditandai; layar beku 3–7 detik;
 menerbitkan salinan pola yang sama kurang dari sehari kemudian.
 
 ## Uji sendiri (ubah satu hal saja)

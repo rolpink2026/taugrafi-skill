@@ -33,4 +33,4 @@ menambahkan peringatan cuaca generik. Ajakan follow tidak diucapkan; cukup di la
   dan beat 5 berisi rute singkat + waktu terbaik berkunjung.
 
 ## Contoh kerangka yang sedang ramai
-Seri "sentra durian" Tau Grafi (Des 2026): tiga pola naskah 112–135 kata, mana yang terbukti dan mana yang baru dugaan: `seri-sentra-taugrafi.md`.
+Seri "sentra durian" Tau Grafi (Des 2026), contoh buatan sendiri: `contoh/17-daerah-durian-klaten.md`. Tiga pola naskah 112–135 kata, mana yang terbukti dan mana yang baru dugaan: `seri-sentra-taugrafi.md`.
