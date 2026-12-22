@@ -31,3 +31,6 @@ menambahkan peringatan cuaca generik. Ajakan follow tidak diucapkan; cukup di la
   pertanyaan penutup. Ajakan "Tulis jawabanmu di komentar" muncul sebagai **pil biru** di layar.
 - Untuk satu destinasi wisata, beat 4 boleh berisi tiket masuk / jam buka / akses jalan,
   dan beat 5 berisi rute singkat + waktu terbaik berkunjung.
+
+## Contoh kerangka yang sedang ramai
+Seri "sentra durian" Tau Grafi (Des 2026): tiga pola naskah 112–135 kata, mana yang terbukti dan mana yang baru dugaan: `seri-sentra-taugrafi.md`.
