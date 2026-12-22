@@ -1,0 +1,137 @@
+{
+ "hook": {
+  "gaya": [
+   "excited announcer building suspense, then shocked and loud on the last word",
+   "confused and surprised, high rising question, clear articulation",
+   "playful, teasing, loud, clear articulation"
+  ],
+  "jeda": [
+   0.15,
+   0.1
+  ],
+  "bibit": 21,
+  "lulus": 0.97
+ },
+ "kota": {
+  "gaya": [
+   "confident adult male detective, playful, energetic, medium pitch",
+   "cocky at first, then flat deadpan on the last word",
+   "playful teacher taking attendance",
+   "cute, cheerful, loud",
+   "cute, cheerful, loud",
+   "cute, cheerful, loud",
+   "cute, cheerful, loud",
+   "shouting, sudden realization, clear articulation"
+  ],
+  "jeda": [
+   0.12,
+   1.15,
+   0.12,
+   0.05,
+   0.05,
+   0.05,
+   0.4
+  ],
+  "nada": [
+   0,
+   0,
+   0,
+   6,
+   9,
+   4,
+   12,
+   0
+  ],
+  "tempo": 1.12,
+  "rapat": [
+   0.35,
+   0.7,
+   0.35,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3
+  ],
+  "bibit": 6
+ },
+ "kab": {
+  "gaya": [
+   "proud announcer building suspense, then explosive shout on the last word",
+   "fake bored at first, then explosive excited shout, stadium announcer"
+  ],
+  "jeda": 0.25
+ },
+ "pak": {
+  "gaya": [
+   "shouting cheerfully like a customer at a market",
+   "puzzled, slow, funny",
+   "quick friendly explanation, chuckling"
+  ],
+  "jeda": 0.2,
+  "tempo": 1.08,
+  "rapat": 0.3
+ },
+ "kethek": {
+  "gaya": [
+   "gossiping, amused, playful",
+   "giggling, fast and funny"
+  ],
+  "jeda": 0.15
+ },
+ "rebahan": {
+  "gaya": [
+   "whispering a secret, playful",
+   "slow, lazy and dreamy",
+   "relieved, joyful, triumphant shout"
+  ],
+  "jeda": 0.2,
+  "tempo": 1.05
+ },
+ "tukul": {
+  "gaya": [
+   "dramatic award show host, long suspense, then disbelief",
+   "quick muttering, confused",
+   "insisting, laughing, high energy"
+  ],
+  "jeda": [
+   0.35,
+   0.35
+  ],
+  "tempo": 1.1,
+  "rapat": [
+   0.5,
+   0.3,
+   0.3
+  ]
+ },
+ "festival": {
+  "gaya": [
+   "quiet, tense sports commentator, building suspense",
+   "battle cry, shouting with excitement",
+   "breathless, excited, fast",
+   "flat, dry, deadpan referee"
+  ],
+  "jeda": [
+   0.18,
+   0.08,
+   0.3
+  ],
+  "bibit": 31,
+  "tempo": 1.08,
+  "rapat": 0.35
+ },
+ "pilih": {
+  "gaya": [
+   "playful teacher taking attendance, energetic",
+   "teasing, fun, energetic question",
+   "energetic game show host, cheerful, fast, excited, laughing at the end"
+  ],
+  "jeda": [
+   0.18,
+   0.12
+  ],
+  "tempo": 1.05,
+  "rapat": 0.35
+ }
+}

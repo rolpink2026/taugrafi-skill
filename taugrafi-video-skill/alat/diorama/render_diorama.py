@@ -233,7 +233,7 @@ def g_bayang(uk):
 def g_sub(txt):
     """teks bawah: *kata* = kuning."""
     def f():
-        pot = [p for p in re.split(r"(\*[^*]+\*)", txt) if p]; s = 40
+        pot = [p for p in re.split(r"(\*[^*]+\*)", txt) if p]; s = SB.get("teks_ukuran", 40)
         while sum(font(F_SUB, s).getlength(p.strip("*")) for p in pot) > 960 and s > 26: s -= 1
         ft = font(F_SUB, s); w = sum(ft.getlength(p.strip("*")) for p in pot); im = Image.new("RGBA", (int(w) + 60, 110)); sh = Image.new("RGBA", im.size); x = 30
         for p in pot: ImageDraw.Draw(sh).text((x, 26 + 3), p.strip("*"), font=ft, fill=(0, 0, 0, 230), stroke_width=5, stroke_fill=(0, 0, 0, 230)); x += ft.getlength(p.strip("*"))
@@ -264,6 +264,28 @@ def g_ledak(txt, warna, sz):
         for i, b in enumerate(B): l, t, r, bb = ft.getbbox("H"); d.text((W2 / 2 - ft.getlength(b) / 2, H2 / 2 - lh * len(B) / 2 + lh * i + lh / 2 - (t + bb) / 2), b, font=ft, fill=(255, 255, 255, 255), stroke_width=8, stroke_fill=(28, 26, 22, 255))
         return pra(im.resize((W2 // 2, H2 // 2), Image.LANCZOS))
     return simpan(("ld", txt, warna, sz), f)
+def g_teriak(txt, sz, warna):
+    """kata raksasa bertepi hitam dan putih."""
+    def f():
+        ft = font(SB.get("huruf", {}).get("teriak", "ArchivoBlack-Regular.ttf"), sz); B = txt.split("|"); w = max(ft.getlength(b) for b in B); k = min(1, 960 / w); ft = font(SB.get("huruf", {}).get("teriak", "ArchivoBlack-Regular.ttf"), int(sz * k)); lh = sz * k * 1.02; w = max(ft.getlength(b) for b in B)
+        im = Image.new("RGBA", (int(w + 150), int(lh * len(B) + 150))); d = ImageDraw.Draw(im)
+        for tb, c in ((int(sz * k * .15) + 8, (20, 14, 8, 255)), (int(sz * k * .07) + 4, (255, 255, 255, 255)), (int(sz * k * .035) + 1, (20, 14, 8, 255)), (0, rgb(KUNING if warna == "kuning" else PUTIH if warna == "putih" else TERANG.get(warna, warna)) + (255,))):
+            for i, b in enumerate(B): d.text((im.width / 2, 75 + lh * (i + .5)), b, font=ft, anchor="mm", fill=c, stroke_width=tb, stroke_fill=c)
+        return pra(im)
+    return simpan(("tk", txt, sz, warna), f)
+def g_kejut():
+    """garis kejut komik."""
+    def f():
+        im = Image.new("RGBA", (1500, 1500)); d = ImageDraw.Draw(im); R = np.random.default_rng(4)
+        for k in range(46):
+            a = k * math.tau / 46 + R.uniform(-.03, .03); r0, l = R.uniform(330, 430), R.uniform(.012, .034); d.polygon([(750 + r0 * math.cos(a), 750 + r0 * math.sin(a))] + [(750 + 745 * math.cos(a + e), 750 + 745 * math.sin(a + e)) for e in (-l, l)], fill=(255, 255, 255, 215))
+        return pra(im)
+    return simpan("kejut", f)
+def buka_mulut(s, t):
+    """0..1: keras suara saat ini, dibaca 15 kali per detik supaya mulut tidak berkedip."""
+    def f():
+        a = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", s["wav"], "-f", "f32le", "-ac", "1", "-ar", "16000", "-"]), np.float32); n = 16000 // 30; e = np.sqrt(np.convolve(a ** 2, np.ones(n * 2) / (n * 2), "same")[::n]); return np.clip(e / max(1e-6, np.percentile(e, 88)), 0, 1.2)
+    e = simpan(("mulut", s["i"]), f); u = math.floor((t - s["t0"] - s["geser"]) * 15) / 15; k = int(u * 30); return float(e[k]) if 0 <= k < len(e) else 0.0
 def g_bintang():
     def f(): im = Image.new("RGBA", (120, 120)); d = ImageDraw.Draw(im); d.polygon([(60 + math.cos(k * math.pi / 4 - math.pi / 2) * (56 if k % 2 == 0 else 13), 60 + math.sin(k * math.pi / 4 - math.pi / 2) * (56 if k % 2 == 0 else 13)) for k in range(8)], fill=(255, 250, 215, 255)); q = im.filter(ImageFilter.GaussianBlur(6)); q.alpha_composite(im); return pra(q)
     return simpan("bintang", f)
@@ -282,14 +304,17 @@ def siapkan():
         s["wil"] = [dict(w, t=detik(s, w.get("pemicu"), .0)) for w in s.get("wilayah", [])]
         J = s.get("judul"); J = J if isinstance(J, list) else [J] if J else []; s["jds"] = [dict(j, t=detik(s, j.get("pemicu"), .35)) for j in J]; s["jd"] = s["jds"][0] if J else None      # judul boleh daftar: berganti di tengah adegan
         s["tk"] = detik(s, s["kilat"]) if isinstance(s.get("kilat"), str) else s["t0"] if s.get("kilat") else None                       # kilat: true = awal adegan, "kata" = saat kata itu
-        s["pl"] = [dict(p, t=detik(s, p.get("pemicu"), .7 + .5 * i), y=p.get("y", (456 if J else 340) + 104 * i)) for i, p in enumerate(s.get("pil", []))]
+        s["pl"] = [dict(p, t=detik(s, p.get("pemicu"), .7 + .5 * i), y=p.get("y", (456 if J else 340) + 104 * i), t2=detik(s, p["sampai"]) if "sampai" in p else 1e9) for i, p in enumerate(s.get("pil", []))]
         s["bd"] = [dict(b, t=detik(s, b.get("pemicu"), .8), uk=b.get("ukuran", 300), z_akhir=s["kam"][1][2]) for b in s.get("benda", [])]
         for b in s["bd"]:
             if "sampai" in b: b["t2"] = detik(s, b["sampai"])
             if "sorot" in b: b["ts"] = detik(s, b["sorot"])
+            b["g1"], b["g2"] = detik(s, b.get("gerak_dari"), b["t"] - s["t0"]), detik(s, b["gerak_sampai"]) if "gerak_sampai" in b else 1e9
             if "jalan" in b: b["jalan"] = dict(b["jalan"], t=detik(s, b["jalan"].get("mulai"), b["t"] - s["t0"]))
         s["cp"] = [dict(c, t=detik(s, c.get("pemicu")), t2=detik(s, c["sampai"]) if "sampai" in c else 1e9) for c in s.get("cap", [])]
         s["sb"] = [dict(c, t=detik(s, c.get("pemicu"))) for c in s.get("sebar", [])]
+        s["zm"] = [dict(z, t=detik(s, z.get("pemicu")), t2=detik(s, z["sampai"]) if "sampai" in z else detik(s, z.get("pemicu")) + z.get("lama", .9)) for z in s.get("zoom", [])]
+        s["hk"] = [detik(s, x) for x in s.get("hentak", [])]; s["kb"] = [(detik(s, a), detik(s, b)) for a, b in s.get("kelabu", [])]; s["bn"] = [dict(b, t=detik(s, b.get("pemicu"))) for b in s.get("bunyi", [])]
         s["kl"] = [dict(c, t=detik(s, c.get("pemicu"))) for c in s.get("kilau", [])]; s["kf"] = [detik(s, x) for x in s.get("konfeti", [])]
         s["lb"] = [dict(l, t=detik(s, l.get("pemicu"), .2), t2=detik(s, l["sampai"]) if "sampai" in l else 1e9) for l in s.get("label", [])]
         s["pn"] = [dict(p, t=detik(s, p.get("pemicu"), .1)) for p in s.get("panah", [])]
@@ -298,9 +323,10 @@ def siapkan():
         if T: T[-1]["t1"] = s["t1"] + 1
         A = s.get("ajakan"); s["aj"] = dict(A, t=detik(s, A.get("pemicu"), 1.5)) if A else None
     return S
+def tempat(c, kam): return tuple(c["layar"]) if "layar" in c else layar(titik(c["di"]), kam)        # "layar": [x, y] = tetap di layar, "di" = ikut peta
 def letak_benda(b, kam, t=None):
     """titik alas benda di layar. ikut_zoom: jarak dx, dy ikut skala peta. jalan: benda bergerak di peta dari tempat lain ke `di`."""
-    r = max(.3, 2 ** (kam[2] - b["z_akhir"])) if b.get("ikut_zoom") else 1; x, y = layar(titik(b["di"]), kam); x += b.get("dx", 0) * r; y += b.get("dy", 0) * r; j = b.get("jalan")
+    r = max(.3, 2 ** (kam[2] - b["z_akhir"])) if b.get("ikut_zoom") else 1; x, y = b["layar"] if "layar" in b else layar(titik(b["di"]), kam); x += b.get("dx", 0) * r; y += b.get("dy", 0) * r; j = b.get("jalan")
     if j and t is not None:
         e = halus((t - j["t"]) / j.get("lama", 1.6)); d = j["dari"]
         if isinstance(d, list) and max(map(abs, d)) > 180: x0, y0 = x + d[0], y + d[1]        # [dx, dy] piksel
@@ -310,7 +336,7 @@ def letak_benda(b, kam, t=None):
     return x, y
 def letak_label(l, s, kam):
     """label tidak pernah menutupi benda: 'atas'/'bawah' dihitung dari tinggi benda di tempat yang sama."""
-    x, y = layar(titik(l["di"]), kam); lw = g_label(l["teks"], l.get("warna", "emas"))[1]; B = next((b for b in s["bd"] if b["di"] == l["di"]), None); pos = l.get("posisi", "bawah")
+    x, y = layar(titik(l["di"]), kam); lw = g_label(l["teks"], l.get("warna", "emas"))[1] * l.get("skala", 1); B = next((b for b in s["bd"] if b.get("di") == l["di"]), None); pos = l.get("posisi", "bawah")
     if B:
         bx, by = letak_benda(B, kam, B["t"] + 99); _, bw, bh, _ = g_benda(B["gambar"], B["uk"]); y = by + B["uk"] * .20 + 36 if pos == "bawah" else by + B["uk"] * .10 - bh - 44 if pos == "atas" else by - bh * .35; x = bx + (0 if pos in ("bawah", "atas") else (bw / 2 + lw / 2 + 16) * (1 if pos == "kanan" else -1))
     else: j = l.get("jarak", 46); x += (0 if pos in ("bawah", "atas") else (lw / 2 + 24) * (1 if pos == "kanan" else -1)); y += j if pos == "bawah" else -j if pos == "atas" else 0
@@ -376,6 +402,9 @@ def bingkai(S, t):
     s = next((x for x in S if t < x["t1"]), S[-1]); kam = kamera(s, min(t, s["t1"])); akhir = s is S[-1]; hil = 1.0 if akhir else clamp((s["t1"] - t) / HILANG); sk0 = .86 + .14 * hil
     hentak = [c["t"] + .13 for c in s["cp"] if "teks" in c and "gaya" not in c] + [b["t"] + .42 for b in s["bd"] if b.get("masuk") == "jatuh" and b["uk"] >= 200]; g = sum(math.exp(-(t - h) * 13) * math.sin((t - h) * 62) for h in hentak if 0 < t - h < .5); kam = (kam[0], kam[1] + g * 9 / (2 ** kam[2] * 256), kam[2])
     img = cv2.multiply(latar(kam), vinyet(), scale=1 / 255); img = lapisan_peta(img, s, S, t, kam, hil)
+    for c in s["cp"]:                                                    # garis kejut di belakang benda, di atas peta
+        u = t - c["t"]
+        if c.get("gaya") == "teriak" and c.get("garis", True) and 0 < u and t < c["t2"] + .15: x, y = tempat(c, kam); tempel(img, g_kejut(), x + c.get("dx", 0), y + c.get("dy", 0), .75 + .25 * keluar3(u / .2), hil * clamp(1 - (t - c["t2"]) / .15) * .55 * clamp(u / .08), 14 * u)
     for b in s["bd"]:                                                    # benda miniatur
         if t <= b["t"] or t > b.get("t2", 1e9) + .45: continue
         lt = t - b["t"]; e = pantul(lt / POP); a, bw, bh, asli = g_benda(b["gambar"], b["uk"]); x, y = letak_benda(b, kam, t); uk = b["uk"]; ap = b.get("apung", 6) * math.sin(lt * math.tau / 3.7 + b.get("fase", 0)); al = halus(lt / .25) * hil; rot = 0; angkat = 0; sk = 1.0; ab = hil
@@ -387,24 +416,34 @@ def bingkai(S, t):
             u = clamp((t - b["t2"]) / .42); k = b.get("keluar", "pop")
             if k == "pop": e *= 1 - keluar3(u); al *= 1 - u
             else: s_ = -1 if k.endswith("kiri") else 1; x += s_ * u ** 1.6 * 900; angkat += 260 * math.sin(math.pi * min(1, u * .9)); rot = s_ * 70 * u; al *= 1 - u; ab *= 1 - max(0, u - .6) / .4
+        if b.get("mulut"):                                               # tokoh bicara: gambar mulut terbuka mengikuti kerasnya suara
+            v = buka_mulut(s, t); sk *= 1 + .022 * v
+            if v > .42: a = g_benda(b["mulut"], b["uk"])[0]
+        if b.get("gerak") and b["g1"] < t < b["g2"]:
+            u = t - b["g1"]; k = b["gerak"]; m = halus(u / .2) * halus((b["g2"] - t) / .2)
+            if k == "joget": rot += 7 * math.sin(u * 13.5) * m; angkat += 17 * abs(math.sin(u * 13.5)) * m; x += 12 * math.sin(u * 6.75) * m
+            elif k == "lompat": q = abs(math.sin(u * 7.2)); angkat += 46 * q * m; sk *= 1 - .05 * (1 - q) * m
+            elif k == "getar": x += 6 * math.sin(u * 95) * m; rot += 1.6 * math.sin(u * 80) * m
+            elif k == "ngakak": angkat += 11 * abs(math.sin(u * 19)) * m; rot += 3.4 * math.sin(u * 9.5) * m
+        if b.get("cermin"): a0 = a; a = simpan(("cm", b["gambar"], b["uk"], a is not g_benda(b["gambar"], b["uk"])[0]), lambda: a0[:, ::-1].copy())
         if b.get("alas", "emas"): tempel(img, g_alas(uk, terang(b.get("alas", "emas"))), x, y + uk * .06, .7 + .3 * keluar3(lt / .5), al)
         tempel(img, g_bayang(uk), x, y + uk * .07, e * (1 - ap * .012) * (1 - min(.5, angkat / 1200)), al * .9 * (1 - min(.6, angkat / 900)))
         tempel(img, a, x, y + uk * .10 - bh * e * sk * sk0 / 2 + (8 - ap) * -1 * min(1, e) - angkat, e * sk * sk0 * bw / asli[0], ab if e > 0 else 0, rot)
     for c in s["sb"]:                                                    # benda kecil berhamburan
         u = t - c["t"]
         if not 0 < u < c.get("lama", 1.9): continue
-        R = np.random.default_rng(c.get("bibit", 5)); a, bw, bh, asli = g_benda(c["gambar"], c.get("ukuran", 90)); x, y = layar(titik(c["di"]), kam); y += c.get("dy", -200); x += c.get("dx", 0)
+        R = np.random.default_rng(c.get("bibit", 5)); a, bw, bh, asli = g_benda(c["gambar"], c.get("ukuran", 90)); x, y = tempat(c, kam); y += c.get("dy", -200); x += c.get("dx", 0)
         for k in range(c.get("n", 14)):
             m = k * c.get("jeda", .035); v = u - m; ang = R.uniform(-2.75, -.4); kc = R.uniform(520, 980); pt = R.uniform(-260, 260); uks = R.uniform(.75, 1.15)
             if v > 0: tempel(img, a, x + math.cos(ang) * kc * v, y + math.sin(ang) * kc * v + 1150 * v * v, uks * min(1, v / .1) * bw / asli[0], clamp((c.get("lama", 1.9) - u) / .3) * hil, pt * v)
     for l in s["lb"]:
         if t <= l["t"] or t > l["t2"] + .15: continue
-        x, y, _ = letak_label(l, s, kam); tempel(img, simpan(("lp", l["teks"], l.get("warna", "emas")), lambda: pra(g_label(l["teks"], l.get("warna", "emas"))[0])), x, y + 6, pantul((t - l["t"]) / POP) * sk0, hil * clamp(1 - (t - l["t2"]) / .15))
+        x, y, _ = letak_label(l, s, kam); tempel(img, simpan(("lp", l["teks"], l.get("warna", "emas")), lambda: pra(g_label(l["teks"], l.get("warna", "emas"))[0])), x, y + 6, pantul((t - l["t"]) / POP) * sk0 * l.get("skala", 1), hil * clamp(1 - (t - l["t2"]) / .15))
     if s.get("efek") == "abu":                                           # abu berjatuhan di sekitar gunung (penanda "abu_di")
         R = np.random.default_rng(3); d = simpan("abu", lambda: pra((lambda q: (ImageDraw.Draw(q).ellipse([8, 8, 24, 24], fill=(196, 190, 182, 235)), q.filter(ImageFilter.GaussianBlur(2.2)))[1])(Image.new("RGBA", (32, 32))))); ax, ay = layar(titik(s.get("abu_di", s["bd"][0]["di"])), kam); m = detik(s, s.get("abu_pemicu"), 0); kt = halus((t - m) / .5)
         for k in range(110): dx, u0, v, f, u_ = R.normal(0, 210), R.uniform(0, 1), R.uniform(.28, .5), R.uniform(0, 6.3), R.uniform(.5, 1.5); p = (u0 + v * t) % 1; tempel(img, d, ax + 30 + dx * (.35 + .65 * p) + 22 * math.sin(t * 1.6 + f), ay - 470 + 640 * p, u_, .85 * hil * kt * min(1, p / .12) * min(1, (1 - p) / .22))
     for c in s["kl"]:                                                    # bintang berkilau di sekitar benda
-        u = t - c["t"]; R = np.random.default_rng(c.get("bibit", 2)); x, y = layar(titik(c["di"]), kam); x += c.get("dx", 0); y += c.get("dy", -120); r = c.get("jari", 190)
+        u = t - c["t"]; R = np.random.default_rng(c.get("bibit", 2)); x, y = tempat(c, kam); x += c.get("dx", 0); y += c.get("dy", -120); r = c.get("jari", 190)
         for k in range(c.get("n", 9)):
             m = R.uniform(0, 1.5); p = (u - m) / R.uniform(.5, .9); a, q = R.uniform(0, 6.28), R.uniform(.45, 1)
             if 0 < p < 1 and u < c.get("lama", 2.4): tempel(img, g_bintang(), x + math.cos(a) * r * q, y + math.sin(a) * r * q * .8, math.sin(p * math.pi) * R.uniform(.35, .8), hil, 40 * p)
@@ -412,9 +451,12 @@ def bingkai(S, t):
     for c in s["cp"]:                                                    # cap menghantam / tanda silang & centang
         u = t - c["t"]
         if u <= 0 or t > c["t2"] + .15: continue
-        x, y = layar(titik(c["di"]), kam); x += c.get("dx", 0); y += c.get("dy", 0); al = hil * clamp(1 - (t - c["t2"]) / .15)
+        x, y = tempat(c, kam); x += c.get("dx", 0); y += c.get("dy", 0); al = hil * clamp(1 - (t - c["t2"]) / .15)      # "layar": [x, y] = tetap di layar
         if c.get("gaya") in ("balon", "ledak"):                          # popup ucapan / stiker komik: memantul, sedikit bergoyang
             g = g_balon(c["teks"], c.get("ukuran", 40), c.get("ekor", -1)) if c["gaya"] == "balon" else g_ledak(c["teks"], pil_warna(c.get("warna", "oranye")), c.get("ukuran", 56)); tempel(img, g, x, y + 4 * math.sin(u * 2.6), pantul(u / .38) * (1 + (.03 * math.sin(u * 9) if c["gaya"] == "ledak" else 0)), al, c.get("rot", 0 if c["gaya"] == "balon" else -7) + 1.6 * math.sin(u * 3.1))
+        elif c.get("gaya") == "teriak":                                  # kata raksasa menghantam, garis kejut berputar di belakangnya
+            q = clamp(u / .13); g = 6 * math.exp(-u * 7) * math.sin(u * 70)
+            tempel(img, g_teriak(c["teks"], c.get("ukuran", 190), c.get("warna", "kuning")), x + g, y, 2.3 - 1.3 * keluar3(q) + .035 * math.sin(u * 8), al * clamp(u / .05), c.get("rot", -5))
         elif "tanda" in c: tempel(img, g_tanda(c["tanda"], c.get("ukuran", 130)), x, y, pantul(u / .35), al)
         else: q = clamp(u / .15); tempel(img, g_cap(c["teks"], pil_warna(c.get("warna", "merah")), c.get("ukuran", 74)), x, y, 2.5 - 1.5 * keluar3(q) + .05 * math.sin(min(1, u / .3) * math.pi), al * clamp(u / .06), c.get("rot", -9))
     for t0 in s["kf"]:                                                   # konfeti
@@ -423,14 +465,24 @@ def bingkai(S, t):
             R = np.random.default_rng(8)
             for k in range(70):
                 w = ("#ffd23f", "#ef4444", "#22c55e", "#3b82f6", "#ec4899", "#ffffff")[k % 6]; g = simpan(("kf", w), lambda: pra(Image.new("RGBA", (26, 14), rgb(w) + (255,)))); x0, y0, v, f = R.uniform(0, W), R.uniform(-900, -40), R.uniform(520, 900), R.uniform(0, 6.3); tempel(img, g, x0 + 50 * math.sin(u * 3 + f), y0 + v * u, abs(math.cos(u * 6 + f)) * .7 + .35, clamp((3 - u) / .6) * hil, u * 260 + f * 57)
+    for a, b in s["kb"]:                                                 # peta jadi kelabu sesaat (hening lucu)
+        k = .92 * halus((t - a) / .15) * halus((b - t) / .15)
+        if k > .01: y_ = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY); img = cv2.addWeighted(img, 1 - k, cv2.cvtColor((y_ * .82).astype(np.uint8), cv2.COLOR_GRAY2RGB), k, 0)
+    z = 1.0; cx, cy = W / 2, FY
+    for h in s["hk"]:
+        if 0 < t - h < .7: z *= 1 + .11 * math.exp(-(t - h) * 7)         # hentakan
+    for q in s["zm"]:                                                    # zoom mendadak ke muka
+        e = keluar3((t - q["t"]) / q.get("cepat", .16)) * (1 - keluar3((t - q["t2"]) / .2))
+        if e > 0: cx, cy = (layar(titik(q["di"]), kam) if "di" in q else (W / 2, FY)); cx += q.get("dx", 0); cy += q.get("dy", 0); z *= 1 + (q.get("skala", 1.5) - 1) * e
+    if z > 1.001: img = cv2.warpAffine(img, np.float32([[z, 0, cx - z * cx], [0, z, cy - z * cy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     if s["jd"] and t > s["jd"]["t"]:                                     # judul diketik
-        J = [j for j in s["jds"] if j["t"] < t][-1]; txt = isi_hitung(J, t); n = len(txt) if J.get("hitung") else min(len(txt), int((t - J["t"]) * SB.get("ketik_per_detik", 24)) + 1); w = rgb(KUNING if J.get("warna", "kuning") == "kuning" else PUTIH); im, sz, ox, oy = g_teks(txt, F_JUDUL, J.get("ukuran", 92), w, 3, maks=940)
+        J = [j for j in s["jds"] if j["t"] < t][-1]; txt = isi_hitung(J, t); n = len(txt) if J.get("hitung") or J.get("sekaligus") else min(len(txt), int((t - J["t"]) * SB.get("ketik_per_detik", 24)) + 1); w = rgb(KUNING if J.get("warna", "kuning") == "kuning" else PUTIH); im, sz, ox, oy = g_teks(txt, F_JUDUL, J.get("ukuran", 92), w, 3, maks=940)
         def ketik():
             if n >= len(txt): return pra(im)
             q = im.copy(); x = int(ox + font(F_JUDUL, sz).getlength(txt[:n]) + 1); d = np.asarray(q).copy(); d[:, x:] = 0; return pra(Image.fromarray(d))
         tempel(img, simpan(("jk", txt, n, w), ketik), W / 2, J.get("y", 340), 1, hil)
     for p in s["pl"]:
-        if t > p["t"]: q = isi_hitung(p, t); tempel(img, simpan(("pp", q, p.get("warna", "biru")), lambda: pra(g_pil(q, pil_warna(p.get("warna", "biru")))[0])), W / 2, p["y"] + 6, pantul((t - p["t"]) / POP) * sk0, hil)
+        if p["t"] < t < p["t2"]: q = isi_hitung(p, t); tempel(img, simpan(("pp", q, p.get("warna", "biru")), lambda: pra(g_pil(q, pil_warna(p.get("warna", "biru")))[0])), W / 2, p["y"] + 6, pantul((t - p["t"]) / POP) * sk0, hil)
     for x in s["tb"]:
         a = min(keluar3((t - x["t"]) / .38), clamp((x["t1"] - t) / .13)) * hil
         if a > 0: tempel(img, g_sub(x["teks"])[0], W / 2, SB.get("teks_y", 1500), 1, a)
@@ -447,16 +499,18 @@ def bunyi(S):
     for s in S:
         d = abs(s["kam"][1][2] - s["kam"][0][2])
         if s["i"] and (d > .8 or s.get("kilat")): E.append((s["t0"] + s["kam"][2] + .05, "desir", .9))
-        for k, v in (("pl", 1.0), ("lb", .75), ("bd", .9)): E += [(x["t"], "pop" if k != "bd" else "jatuh", v) for x in s[k]]
+        for k, v in (("pl", 1.0), ("lb", .75), ("bd", .9)): E += [(x["t"], "pop" if k != "bd" else "jatuh", v) for x in s[k] if not x.get("senyap")]
         E = [e for e in E if not any(b.get("masuk") == "jatuh" and abs(e[0] - b["t"]) < 1e-6 for b in s["bd"])]
         for b in s["bd"]:
+            if b.get("senyap"): continue
             if b.get("masuk") == "jatuh": E += [(b["t"], "sapu", .5), (b["t"] + .42, "gedebuk", min(1, b["uk"] / 300))]
             if "t2" in b: E.append((b["t2"], "sapu", .8))
             if "ts" in b: E.append((b["ts"], "pop", .9))
             if b.get("jalan", {}).get("bunyi"): E.append((b["jalan"]["t"], b["jalan"]["bunyi"], .8))
-        for c in s["cp"]: E.append((c["t"] + (.12 if "teks" in c and "gaya" not in c else 0), "hantam" if "teks" in c and "gaya" not in c else "pop", 1))
+        for c in s["cp"]: E.append((c["t"] + (.12 if "teks" in c and "gaya" not in c else 0), "hantam" if "teks" in c and c.get("gaya", "teriak") == "teriak" else "pop", 1))
         for c in s["kl"]: E.append((c["t"], "kilau", 1))
         for x in s["kf"]: E += [(x, "sapu", .9), (x + .1, "kilau", .8)]
+        E += [(b["t"], b["nama"], b.get("keras", 1)) for b in s["bn"]] + [(h, "hantam", .7) for h in s["hk"]] + [(z["t"], "sapu", 1) for z in s["zm"]]
         for c in s["sb"]: E += [(c["t"], "sapu", 1)] + [(c["t"] + k * .07, "pop", .45) for k in range(8)]
         E += [(J["t"] + i / 24, "tik", .5) for J in s["jds"][1:] if not J.get("hitung") for i in range(0, len(J["teks"]), 2)]
         if s["tk"] and s["tk"] > s["t0"]: E.append((s["tk"], "desir", 1))
@@ -483,7 +537,27 @@ def buat_audio(S, keluar):
     def hantam(): t = w(.30); f = 95 + 260 * np.exp(-t * 40); return np.sin(math.tau * np.cumsum(f) / SR) * np.exp(-t * 14) * .50 + R.standard_normal(len(t)) * np.exp(-t * 45) * .12
     def kilau(): t = w(.7); return sum(np.where(t > d, np.sin(math.tau * f * (t - d)) * np.exp(-np.maximum(0, t - d) * 9), 0) * .05 for f, d in ((1568, 0), (1976, .06), (2349, .12), (3136, .18)))
     def motor(): t = w(1.5); f = 58 + 26 * np.sin(math.pi * t / 1.5); ph = np.cumsum(f) / SR; return (np.maximum(0, np.sin(math.tau * ph)) ** 3 - .2) * (1 + .3 * np.sin(math.tau * ph * 2)) * np.sin(math.pi * t / 1.5) ** .5 * .10
-    G = dict(gedebuk=gedebuk(), hantam=hantam(), kilau=kilau(), motor=motor(), pop=pop(), jatuh=jatuh(), desir=desir(), sapu=desir(.38, .07), tik=tik())
+    lp = lambda n, k: np.convolve(n, np.ones(k) / k, "same")                # tapis rendah sederhana
+    def boing(): t = w(.75); f = (170 + 330 * np.exp(-t * 5)) * (1 + .22 * np.exp(-t * 3.2) * np.sin(math.tau * 11 * t)); return (np.sin(math.tau * np.cumsum(f) / SR) + .3 * np.sin(math.tau * 2 * np.cumsum(f) / SR)) * np.exp(-t * 4.6) * np.minimum(1, t / .004) * .30
+    def kreek():                                                                                             # piringan hitam digesek berhenti
+        o = np.zeros(int(SR * .62))
+        for d, l, a, b in ((0, .16, 500, 2600), (.17, .13, 2400, 700), (.31, .30, 1900, 180)): t = w(l); f = a + (b - a) * (t / l) ** .8; i = int(d * SR); q = np.sign(np.sin(math.tau * np.cumsum(f) / SR)) * .35 + R.standard_normal(len(t)) * .5; o[i:i + len(t)] += lp(q, 5) * np.sin(math.pi * np.minimum(1, t / l)) ** .6 * .20
+        return o
+    def badum():                                                                                             # ba-dum-tss
+        o = np.zeros(int(SR * 1.25))
+        for d, f0, v in ((0, 165, .5), (.15, 118, .6)): t = w(.26); i = int(d * SR); o[i:i + len(t)] += np.sin(math.tau * np.cumsum(f0 * (1 + .7 * np.exp(-t * 40))) / SR) * np.exp(-t * 15) * v + R.standard_normal(len(t)) * np.exp(-t * 90) * .10
+        t = w(.85); n = R.standard_normal(len(t)); i = int(.38 * SR); o[i:i + len(t)] += (n - lp(n, 7)) * np.exp(-t * 5.2) * .15; return o
+    def jangkrik():
+        t = w(1.7); p = t % .62; return np.sin(math.tau * 4350 * t) * (np.sin(math.tau * 31 * p) > 0) * ((p < .30) & (t < 1.6)) * np.sin(math.pi * np.minimum(1, p / .30)) * .055
+    def peluit(a, b, d): t = w(d); f = a * (b / a) ** (t / d) * (1 + .012 * np.sin(math.tau * 7 * t)); return np.sin(math.tau * np.cumsum(f) / SR) * np.sin(math.pi * np.minimum(1, t / d)) ** .35 * np.minimum(1, (d - t) / .04) * .13
+    def teng(): t = w(1.1); return sum(np.sin(math.tau * f * t) * a * np.exp(-t * k) for f, a, k in ((1046, .13, 4), (2093 * 1.005, .07, 6), (3140, .04, 9))) * np.minimum(1, t / .002)
+    def jeng(): t = w(.95); q = sum(((f * t) % 1 - .5) * a for f, a in ((98, .5), (98.6, .4), (147, .28), (196.5, .25), (233, .22))); return lp(q, 40) * np.exp(-t * 3.3) * np.minimum(1, t / .006) * .55 + np.pad(hantam() * .6, (0, len(t) - len(w(.30))))
+    G = dict(boing=boing(), kreek=kreek(), badum=badum(), jangkrik=jangkrik(), turun=peluit(1500, 330, .62), naik=peluit(420, 1700, .48), teng=teng(), jeng=jeng(), gedebuk=gedebuk(), hantam=hantam(), kilau=kilau(), motor=motor(), pop=pop(), jatuh=jatuh(), desir=desir(), sapu=desir(.38, .07), tik=tik())
+    if SB.get("suasana"):                                                  # latar kebun yang sangat pelan supaya jeda tidak terdengar putus
+        n = R.standard_normal(len(x)).astype(np.float32); n = lp(n, 24) - lp(n, 400); x += n / np.sqrt((n ** 2).mean()) * .0045 * SB["suasana"]; q = 1.2
+        while q < T - 1:
+            for k in range(R.integers(2, 5)): t = w(.11); f = R.uniform(2300, 3300) * (1 + .22 * np.sin(math.pi * t / .11)); i = int((q + k * .16) * SR); x[i:i + len(t)] += (np.sin(math.tau * np.cumsum(f) / SR) * np.sin(math.pi * t / .11) ** 2 * .010 * SB["suasana"])[:max(0, len(x) - i)]
+            q += R.uniform(2.6, 5.2)
     for t, j, v in bunyi(S): i = int(t * SR); g = G[j]; x[i:i + len(g)] += (g * v)[:max(0, len(x) - i)]
     for s in S:
         a = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", s["wav"], "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]), np.float32); i = int((s["t0"] + s["geser"]) * SR); x[i:i + len(a)] += a[:len(x) - i] * SB.get("volume_vo", 1.0)
@@ -498,7 +572,7 @@ def kotak_unsur(s, t, kam):
         if l["t"] + .3 < t < l["t2"]: x, y, lw = letak_label(l, s, kam); K.append(("label " + l["teks"], x - lw / 2, y - 27, x + lw / 2, y + 27, "label"))
     if s["jd"] and t > s["jd"]["t"]: im, sz, *_ = g_teks(s["jd"]["teks"], F_JUDUL, s["jd"].get("ukuran", 92), rgb(KUNING if s["jd"].get("warna", "kuning") == "kuning" else PUTIH), 3, maks=940); w = font(F_JUDUL, sz).getlength(s["jd"]["teks"]); y = s["jd"].get("y", 340); K.append(("judul", W / 2 - w / 2, y - 40, W / 2 + w / 2, y + 40, "atas"))
     for p in s["pl"]:
-        if t > p["t"] + .3: w = g_pil(p["teks"], pil_warna(p.get("warna", "biru")))[1]; K.append(("pil " + p["teks"], W / 2 - w / 2, p["y"] - 42, W / 2 + w / 2, p["y"] + 42, "atas"))
+        if p["t"] + .3 < t < p["t2"]: w = g_pil(p["teks"], pil_warna(p.get("warna", "biru")))[1]; K.append(("pil " + p["teks"], W / 2 - w / 2, p["y"] - 42, W / 2 + w / 2, p["y"] + 42, "atas"))
     for x in s["tb"]:
         if x["t"] < t < x["t1"]: w = g_sub(x["teks"])[1]; y = SB.get("teks_y", 1500); K.append(("teks bawah", W / 2 - w / 2, y - 30, W / 2 + w / 2, y + 30, "bawah"))
     if s["aj"] and t > s["aj"]["t"]: w = font(F_SUB, 44).getlength(s["aj"]["teks"]); y = s["aj"].get("y", 1280); K.append(("ajakan", W / 2 - w / 2, y - 28, W / 2 + w / 2, y + 28, "bawah"))

@@ -9,7 +9,7 @@ Pilih gaya ini untuk: satu daerah dengan 2–4 tempat, daftar lima sentra, profi
 ## Alur
 1. **Riset dulu** (tim riset `taugrafi-skill`). Klaim "nomor satu/terbesar" wajib dicek ke data tahun terbaru.
 2. **Naskah 105–135 kata, 6–8 adegan** (tiga pola di `seri-sentra-taugrafi.md`; `cek_naskah.py --jenis daerah`). Suara boleh tetap Cerita Teman.
-3. **Batas wilayah asli** (GeoJSON kabupaten, kecamatan, desa; sumber BIG atau OSM) + titik tempat.
+3. **Batas wilayah asli**: `python3 alat/diorama/batas.py data "Pekalongan" --kec "Doro" --desa "Lolong@Karanganyar" --prov "Jawa Tengah"` (sumber resmi BIG; `--daftar` untuk melihat nama desa) + titik tempat dari OpenStreetMap.
 4. **Citra**: `TILES=esri python3 alat/tiles.py tiles z09.jpg 9 …`, lalu z11, z13, z14 untuk daerah yang makin sempit. Warnanya disamakan otomatis.
 5. **Benda miniatur**: pakai yang ada atau buat baru (di bawah). Satu benda berbeda untuk tiap adegan, dan **cocok dengan ucapannya**.
 6. **VO draf gratis**: `alat/tts.py` → `vo/`.
@@ -66,6 +66,30 @@ Huruf di `fonts/`: Abril Fatface (judul), Poppins ExtraBold/Bold/SemiBold, Archi
 Satu adegan 2–4 aksi, masing-masing tepat di katanya; satu aksi besar pada satu waktu. `jeda` per adegan (detik) memberi napas sesudah aksi: cap di kata terakhir butuh jeda 1,3–1,5 supaya sempat terbaca. `longgar: true` pada benda yang memang sengaja bertumpuk
 supaya `cek` tidak menganggapnya tabrakan. `sampai` juga berlaku untuk label.
 
+## Mode gokil (kalau user minta lucu, semangat, heboh)
+Contoh: `contoh/pekalongan_durian/`. **Maskot durian jadi pembawa acara**, mulutnya mengikuti suara, dan tiap kalimat adalah satu lelucon yang bisa dilihat.
+
+| Alat | Tulis di storyboard | Dipakai untuk |
+|---|---|---|
+| tokoh bicara | benda `"mulut": "benda/maskot_biasa_b.png"` (gambar `_a` = mulut tutup, `_b` = buka) | maskot_biasa, _kaget, _juara, _ngakak |
+| gerak lucu | benda `"gerak": "joget" / "lompat" / "getar" / "ngakak"`, `gerak_dari`, `gerak_sampai` | senang, bicara, takut, tertawa |
+| tetap di layar | `"layar": [x, y]` (benda, cap, sebar, kilau) sebagai ganti `di` | maskot, teks raksasa |
+| teriak | cap `"gaya": "teriak"`, `ukuran` 165–230 | PEKALONGAN?!, 164 RIBU!, SERBUUU! |
+| hening lucu | `"kelabu": [["empat+0.15", "Absen"]]` + bunyi `jangkrik` | "cuma… empat." |
+| zoom muka / hentakan | `"zoom": [{"pemicu","lama","skala","dx","dy"}]`, `"hentak": ["kata"]` | kaget, kata kunci |
+| efek bunyi | `"bunyi": [{"nama","pemicu","keras"}]`: `boing kreek badum jangkrik naik turun teng jeng` | kreek = berhenti mendadak, badum = sesudah lelucon, jeng = menunggu nama juara |
+
+Resep lelucon yang jalan: salah paham → "salah alamat!"; jeda datar → teriak; nama nyata yang absurd; satu kata yang ditanam lalu dipanggil lagi di penutup. Lelucon hanya boleh di atas fakta yang benar, tidak mengolok orang atau daerah, dan **cek dulu apakah ada kejadian duka di tempat itu** (kecelakaan, bencana) supaya leluconnya tidak menyinggung.
+Supaya leluconnya kena (hasil pemeriksaan video Pekalongan):
+- **Teks bawah jangan membocorkan**: pecah tepat di jeda ("Metiknya bisa sambil…" lalu "rebahan!").
+- Lelucon datar butuh hening 1 detik lebih (`jeda` di `gaya.json`), judulnya muncul sekaligus (`"sekaligus": true`), bukan diketik.
+- Puncak angka ditahan 2 detik lebih (`jeda` adegan 2,6). Label penting diperbesar (`"skala": 1.7`).
+- Urutan gambar harus sesuai sebab-akibat (warga masuk dulu, baru "offside"). Benda berhamburan jangan menutupi muka atau menimpa orang.
+- Pil bisa berganti di tempat yang sama (`sampai` + `y`); `cermin` membalik gambar; `suasana: 1` memberi latar kebun pelan supaya jeda tidak terdengar putus; teks bawah y 1540, `teks_ukuran` 47.
+Naskahnya boleh melanggar batas "Cerita Teman" (tanda seru, kalimat pendek).
+
+**Suara gokil gratis**: `alat/vo_lokal.py` (VoxCPM2, Apache-2.0, dihitung di mesin sendiri, tanpa kuota Cartesia). Gaya ditulis per kalimat di `gaya.json` ("whispering a secret", "battle cry", "flat deadpan referee"); `nada` untuk suara cempreng; `jeda` untuk waktu komedi. Pakai `…` untuk jeda di tengah kalimat.
+
 ## Jangan jadi salinan
 Pola boleh sama, tetapi kalimat, judul penutup, warna wilayah, susunan sampul, dan letak tanda air dibuat berbeda dari video yang ditiru. Sebut "durian" (topiknya) di judul dan suara dalam 2 detik pertama.
 
@@ -74,12 +98,12 @@ Judul y 340, 24 huruf/dtk · pil y 456, lalu +104 · benda utama 500–720 px, p
 benda mengambang ±6 px tiap 3,7 dtk · kilat putih 0,27 dtk maksimal 2 kali (sesudah hook, sebelum penutup) · tanpa musik, hanya pop, desir, ketikan pelan · −14 LUFS.
 Lebar peta: provinsi 170–300 km, kabupaten 55–90 km, kecamatan 15–23 km, desa 4,5–8 km supaya bendanya besar di layar HP.
 
-**Suara**: laki-laki = `TTS_PROFIL=galang_dokumenter`, perempuan = bawaan (Citra). Semangat per adegan ditulis di `emosi.json`. Kalimat di bawah 2,1 kata/detik dikencangkan dengan ffmpeg `atempo` 1,04–1,11 dari berkas yang ada, jangan dibuat ulang.
+**Suara**: gokil dan gratis = `vo_lokal.py` (lihat Mode gokil); kalem laki-laki = `TTS_PROFIL=galang_dokumenter`, perempuan = bawaan (Citra). Semangat per adegan ditulis di `emosi.json`. Kalimat di bawah 2,1 kata/detik dikencangkan dengan ffmpeg `atempo` 1,04–1,11 dari berkas yang ada, jangan dibuat ulang.
 **Klaim juara**: kalau peringkatnya sudah lewat, tahunnya wajib diucapkan dan ditulis ("Tahun 2022", stiker DATA 2022).
 
 ## Benda miniatur (`alat/diorama/miniatur.py`, `benda_*.py`)
 `env/bin/python miniatur.py benda --ukuran 900 --sampel 96 [nama …]` → PNG transparan, 1–4 menit per benda (uji dulu dengan `--ukuran 420 --sampel 24`, ±10 detik). PNG jadinya ada di `alat/diorama/benda/`, tinggal disalin ke proyek. Sudah ada: `durian`, `durian_satu`, `durian_bagus`, `durian_hambar`, `paket`, `pohon`,
-`gunung`, `bunga`, `rumah_kecil`, `warga`, `gunungan_diarak`, `rumah` (rumah Jawa dengan halaman penuh durian), `warung`, `gunungan`, `motor_keranjang`, `piala` (piala emas berisi durian).
+`gunung`, `bunga`, `rumah_kecil`, `warga`, `gunungan_diarak`, `rumah` (rumah Jawa dengan halaman penuh durian), `warung`, `gunungan`, `motor_keranjang`, `piala` (piala emas berisi durian). Lucu: `maskot_*` (4 pose × mulut tutup/buka), `kethek` (monyet), `rebahan` (memetik sambil tiduran), `gunungan_ludes` (tukar dengan `gunungan`), `kain_batik`, `pohon_kecele` (empat pohon kesepian), `pikap_durian`.
 Benda baru: fungsi ber-`@benda("nama")` di `benda_alam.py`, `benda_bangunan.py`, `benda_festival.py`, atau berkas `benda_*.py` baru (tambahkan ke baris impor di `miniatur.py`) memakai `kotak`, `batang`, `bahan`, `durian`, `salin`; cahaya dan kameranya sama untuk semua benda.
 Harus terbaca di lebar 280 px: sedikit bentuk besar, siluet jelas, warna hangat. Tanpa tulisan, merek, atau bendera.
 

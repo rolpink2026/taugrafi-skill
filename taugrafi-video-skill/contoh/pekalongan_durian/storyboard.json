@@ -1,0 +1,2622 @@
+{
+ "judul_video": "Durian Pekalongan",
+ "merek": "@lewatsiniajah",
+ "merek_sampul": "LEWAT SINI AJAH",
+ "merek_x": 868,
+ "kredit": "Citra: Esri · Batas: BIG · © OpenStreetMap · Data 2024: Distanbun Jateng · Benda 3D: buatan sendiri",
+ "mulai": 0.12,
+ "jeda_antar_adegan": 0.36,
+ "ekor": 2.0,
+ "teks_y": 1540,
+ "teks_ukuran": 47,
+ "suasana": 1,
+ "peta": {
+  "mosaic": [
+   "z09.jpg",
+   "z11.jpg",
+   "z13.jpg",
+   "z14.jpg"
+  ],
+  "wilayah": {
+   "JATENG": {
+    "berkas": "data/jateng.geojson",
+    "warna": "biru"
+   },
+   "PEKALONGAN": {
+    "berkas": "data/pekalongan.geojson",
+    "warna": "emas"
+   },
+   "KOTA_PEKALONGAN": {
+    "berkas": "data/kota_pekalongan.geojson",
+    "warna": "ungu"
+   },
+   "KARANGANYAR": {
+    "berkas": "data/karanganyar.geojson",
+    "warna": "pink"
+   },
+   "DORO": {
+    "berkas": "data/doro.geojson",
+    "warna": "hijau"
+   },
+   "LOLONG": {
+    "berkas": "data/lolong.geojson",
+    "warna": "kuning"
+   },
+   "ROGOSELO": {
+    "berkas": "data/rogoselo.geojson",
+    "warna": "kuning"
+   }
+  },
+  "penanda": {},
+  "wajib_ditandai": [
+   "Pekalongan",
+   "Lolong",
+   "Rogoselo"
+  ]
+ },
+ "sampul": {
+  "kamera": {
+   "pusat": "PEKALONGAN",
+   "lebar_km": 56,
+   "dy": 20
+  },
+  "wilayah": "PEKALONGAN",
+  "warna_garis": "#ffb01f",
+  "judul": [
+   "PEKALONGAN KOTA BATIK",
+   "KOK JUARA DURIAN?!"
+  ],
+  "ukuran": [
+   92,
+   112
+  ],
+  "pin": [],
+  "stiker": [
+   {
+    "teks": "DATA|2024",
+    "x": 880,
+    "y": 930,
+    "ukuran": 42,
+    "warna": "merah"
+   }
+  ],
+  "benda": [
+   {
+    "gambar": "benda/kain_batik.png",
+    "ukuran": 560,
+    "x": 770,
+    "y": 1180
+   },
+   {
+    "gambar": "benda/maskot_kaget_b.png",
+    "ukuran": 860,
+    "x": 430,
+    "y": 1330
+   }
+  ]
+ },
+ "adegan": [
+  {
+   "vo": "Juara durian Jawa Tengah… Pekalongan?! Kota batik kok durian? Mau dicanting?!",
+   "wav": "vo/0_hook.wav",
+   "jeda": 0.45,
+   "kilat": "Pekalongan-0.05",
+   "kamera": {
+    "dari": {
+     "pusat": [
+      109.95,
+      -7.15
+     ],
+     "lebar_km": 330,
+     "dy": 40
+    },
+    "ke": {
+     "pusat": [
+      109.66,
+      -6.98
+     ],
+     "lebar_km": 70,
+     "dy": 60
+    },
+    "mulai": "Tengah…",
+    "lama": 1.5
+   },
+   "wilayah": [
+    {
+     "nama": "JATENG",
+     "warna": "biru",
+     "isi": 0.26,
+     "pemicu": -0.4
+    },
+    {
+     "nama": "PEKALONGAN",
+     "warna": "emas",
+     "isi": 0.34,
+     "pemicu": "Pekalongan",
+     "redup_luar": 0.28
+    },
+    {
+     "nama": "KOTA_PEKALONGAN",
+     "warna": "ungu",
+     "isi": 0.55,
+     "pemicu": "batik"
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": -1.2,
+     "ukuran": 690,
+     "layar": [
+      540,
+      1330
+     ],
+     "alas": "biru",
+     "longgar": true,
+     "sampai": "Pekalongan-0.05",
+     "keluar": "pop",
+     "gerak": "lompat",
+     "gerak_dari": 0.2
+    },
+    {
+     "gambar": "benda/kain_batik.png",
+     "pemicu": "batik-0.15",
+     "ukuran": 560,
+     "layar": [
+      770,
+      1060
+     ],
+     "alas": "ungu",
+     "masuk": "jatuh",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/maskot_kaget_a.png",
+     "mulut": "benda/maskot_kaget_b.png",
+     "pemicu": "Pekalongan",
+     "ukuran": 660,
+     "layar": [
+      345,
+      1360
+     ],
+     "alas": "emas",
+     "longgar": true,
+     "gerak": "getar",
+     "gerak_dari": "dicanting"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "Jawa Tengah",
+     "pemicu": "Jawa",
+     "layar": [
+      790,
+      770
+     ],
+     "gaya": "balon",
+     "ukuran": 46,
+     "ekor": -1,
+     "sampai": "Pekalongan-0.1"
+    },
+    {
+     "teks": "PEKALONGAN?!",
+     "pemicu": "Pekalongan",
+     "layar": [
+      540,
+      640
+     ],
+     "gaya": "teriak",
+     "ukuran": 170,
+     "sampai": "batik-0.1"
+    },
+    {
+     "teks": "Jangaaan!",
+     "pemicu": "dicanting+0.1",
+     "layar": [
+      330,
+      705
+     ],
+     "gaya": "balon",
+     "ukuran": 62,
+     "ekor": 1
+    }
+   ],
+   "hentak": [
+    "Pekalongan"
+   ],
+   "zoom": [
+    {
+     "pemicu": "Mau",
+     "lama": 1.5,
+     "skala": 1.16,
+     "dx": 40,
+     "dy": 150
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "boing",
+     "pemicu": 0.05,
+     "keras": 0.7
+    },
+    {
+     "nama": "kreek",
+     "pemicu": "batik-0.1",
+     "keras": 0.9
+    },
+    {
+     "nama": "naik",
+     "pemicu": "dicanting",
+     "keras": 0.8
+    }
+   ],
+   "judul": [
+    {
+     "teks": "JUARA DURIAN JATENG?",
+     "warna": "putih",
+     "pemicu": -1.1
+    },
+    {
+     "teks": "KOTA BATIK KOK DURIAN?",
+     "pemicu": "Kota",
+     "sekaligus": true
+    }
+   ],
+   "pil": [
+    {
+     "teks": "DATA PRODUKSI 2024",
+     "warna": "merah",
+     "pemicu": -0.6
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "*Juara durian* Jawa Tengah…",
+     "pemicu": -0.6
+    },
+    {
+     "teks": "*Pekalongan?!*",
+     "pemicu": "Pekalongan"
+    },
+    {
+     "teks": "Kota batik kok *durian?*",
+     "pemicu": "Kota"
+    },
+    {
+     "teks": "Mau *dicanting?!*",
+     "pemicu": "Mau"
+    }
+   ]
+  },
+  {
+   "vo": "Coba cek KOTANYA! Pohon durian yang berbuah cuma… empat. Kita absen dulu, ya. Hadir, Pak! Hadir, Pak! Hadir, Pak! Hadir, Pak! Eits, tunggu, salah alamat!",
+   "wav": "vo/1_kota.wav",
+   "jeda": 0.8,
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.6774,
+      -6.8943
+     ],
+     "lebar_km": 11.5,
+     "dy": 40
+    },
+    "lama": 1.7
+   },
+   "wilayah": [
+    {
+     "nama": "KOTA_PEKALONGAN",
+     "warna": "ungu",
+     "isi": 0.4,
+     "redup_luar": 0.36
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/pohon_kecele.png",
+     "pemicu": "berbuah",
+     "ukuran": 800,
+     "layar": [
+      560,
+      1180
+     ],
+     "alas": "ungu",
+     "masuk": "jatuh",
+     "tinggi": 500,
+     "gerak": "ngakak",
+     "gerak_dari": "Hadir",
+     "gerak_sampai": "Eits"
+    },
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": "Cek",
+     "ukuran": 330,
+     "layar": [
+      215,
+      1420
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "empat-0.1",
+     "keluar": "terbang_kiri"
+    },
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": "Absen",
+     "ukuran": 360,
+     "layar": [
+      225,
+      1410
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "Eits",
+     "keluar": "pop"
+    },
+    {
+     "gambar": "benda/maskot_kaget_a.png",
+     "mulut": "benda/maskot_kaget_b.png",
+     "pemicu": "Eits",
+     "ukuran": 430,
+     "layar": [
+      250,
+      1410
+     ],
+     "alas": null,
+     "longgar": true,
+     "gerak": "getar",
+     "gerak_sampai": "alamat+0.9"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "krik… krik…",
+     "pemicu": "empat+0.3",
+     "layar": [
+      800,
+      740
+     ],
+     "gaya": "balon",
+     "ukuran": 52,
+     "ekor": 1,
+     "sampai": "Kita-0.1"
+    },
+    {
+     "teks": "Hadir, Pak!",
+     "pemicu": "Hadir",
+     "layar": [
+      195,
+      850
+     ],
+     "gaya": "balon",
+     "ukuran": 42,
+     "ekor": 1
+    },
+    {
+     "teks": "Hadir, Pak!",
+     "pemicu": "Hadir#2",
+     "layar": [
+      455,
+      740
+     ],
+     "gaya": "balon",
+     "ukuran": 40,
+     "ekor": -1
+    },
+    {
+     "teks": "Hadir, Pak!",
+     "pemicu": "Hadir#3",
+     "layar": [
+      650,
+      850
+     ],
+     "gaya": "balon",
+     "ukuran": 42,
+     "ekor": 1
+    },
+    {
+     "teks": "Hadir, Pak!",
+     "pemicu": "Hadir#4",
+     "layar": [
+      860,
+      740
+     ],
+     "gaya": "balon",
+     "ukuran": 40,
+     "ekor": 1
+    },
+    {
+     "teks": "SALAH ALAMAT!",
+     "pemicu": "salah",
+     "layar": [
+      540,
+      1010
+     ],
+     "ukuran": 118,
+     "rot": -9,
+     "warna": "merah"
+    }
+   ],
+   "kelabu": [
+    [
+     "empat+0.1",
+     "Kita-0.05"
+    ]
+   ],
+   "hentak": [
+    "salah"
+   ],
+   "bunyi": [
+    {
+     "nama": "jangkrik",
+     "pemicu": "empat+0.4",
+     "keras": 1.5
+    },
+    {
+     "nama": "kreek",
+     "pemicu": "Eits-0.1",
+     "keras": 1
+    }
+   ],
+   "label": [
+    {
+     "teks": "KOTA PEKALONGAN",
+     "di": [
+      109.6774,
+      -6.8943
+     ],
+     "warna": "ungu",
+     "pemicu": 0.5,
+     "posisi": "bawah",
+     "sampai": "berbuah"
+    }
+   ],
+   "judul": [
+    {
+     "teks": "CEK KOTANYA!",
+     "pemicu": "Cek"
+    },
+    {
+     "teks": "CUMA EMPAT…",
+     "warna": "putih",
+     "pemicu": "empat",
+     "sekaligus": true
+    },
+    {
+     "teks": "ABSEN DULU, YA!",
+     "pemicu": "Kita",
+     "sekaligus": true
+    }
+   ],
+   "pil": [
+    {
+     "teks": "TERCATAT 4 POHON BERBUAH · 2024",
+     "warna": "ungu",
+     "pemicu": "empat"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Coba cek *KOTANYA!*",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "Pohon durian yang berbuah cuma…",
+     "pemicu": "Pohon"
+    },
+    {
+     "teks": "*empat.*",
+     "pemicu": "empat"
+    },
+    {
+     "teks": "Kita *absen* dulu, ya",
+     "pemicu": "Kita"
+    },
+    {
+     "teks": "*Hadir, Pak!*",
+     "pemicu": "Hadir"
+    },
+    {
+     "teks": "Eits, tunggu…",
+     "pemicu": "Eits"
+    },
+    {
+     "teks": "*salah alamat!*",
+     "pemicu": "salah"
+    }
+   ]
+  },
+  {
+   "vo": "Yang juara panen dua ribu dua puluh empat itu… KABUPATENNYA! Pohonnya empat juga… seratus enam puluh empat RIBU!",
+   "wav": "vo/2_kab.wav",
+   "jeda": 2.6,
+   "label": [
+    {
+     "teks": "KAB. PEKALONGAN",
+     "di": [
+      109.6205,
+      -7.09
+     ],
+     "warna": "emas",
+     "pemicu": "KABUPATENNYA+0.2",
+     "posisi": "bawah",
+     "sampai": "empat#2",
+     "skala": 1.7
+    },
+    {
+     "teks": "KOTA",
+     "di": [
+      109.6774,
+      -6.8943
+     ],
+     "warna": "ungu",
+     "pemicu": "KABUPATENNYA+0.45",
+     "posisi": "kanan",
+     "sampai": "empat#2",
+     "skala": 1.4
+    }
+   ],
+   "konfeti": [
+    "RIBU#2+0.35"
+   ],
+   "kilat": "KABUPATENNYA-0.05",
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.6205,
+      -7.035
+     ],
+     "lebar_km": 56,
+     "dy": 90
+    },
+    "mulai": "itu…",
+    "lama": 1.5
+   },
+   "wilayah": [
+    {
+     "nama": "KOTA_PEKALONGAN",
+     "warna": "ungu",
+     "isi": 0.3
+    },
+    {
+     "nama": "PEKALONGAN",
+     "warna": "emas",
+     "isi": 0.36,
+     "pemicu": "KABUPATENNYA",
+     "redup_luar": 0.34
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.092",
+     "ukuran": 190,
+     "di": [
+      109.50928723777722,
+      -6.969027524083793
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 0.0
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.224",
+     "ukuran": 190,
+     "di": [
+      109.64843283228149,
+      -6.970804664465877
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 0.7
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.784",
+     "ukuran": 190,
+     "di": [
+      109.55587634924058,
+      -6.9778238851918735
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 1.4
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.252",
+     "ukuran": 190,
+     "di": [
+      109.67822996672167,
+      -6.979118585536608
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 2.0999999999999996
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.036",
+     "ukuran": 190,
+     "di": [
+      109.61041604536031,
+      -6.979364808254479
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 2.8
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.952",
+     "ukuran": 190,
+     "di": [
+      109.52932210295104,
+      -6.9892953947948
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 3.5
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.644",
+     "ukuran": 190,
+     "di": [
+      109.70479803200969,
+      -6.9976455127368045
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 4.199999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.700",
+     "ukuran": 190,
+     "di": [
+      109.64755895114344,
+      -6.9987128761951745
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 4.8999999999999995
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.840",
+     "ukuran": 190,
+     "di": [
+      109.61735575674275,
+      -7.01174992633855
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 5.6
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.420",
+     "ukuran": 190,
+     "di": [
+      109.73140328172464,
+      -7.011869537194466
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 6.3
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.308",
+     "ukuran": 190,
+     "di": [
+      109.58254454723058,
+      -7.014645883037591
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 7.0
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "empat#2+0.12",
+     "ukuran": 190,
+     "di": [
+      109.68589341285231,
+      -7.019096188890591
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 7.699999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.504",
+     "ukuran": 190,
+     "di": [
+      109.64977771924787,
+      -7.024655179338692
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 8.399999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "empat#2+0.00",
+     "ukuran": 190,
+     "di": [
+      109.5401126103603,
+      -7.026576764731452
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 9.1
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.560",
+     "ukuran": 190,
+     "di": [
+      109.50768632579938,
+      -7.027577093112419
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 9.799999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.176",
+     "ukuran": 190,
+     "di": [
+      109.72831384445675,
+      -7.046271502893016
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 10.5
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.120",
+     "ukuran": 190,
+     "di": [
+      109.69486861085015,
+      -7.047801943469195
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 11.2
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.196",
+     "ukuran": 190,
+     "di": [
+      109.56775230898033,
+      -7.048019075740966
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 11.899999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.392",
+     "ukuran": 190,
+     "di": [
+      109.60573743273402,
+      -7.054463766711269
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 12.6
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.448",
+     "ukuran": 190,
+     "di": [
+      109.50176217711423,
+      -7.054581718735713
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 13.299999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.588",
+     "ukuran": 190,
+     "di": [
+      109.6322295012259,
+      -7.055678904521838
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 14.0
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.028",
+     "ukuran": 190,
+     "di": [
+      109.65755817394879,
+      -7.065502880699285
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 14.7
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.168",
+     "ukuran": 190,
+     "di": [
+      109.58424415111304,
+      -7.076898296852938
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 15.399999999999999
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.672",
+     "ukuran": 190,
+     "di": [
+      109.54421791397718,
+      -7.077967955811134
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 16.099999999999998
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.140",
+     "ukuran": 190,
+     "di": [
+      109.71937125986385,
+      -7.080282996125106
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 16.799999999999997
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.812",
+     "ukuran": 190,
+     "di": [
+      109.53559536039815,
+      -7.102979962871532
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 17.5
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.084",
+     "ukuran": 190,
+     "di": [
+      109.62979683774797,
+      -7.1043646427676075
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 18.2
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.756",
+     "ukuran": 190,
+     "di": [
+      109.71504213794914,
+      -7.10593115895962
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 18.9
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.476",
+     "ukuran": 190,
+     "di": [
+      109.66396856128475,
+      -7.111824560548619
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 19.599999999999998
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.064",
+     "ukuran": 190,
+     "di": [
+      109.50124869753259,
+      -7.1179156654111555
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 20.299999999999997
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.868",
+     "ukuran": 190,
+     "di": [
+      109.57352631935417,
+      -7.1228699403528415
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 21.0
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.148",
+     "ukuran": 190,
+     "di": [
+      109.60771367206738,
+      -7.127275715273527
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 21.7
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.008",
+     "ukuran": 190,
+     "di": [
+      109.68167404067786,
+      -7.134452663464053
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 22.4
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.924",
+     "ukuran": 190,
+     "di": [
+      109.65076460129201,
+      -7.136263992433602
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 23.099999999999998
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.232",
+     "ukuran": 190,
+     "di": [
+      109.52043931040677,
+      -7.136825321050666
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 23.799999999999997
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.112",
+     "ukuran": 190,
+     "di": [
+      109.62595531291123,
+      -7.154062910846806
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 24.5
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.000",
+     "ukuran": 190,
+     "di": [
+      109.74754053771461,
+      -7.156805492690448
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 25.2
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "empat#2+0.36",
+     "ukuran": 190,
+     "di": [
+      109.70883358683177,
+      -7.15725680347965
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 25.9
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.616",
+     "ukuran": 190,
+     "di": [
+      109.5927907514729,
+      -7.163515639236362
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 26.599999999999998
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.364",
+     "ukuran": 190,
+     "di": [
+      109.66673705111968,
+      -7.164058412789395
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 27.299999999999997
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.260",
+     "ukuran": 190,
+     "di": [
+      109.77265417649107,
+      -7.164910080588224
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 28.0
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "empat#2+0.24",
+     "ukuran": 190,
+     "di": [
+      109.55613869689887,
+      -7.173751626782703
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 28.7
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.532",
+     "ukuran": 190,
+     "di": [
+      109.52714058834489,
+      -7.174725479556106
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": false,
+     "fase": 29.4
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+1.204",
+     "ukuran": 190,
+     "di": [
+      109.70743959969026,
+      -7.189099011807588
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 30.099999999999998
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.980",
+     "ukuran": 190,
+     "di": [
+      109.58714982944994,
+      -7.194270723040384
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 30.799999999999997
+    },
+    {
+     "gambar": "benda/pohon.png",
+     "pemicu": "RIBU#2+0.336",
+     "ukuran": 190,
+     "di": [
+      109.53327652500722,
+      -7.203196095718841
+     ],
+     "alas": null,
+     "longgar": true,
+     "senyap": true,
+     "fase": 31.499999999999996
+    },
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": "Yang",
+     "ukuran": 340,
+     "layar": [
+      225,
+      1430
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "KABUPATENNYA",
+     "keluar": "pop"
+    },
+    {
+     "gambar": "benda/pikap_durian.png",
+     "pemicu": "RIBU#2+0.75",
+     "ukuran": 400,
+     "layar": [
+      270,
+      1465
+     ],
+     "alas": null,
+     "longgar": true,
+     "jalan": {
+      "dari": [
+       980,
+       0
+      ],
+      "lama": 1.1,
+      "goyang": 10,
+      "langkah": 7,
+      "lengkung": 0,
+      "bunyi": "motor"
+     }
+    },
+    {
+     "gambar": "benda/maskot_juara_a.png",
+     "mulut": "benda/maskot_juara_b.png",
+     "pemicu": "RIBU#2+0.85",
+     "ukuran": 500,
+     "layar": [
+      800,
+      1455
+     ],
+     "alas": "emas",
+     "longgar": true,
+     "gerak": "joget",
+     "gerak_dari": "RIBU#2+1.3"
+    }
+   ],
+   "cap": [
+    {
+     "tanda": "silang",
+     "layar": [
+      600,
+      900
+     ],
+     "pemicu": 0.35,
+     "sampai": "KABUPATENNYA-0.05",
+     "ukuran": 230
+    },
+    {
+     "teks": "empat juga…",
+     "pemicu": "juga",
+     "layar": [
+      650,
+      820
+     ],
+     "gaya": "balon",
+     "ukuran": 46,
+     "ekor": -1,
+     "sampai": "seratus"
+    },
+    {
+     "teks": "164 RIBU!",
+     "pemicu": "RIBU#2-0.05",
+     "layar": [
+      540,
+      650
+     ],
+     "gaya": "teriak",
+     "ukuran": 210,
+     "sampai": "RIBU#2+1.0"
+    }
+   ],
+   "kelabu": [
+    [
+     "juga",
+     "seratus"
+    ]
+   ],
+   "hentak": [
+    "KABUPATENNYA",
+    "RIBU#2"
+   ],
+   "bunyi": [
+    {
+     "nama": "naik",
+     "pemicu": "seratus",
+     "keras": 1
+    },
+    {
+     "nama": "jangkrik",
+     "pemicu": "juga+0.1",
+     "keras": 0.9
+    },
+    {
+     "nama": "kilau",
+     "pemicu": "RIBU#2+0.5",
+     "keras": 1.5
+    }
+   ],
+   "judul": [
+    {
+     "teks": "YANG JUARA PANEN 2024…",
+     "warna": "putih",
+     "pemicu": "Yang"
+    },
+    {
+     "teks": "KABUPATENNYA!",
+     "pemicu": "KABUPATENNYA",
+     "sekaligus": true
+    },
+    {
+     "teks": "{n} POHON!",
+     "hitung": [
+      0,
+      164472,
+      1.0
+     ],
+     "teks_akhir": "164.472 POHON!",
+     "pemicu": "RIBU#2"
+    }
+   ],
+   "pil": [
+    {
+     "teks": "NOMOR 1 PRODUKSI DURIAN JATENG · 2024",
+     "warna": "merah",
+     "pemicu": "RIBU#2+0.6"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Yang juara panen *2024* itu…",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "*KABUPATENNYA!*",
+     "pemicu": "KABUPATENNYA"
+    },
+    {
+     "teks": "Pohonnya *empat juga…*",
+     "pemicu": "Pohonnya"
+    },
+    {
+     "teks": "seratus enam puluh empat…",
+     "pemicu": "seratus"
+    },
+    {
+     "teks": "*RIBU!*",
+     "pemicu": "RIBU#2"
+    }
+   ]
+  },
+  {
+   "vo": "Belinya gini: Pak, aku pak tuku duren! Lho, kok bapaknya dua? Bukan, pak yang kedua itu artinya mau.",
+   "wav": "vo/3_pak.wav",
+   "jeda": 0.85,
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.663,
+      -7.039
+     ],
+     "lebar_km": 9,
+     "dy": 120
+    },
+    "lama": 1.8
+   },
+   "wilayah": [
+    {
+     "nama": "PEKALONGAN",
+     "warna": "emas",
+     "isi": 0.12,
+     "garis": 0.5
+    },
+    {
+     "nama": "DORO",
+     "warna": "hijau",
+     "isi": 0.16,
+     "garis": 0.8
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/warung.png",
+     "pemicu": "gini-0.2",
+     "ukuran": 520,
+     "layar": [
+      775,
+      1190
+     ],
+     "alas": "oranye",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/warung.png",
+     "pemicu": "bapaknya",
+     "ukuran": 430,
+     "layar": [
+      270,
+      1000
+     ],
+     "alas": "oranye",
+     "sampai": "Bukan",
+     "keluar": "pop",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": "Belinya",
+     "ukuran": 560,
+     "layar": [
+      290,
+      1430
+     ],
+     "alas": "hijau",
+     "longgar": true,
+     "sampai": "Lho",
+     "keluar": "pop",
+     "gerak": "lompat",
+     "gerak_dari": "Pak",
+     "gerak_sampai": "duren"
+    },
+    {
+     "gambar": "benda/maskot_kaget_a.png",
+     "mulut": "benda/maskot_kaget_b.png",
+     "pemicu": "Lho",
+     "ukuran": 430,
+     "layar": [
+      290,
+      1440
+     ],
+     "alas": "hijau",
+     "longgar": true,
+     "sampai": "Bukan",
+     "keluar": "pop"
+    },
+    {
+     "gambar": "benda/maskot_ngakak_a.png",
+     "mulut": "benda/maskot_ngakak_b.png",
+     "pemicu": "Bukan",
+     "ukuran": 560,
+     "layar": [
+      290,
+      1430
+     ],
+     "alas": "hijau",
+     "longgar": true,
+     "gerak": "ngakak"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "Pak, aku PAK|tuku duren!",
+     "pemicu": "aku-0.25",
+     "layar": [
+      400,
+      745
+     ],
+     "gaya": "balon",
+     "ukuran": 54,
+     "ekor": -1,
+     "sampai": "Lho"
+    },
+    {
+     "teks": "Bapaknya DUA?!",
+     "pemicu": "bapaknya",
+     "layar": [
+      560,
+      665
+     ],
+     "gaya": "balon",
+     "ukuran": 56,
+     "ekor": -1,
+     "sampai": "Bukan"
+    },
+    {
+     "teks": "PAK = MAU",
+     "pemicu": "mau-0.1",
+     "layar": [
+      540,
+      660
+     ],
+     "gaya": "teriak",
+     "ukuran": 165,
+     "warna": "kuning"
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "boing",
+     "pemicu": "Pak",
+     "keras": 0.6
+    },
+    {
+     "nama": "kreek",
+     "pemicu": "Lho-0.05",
+     "keras": 0.8
+    },
+    {
+     "nama": "teng",
+     "pemicu": "mau",
+     "keras": 1.4
+    }
+   ],
+   "judul": {
+    "teks": "CARA BELINYA",
+    "pemicu": "Belinya"
+   },
+   "pil": [
+    {
+     "teks": "LOGAT PEKALONGAN",
+     "warna": "hijau",
+     "pemicu": "gini"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Belinya gini:",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "*“Pak, aku pak tuku duren!”*",
+     "pemicu": "Pak"
+    },
+    {
+     "teks": "Lho, kok *bapaknya dua?*",
+     "pemicu": "Lho"
+    },
+    {
+     "teks": "Bukan, pak yang kedua",
+     "pemicu": "Bukan"
+    },
+    {
+     "teks": "artinya *mau*",
+     "pemicu": "artinya"
+    }
+   ]
+  },
+  {
+   "vo": "Di Lolong ada durian kethek. Enak banget, sampai monyetnya langganan!",
+   "wav": "vo/4_kethek.wav",
+   "jeda": 0.9,
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.64095,
+      -7.06694
+     ],
+     "lebar_km": 5.2,
+     "dy": 180
+    },
+    "lama": 1.6
+   },
+   "wilayah": [
+    {
+     "nama": "KARANGANYAR",
+     "warna": "pink",
+     "isi": 0.13,
+     "garis": 0.5
+    },
+    {
+     "nama": "LOLONG",
+     "warna": "kuning",
+     "isi": 0.34,
+     "redup_luar": 0.3
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/durian_bagus.png",
+     "pemicu": "durian-0.1",
+     "ukuran": 360,
+     "layar": [
+      270,
+      1290
+     ],
+     "alas": "emas",
+     "masuk": "jatuh",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/kethek.png",
+     "pemicu": "kethek-0.1",
+     "ukuran": 700,
+     "layar": [
+      600,
+      1350
+     ],
+     "alas": "hijau",
+     "gerak": "lompat",
+     "gerak_dari": "sampai",
+     "longgar": true
+    }
+   ],
+   "cap": [
+    {
+     "teks": "Nyam! Nyam!",
+     "pemicu": "banget",
+     "layar": [
+      300,
+      760
+     ],
+     "gaya": "balon",
+     "ukuran": 56,
+     "ekor": 1,
+     "sampai": "langganan-0.1"
+    },
+    {
+     "teks": "LANGGANAN!",
+     "pemicu": "langganan",
+     "layar": [
+      540,
+      612
+     ],
+     "gaya": "ledak",
+     "ukuran": 58,
+     "warna": "oranye"
+    }
+   ],
+   "sebar": [
+    {
+     "gambar": "benda/durian_satu.png",
+     "pemicu": "langganan",
+     "n": 8,
+     "ukuran": 120,
+     "layar": [
+      60,
+      1300
+     ],
+     "dy": 0,
+     "bibit": 3
+    },
+    {
+     "gambar": "benda/durian_satu.png",
+     "pemicu": "langganan+0.05",
+     "n": 8,
+     "ukuran": 120,
+     "layar": [
+      1040,
+      1300
+     ],
+     "dy": 0,
+     "bibit": 9
+    }
+   ],
+   "hentak": [
+    "kethek"
+   ],
+   "bunyi": [
+    {
+     "nama": "boing",
+     "pemicu": "kethek+0.45",
+     "keras": 0.6
+    },
+    {
+     "nama": "boing",
+     "pemicu": "monyetnya",
+     "keras": 0.8
+    },
+    {
+     "nama": "badum",
+     "pemicu": "langganan+0.55",
+     "keras": 0.7
+    }
+   ],
+   "label": [
+    {
+     "teks": "DESA LOLONG",
+     "di": [
+      109.6395,
+      -7.079
+     ],
+     "warna": "kuning",
+     "pemicu": "Lolong",
+     "posisi": "bawah"
+    }
+   ],
+   "judul": {
+    "teks": "DURIAN KETHEK",
+    "pemicu": "kethek"
+   },
+   "pil": [
+    {
+     "teks": "KETHEK = MONYET",
+     "warna": "oranye",
+     "pemicu": "Enak"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Di Lolong ada *durian kethek*",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "Enak banget, sampai *monyetnya langganan!*",
+     "pemicu": "Enak"
+    }
+   ]
+  },
+  {
+   "vo": "Di Rogoselo, ada yang cuma sejengkal dari tanah. Metiknya bisa sambil… rebahan. Akhirnya, olahraga yang aku kuasai!",
+   "wav": "vo/5_rebahan.wav",
+   "jeda": 1.0,
+   "konfeti": [
+    "olahraga+0.2"
+   ],
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.65401,
+      -7.04664
+     ],
+     "lebar_km": 5.6,
+     "dy": 170
+    },
+    "lama": 1.7
+   },
+   "wilayah": [
+    {
+     "nama": "DORO",
+     "warna": "hijau",
+     "isi": 0.13,
+     "garis": 0.5
+    },
+    {
+     "nama": "ROGOSELO",
+     "warna": "kuning",
+     "isi": 0.34,
+     "redup_luar": 0.3
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/rebahan.png",
+     "pemicu": "sejengkal-0.5",
+     "ukuran": 860,
+     "layar": [
+      540,
+      1330
+     ],
+     "alas": "hijau",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/maskot_juara_a.png",
+     "mulut": "benda/maskot_juara_b.png",
+     "pemicu": "olahraga",
+     "ukuran": 400,
+     "layar": [
+      850,
+      1430
+     ],
+     "alas": null,
+     "longgar": true,
+     "gerak": "joget",
+     "gerak_dari": "olahraga"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "SEJENGKAL!",
+     "pemicu": "sejengkal",
+     "layar": [
+      800,
+      1040
+     ],
+     "gaya": "ledak",
+     "ukuran": 54,
+     "warna": "merah",
+     "sampai": "Metiknya"
+    },
+    {
+     "teks": "Nyaman…",
+     "pemicu": "rebahan+0.05",
+     "layar": [
+      760,
+      850
+     ],
+     "gaya": "balon",
+     "ukuran": 54,
+     "ekor": -1,
+     "sampai": "Akhirnya"
+    },
+    {
+     "teks": "ATLET REBAHAN",
+     "pemicu": "olahraga+0.35",
+     "layar": [
+      500,
+      760
+     ],
+     "ukuran": 92,
+     "rot": -7,
+     "warna": "hijau"
+    }
+   ],
+   "zoom": [
+    {
+     "pemicu": "rebahan-0.15",
+     "sampai": "Akhirnya",
+     "skala": 1.35,
+     "cepat": 1.4,
+     "dx": 60,
+     "dy": 270
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "turun",
+     "pemicu": "rebahan",
+     "keras": 0.8
+    },
+    {
+     "nama": "teng",
+     "pemicu": "olahraga",
+     "keras": 1
+    }
+   ],
+   "label": [
+    {
+     "teks": "DESA ROGOSELO",
+     "di": [
+      109.653,
+      -7.0598
+     ],
+     "warna": "kuning",
+     "pemicu": "Rogoselo",
+     "posisi": "bawah",
+     "sampai": "rebahan-0.2"
+    }
+   ],
+   "judul": [
+    {
+     "teks": "DURIAN SEJENGKAL?",
+     "warna": "putih",
+     "pemicu": "Rogoselo"
+    },
+    {
+     "teks": "PETIK SAMBIL REBAHAN",
+     "pemicu": "rebahan-0.05",
+     "sekaligus": true
+    }
+   ],
+   "pil": [
+    {
+     "teks": "DESA ROGOSELO, KEC. DORO",
+     "warna": "hijau",
+     "pemicu": "Rogoselo"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Di Rogoselo, ada yang cuma *sejengkal* dari tanah",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "Metiknya bisa sambil…",
+     "pemicu": "Metiknya"
+    },
+    {
+     "teks": "*rebahan!*",
+     "pemicu": "rebahan"
+    },
+    {
+     "teks": "Akhirnya, *olahraga yang aku kuasai!*",
+     "pemicu": "Akhirnya"
+    }
+   ]
+  },
+  {
+   "vo": "Nama durian juara lomba tahun itu… Tukul Arwana. Bentar, cek lagi. Tetap Tukul Arwana!",
+   "wav": "vo/6_tukul.wav",
+   "jeda": 0.9,
+   "kilat": "Tukul-0.05",
+   "konfeti": [
+    "Tetap+0.2"
+   ],
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.64095,
+      -7.06694
+     ],
+     "lebar_km": 4.6,
+     "dy": 150
+    },
+    "lama": 1.7
+   },
+   "wilayah": [
+    {
+     "nama": "KARANGANYAR",
+     "warna": "pink",
+     "isi": 0.13,
+     "garis": 0.5
+    },
+    {
+     "nama": "LOLONG",
+     "warna": "kuning",
+     "isi": 0.3,
+     "redup_luar": 0.42
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/piala.png",
+     "pemicu": "Tukul-0.02",
+     "ukuran": 760,
+     "layar": [
+      540,
+      1290
+     ],
+     "alas": "emas",
+     "masuk": "jatuh",
+     "sorot": "Tukul#2"
+    },
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": "Nama",
+     "ukuran": 380,
+     "layar": [
+      205,
+      1415
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "Tukul-0.1",
+     "keluar": "pop"
+    },
+    {
+     "gambar": "benda/maskot_kaget_a.png",
+     "mulut": "benda/maskot_kaget_b.png",
+     "pemicu": "Bentar",
+     "ukuran": 380,
+     "layar": [
+      205,
+      1415
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "Tetap",
+     "keluar": "terbang_kiri"
+    },
+    {
+     "gambar": "benda/maskot_ngakak_a.png",
+     "mulut": "benda/maskot_ngakak_b.png",
+     "pemicu": "Tetap",
+     "ukuran": 400,
+     "layar": [
+      210,
+      1415
+     ],
+     "alas": null,
+     "longgar": true,
+     "gerak": "ngakak"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "?",
+     "pemicu": "durian",
+     "layar": [
+      300,
+      900
+     ],
+     "gaya": "ledak",
+     "warna": "merah",
+     "ukuran": 84,
+     "sampai": "Tukul-0.1"
+    },
+    {
+     "teks": "?",
+     "pemicu": "juara",
+     "layar": [
+      770,
+      820
+     ],
+     "gaya": "ledak",
+     "warna": "ungu",
+     "ukuran": 96,
+     "sampai": "Tukul-0.1"
+    },
+    {
+     "teks": "?",
+     "pemicu": "lomba",
+     "layar": [
+      560,
+      1130
+     ],
+     "gaya": "ledak",
+     "warna": "hijau",
+     "ukuran": 110,
+     "sampai": "Tukul-0.1"
+    },
+    {
+     "teks": "Salah baca?",
+     "pemicu": "Bentar+0.1",
+     "layar": [
+      330,
+      900
+     ],
+     "gaya": "balon",
+     "ukuran": 46,
+     "ekor": -1,
+     "sampai": "Tetap"
+    },
+    {
+     "teks": "SAH!",
+     "pemicu": "Arwana#2",
+     "layar": [
+      800,
+      960
+     ],
+     "ukuran": 150,
+     "rot": 10,
+     "warna": "merah"
+    }
+   ],
+   "kilau": [
+    {
+     "layar": [
+      540,
+      1000
+     ],
+     "pemicu": "Tukul+0.4",
+     "jari": 360,
+     "n": 16
+    }
+   ],
+   "hentak": [
+    "Arwana+0.1"
+   ],
+   "bunyi": [
+    {
+     "nama": "jeng",
+     "pemicu": "juara",
+     "keras": 0.8
+    },
+    {
+     "nama": "jeng",
+     "pemicu": "lomba",
+     "keras": 0.9
+    },
+    {
+     "nama": "jeng",
+     "pemicu": "itu…-0.1",
+     "keras": 0.6
+    },
+    {
+     "nama": "kreek",
+     "pemicu": "Bentar-0.05",
+     "keras": 0.8
+    }
+   ],
+   "judul": [
+    {
+     "teks": "NAMA DURIAN JUARANYA…",
+     "warna": "putih",
+     "pemicu": "Nama"
+    },
+    {
+     "teks": "TUKUL ARWANA",
+     "pemicu": "Tukul",
+     "ukuran": 112
+    }
+   ],
+   "pil": [
+    {
+     "teks": "LOMBA DURIAN KAB. PEKALONGAN · JAN 2024",
+     "warna": "ungu",
+     "pemicu": "Nama+0.3",
+     "sampai": "Tukul",
+     "y": 456
+    },
+    {
+     "teks": "NAMA DURIAN · JUARA 1 LOMBA KAB. 2024",
+     "warna": "merah",
+     "pemicu": "Tukul+0.4",
+     "y": 456
+    }
+   ],
+   "label": [
+    {
+     "teks": "DESA LOLONG",
+     "di": [
+      109.6395,
+      -7.079
+     ],
+     "warna": "kuning",
+     "pemicu": 0.5,
+     "posisi": "bawah",
+     "sampai": "Tukul"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Nama durian *juara lomba* tahun itu…",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "*Tukul Arwana*",
+     "pemicu": "Tukul"
+    },
+    {
+     "teks": "Bentar, *cek lagi*",
+     "pemicu": "Bentar"
+    },
+    {
+     "teks": "Tetap *Tukul Arwana!*",
+     "pemicu": "Tetap"
+    }
+   ]
+  },
+  {
+   "vo": "Pas festival, panitianya baru pak kasih aba-aba. Ayo, serbuuu! Gunungan duriannya direbut warga. Offside, Pak, offside!",
+   "wav": "vo/7_festival.wav",
+   "jeda": 1.0,
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.64095,
+      -7.06694
+     ],
+     "lebar_km": 7.4,
+     "dy": 130
+    },
+    "lama": 1.6
+   },
+   "wilayah": [
+    {
+     "nama": "KARANGANYAR",
+     "warna": "pink",
+     "isi": 0.22,
+     "garis": 0.6
+    },
+    {
+     "nama": "LOLONG",
+     "warna": "kuning",
+     "isi": 0.4,
+     "redup_luar": 0.26
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/gunungan.png",
+     "pemicu": "festival-0.1",
+     "ukuran": 700,
+     "layar": [
+      540,
+      1230
+     ],
+     "alas": "pink",
+     "sampai": "Gunungan-0.15",
+     "keluar": "pop",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/gunungan_ludes.png",
+     "pemicu": "Gunungan",
+     "ukuran": 700,
+     "layar": [
+      540,
+      1230
+     ],
+     "alas": "pink",
+     "longgar": true
+    },
+    {
+     "gambar": "benda/warga.png",
+     "pemicu": "aba-aba+0.15",
+     "ukuran": 430,
+     "layar": [
+      250,
+      1410
+     ],
+     "alas": null,
+     "longgar": true,
+     "jalan": {
+      "dari": [
+       -700,
+       60
+      ],
+      "lama": 0.7,
+      "goyang": 30,
+      "langkah": 6
+     }
+    },
+    {
+     "gambar": "benda/warga.png",
+     "pemicu": "aba-aba+0.3",
+     "ukuran": 430,
+     "cermin": true,
+     "layar": [
+      845,
+      1410
+     ],
+     "alas": null,
+     "longgar": true,
+     "jalan": {
+      "dari": [
+       700,
+       60
+      ],
+      "lama": 0.7,
+      "goyang": 30,
+      "langkah": 6
+     }
+    },
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": "panitianya",
+     "ukuran": 360,
+     "layar": [
+      540,
+      1440
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "aba-aba+0.4",
+     "keluar": "pop"
+    },
+    {
+     "gambar": "benda/maskot_kaget_a.png",
+     "mulut": "benda/maskot_kaget_b.png",
+     "pemicu": "aba-aba+0.4",
+     "ukuran": 400,
+     "layar": [
+      540,
+      1440
+     ],
+     "alas": null,
+     "longgar": true,
+     "sampai": "Serbuuu",
+     "keluar": "pop",
+     "gerak": "getar"
+    },
+    {
+     "gambar": "benda/maskot_kaget_a.png",
+     "mulut": "benda/maskot_kaget_b.png",
+     "pemicu": "Offside",
+     "ukuran": 380,
+     "layar": [
+      560,
+      1430
+     ],
+     "alas": null,
+     "longgar": true,
+     "gerak": "getar",
+     "gerak_sampai": "Offside+0.5"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "Satu… du…",
+     "pemicu": "baru",
+     "layar": [
+      760,
+      985
+     ],
+     "gaya": "balon",
+     "ukuran": 52,
+     "ekor": -1,
+     "sampai": "aba-aba+0.35"
+    },
+    {
+     "teks": "Eh, BELUM!",
+     "pemicu": "aba-aba+0.45",
+     "layar": [
+      740,
+      975
+     ],
+     "gaya": "balon",
+     "ukuran": 60,
+     "ekor": -1,
+     "sampai": "Serbuuu-0.05"
+    },
+    {
+     "teks": "SERBUUU!",
+     "pemicu": "Serbuuu",
+     "layar": [
+      540,
+      680
+     ],
+     "gaya": "teriak",
+     "ukuran": 200,
+     "sampai": "Gunungan+0.15"
+    },
+    {
+     "teks": "LUDES!",
+     "pemicu": "direbut",
+     "layar": [
+      560,
+      1010
+     ],
+     "ukuran": 120,
+     "rot": -9,
+     "sampai": "Offside"
+    },
+    {
+     "teks": "OFFSIDE!",
+     "pemicu": "Offside",
+     "layar": [
+      540,
+      760
+     ],
+     "gaya": "ledak",
+     "ukuran": 100,
+     "warna": "merah",
+     "sampai": "offside#2-0.05"
+    },
+    {
+     "teks": "PRIIIT!",
+     "pemicu": "offside#2",
+     "layar": [
+      540,
+      700
+     ],
+     "gaya": "teriak",
+     "ukuran": 170,
+     "warna": "putih"
+    }
+   ],
+   "konfeti": [
+    "Serbuuu+0.1"
+   ],
+   "hentak": [
+    "Serbuuu",
+    "direbut"
+   ],
+   "bunyi": [
+    {
+     "nama": "naik",
+     "pemicu": "Offside-0.1",
+     "keras": 1.3
+    },
+    {
+     "nama": "naik",
+     "pemicu": "offside#2",
+     "keras": 1.2
+    },
+    {
+     "nama": "badum",
+     "pemicu": "offside#2+0.6",
+     "keras": 0.7
+    }
+   ],
+   "label": [],
+   "judul": {
+    "teks": "FESTIVAL DURIAN LOLONG",
+    "pemicu": "festival"
+   },
+   "pil": [
+    {
+     "teks": "JANUARI 2023",
+     "warna": "ungu",
+     "pemicu": "festival+0.4",
+     "sampai": "direbut",
+     "y": 456
+    },
+    {
+     "teks": "2023 · ±2.000 PORSI GRATIS LUDES",
+     "warna": "merah",
+     "pemicu": "direbut",
+     "y": 456
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "Panitia baru *pak* kasih aba-aba…",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "Ayo…",
+     "pemicu": "Ayo"
+    },
+    {
+     "teks": "*SERBUUU!*",
+     "pemicu": "Serbuuu"
+    },
+    {
+     "teks": "Gunungannya *direbut warga*",
+     "pemicu": "Gunungan"
+    },
+    {
+     "teks": "*Offside, Pak, offside!*",
+     "pemicu": "Offside"
+    }
+   ]
+  },
+  {
+   "vo": "Absen di komentar! Kamu pak tuku duren yang mana? Durian Tukul, durian rebahan, durian kethek… apa tetap batik?",
+   "wav": "vo/8_pilih.wav",
+   "kilat": true,
+   "konfeti": [
+    "batik+0.2"
+   ],
+   "kamera": {
+    "ke": {
+     "pusat": [
+      109.6205,
+      -7.035
+     ],
+     "lebar_km": 56,
+     "dy": 90
+    },
+    "lama": 1.4
+   },
+   "wilayah": [
+    {
+     "nama": "KOTA_PEKALONGAN",
+     "warna": "ungu",
+     "isi": 0.45
+    },
+    {
+     "nama": "PEKALONGAN",
+     "warna": "emas",
+     "isi": 0.3,
+     "redup_luar": 0.34
+    }
+   ],
+   "benda": [
+    {
+     "gambar": "benda/maskot_biasa_a.png",
+     "mulut": "benda/maskot_biasa_b.png",
+     "pemicu": 0.1,
+     "ukuran": 620,
+     "layar": [
+      540,
+      1230
+     ],
+     "alas": "emas",
+     "longgar": true,
+     "sampai": "Tukul-0.2",
+     "keluar": "pop",
+     "gerak": "lompat",
+     "gerak_dari": "Kamu"
+    },
+    {
+     "gambar": "benda/piala.png",
+     "pemicu": "Tukul-0.1",
+     "ukuran": 330,
+     "di": [
+      109.49613,
+      -6.96468
+     ],
+     "alas": "emas",
+     "sorot": "Tukul+0.1"
+    },
+    {
+     "gambar": "benda/rebahan.png",
+     "pemicu": "rebahan-0.1",
+     "ukuran": 360,
+     "di": [
+      109.74252,
+      -6.96468
+     ],
+     "alas": "hijau",
+     "sorot": "rebahan+0.1"
+    },
+    {
+     "gambar": "benda/durian_bagus.png",
+     "pemicu": "kethek-0.1",
+     "ukuran": 290,
+     "di": [
+      109.74722,
+      -7.1733
+     ],
+     "alas": "oranye",
+     "sorot": "kethek+0.1"
+    },
+    {
+     "gambar": "benda/kain_batik.png",
+     "pemicu": "batik-0.1",
+     "ukuran": 370,
+     "di": [
+      109.49378,
+      -7.1733
+     ],
+     "alas": "ungu",
+     "sorot": "batik+0.1"
+    },
+    {
+     "gambar": "benda/maskot_ngakak_a.png",
+     "mulut": "benda/maskot_ngakak_b.png",
+     "pemicu": "batik+0.35",
+     "ukuran": 300,
+     "layar": [
+      540,
+      1240
+     ],
+     "alas": null,
+     "longgar": true,
+     "gerak": "ngakak"
+    }
+   ],
+   "cap": [
+    {
+     "teks": "Absen!",
+     "pemicu": "Absen",
+     "layar": [
+      800,
+      760
+     ],
+     "gaya": "balon",
+     "ukuran": 60,
+     "ekor": -1,
+     "sampai": "Tukul-0.2"
+    }
+   ],
+   "label": [
+    {
+     "teks": "DURIAN TUKUL",
+     "di": [
+      109.49613,
+      -6.96468
+     ],
+     "warna": "emas",
+     "pemicu": "Tukul",
+     "posisi": "bawah"
+    },
+    {
+     "teks": "DURIAN REBAHAN",
+     "di": [
+      109.74252,
+      -6.96468
+     ],
+     "warna": "hijau",
+     "pemicu": "rebahan",
+     "posisi": "bawah"
+    },
+    {
+     "teks": "DURIAN KETHEK",
+     "di": [
+      109.74722,
+      -7.1733
+     ],
+     "warna": "oranye",
+     "pemicu": "kethek",
+     "posisi": "bawah"
+    },
+    {
+     "teks": "BATIK?!",
+     "di": [
+      109.49378,
+      -7.1733
+     ],
+     "warna": "ungu",
+     "pemicu": "batik",
+     "posisi": "bawah"
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "teng",
+     "pemicu": "Absen",
+     "keras": 1
+    },
+    {
+     "nama": "kreek",
+     "pemicu": "apa",
+     "keras": 0.7
+    },
+    {
+     "nama": "badum",
+     "pemicu": "batik+0.55",
+     "keras": 0.8
+    }
+   ],
+   "judul": [
+    {
+     "teks": "ABSEN DI KOMENTAR!",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "KAMU PAK YANG MANA?",
+     "pemicu": "Kamu"
+    }
+   ],
+   "pil": [
+    {
+     "teks": "PAK = MAU",
+     "warna": "hijau",
+     "pemicu": "tuku"
+    }
+   ],
+   "teks_bawah": [
+    {
+     "teks": "*Absen di komentar!*",
+     "pemicu": 0.1
+    },
+    {
+     "teks": "Kamu *pak tuku duren* yang mana?",
+     "pemicu": "Kamu"
+    },
+    {
+     "teks": "Durian *Tukul,*",
+     "pemicu": "Durian"
+    },
+    {
+     "teks": "durian *rebahan,*",
+     "pemicu": "Durian#2"
+    },
+    {
+     "teks": "durian *kethek…*",
+     "pemicu": "Durian#3"
+    },
+    {
+     "teks": "apa tetap *batik?*",
+     "pemicu": "apa"
+    },
+    {
+     "teks": "Tulis di *komentar!*",
+     "pemicu": "batik+0.95"
+    }
+   ]
+  }
+ ]
+}

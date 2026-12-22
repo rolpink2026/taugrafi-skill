@@ -20,7 +20,7 @@ Kalau user minta video tapi **belum ada naskah**:
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
 | **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **gaya acuan (`alat/sangar/gaya_acuan.json`, `"acuan"` di blok `"3d"`): `nye_jogja` bawaan = `contoh/jogja_tahun_baru/` (draf 9, malam neon); `sumbu_filosofi` = `contoh/jogja_sumbu/` (siang→neon + kartu sejarah, judul serif emas); `kabupaten_polaroid` = `contoh/magelang_kabupaten/` (neon, wilayah luas); `jalur_kuliner` = `contoh/kaligesing_kecamatan/` (siang, rute + kartu info); `rute_festival` = `contoh/borobudur_magelang/` (acara se-kabupaten); `jelajah_popup` = `contoh/candimulyo_durian/` (daftar tempat + popup foto + intro cuplikan, `references/resep-jelajah-popup.md`)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
-| **Peta Diorama** (kalau user mau yang tenang & ringkas 50–60 detik, seperti seri "sentra durian" Tau Grafi) | `alat/diorama/render_diorama.py` (peta datar + benda miniatur 3D dari `miniatur.py`), render ±1–2 menit, sekalian sampulnya | `contoh/klaten_durian/`, aturan lengkap: `references/gaya-peta-diorama.md` |
+| **Peta Diorama** (kalau user mau yang tenang & ringkas 50–60 detik, seperti seri "sentra durian" Tau Grafi) | `alat/diorama/render_diorama.py` (peta datar + benda miniatur 3D dari `miniatur.py`), render ±1–2 menit, sekalian sampulnya | `contoh/klaten_durian/`, aturan lengkap: `references/gaya-peta-diorama.md`. **Mode gokil** (lucu, maskot durian bicara, efek komedi): `contoh/pekalongan_durian/` |
 
 ## Langkah
 1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,
@@ -30,6 +30,7 @@ Kalau user minta video tapi **belum ada naskah**:
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
 3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3.6, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
+   **Suara gokil/ekspresif gratis**: `alat/vo_lokal.py` (VoxCPM2, tanpa kuota; gaya diatur per kalimat, kejelasan dicek otomatis). User menilai Galang kurang semangat untuk video lucu.
    Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
    **Hemat kuota Cartesia**: selama draf pakai gTTS gratis (bawaan). Cartesia (`VO_FINAL=1`) HANYA sesudah user meng-oke-kan
    video drafnya, lalu render ulang dengan VO final. VO dinormalisasi otomatis ke -16 LUFS (Cartesia mentah ±-33 LUFS = terlalu pelan).
