@@ -37,6 +37,7 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `web/kartu.js` | kartu foto 3D: masuk berputar dengan pegas, Ken Burns, kilau menyapu, keluar membalik |
 | `web/efek.js` | blur gerak (reproyeksi kamera), tilt-shift, grading (vinyet, aberasi, grain, split-tone) |
 | `web/hamparan.js` | lapisan 2D: awan pembuka, judul kinetik per huruf, pil pegas, subtitle karaoke, label pin/sungai/gunung/kota, HUD koordinat + kompas, transisi kilat + bocoran cahaya, CTA follow dengan kursor |
+| `jalan_putih.py` | garis jalan putih transparan dari OSM (`jalan_dekat.png`, `jalan_jauh.png`), dipanggil `siapkan3d.py` bila `peta.jalan_putih` |
 | `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`) |
 | `intro_cuplikan.py` | intro ±6 detik dari potongan terbaik + transisi + audio menyambung |
 | `gaya_acuan.json` | setelan 6 gaya bernama (`"acuan"`) |
@@ -72,6 +73,12 @@ Bagian video saja: `--dari 26.5 --sampai 30.5` (tanpa audio). Kirim lembar konta
 | `neon_warna` | — | timpa warna per kelas: `{"utama":"#ff3d9a","kedua":"#2fe0ff","tol":"#ff4fe0","ketiga":"#5d7dff","kecil":"#3a4cd6","sungai":"#2f8bff"}` |
 | `neon_px` | 4096 | resolusi tekstur neon rinci (maks 8192) |
 | `tilt_shift` | 3.2 | kekuatan blur miniatur (0 = mati) |
+| `blur_gerak` | 1 | blur saat kamera bergerak (0 = mati, 0,2 = tipis) |
+| `terang` | 1.18 | terang citra (peta tajam: 1,4) |
+| `rona_wilayah` | 1 | rona kuning di dalam wilayah; membuat citra asli tampak kusam, peta tajam pakai 0,12 |
+| `riak_lebar` | 0.0085 | tebal gelombang pin (× R); peta tajam 0,0005 |
+| `kilat_transisi` | 1 | kilat putih + cahaya oranye tiap ganti adegan (0 = mati, 0,3 = tipis) |
+| `jalan_putih_alfa` | 1 | kepekatan garis jalan putih (perlu `"jalan_putih": true` di `peta`) |
 | `hud` | true | panel koordinat + ketinggian + kompas |
 | `awan3d` | false | awan 3D (jelek dari ketinggian; biarkan mati) |
 | `awan_pembuka` | 1.35 | lama awan 2D yang tersibak di detik awal |
@@ -86,6 +93,31 @@ tergambar), `wilayah_pemicu` + `label_wilayah_pemicu` (adegan 0), dan `kamera3d`
 "kamera3d": [{"pemicu": "Sigaluh", "lon": 109.78, "lat": -7.42, "jarak": 1.2, "miring": 55, "arah": 30, "ease": "inOutCubic"}]
 ```
 `jarak` ≤10 = kelipatan jari-jari wilayah, >10 = km. `miring` 0 = tegak lurus, 70 = hampir mendatar. `arah` derajat.
+
+## Peta tajam: citra rinci + garis jalan putih (opsional; bawaan untuk video baru yang kameranya dekat)
+User menolak draf Durian Klaten karena "petanya buram, kurang detail". Penyebabnya citra z15 (4,8 m/piksel) dipakai dari jarak 2 km yang butuh ±0,8 m/piksel.
+**Rumus:** m/piksel yang dibutuhkan ≈ `jarak_km` × 0,38. Citra: z14 = 9,5 · z15 = 4,8 · z16 = 2,4 · z17 = 1,2 · z18 = 0,6 m/piksel.
+
+```json
+"peta": { "mosaic": ["mosaic_esri_z14.jpg", "mosaic_esri_z16.jpg"],
+          "rinci": ["rinci/jalur1.jpg", "rinci/lapak_a.jpg"], "jalan_putih": true }
+```
+- **`rinci`**: maks 12 petak citra zoom tinggi yang ditempel di atas citra dasar, tepinya memudar sendiri. Tiap tempat yang didatangi kamera: satu petak **z18** ±2,2 km
+  (`tiles.py tiles rinci/a.jpg 18 <barat> <utara> <timur> <selatan>`, ±0,020° × 0,020°, ±4.000 px). Jalur rute panjang: petak **z16** memanjang. Tiap berkas punya `.meta`.
+- Citra dasar: dekat **z16** (maks 8192 px per sisi = ±0,17°), jauh **z14** dan cukup luas, supaya tidak ada ujung peta abu-abu saat kamera menjauh.
+- **`jalan_putih`**: garis jalan putih transparan seperti peta hybrid (data OSM, `jalan_putih.py`). Disimpan sebagai *jarak ke jalan*, jadi tepinya tajam di zoom berapa pun:
+  jalan besar tebal, gang tipis dan hilang perlahan saat kamera jauh. Pembuatan pertama ±45 detik, berikutnya dipakai lagi selama petanya sama.
+- Dengan citra z18, **matikan** `pohon` dan `bangunan`: atap dan pohon asli sudah kelihatan, bola pohon 3D dan kotak gedung malah menutupinya.
+- Rute: `"naik": 0.06, "kepala_naik": 0.06` supaya garis kuning dan cahayanya menempel di jalan, tidak melayang di sampingnya. Titik garis rapat (±20 m).
+- Memori ±3,5 GB per pekerja: 3 pekerja di mesin 16 GB sudah batasnya, jangan menjalankan alat berat lain. Kecepatan ±2,4 dtk/frame/pekerja.
+
+### Kamera antartempat: rendah, tidak ngebut, berhenti pas
+Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
+- **Zoom dikunci setelah tiba**: 1,7 km, miring 50, `off` −0,07 (pin di atas kartu). Sesudah itu kamera hanya berputar pelan 24–42°.
+- Berangkat 1,2 detik **sebelum** adegan sebelumnya selesai, lama 1,75 + 0,21 × km (2,1–4 detik), puncak hanya 2,1–4,3 km. Arah mengikuti arah perjalanan, dibatasi 45°.
+- Garis rute digambar bersamaan (mulai dan lama yang sama, dua-duanya `inOutSine`), jadi ujungnya selalu di tengah layar.
+- Pindah jauh: menjauh dulu, baru bergeser. Lompatan tanpa jalur hanya boleh saat tertutup foto selayar.
+- Ukur, jangan dikira-kira: geseran puncak ≤ 1,6 layar/detik, putaran ≤ 35°/detik (`laju.py` di contoh yang sama).
 
 ## Skala otomatis (kabupaten ↔ kota)
 Semua ukuran efek dihitung dari **jari-jari wilayah R** (0,85 × jarak terjauh batas ke pusat): gumpalan 0,16R,

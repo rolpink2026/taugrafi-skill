@@ -53,7 +53,7 @@ async function mulai() {
   // ---------------------------------------------------------------- pasca-proses
   const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, kam.cam));
-  const mb = motionBlurPass(); composer.addPass(mb);
+  const mb = motionBlurPass(); composer.addPass(mb); mb.uniforms.uK.value *= G.blur_gerak ?? 1;   // 0 = tanpa blur gerak
   const tsH = tiltShiftPass([1, 0]), tsV = tiltShiftPass([0, 1]); composer.addPass(tsH); composer.addPass(tsV);
   const kp = new RenderPass(kartu.scene, kartu.cam); kp.clear = false; composer.addPass(kp);
   // pendar (bloom): bawaan dibuat bersih — ambang tinggi + radius kecil supaya tidak berkabut. Bisa diatur di gaya.

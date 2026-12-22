@@ -172,6 +172,15 @@ cfg3 = SB.get("3d", {})
 near.update(dem_grid(near, cfg3.get("dem_zoom_dekat", min(12, near["z"] - 2)), cfg3.get("grid_dekat", 512), "dem_near.bin"))
 if far is not near:
     far.update(dem_grid(far, cfg3.get("dem_zoom_jauh", max(7, far["z"] - 1)), cfg3.get("grid_jauh", 256), "dem_far.bin"))
+# citra rinci (opsional): "rinci": ["rinci/lapak.jpg", ...] di "peta" = petak citra zoom tinggi yang ditempel di atas citra dasar
+rinci = [tile_ext(m) for m in pk.get("rinci", [])]
+if len(rinci) > 12: sys.exit(f"peta.rinci maksimal 12 petak (sekarang {len(rinci)})")
+for e in rinci:
+    if max(e["w"], e["h"]) > 8192: print(f"[peringatan] {e['img']} {e['w']}x{e['h']} melewati 8192 px per sisi; perkecil petaknya")
+if rinci: print("citra rinci:", ", ".join(f"{e['img'].split('/')[-1]} z{e['z']}" for e in rinci))
+if pk.get("jalan_putih"):      # garis jalan putih transparan (opsional), lihat jalan_putih.py
+    import jalan_putih
+    jalan_putih.buat(P, near, far if far is not near else None, rinci, float(np.mean([math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * near[k] / 2 ** near["z"])))) for k in ("y0", "y1")])))
 
 # ------------------------------------------------------------------ wilayah (cincin terluar terbesar, disederhanakan)
 def rings_of(g):
@@ -428,7 +437,7 @@ if len(SB.get("kredit", "")) > 109:   # satu baris 19 px: lewat ~109 huruf ujung
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
-           peta=dict(dekat=near, jauh=far if far is not near else None, pusat=[clon, clat], osm=osm, bangunan=bangunan,
+           peta=dict(dekat=near, jauh=far if far is not near else None, **({"rinci": rinci} if rinci else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
                      penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)

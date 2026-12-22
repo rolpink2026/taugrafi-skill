@@ -74,6 +74,13 @@ Adegan boleh dibuang, kecuali intro, hook, rute, ikhtisar, tiap tempat, dan penu
 
 Penanda: `"1 · DRINI": {"lonlat": [110.577, -8.138], "warna": "biru", "gumpal": 0.16}`. `gumpal` wajib kecil (0,10–0,16); bawaannya 1 menutupi satu layar.
 
+## Peta tajam (wajib untuk video baru)
+Petanya harus setajam peta hybrid: atap rumah, sawah, dan garis jalan putih transparan terlihat. Resep lengkap: bagian "Peta tajam" di `mesin-3d.md`. Ringkasnya:
+1. `mosaic` z14 + z16, `rinci` satu petak z18 per tempat (dan z16 untuk jalur rute), `"jalan_putih": true`.
+2. Blok `"3d"`: `"pohon": false, "bangunan": false, "tilt_shift": 0, "blur_gerak": 0.2, "terang": 1.4, "rona_wilayah": 0.12, "riak_skala": 0.018, "riak_lebar": 0.0005, "kilat_transisi": 0.3`.
+3. Kamera memakai `terbang`/`putar` dari `contoh/klaten_18_lapak/buat_storyboard.py`: rendah saat pindah, zoom dikunci setelah tiba.
+Candimulyo (contoh lama) belum memakai ini; jangan meniru peta dan kameranya, tiru popup dan susunan adegannya saja.
+
 ## Aturan yang membuatnya enak dilihat
 - **Kamera tidak otomatis**: tulis `kamera3d` seperti contoh (3 kunci, mendekat, `arah` berputar ±70°). Rute: satu kunci tiap ±15% panjang garis,
   `lon`/`lat` dari titik garisnya, `ease` `lin`, `jarak_km` 6–8. Kamera sampai di pin sebelum namanya diucapkan.

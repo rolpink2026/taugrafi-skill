@@ -193,7 +193,7 @@ export class Lapisan {
       this.tirai.material.uniforms.uA.value = rise * (0.85 - 0.25 * settle);
       this.tirai.material.uniforms.uP.value = p; this.tirai.material.uniforms.uT.value = t;
       U.uDim.value = 0.62 * prog(t, t0 + 0.3, 1.2, E.inOutSine) * S.redup;
-      U.uTintAmt.value = 0.10 * prog(t, t0 + 0.3, 1.2) * (1 + 1.6 * Math.exp(-Math.max(0, t - t0 - 1.5) * 1.2));
+      U.uTintAmt.value = 0.10 * (this.G.rona_wilayah ?? 1) * prog(t, t0 + 0.3, 1.2) * (1 + 1.6 * Math.exp(-Math.max(0, t - t0 - 1.5) * 1.2));
     }
     if (this.arus) { this.arus.material.opacity = clamp(S.neonDalam ?? 0) * 0.95; this.arus.material.dashOffset = -t * 0.084 * this.R; this.arus.visible = this.arus.material.opacity > 0.01; }
     // sungai: digambar lalu mengalir
@@ -256,7 +256,7 @@ export class Lapisan {
       R.a.material.opacity = t >= (R.r.t || 0) ? 1 : 0; R.h.material.opacity = 0.45 * R.a.material.opacity;
       if (R.r.putus) R.a.material.dashOffset = -t * (R.r.alir ?? 0) * this.R;
       R.a.material.color.copy(R.c0).multiplyScalar(0.45 + 0.55 * this.rendah); R.h.material.opacity *= 0.3 + 0.7 * this.rendah;
-      const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0) && (R.r.kepala !== false) && p < 1; R.ikon.position.set(q[0], q[1] + this.up, q[2]);
+      const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0) && (R.r.kepala !== false) && p < 1; R.ikon.position.set(q[0], q[1] + this.up * (R.r.kepala_naik ?? 1), q[2]);
       R.ikon.scale.setScalar(0.06 * cam.position.distanceTo(R.ikon.position));
     }
   }

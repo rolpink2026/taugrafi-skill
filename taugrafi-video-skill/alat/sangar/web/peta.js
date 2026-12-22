@@ -41,7 +41,16 @@ export class Peta {
       const s = 1 / Math.pow(2, e.z);
       const L = { key, e, X0: e.x0 * s, Y0: e.y0 * s, X1: e.x1 * s, Y1: e.y1 * s, gw: e.gw, gh: e.gh,
         H: new Float32Array(await get(e.dem, 'buf')), tex: await tex(e.img) };
+      if (e.jalan) {      // jarak ke jalan (meter) -> garis putih transparan di shader; data, bukan warna: tanpa mipmap & tanpa konversi warna
+        const T = new THREE.Texture(await createImageBitmap(await get(e.jalan), { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' }));
+        T.flipY = false; T.generateMipmaps = false; T.minFilter = T.magFilter = THREE.LinearFilter; T.needsUpdate = true; L.jalan = T;
+      }
       this.L.push(L);
+    }
+    this.rinci = [];      // petak citra zoom tinggi (opsional), ditempel di shader di atas citra dasar
+    for (const e of this.D.peta.rinci || []) {
+      const s = 1 / Math.pow(2, e.z), x = X => (X * s - this.Xc) * this.K, z = Y => (Y * s - this.Yc) * this.K, T = await tex(e.img); T.anisotropy = 8;
+      this.rinci.push({ tex: T, box: new THREE.Vector4(x(e.x0), z(e.y0), x(e.x1), z(e.y1)), tepi: this.D.gaya?.rinci_tepi ?? 0.09 });
     }
     this.near = this.L.find(l => l.key === 'dekat'); this.far = this.L.find(l => l.key === 'jauh');
     this.osm = null;
@@ -125,7 +134,7 @@ export class Peta {
       uCloud: { value: 1 }, uExpo: { value: G.terang || 1.18 }, uSat: { value: 1.1 },
       uNightIn: { value: 0 }, uNightOut: { value: 0 }, uNeonIn: { value: 0 }, uNeonOut: { value: 0 },
       uRevC: { value: new THREE.Vector2() }, uRevR: { value: 1e5 }, uRevBase: { value: 1 },
-      uNeonGain: { value: G.neon_terang ?? 0.75 }, uMeriah: { value: G.cahaya === 'meriah' ? 1 : 0 }, uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: 0.0085 * this.R },
+      uNeonGain: { value: G.neon_terang ?? 0.75 }, uMeriah: { value: G.cahaya === 'meriah' ? 1 : 0 }, uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: (G.riak_lebar ?? 0.0085) * this.R },
     };
     this.dayFog = this.fogCol.clone(); this.nightFog = lin(G.kabut_malam || '#0e1a30');
     this.daySky = lin(G.langit || '#163a66'); this.nightSky = lin('#03070f');
@@ -139,8 +148,10 @@ export class Peta {
                     uNeonTex: { value: isNear && neon ? neon.lebar : null }, uNeonDet: { value: isNear && neon ? neon.rinci : null },
                     uDetBox: { value: this.detBox || new THREE.Vector4() }, uNeonOn: { value: isNear && neon ? 1 : 0 },
                     uEdge: { value: isNear && this.far ? 0.035 : 0 } },
-        vertexShader: VS, fragmentShader: FS, transparent: isNear && !!this.far, depthWrite: true,
+        vertexShader: VS, fragmentShader: this.rinci.length || L.jalan ? fsTambah(this.rinci.length, !!L.jalan) : FS, transparent: isNear && !!this.far, depthWrite: true,
       });
+      if (L.jalan) Object.assign(m.uniforms, { uJln: { value: L.jalan }, uJlnM: { value: L.e.jalan_m || 96 }, uJlnA: { value: G.jalan_putih_alfa ?? 1 } });
+      this.rinci.forEach((r, i) => { m.uniforms['uRc' + i] = { value: r.tex }; m.uniforms['uRb' + i] = { value: r.box }; m.uniforms['uRt' + i] = { value: r.tepi }; });
       const mesh = new THREE.Mesh(g, m); mesh.renderOrder = isNear ? 1 : 0; mesh.frustumCulled = false;
       scene.add(mesh); this.meshes.push(mesh);
     }
@@ -372,3 +383,24 @@ void main(){
   if (uEdge > 0.0) { float e = min(min(vUv.x, 1.0-vUv.x), min(vUv.y, 1.0-vUv.y)); a = smoothstep(0.0, uEdge, e); }
   gl_FragColor = vec4(c, a);
 }`;
+
+// shader peta + n petak citra rinci (di dalam kotak uRb warna diganti citra zoom tinggi, tepinya memudar) + garis jalan putih
+function fsTambah(n, jalan) {
+  let u = '', c = '';
+  for (let i = 0; i < n; i++) {
+    u += `uniform sampler2D uRc${i}; uniform vec4 uRb${i}; uniform float uRt${i};\n`;
+    c += `  { vec2 q = (vW.xz - uRb${i}.xy)/(uRb${i}.zw - uRb${i}.xy), dx = dFdx(q), dy = dFdy(q); float e = min(min(q.x, 1.0-q.x), min(q.y, 1.0-q.y));
+    if (e > 0.0) c = mix(c, textureGrad(uRc${i}, vec2(q.x, 1.0-q.y), vec2(dx.x, -dx.y), vec2(dy.x, -dy.y)).rgb, smoothstep(0.0, uRt${i}, e)); }\n`;
+  }
+  if (jalan) {      // lebar asli dalam meter, tetapi tidak pernah lebih tipis dari beberapa piksel; gang hilang perlahan saat kamera jauh
+    u += 'uniform sampler2D uJln; uniform float uJlnM, uJlnA;\n';
+    c += `  { vec3 dj = texture2D(uJln, vUv).rgb*uJlnM; float mp = 1000.0*sqrt(max(1e-9, length(dFdx(vW.xz))*length(dFdy(vW.xz))));
+    vec3 hw = min(max(vec3(7.0, 4.2, 2.4), vec3(2.3, 1.6, 1.05)*mp), vec3(0.6*uJlnM)), ada = step(dj, vec3(0.96*uJlnM));
+    vec3 hl = ada*vec3(1.0, 1.0 - smoothstep(11.0, 19.0, mp), 1.0 - smoothstep(3.2, 6.5, mp));
+    vec3 gr = (1.0 - smoothstep(hw - 0.6*mp, hw + 0.6*mp, dj))*hl*vec3(0.80, 0.64, 0.46), by = (1.0 - smoothstep(hw + 0.4*mp, hw + 2.4*mp, dj))*hl*vec3(0.34, 0.28, 0.20);
+    c *= 1.0 - uJlnA*max(by.r, max(by.g, by.b)); c = mix(c, vec3(0.80), uJlnA*max(gr.r, max(gr.g, gr.b))); }\n`;
+  }
+  const a = '  vec3 c = texture2D(map, vUv).rgb;\n';
+  if (!FS.includes(a)) throw new Error('shader peta berubah: jangkar citra rinci tidak ketemu');
+  return u + FS.replace(a, a + c);
+}

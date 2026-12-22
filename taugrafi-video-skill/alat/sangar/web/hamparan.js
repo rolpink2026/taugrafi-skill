@@ -593,14 +593,14 @@ export class Hamparan {
   }
 
   transisi(t) {   // kilat putih + bocoran cahaya oranye tiap ganti adegan
-    const g = this.g;
+    const g = this.g, kt = this.D.gaya?.kilat_transisi ?? 1; if (!kt) return;
     for (const a of this.D.adegan) {
       if (a.i === 0) continue;
       const lt = t - a.t0 + 0.06; if (lt < 0 || lt > 0.8) continue;
-      const fl = 0.42 * Math.exp(-lt * 10) * clamp(lt / 0.03);
+      const fl = 0.42 * kt * Math.exp(-lt * 10) * clamp(lt / 0.03);
       if (fl > 0.01) { g.save(); g.globalAlpha = fl; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
       const k = lt / 0.8, x = lerp(-300, W + 300, E.inOutSine(k)), y = lerp(H * 0.2, H * 0.75, k), r = 900;
-      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.55 * Math.sin(Math.PI * k);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.55 * kt * Math.sin(Math.PI * k);
       const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,170,60,0.9)'); gr.addColorStop(0.4, 'rgba(255,90,40,0.35)'); gr.addColorStop(1, 'rgba(255,60,20,0)');
       g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
     }
