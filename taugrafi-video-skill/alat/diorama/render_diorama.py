@@ -309,6 +309,7 @@ def siapkan():
         for b in s["bd"]:
             if "sampai" in b: b["t2"] = detik(s, b["sampai"])
             if "sorot" in b: b["ts"] = detik(s, b["sorot"])
+            if "mulut_saat" in b: b["ms"] = [(detik(s, p), detik(s, q)) for p, q in b["mulut_saat"]]      # dialog: tokoh ini hanya bicara di rentang ini
             b["g1"], b["g2"] = detik(s, b.get("gerak_dari"), b["t"] - s["t0"]), detik(s, b["gerak_sampai"]) if "gerak_sampai" in b else 1e9
             if "jalan" in b: b["jalan"] = dict(b["jalan"], t=detik(s, b["jalan"].get("mulai"), b["t"] - s["t0"]))
         s["cp"] = [dict(c, t=detik(s, c.get("pemicu")), t2=detik(s, c["sampai"]) if "sampai" in c else 1e9) for c in s.get("cap", [])]
@@ -417,7 +418,7 @@ def bingkai(S, t):
             if k == "pop": e *= 1 - keluar3(u); al *= 1 - u
             else: s_ = -1 if k.endswith("kiri") else 1; x += s_ * u ** 1.6 * 900; angkat += 260 * math.sin(math.pi * min(1, u * .9)); rot = s_ * 70 * u; al *= 1 - u; ab *= 1 - max(0, u - .6) / .4
         if b.get("mulut"):                                               # tokoh bicara: gambar mulut terbuka mengikuti kerasnya suara
-            v = buka_mulut(s, t); sk *= 1 + .022 * v
+            v = buka_mulut(s, t) if "ms" not in b or any(p <= t < q for p, q in b["ms"]) else 0.0; sk *= 1 + .022 * v
             if v > .42: a = g_benda(b["mulut"], b["uk"])[0]
         if b.get("gerak") and b["g1"] < t < b["g2"]:
             u = t - b["g1"]; k = b["gerak"]; m = halus(u / .2) * halus((b["g2"] - t) / .2)

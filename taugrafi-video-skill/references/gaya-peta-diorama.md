@@ -88,7 +88,19 @@ Supaya leluconnya kena (hasil pemeriksaan video Pekalongan):
 - Pil bisa berganti di tempat yang sama (`sampai` + `y`); `cermin` membalik gambar; `suasana: 1` memberi latar kebun pelan supaya jeda tidak terdengar putus; teks bawah y 1540, `teks_ukuran` 47.
 Naskahnya boleh melanggar batas "Cerita Teman" (tanda seru, kalimat pendek).
 
-**Suara gokil gratis**: `alat/vo_lokal.py` (VoxCPM2, Apache-2.0, dihitung di mesin sendiri, tanpa kuota Cartesia). Gaya ditulis per kalimat di `gaya.json` ("whispering a secret", "battle cry", "flat deadpan referee"); `nada` untuk suara cempreng; `jeda` untuk waktu komedi. Pakai `…` untuk jeda di tengah kalimat.
+**Suara gokil gratis**: `alat/vo_lokal.py` (VoxCPM2, Apache-2.0, dihitung di mesin sendiri, tanpa kuota Cartesia). Gaya ditulis per kalimat di `gaya.json` ("whispering a secret", "battle cry", "flat deadpan referee"); `nada` untuk suara cempreng; `jeda` untuk waktu komedi. Suara yang ada: `gokil` (laki-laki, food vlogger heboh), `ibu_pasar` (ibu-ibu pasar yang cerewet, `--suara ibu_pasar`). Karakter baru: `--suara nama --rancang "deskripsi"`.
+
+**Tanda baca = cara bicara** (koreksi user 22-12-2026, dijaga otomatis oleh `vo_lokal.py`):
+| Tulis | Diucapkan |
+|---|---|
+| `sambil… rebahan` | "sambiiiiil rebahan": katanya ditarik lalu **langsung nyambung**. Bukan ditarik lalu berhenti |
+| koma | jeda pendek (paling lama ±0,25 dtk) |
+| titik, tanya, seru | kalimat baru; lamanya diatur `jeda`. Kalau memang mau hening lucu, akhiri kalimatnya di situ |
+| tanpa tanda baca | tidak boleh berhenti; hening yang muncul dipotong |
+
+**Dialog**: `"suara": ["", "gokil", "", ""]` di `gaya.json` memberi suara berbeda per kalimat; di storyboard, `"mulut_saat": [["Bu", "Lho"]]` membuat tokoh hanya membuka mulut di gilirannya.
+Lama tarikan diatur `tahan` (bawaan 0,62 dtk; 0,85 untuk yang jadi lelucon). Tarik kata yang berakhir vokal dan aman ("itu…", "juga…"), jangan nama tempat. Jangan render dan membuat suara bersamaan (memori 16 GB habis).
+Kata yang mudah salah dengar diganti (misalnya "metiknya" pernah terdengar "matinya" → "ambil duriannya"). Nama tempat diberi pengantar: "Di Desa Rogoselo".
 
 ## Jangan jadi salinan
 Pola boleh sama, tetapi kalimat, judul penutup, warna wilayah, susunan sampul, dan letak tanda air dibuat berbeda dari video yang ditiru. Sebut "durian" (topiknya) di judul dan suara dalam 2 detik pertama.
@@ -103,7 +115,7 @@ Lebar peta: provinsi 170–300 km, kabupaten 55–90 km, kecamatan 15–23 km, d
 
 ## Benda miniatur (`alat/diorama/miniatur.py`, `benda_*.py`)
 `env/bin/python miniatur.py benda --ukuran 900 --sampel 96 [nama …]` → PNG transparan, 1–4 menit per benda (uji dulu dengan `--ukuran 420 --sampel 24`, ±10 detik). PNG jadinya ada di `alat/diorama/benda/`, tinggal disalin ke proyek. Sudah ada: `durian`, `durian_satu`, `durian_bagus`, `durian_hambar`, `paket`, `pohon`,
-`gunung`, `bunga`, `rumah_kecil`, `warga`, `gunungan_diarak`, `rumah` (rumah Jawa dengan halaman penuh durian), `warung`, `gunungan`, `motor_keranjang`, `piala` (piala emas berisi durian). Lucu: `maskot_*` (4 pose × mulut tutup/buka), `kethek` (monyet), `rebahan` (memetik sambil tiduran), `gunungan_ludes` (tukar dengan `gunungan`), `kain_batik`, `pohon_kecele` (empat pohon kesepian), `pikap_durian`.
+`gunung`, `bunga`, `rumah_kecil`, `warga`, `gunungan_diarak`, `rumah` (rumah Jawa dengan halaman penuh durian), `warung`, `gunungan`, `motor_keranjang`, `piala` (piala emas berisi durian). Lucu: `maskot_*` (4 pose × mulut tutup/buka), `ibu_*` (ibu-ibu pasar, 6 pose: biasa, kaget, ngomel, ngakak, kacamata, juara), `kethek` (monyet), `rebahan` (memetik sambil tiduran), `gunungan_ludes` (tukar dengan `gunungan`), `kain_batik`, `pohon_kecele` (empat pohon kesepian), `pikap_durian`.
 Benda baru: fungsi ber-`@benda("nama")` di `benda_alam.py`, `benda_bangunan.py`, `benda_festival.py`, atau berkas `benda_*.py` baru (tambahkan ke baris impor di `miniatur.py`) memakai `kotak`, `batang`, `bahan`, `durian`, `salin`; cahaya dan kameranya sama untuk semua benda.
 Harus terbaca di lebar 280 px: sedikit bentuk besar, siluet jelas, warna hangat. Tanpa tulisan, merek, atau bendera.
 

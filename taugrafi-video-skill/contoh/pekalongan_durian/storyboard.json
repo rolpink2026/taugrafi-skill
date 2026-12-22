@@ -1799,10 +1799,10 @@
    ],
    "zoom": [
     {
-     "pemicu": "rebahan-0.15",
+     "pemicu": "sambil…",
      "sampai": "Akhirnya",
-     "skala": 1.35,
-     "cepat": 1.4,
+     "skala": 1.32,
+     "cepat": 1.3,
      "dx": 60,
      "dy": 270
     }
@@ -1829,7 +1829,7 @@
      "warna": "kuning",
      "pemicu": "Rogoselo",
      "posisi": "bawah",
-     "sampai": "rebahan-0.2"
+     "sampai": "sambil…-0.2"
     }
    ],
    "judul": [
@@ -1857,7 +1857,7 @@
      "pemicu": 0.1
     },
     {
-     "teks": "Metiknya bisa sambil…",
+     "teks": "Metiknya bisa *sambiiiil…*",
      "pemicu": "Metiknya"
     },
     {

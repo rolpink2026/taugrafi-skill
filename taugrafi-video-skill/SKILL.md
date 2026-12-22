@@ -30,7 +30,7 @@ Kalau user minta video tapi **belum ada naskah**:
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
 3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3.6, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
-   **Suara gokil/ekspresif gratis**: `alat/vo_lokal.py` (VoxCPM2, tanpa kuota; gaya diatur per kalimat, kejelasan dicek otomatis). User menilai Galang kurang semangat untuk video lucu.
+   **Suara gokil/ekspresif gratis**: `alat/vo_lokal.py` (VoxCPM2, tanpa kuota; gaya diatur per kalimat, kejelasan dan tanda baca dicek otomatis; suara `gokil` dan `ibu_pasar`, bisa dialog). User menilai Galang kurang semangat untuk video lucu.
    Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
    **Hemat kuota Cartesia**: selama draf pakai gTTS gratis (bawaan). Cartesia (`VO_FINAL=1`) HANYA sesudah user meng-oke-kan
    video drafnya, lalu render ulang dengan VO final. VO dinormalisasi otomatis ke -16 LUFS (Cartesia mentah ±-33 LUFS = terlalu pelan).

@@ -35,6 +35,19 @@ Hook-nya salah paham yang faktanya benar: orang kenal Pekalongan sebagai **kota 
 
 Suara: `vo_lokal.py` (gratis), gaya per kalimat di `gaya.json`. "Hadir, Pak!" diucapkan empat kali dengan nada cempreng yang berbeda.
 
+## Naskah VO versi ibu-ibu pasar (dialog, ±85 dtk)
+[Hook] Walah, juara durian Jawa Tengah itu… Pekalongan?! Kota batik, kok malah durian? Duriannya mau dicanting, apa?!
+[Kota] Sini, Ibu cek KOTANYA! Pohon durian yang berbuah cuma… empat. Ibu absen dulu, ya. Hadir, Bu! Hadir, Bu! Hadir, Bu! Hadir, Bu! Waduh, ternyata Ibu salah alamat!
+[Kabupaten] Yang juara panen dua ribu dua puluh empat itu… KABUPATENNYA! Pohonnya empat juga… seratus enam puluh empat RIBU!
+[Logat] Ada pembeli, bilangnya gini. Bu, aku pak tuku duren! Lho, Ibu kok dipanggil Pak? Oalah, ternyata kata pak itu artinya mau!
+[Kethek] Di Desa Lolong, ada yang namanya durian kethek. Saking enaknya, monyetnya sampai langganan. Nggak pernah ngutang, lagi!
+[Rebahan] Di Desa Rogoselo, ada durian cuma sejengkal dari tanah. Jadi ambil duriannya bisa sambil… rebahan! Enaknya, Ibu aja nggak sempat rebahan!
+[Tukul] Nama durian juara lomba tahun itu… Tukul Arwana. Bentar, kacamata Ibu mana? Lho, tetap Tukul Arwana!
+[Festival] Pas festival, panitianya baru pak kasih aba-aba. Ayo, serbuuu! Gunungannya direbut warga. Heh, antre, Bu, antre!
+[Pilih] Ayo, absen di komentar! Kamu pak beli durian yang mana? Durian Tukul, durian rebahan, durian kethek, apa tetap batik? Boleh dipilih, tapi jangan ditawar!
+
+Suara: `ibu_pasar`; pembeli, empat pohon, dan teriakan "serbuuu" memakai suara `gokil`. "Metiknya" sengaja tidak dipakai di versi ini karena pernah terdengar "matinya".
+
 ## Caption
 Kota batik kok juara durian?! 😳🍈 Eits, salah alamat. KOTA Pekalongan cuma tercatat punya 4 pohon durian yang berbuah. Yang juara itu KABUPATENNYA: 164 ribu pohon, produksi duriannya nomor 1 se-Jawa Tengah tahun 2024! 🏆
 

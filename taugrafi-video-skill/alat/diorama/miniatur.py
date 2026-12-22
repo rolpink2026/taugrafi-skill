@@ -189,5 +189,5 @@ def jalankan(a):
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import miniatur, benda_alam, benda_bangunan, benda_festival, benda_warga, benda_pasar, benda_durian, benda_maskot, benda_kocak, benda_batik      # tiap berkas benda_*.py mendaftarkan bendanya ke miniatur.BENDA
+    import miniatur, benda_alam, benda_bangunan, benda_festival, benda_warga, benda_pasar, benda_durian, benda_maskot, benda_kocak, benda_batik, benda_ibu      # tiap berkas benda_*.py mendaftarkan bendanya ke miniatur.BENDA
     miniatur.jalankan(sys.argv[1:])

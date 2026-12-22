@@ -1,0 +1,167 @@
+{
+ "hook": {
+  "gaya": [
+   "loud market woman announcing big news, clear articulation",
+   "confused, nagging, rising question",
+   "scolding playfully, energetic"
+  ],
+  "jeda": [
+   0.14,
+   0.08
+  ],
+  "lulus": 0.95,
+  "bibit": 5,
+  "tempo": 1.05,
+  "tahan": 0.55
+ },
+ "kota": {
+  "gaya": [
+   "bossy, energetic, confident",
+   "cocky, then flat deadpan on the last word",
+   "like a teacher taking attendance, brisk",
+   "cute, cheerful, loud",
+   "cute, cheerful, loud",
+   "cute, cheerful, loud",
+   "cute, cheerful, loud",
+   "surprised, talkative, lively, clear articulation"
+  ],
+  "suara": [
+   "",
+   "",
+   "",
+   "gokil",
+   "gokil",
+   "gokil",
+   "gokil",
+   ""
+  ],
+  "jeda": [
+   0.12,
+   1.1,
+   0.12,
+   0.05,
+   0.05,
+   0.05,
+   0.35
+  ],
+  "nada": [
+   0,
+   0,
+   0,
+   6,
+   9,
+   4,
+   12,
+   0
+  ],
+  "tempo": 1.16,
+  "bibit": 205
+ },
+ "kab": {
+  "gaya": [
+   "proud announcement building suspense, then loud on the last word",
+   "fake bored at first, then explosive excited shout"
+  ],
+  "jeda": 0.22,
+  "bibit": 205,
+  "tempo": 1.12
+ },
+ "pak": {
+  "gaya": [
+   "gossiping, amused",
+   "cheerful young customer, loud",
+   "offended, very surprised, funny",
+   "amused, talkative, lively, clear articulation"
+  ],
+  "suara": [
+   "",
+   "gokil",
+   "",
+   ""
+  ],
+  "jeda": [
+   0.12,
+   0.3,
+   0.25
+  ],
+  "bibit": 205,
+  "tempo": 1.12
+ },
+ "kethek": {
+  "gaya": [
+   "gossiping, talkative, lively, clear articulation",
+   "amused, talkative, lively, clear articulation",
+   "teasing, talkative, lively, clear articulation"
+  ],
+  "jeda": [
+   0.12,
+   0.15
+  ],
+  "bibit": 205,
+  "tempo": 1.16
+ },
+ "rebahan": {
+  "gaya": [
+   "telling a secret, playful",
+   "dreamy, envious",
+   "complaining, nagging, funny"
+  ],
+  "jeda": 0.2,
+  "tempo": 1.12,
+  "bibit": 205,
+  "tahan": 0.85
+ },
+ "tukul": {
+  "gaya": [
+   "storyteller building suspense, clear articulation",
+   "annoyed, searching for something, muttering loudly",
+   "surprised, talkative, lively, clear articulation"
+  ],
+  "jeda": [
+   0.3,
+   0.4
+  ],
+  "bibit": 205,
+  "tempo": 1.12
+ },
+ "festival": {
+  "gaya": [
+   "hushed storytelling, building suspense",
+   "battle cry, shouting with excitement",
+   "breathless, excited, fast",
+   "scolding loudly, bossy"
+  ],
+  "suara": [
+   "",
+   "gokil",
+   "",
+   ""
+  ],
+  "jeda": [
+   0.18,
+   0.08,
+   0.2
+  ],
+  "bibit": 205,
+  "tempo": 1.14,
+  "maks": [
+   null,
+   2.0
+  ]
+ },
+ "pilih": {
+  "gaya": [
+   "calling customers, cheerful, clear articulation",
+   "teasing, talkative, lively, clear articulation",
+   "market seller listing goods, cheerful, clear articulation",
+   "bossy but joking, talkative, clear articulation"
+  ],
+  "jeda": [
+   0.15,
+   0.12,
+   0.2
+  ],
+  "bibit": 205,
+  "tempo": 1.12
+ }
+}

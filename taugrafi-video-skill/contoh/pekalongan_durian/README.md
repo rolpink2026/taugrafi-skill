@@ -3,6 +3,8 @@
 Maskot durian jadi pembawa acara, mulutnya mengikuti suara. Suaranya gratis (`alat/vo_lokal.py`, suara rancangan "gokil").
 Naskah, sumber fakta, rambu, dan caption: `taugrafi-skill/contoh/18-daerah-durian-pekalongan.md`. Aturan: `references/gaya-peta-diorama.md` bagian "Mode gokil".
 
+**Dua versi**: folder ini = maskot durian (suara `gokil`); `ibu_pasar/` = maskot ibu-ibu pasar yang cerewet, dialog dua suara (`vo_lokal.py --suara ibu_pasar`). Data peta dan bendanya sama.
+
 Membuat ulang di folder proyek:
 1. salin `data/` ke proyek (dibuat dengan `batas.py data Pekalongan --kec "Doro,Karanganyar" --desa "Lolong@Karanganyar,Rogoselo@Doro"`, sekali lagi untuk `"Kota Pekalongan"`, dan `--prov "Jawa Tengah"` yang diganti nama jadi `jateng`)
 2. citra: `TILES=esri python3 alat/tiles.py tiles z09.jpg 9 108.0 -4.8 113.3 -10.6`, `z11.jpg 11 109.05 -6.45 110.25 -7.65`, `z13.jpg 13 109.40 -6.78 109.88 -7.28`, `z14.jpg 14 109.57 -6.97 109.76 -7.16`
