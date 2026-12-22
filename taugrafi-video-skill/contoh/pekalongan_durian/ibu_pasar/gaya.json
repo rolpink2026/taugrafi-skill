@@ -59,12 +59,14 @@
  },
  "kab": {
   "gaya": [
-   "proud announcement building suspense, then loud on the last word",
-   "fake bored at first, then explosive excited shout"
+   "market woman explaining proudly, talkative, clear articulation",
+   "storyteller, then excited and loud, clear articulation"
   ],
   "jeda": 0.22,
-  "bibit": 205,
-  "tempo": 1.12
+  "bibit": 61,
+  "tempo": 1.04,
+  "lulus": 0.95,
+  "tahan": 0.45
  },
  "pak": {
   "gaya": [

@@ -544,7 +544,7 @@
    ]
   },
   {
-   "vo": "Yang juara panen dua ribu dua puluh empat itu… KABUPATENNYA! Pohonnya empat juga… seratus enam puluh empat RIBU!",
+   "vo": "Yang juara tahun dua ribu dua puluh empat itu… KABUPATENNYA, bukan kotanya! Pohonnya empat juga… seratus enam puluh empat RIBU!",
    "wav": "vo/2_kab.wav",
    "jeda": 2.4,
    "label": [
@@ -1317,7 +1317,7 @@
    ],
    "judul": [
     {
-     "teks": "YANG JUARA PANEN 2024…",
+     "teks": "YANG JUARA 2024…",
      "warna": "putih",
      "pemicu": "Yang"
     },
@@ -1346,11 +1346,11 @@
    ],
    "teks_bawah": [
     {
-     "teks": "Yang juara panen *2024* itu…",
+     "teks": "Yang juara tahun *2024* itu…",
      "pemicu": 0.1
     },
     {
-     "teks": "*KABUPATENNYA!*",
+     "teks": "*KABUPATENNYA,* bukan kotanya!",
      "pemicu": "KABUPATENNYA"
     },
     {

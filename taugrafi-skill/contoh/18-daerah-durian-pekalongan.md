@@ -38,7 +38,7 @@ Suara: `vo_lokal.py` (gratis), gaya per kalimat di `gaya.json`. "Hadir, Pak!" di
 ## Naskah VO versi ibu-ibu pasar (dialog, ±85 dtk)
 [Hook] Walah, juara durian Jawa Tengah itu… Pekalongan?! Kota batik, kok malah durian? Duriannya mau dicanting, apa?!
 [Kota] Sini, Ibu cek KOTANYA! Pohon durian yang berbuah cuma… empat. Ibu absen dulu, ya. Hadir, Bu! Hadir, Bu! Hadir, Bu! Hadir, Bu! Waduh, ternyata Ibu salah alamat!
-[Kabupaten] Yang juara panen dua ribu dua puluh empat itu… KABUPATENNYA! Pohonnya empat juga… seratus enam puluh empat RIBU!
+[Kabupaten] Yang juara tahun dua ribu dua puluh empat itu… KABUPATENNYA, bukan kotanya! Pohonnya empat juga… seratus enam puluh empat RIBU!
 [Logat] Ada pembeli, bilangnya gini. Bu, aku pak tuku duren! Lho, Ibu kok dipanggil Pak? Oalah, ternyata kata pak itu artinya mau!
 [Kethek] Di Desa Lolong, ada yang namanya durian kethek. Saking enaknya, monyetnya sampai langganan. Nggak pernah ngutang, lagi!
 [Rebahan] Di Desa Rogoselo, ada durian cuma sejengkal dari tanah. Jadi ambil duriannya bisa sambil… rebahan! Enaknya, Ibu aja nggak sempat rebahan!
