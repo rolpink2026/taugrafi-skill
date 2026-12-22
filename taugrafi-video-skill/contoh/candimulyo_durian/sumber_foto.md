@@ -24,10 +24,13 @@ Sebelum upload: minta izin ke pemiliknya, atau tukar dengan foto sendiri memakai
 | `terbelah.jpg` | kartu Mentega (foto contoh) | detikFood / Eko Susanto | https://food.detik.com/info-kuliner/d-4859717/durian-enak-dari-candimulyo-ini-wajib-dicicipi-pencinta-durian |
 | `pinus.jpg` | Lembah Pinus | Situs Desa Surodadi (surodadi.vercel.app) | https://surodadi.vercel.app/wisata/2-lembah-pinus-magelang |
 | `pinus2.jpg` | kartu Lembah Pinus | Aisyah Naida Risyavina (dokumentasi pribadi), dimuat di Kompasiana | https://www.kompasiana.com/amp/risyavina6145/69a45a1bc925c46dab577dc2/menjemput-kabut-di-lembah-pinus-magelang-pelarian-singkat-kembali-ke-pelukan-alam |
+| `lapaksri.jpg` | pembuka daftar kilat | Kanal YouTube Rumah Solar Jogja | https://www.youtube.com/watch?v=5Sqr9Mf1cVc |
+| `busri.jpg` | baris Durian Bu Sri di daftar kilat | Kanal YouTube Eddy Kebob | https://www.youtube.com/watch?v=S6YPJBVspzQ |
 
 Catatan kecocokan:
 - **Durian Mas Hari**: tidak ada fotonya di web. Yang tampil foto suasana lapak durian (Kompas.id) dengan label FOTO SUASANA. Paling bagus diganti foto asli lapaknya.
 - **Pusat Durian Candimulyo**: cuplikan video YouTube sekitar 4 tahun lalu, lokasi persisnya belum dipastikan.
 - **Pak Sadek**: foto utama artikel TVRI Yogyakarta tentang beliau, tetapi tanpa keterangan nama.
 - **Ketan, Mentega, Candy**: foto durian Candimulyo yang ciri visualnya cocok, bukan foto berlabel varietas. Di video diberi tulisan FOTO CONTOH.
+- **Daftar kilat**: hanya Bu Sri yang punya foto asli. `lapaksri.jpg` kemungkinan besar juga teras Bu Sri, tetapi judul videonya menyebut dua nama, jadi tidak diberi nama lapak. Tujuh lapak lain memakai ikon durian.
 - **Pembuka**: pohon durian di Dusun Munung, Surodadi. Kebunnya sedang tutup sementara dan tidak direkomendasikan di video.

@@ -1,6 +1,6 @@
 {
  "judul_video": "Durian Candimulyo, Magelang",
- "kredit": "Citra: Esri · Peta: © OpenStreetMap · Batas: BIG · Data: Radar Jogja, Radar Magelang, detikJateng, TelusuRI, TVRI; rating: Google Maps (data pengguna) · Foto: sumber tertera",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap · Batas: BIG · Rating: Google Maps · Foto: sumber tertera",
  "label_wilayah": "KEC. CANDIMULYO",
  "kata_kunci": [
   "durian",
@@ -20,6 +20,11 @@
   "ketan",
   "mentega",
   "Candy",
+  "Bateh",
+  "Sutar",
+  "Heri",
+  "Gubuk",
+  "Galeri",
   "legit",
   "ngadem",
   "zonk",
@@ -125,6 +130,14 @@
     ],
     "warna": "emas",
     "gumpal": 0.1
+   },
+   "BATEH": {
+    "lonlat": [
+     110.30847,
+     -7.50367
+    ],
+    "warna": "biru",
+    "gumpal": 0.16
    }
   },
   "rute": [
@@ -4149,8 +4162,169 @@
    ]
   },
   {
+   "vo": "Masih kurang? Ini daftar kilatnya. Di Mantenan ada Bu Sri, Mbah Bun, Gubuk Durian, dan Galeri Kampung Durian. Di Bateh ada Pak Sutar, Heri Durian, dan Rumah Durian. Simpan dulu, biar nggak lupa.",
+   "wav": "vo/13_kilat.wav",
+   "kartu": null,
+   "radar": false,
+   "judul": null,
+   "pil": [],
+   "peta": {
+    "lon": 110.3,
+    "lat": -7.492,
+    "zoom": 14,
+    "gumpalan": [
+     {
+      "penanda": "BATEH",
+      "pemicu": 8.02
+     }
+    ]
+   },
+   "kamera3d": [
+    {
+     "pemicu": 0.5,
+     "penanda": "1 · MANTENAN",
+     "jarak_km": 4.2,
+     "miring": 46,
+     "arah": 175,
+     "off": -0.2,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 7.62,
+     "penanda": "1 · MANTENAN",
+     "jarak_km": 3.4,
+     "miring": 50,
+     "arah": 205,
+     "off": -0.2,
+     "ease": "inOutSine"
+    },
+    {
+     "pemicu": 8.82,
+     "penanda": "BATEH",
+     "jarak_km": 3.8,
+     "miring": 48,
+     "arah": 195,
+     "off": -0.2,
+     "ease": "inOutCubic"
+    },
+    {
+     "pemicu": 14.2,
+     "penanda": "BATEH",
+     "jarak_km": 4.6,
+     "miring": 46,
+     "arah": 170,
+     "off": -0.2,
+     "ease": "inOutSine"
+    }
+   ],
+   "popup": [
+    {
+     "jenis": "layar",
+     "gambar": "foto/lapaksri.jpg",
+     "pemicu": 0.1,
+     "durasi": 2.42,
+     "penanda": "1 · MANTENAN",
+     "kredit": "Foto: Rumah Solar Jogja / YouTube",
+     "utuh": true
+    },
+    {
+     "jenis": "kilat",
+     "pemicu": 2.17,
+     "durasi": 12.33,
+     "y": 1015,
+     "tinggi_baris": 78,
+     "judul": "DAFTAR KILAT",
+     "warna": "merah",
+     "isi": [
+      {
+       "nama": "Durian Bu Sri",
+       "lokasi": "Mantenan",
+       "warna": "emas",
+       "pemicu": "Bu Sri",
+       "rating": 4.5,
+       "ulasan": 61,
+       "gambar": "foto/busri.jpg"
+      },
+      {
+       "nama": "Durian Mbah Bun",
+       "lokasi": "Mantenan",
+       "warna": "emas",
+       "pemicu": "Mbah Bun",
+       "rating": 4.4,
+       "ulasan": 86
+      },
+      {
+       "nama": "Gubuk Durian",
+       "lokasi": "Mantenan",
+       "warna": "emas",
+       "pemicu": "Gubuk",
+       "rating": 4.5,
+       "ulasan": 27,
+       "jam": "08.00–22.00"
+      },
+      {
+       "nama": "Galeri Kampung Durian",
+       "lokasi": "Mantenan",
+       "warna": "emas",
+       "pemicu": "Galeri",
+       "rating": 4.9,
+       "ulasan": 11,
+       "jam": "09.00–17.00"
+      },
+      {
+       "nama": "Pak Sutar",
+       "lokasi": "Bateh",
+       "warna": "biru",
+       "pemicu": "Pak Sutar",
+       "rating": 5.0,
+       "ulasan": 12,
+       "jam": "Buka 24 jam"
+      },
+      {
+       "nama": "Heri Durian",
+       "lokasi": "Bergola, Bateh",
+       "warna": "biru",
+       "pemicu": "Heri",
+       "rating": 4.9,
+       "ulasan": 11,
+       "jam": "Buka 24 jam"
+      },
+      {
+       "nama": "Rumah Durian Bateh",
+       "lokasi": "Beningan, Bateh",
+       "warna": "biru",
+       "pemicu": "Rumah",
+       "rating": 5.0,
+       "ulasan": 5,
+       "jam": "06.00–20.00"
+      },
+      {
+       "nama": "Kebun Durian Premium",
+       "lokasi": "Tampirkulon",
+       "warna": "tosca",
+       "pemicu": "Simpan",
+       "rating": 5.0,
+       "ulasan": 6,
+       "jam": "09.00–16.00"
+      }
+     ]
+    },
+    {
+     "jenis": "stiker",
+     "teks": "SIMPAN DULU!",
+     "pemicu": 12.4,
+     "durasi": 1.85,
+     "x": 838,
+     "y": 452,
+     "fs": 42,
+     "warna": "kuning",
+     "rot": 0.07
+    }
+   ]
+  },
+  {
    "vo": "Kalau perut sudah kenyang, ngadem dulu di Lembah Pinus, Surodadi. Tiketnya cuma sekitar tiga ribu.",
-   "wav": "vo/13_pinus.wav",
+   "wav": "vo/14_pinus.wav",
    "kartu": null,
    "radar": false,
    "judul": "LEMBAH PINUS",
@@ -4243,7 +4417,7 @@
   },
   {
    "vo": "Jadi, seratus ribu tadi mau kamu apakan? Tim satu yang pasti, atau tim empat untung-untungan? Tulis di komentar ya!",
-   "wav": "vo/14_penutup.wav",
+   "wav": "vo/15_penutup.wav",
    "kartu": null,
    "radar": false,
    "judul": "KAMU TIM MANA?",

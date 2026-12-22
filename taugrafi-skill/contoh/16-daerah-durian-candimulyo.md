@@ -1,5 +1,5 @@
 # Contoh Daerah — Durian Candimulyo, Kab. Magelang
-±2:14 · 296 kata · Jenis C (daftar lokasi) · gaya bicara Cerita Teman · gaya video `jalur_kuliner` + popup · contoh: `taugrafi-video-skill/contoh/candimulyo_durian`
+±2:29 · 330 kata (dengan daftar kilat) · Jenis C (daftar lokasi) · gaya bicara Cerita Teman · gaya video `jalur_kuliner` + popup · contoh: `taugrafi-video-skill/contoh/candimulyo_durian`
 
 ## Fakta & Sumber (dicek 22 Des 2026)
 | Klaim | Status | Sumber |
@@ -17,9 +17,10 @@
 | Sebagian pedagang mau mengganti kalau kurang enak | ✅ sebagian lapak, maka "sepakati dulu" | Radar Jogja 19-12-2026 |
 | Rute: lampu merah Blabak belok kanan, ±500 m lagi belok kiri; ±42 km dari Tugu Jogja | ✅ | OSRM/OpenStreetMap; BurungNews 29-11-2024 |
 | Lembah Pinus: ±Rp3.000, 08.00–17.00, Surodadi | ✅ (belum ada konfirmasi khusus Des 2026) | Sisparnas Kemenpar |
+| Daftar kilat: Bu Sri diliput media; Galeri & Heri Durian ada di direktori peta; Mbah Bun, Gubuk Durian, Pak Sutar, Rumah Durian Bateh, Kebun Durian Premium hanya ada di data Google Maps user | 🟡 tidak ada tanda tutup, tapi belum terbukti buka Des 2026 | Liputan7 10-1-2026; Trip.com; situs Desa Bateh |
 | Rating, jumlah ulasan, jam lapak, "tunai saja" | 🟡 data user (Google Maps) | — |
 
-**Dikoreksi/dibuang dari bahan user:** "90% teras rumah jadi lapak" → 90% warga petani & pedagang; rute kurang satu belokan (kiri di pertigaan Sanggrahan sesudah Blabak); "Rp100 ribu dapat 3–5 buah" adalah harga Des 2023, diganti hitungan harga Des 2026 (empat butir kecil); "katrol" → dikerek pakai tali; Susu Molek (data 2016, desanya Kebonrejo bukan Kebonsari) tidak dipakai; panen 500 butir/hari itu kondisi awal Oktober, tidak dipakai; Sentra Kebun Durian (Munung) tutup sementara, tidak direkomendasikan; tidak ada festival akhir 2026 yang diumumkan.
+**Dikoreksi/dibuang dari bahan user:** "90% teras rumah jadi lapak" → 90% warga petani & pedagang; rute kurang satu belokan (kiri di pertigaan Sanggrahan sesudah Blabak); "Rp100 ribu dapat 3–5 buah" adalah harga Des 2023, diganti hitungan harga Des 2026 (empat butir kecil); "katrol" → dikerek pakai tali; Susu Molek (data 2016, desanya Kebonrejo bukan Kebonsari) tidak dipakai; panen 500 butir/hari itu kondisi awal Oktober, tidak dipakai; Sentra Kebun Durian (Munung) tutup sementara, tidak direkomendasikan; "Durian Montong Candimulyo" (juga di Munung) kemungkinan kebun yang sama, jadi tidak dimasukkan; tidak ada festival akhir 2026 yang diumumkan.
 
 ## Naskah VO
 
@@ -36,11 +37,12 @@
 [Jenis] Nah, bedanya apa sih? Ketan itu lengket dan legit. Mentega tebal, warnanya kuning sampai oranye. Kalau Candy, bentuknya lonjong, manisnya kayak permen.
 [Rasa] Tapi musim hujan begini, rasanya nggak seragam. Dari satu pohon saja, bisa dapat yang manis, bisa dapat yang anyep.
 [Tips] Jadi sebelum bayar, minta dicicipi dulu. Sepakati juga, kalau anyep boleh ditukar. Terus datangnya hari biasa, biar nggak antre.
+[Kilat] Masih kurang? Ini daftar kilatnya. Di Mantenan ada Bu Sri, Mbah Bun, Gubuk Durian, dan Galeri Kampung Durian. Di Bateh ada Pak Sutar, Heri Durian, dan Rumah Durian. Simpan dulu, biar nggak lupa.
 [Pinus] Kalau perut sudah kenyang, ngadem dulu di Lembah Pinus, Surodadi. Tiketnya cuma sekitar tiga ribu.
 [Penutup] Jadi, seratus ribu tadi mau kamu apakan? Tim satu yang pasti, atau tim empat untung-untungan? Tulis di komentar ya!
 
 ## Storyboard
-Durian utuh terbelah → terjun ke Mantenan → duel Rp100 ribu (1 besar lawan 4 kecil) → rute Jogja–Blabak–Candimulyo dengan stiker KANAN!/KIRI! → 5 pin bernomor dengan gelembung foto → tiap lokasi: pin, foto, kartu info → kipas tiga varietas → mesin "Durian Lotre" → daftar tips tercentang → Lembah Pinus → duel "Tim mana?" dan hujan durian.
+Durian utuh terbelah → terjun ke Mantenan → duel Rp100 ribu (1 besar lawan 4 kecil) → rute Jogja–Blabak–Candimulyo dengan stiker KANAN!/KIRI! → 5 pin bernomor dengan gelembung foto → tiap lokasi: pin, foto, kartu info → kipas tiga varietas → mesin "Durian Lotre" → daftar tips tercentang → papan DAFTAR KILAT (8 lapak, pin Bateh jatuh) → Lembah Pinus → duel "Tim mana?" dan hujan durian.
 
 ## Caption
 Bawa Rp100 ribu ke kampung durian, kamu pilih yang mana? 🍈
@@ -53,6 +55,11 @@ Di Candimulyo, Magelang, dua-duanya ada. Mulai dari 5 titik ini:
 4️⃣ Durian Pak Sadek, Tegalsari
 5️⃣ Lembah Pinus, Surodadi, buat ngadem
 
+📋 Masih kurang? Ini lapak lainnya:
+• Mantenan: Bu Sri, Mbah Bun, Gubuk Durian, Galeri Kampung Durian
+• Bateh: Pak Sutar, Heri Durian, Rumah Durian Bateh
+• Tampirkulon: Kebun Durian Premium
+
 🚗 Dari Jogja ±42 km: lurus lewat Muntilan, lampu merah Blabak belok kanan, ±500 m lagi belok kiri.
 
 ✅ Biar nggak zonk:
@@ -62,6 +69,8 @@ Di Candimulyo, Magelang, dua-duanya ada. Mulai dari 5 titik ini:
 
 Musim hujan begini rasanya nggak seragam, dari satu pohon pun bisa beda. Harga dan jam buka bisa berubah, jadi cek dulu sebelum berangkat ya.
 
+Sumber: Radar Jogja, Radar Magelang, detikJateng, TelusuRI, TVRI Yogyakarta. Rating & jam: Google Maps (Des 2026).
+
 Kamu tim SATU atau tim EMPAT? Tulis di komentar 👇
 
 #duriancandimulyo #kampungdurian #magelang #kulinermagelang #durianlokal #lewatsiniajah
@@ -69,4 +78,4 @@ Kamu tim SATU atau tim EMPAT? Tulis di komentar 👇
 ## Yang masih perlu dicek
 - Izin semua foto (`sumber_foto.md`), terutama Durian Mas Hari yang belum punya foto asli.
 - Titik pasti Pusat Durian Candimulyo, Pak Mahmudi, dan Pak Sadek.
-- Jam buka dan harga menjelang tayang.
+- Jam buka dan harga menjelang tayang, terutama lapak di daftar kilat ("24 jam" Pak Sutar dan Heri Durian belum terkonfirmasi).

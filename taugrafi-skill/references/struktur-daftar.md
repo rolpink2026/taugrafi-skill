@@ -19,6 +19,7 @@ Peringatan musim **boleh** (beat Tips), karena penonton benar-benar akan berangk
 | 2 | **Rute** | 8–12 dtk | Lewat mana dari kota asal: 2–3 nama jalan/kota berurutan + jarak total ("Dari Jogja, lewat Jalan Godean sampai Kenteng… Sekitar 28 kilometer, kamu sudah masuk Kaligesing.") |
 | 3 | **Ikhtisar** | 3–5 dtk | Satu kalimat yang mengumumkan jumlah titik: "Ada delapan titik di sepanjang jalur ini, kita lihat satu per satu!" (layar: peta ikhtisar, pin bernomor jatuh berurutan) |
 | 4…N | **Satu titik per beat** | 6–12 dtk/titik | Urut sesuai perjalanan. Nama tempat + desa/dusun + **satu pembeda** (jam buka, harga, garansi, acara khusus, rating). Maks 2 angka per beat; sisanya di kartu info layar |
+| opsional | **Daftar kilat** | 12–15 dtk | Untuk 6–8 lapak yang tidak dapat beat sendiri: cukup sebut namanya, dikelompokkan per desa, maks 35 kata, tanpa angka di VO (rating dan jam di papan `kilat`). Taruh sesudah tips atau sebelum penutup. Lapak yang tutup atau diragukan jangan masuk |
 | N+1 | **Tips** | 6–9 dtk | 2–3 tips praktis yang cocok bulan tayang: musim hujan, rem di jalan menanjak, uang tunai, datang lebih awal |
 | N+2 | **Penutup** | 7–10 dtk | "Kamu tim [titik A], tim [titik B], atau tim [titik C]?" + "Tulis di komentar" (+ "simpan video ini" kalau panduan acara bertanggal) |
 

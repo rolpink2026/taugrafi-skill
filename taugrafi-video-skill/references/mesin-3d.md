@@ -178,6 +178,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 | `lotre` | mesin slot durian senang/sedih | `hasil` (3 kata), `henti` (kata atau detik), `judul`, `sub` |
 | `kipas` | kartu varietas; yang disebut maju ke depan | `isi[]`: `gambar`, `judul`, `sub`, `cap`, `pemicu`; `catatan` |
 | `cek` | daftar tips tercentang satu per satu | `judul`, `gambar`, `tinggi_foto`, `isi[]`: `teks`, `pemicu` |
+| `kilat` | papan daftar cepat: baris tempat menancap satu per satu + penghitung (3/8), untuk lapak yang tidak dapat adegan sendiri | `judul`, `durasi`, `y`, `tinggi_baris`, `isi[]`: `nama`, `lokasi`, `warna`, `rating`, `ulasan`, `jam`, `gambar` (tanpa foto = ikon durian), `pemicu` |
 | `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
 | `hujan` | durian berjatuhan dan memantul | `durasi`, `n` |
 
@@ -186,6 +187,9 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - `layar` 2–2,6 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
+- `kilat`: maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
+- `kredit` maks ±105 huruf (satu baris); lebih dari itu ujungnya terpotong dan `siapkan3d.py` memberi peringatan. Dahulukan Esri & OpenStreetMap; sumber berita taruh di deskripsi IG.
+- Gambar uji sambil render penuh berjalan: satu proses saja, empat sekaligus pernah menghabiskan memori.
 - Waktu kata disimpan di `vo/_kata_simpan.json`, jadi `siapkan3d.py` berikutnya hanya beberapa detik selama suaranya sama.
 
 ### Judul

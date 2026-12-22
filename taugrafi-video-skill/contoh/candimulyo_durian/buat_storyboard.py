@@ -23,12 +23,16 @@ PIN = {
  '1 · MANTENAN': ([110.2984, -7.4869], 'emas'), '2 · MAS HARI': ([110.26856, -7.49231], 'merah'), '3 · PAK MAHMUDI': ([110.2612, -7.4972], 'hijau'),
  '4 · PAK SADEK': ([110.2711, -7.51527], 'ungu'), '5 · LEMBAH PINUS': ([110.31989, -7.46419], 'tosca'),
  'PUSAT DURIAN': ([110.2991, -7.4874], 'oranye'), 'BU SRI': ([110.29742, -7.48741], 'pink'), 'PAK TOHIRIN': ([110.30077, -7.48601], 'emas')}
+PIN['BATEH'] = ([110.30847, -7.50367], 'biru')
 LIMA = ['1 · MANTENAN', '2 · MAS HARI', '3 · PAK MAHMUDI', '4 · PAK SADEK', '5 · LEMBAH PINUS']
 TENGAH = (110.2885, -7.4945); IKH = (110.2960, -7.4770)
 def orbit(pin, L, a0, a1, d0=4.6, d1=2.1, m0=44, m1=56, **k):
     e = dict(penanda=pin) if isinstance(pin, str) else dict(lon=pin[0], lat=pin[1])
     return [dict(pemicu=0.5, jarak_km=d0, miring=m0, arah=a0, ease='inOutSine', **e, **k), dict(pemicu=round(L * .45, 2), jarak_km=round((d0 + 2 * d1) / 3, 2), miring=round((m0 + 2 * m1) / 3), arah=round((a0 + a1) / 2), ease='inOutSine', **e, **k),
             dict(pemicu=round(L - 1.0, 2), jarak_km=d1, miring=m1, arah=a1, ease='inOutSine', **e, **k)]
+KILAT = lambda b: [b('Durian Bu Sri', 'Mantenan', 'emas', 'Bu Sri', 4.5, 61, None, 'busri'), b('Durian Mbah Bun', 'Mantenan', 'emas', 'Mbah Bun', 4.4, 86), b('Gubuk Durian', 'Mantenan', 'emas', 'Gubuk', 4.5, 27, '08.00–22.00'),
+  b('Galeri Kampung Durian', 'Mantenan', 'emas', 'Galeri', 4.9, 11, '09.00–17.00'), b('Pak Sutar', 'Bateh', 'biru', 'Pak Sutar', 5.0, 12, 'Buka 24 jam'), b('Heri Durian', 'Bergola, Bateh', 'biru', 'Heri', 4.9, 11, 'Buka 24 jam'),
+  b('Rumah Durian Bateh', 'Beningan, Bateh', 'biru', 'Rumah', 5.0, 5, '06.00–20.00'), b('Kebun Durian Premium', 'Tampirkulon', 'tosca', 'Simpan', 5.0, 6, '09.00–16.00')]
 S = []
 for i, (k, vo) in enumerate(VO):
     S.append(dict(vo=vo, wav=f'vo/{i}_{k}.wav', kartu=None, radar=False)); S[-1]['_L'] = dur(i, k) + JEDA
@@ -106,21 +110,35 @@ S[11].update(judul='AWAS ANYEP!', judul_pemicu=.1, pil=[], peta=dict(lon=TENGAH[
 # 12 tips anti zonk
 S[12].update(judul='BIAR NGGAK ZONK', judul_pemicu=.1, pil=[], peta=dict(lon=110.2984, lat=-7.4869, zoom=14, gumpalan=[]), kamera3d=[dict(pemicu=.5, lon=110.2984, lat=-7.4869, jarak_km=5.0, miring=50, arah=110, ease='inOutSine'), dict(pemicu=round(L[12] - 1, 2), lon=110.302, lat=-7.482, jarak_km=4.0, miring=52, arah=170, ease='inOutSine')],
   popup=[dict(jenis='cek', pemicu=.3, durasi=round(L[12] - .75, 2), y=935, tinggi_foto=250, judul='TIPS ANTI ZONK', gambar=foto('narti'), fokus=[.42, .42], warna='hijau', isi=[dict(teks='Minta dicicipi dulu', pemicu='dicicipi'), dict(teks='Sepakati: anyep boleh tukar', pemicu='ditukar.'), dict(teks='Datang hari biasa', pemicu='biasa,'), dict(teks='Bawa uang tunai', pemicu='antre.')])])
-# 13 Lembah Pinus
-S[13].update(judul='LEMBAH PINUS', judul_pemicu=.2, pil=[dict(teks='DESA SURODADI · CANDIMULYO', warna='tosca', pemicu='Lembah')], peta=dict(lon=110.31989, lat=-7.46419, zoom=15, gumpalan=[dict(penanda='5 · LEMBAH PINUS', pemicu=.3)]), kamera3d=orbit('5 · LEMBAH PINUS', L[13], 160, 215, 4.0, 2.2),
+# 13 daftar kilat: papan 8 lapak lain
+tm, tbt, ts = tk(13, 'di', 2.3), tk(13, 'di', 7.0, 1), tk(13, 'simpan', 12.0)
+def baris(nama, lokasi, warna, pemicu, rating, ulasan, jam=None, f=None, fk=None):
+    q = dict(nama=nama, lokasi=lokasi, warna=warna, pemicu=pemicu, rating=rating, ulasan=ulasan)
+    if jam: q['jam'] = jam
+    if f: q['gambar'] = foto(f)
+    if fk: q['fokus'] = fk
+    return q
+S[13].update(judul=None, pil=[], peta=dict(lon=110.30, lat=-7.492, zoom=14, gumpalan=[dict(penanda='BATEH', pemicu=round(tbt - .1, 2))]),
+  kamera3d=[dict(pemicu=.5, penanda='1 · MANTENAN', jarak_km=4.2, miring=46, arah=175, off=-.2, ease='inOutSine'), dict(pemicu=round(tbt - .5, 2), penanda='1 · MANTENAN', jarak_km=3.4, miring=50, arah=205, off=-.2, ease='inOutSine'),
+            dict(pemicu=round(tbt + .7, 2), penanda='BATEH', jarak_km=3.8, miring=48, arah=195, off=-.2, ease='inOutCubic'), dict(pemicu=round(L[13] - .6, 2), penanda='BATEH', jarak_km=4.6, miring=46, arah=170, off=-.2, ease='inOutSine')],
+  popup=[layar('lapaksri', .1, tm - .1, '1 · MANTENAN', 'Rumah Solar Jogja / YouTube', utuh=True),
+         dict(jenis='kilat', pemicu=round(tm - .35, 2), durasi=round(L[13] - .3 - (tm - .35), 2), y=1015, tinggi_baris=78, judul='DAFTAR KILAT', warna='merah', isi=KILAT(baris)),
+         dict(jenis='stiker', teks='SIMPAN DULU!', pemicu=round(ts, 2), durasi=round(L[13] - ts - .55, 2), x=838, y=452, fs=42, warna='kuning', rot=.07)])
+# 14 Lembah Pinus
+S[14].update(judul='LEMBAH PINUS', judul_pemicu=.2, pil=[dict(teks='DESA SURODADI · CANDIMULYO', warna='tosca', pemicu='Lembah')], peta=dict(lon=110.31989, lat=-7.46419, zoom=15, gumpalan=[dict(penanda='5 · LEMBAH PINUS', pemicu=.3)]), kamera3d=orbit('5 · LEMBAH PINUS', L[14], 160, 215, 4.0, 2.2),
   popup=[layar('pinus', .9, 2.3, '5 · LEMBAH PINUS', 'Situs Desa Surodadi', fokus=[.4, .5], geser=.3)],
-  info=[info(3.15, L[13] - .3, nama='Lembah Pinus Magelang', lokasi='Tepus Wetan, Surodadi', nomor=5, warna='tosca', rating=4.7, ulasan=206, foto=foto('pinus2'), kredit='KOMPASIANA', cap='±RP3 RIBU', baris=[dict(ikon='jam', teks='08.00–17.00'), dict(ikon='uang', teks='Tiket ±Rp3 ribu')])])
-# 14 penutup
-tq = tk(14, 'tulis', 6.6)
-S[14].update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[dict(teks='TULIS DI KOMENTAR YA!', warna='oranye', pemicu='Tulis')], peta=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13, gumpalan=[dict(penanda=p, pemicu=.3) for p in LIMA]),
-  kamera3d=[dict(pemicu=.4, lon=110.30, lat=-7.482, jarak_km=9, miring=42, arah=-40, ease='inOutSine'), dict(pemicu=round(tq - .3, 2), lon=IKH[0], lat=IKH[1], jarak_km=24, miring=27, arah=38, ease='inOutSine'), dict(pemicu=round(L[14] + 2.8, 2), lon=IKH[0], lat=IKH[1], jarak_km=22, miring=30, arah=58, ease='inOutSine')],
+  info=[info(3.15, L[14] - .3, nama='Lembah Pinus Magelang', lokasi='Tepus Wetan, Surodadi', nomor=5, warna='tosca', rating=4.7, ulasan=206, foto=foto('pinus2'), kredit='KOMPASIANA', cap='±RP3 RIBU', baris=[dict(ikon='jam', teks='08.00–17.00'), dict(ikon='uang', teks='Tiket ±Rp3 ribu')])])
+# 15 penutup
+tq = tk(15, 'tulis', 6.6)
+S[15].update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[dict(teks='TULIS DI KOMENTAR YA!', warna='oranye', pemicu='Tulis')], peta=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13, gumpalan=[dict(penanda=p, pemicu=.3) for p in LIMA]),
+  kamera3d=[dict(pemicu=.4, lon=110.30, lat=-7.482, jarak_km=9, miring=42, arah=-40, ease='inOutSine'), dict(pemicu=round(tq - .3, 2), lon=IKH[0], lat=IKH[1], jarak_km=24, miring=27, arah=38, ease='inOutSine'), dict(pemicu=round(L[15] + 2.8, 2), lon=IKH[0], lat=IKH[1], jarak_km=22, miring=30, arah=58, ease='inOutSine')],
   popup=[dict(jenis='duel', pemicu=.35, durasi=round(tq - .5, 2), y=930, kiri=dict(gambar=foto('daging'), judul='TIM SATU', sub='besar, dicicipi dulu', warna='oranye', fokus=[.42, .5], pemicu='satu', sampai='empat'), kanan=dict(gambar=foto('tumpuk'), judul='TIM EMPAT', sub='kecil, untung-untungan', warna='hijau', fokus=[.42, .62], pemicu='empat')),
          dict(jenis='hujan', pemicu=round(tq + .3, 2), durasi=2.2, n=30)])
 for s in S:
     for q in s.get('popup', []):
         for k in [k for k, v in q.items() if v is None]: q.pop(k)
-SB = dict(judul_video='Durian Candimulyo, Magelang', kredit='Citra: Esri · Peta: © OpenStreetMap · Batas: BIG · Data: Radar Jogja, Radar Magelang, detikJateng, TelusuRI, TVRI; rating: Google Maps (data pengguna) · Foto: sumber tertera',
-  label_wilayah='KEC. CANDIMULYO', kata_kunci=['durian', 'Candimulyo', 'Mantenan', 'Muntilan', 'Blabak', 'Surojoyo', 'Mahmudi', 'Tohirin', 'Narti', 'Sadek', 'Tegalsari', 'Surodadi', 'anyep', 'dikerek', 'ketan', 'mentega', 'Candy', 'legit', 'ngadem', 'zonk', 'dicicipi'],
+SB = dict(judul_video='Durian Candimulyo, Magelang', kredit='Citra: Esri · Peta: © OpenStreetMap · Batas: BIG · Rating: Google Maps · Foto: sumber tertera',
+  label_wilayah='KEC. CANDIMULYO', kata_kunci=['durian', 'Candimulyo', 'Mantenan', 'Muntilan', 'Blabak', 'Surojoyo', 'Mahmudi', 'Tohirin', 'Narti', 'Sadek', 'Tegalsari', 'Surodadi', 'anyep', 'dikerek', 'ketan', 'mentega', 'Candy', 'Bateh', 'Sutar', 'Heri', 'Gubuk', 'Galeri', 'legit', 'ngadem', 'zonk', 'dicicipi'],
   jeda_antar_adegan=JEDA, peta=dict(mosaic=['mosaic_esri_z13.jpg', 'mosaic_esri_z15.jpg'], wilayah='data/kec.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13),
     penanda={k: dict(lonlat=v[0], warna=v[1], gumpal=.10 if k in ('PUSAT DURIAN', 'BU SRI', 'PAK TOHIRIN', '1 · MANTENAN') else .16) for k, v in PIN.items()}, rute=R, model=[]),
   **{'3d': dict(acuan='jalur_kuliner', bangunan_pusat=[110.2984, -7.4869], pohon_kota_km=0, riak_skala=.4)}, adegan=S)
