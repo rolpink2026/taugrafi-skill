@@ -20,8 +20,8 @@ ios = lambda k: -(math.cos(math.pi * k) - 1) / 2
 FR = 'Foto: '
 PIN = {
  'TUGU JOGJA': ([110.3671, -7.7829], 'merah'), 'MUNTILAN': (di(A, 25.5 / 31.3), 'biru'), 'BLABAK': ([110.252883, -7.553218], 'biru'),
- '1 · MANTENAN': ([110.2984, -7.4869], 'emas'), '2 · MAS HARI': ([110.26856, -7.49231], 'merah'), '3 · PAK MAHMUDI': ([110.2612, -7.4972], 'hijau'),
- '4 · PAK SADEK': ([110.2711, -7.51527], 'ungu'), '5 · LEMBAH PINUS': ([110.31989, -7.46419], 'tosca'),
+ '1 · MANTENAN': ([110.2984, -7.4869], 'emas'), '2 · MAS HARI': ([110.26856, -7.49231], 'merah'), '3 · PAK MAHMUDI': ([110.26694, -7.49139], 'hijau'),
+ '4 · PAK SADEK': ([110.26806, -7.51], 'ungu'), '5 · LEMBAH PINUS': ([110.31989, -7.46419], 'tosca'),
  'PUSAT DURIAN': ([110.2991, -7.4874], 'oranye'), 'BU SRI': ([110.29742, -7.48741], 'pink'), 'PAK TOHIRIN': ([110.30077, -7.48601], 'emas')}
 PIN['BATEH'] = ([110.29695, -7.50834], 'biru')
 LIMA = ['1 · MANTENAN', '2 · MAS HARI', '3 · PAK MAHMUDI', '4 · PAK SADEK', '5 · LEMBAH PINUS']
@@ -84,7 +84,7 @@ S[5].update(judul='PUSAT DURIAN', judul_pemicu=.2, pil=[dict(teks='ULASAN TERBAN
   info=[info(3.25, L[5] - .35, nama='Pusat Durian Candimulyo', lokasi='Mantenan, Giyanti', nomor=1, warna='oranye', rating=4.4, ulasan=774, foto=foto('pusat'), cap='TUNAI!', baris=[dict(ikon='jam', teks='08.00–19.00'), dict(ikon='uang', teks='Tunai saja')])])
 # 6 Pak Tohirin & Bu Narti
 S[6].update(judul='PAK TOHIRIN & BU NARTI', judul_pemicu=.2, pil=[dict(teks='WARUNG DI TERAS RUMAH · MANTENAN', warna='emas', pemicu='warung')], peta=dict(lon=110.30077, lat=-7.48601, zoom=15, gumpalan=[dict(penanda='PAK TOHIRIN', pemicu=.4)]), kamera3d=orbit('PAK TOHIRIN', L[6], 150, 215, 3.0, 1.7),
-  popup=[layar('tohirin', .95, 2.6, 'PAK TOHIRIN', 'Radar Jogja', fokus=[.42, .6], geser=.3), dict(jenis='stiker', teks='25+ TAHUN!', pemicu='dua', durasi=2.0, x=830, y=640, fs=50, warna='merah', rot=.08)],
+  popup=[layar('tohirin', .95, 2.6, 'PAK TOHIRIN', 'Radar Jogja', fokus=[.42, .6], geser=.3), dict(jenis='stiker', teks='25+ TAHUN!', pemicu='dua', durasi=2.0, x=250, y=600, fs=50, warna='merah', rot=.08)],
   info=[info(3.6, L[6] - .35, nama='Durian Pak Tohirin', lokasi='Mantenan, Giyanti', nomor=1, warna='emas', rating=4.5, ulasan=19, foto=foto('narti'), kredit='DETIKJATENG', baris=[dict(ikon='cek', teks='Jual 25 tahun lebih'), dict(ikon='uang', teks='Harga ikut ukuran')])])
 # 7 Mas Hari
 S[7].update(judul='DURIAN MAS HARI', judul_pemicu=.2, pil=[dict(teks='DESA SUROJOYO', warna='merah', pemicu='Surojoyo,')], peta=dict(lon=110.26856, lat=-7.49231, zoom=15, gumpalan=[dict(penanda='2 · MAS HARI', pemicu=.6)]), kamera3d=orbit('2 · MAS HARI', L[7], -30, 40),
@@ -92,12 +92,12 @@ S[7].update(judul='DURIAN MAS HARI', judul_pemicu=.2, pil=[dict(teks='DESA SUROJ
   info=[info(3.35, L[7] - .35, nama='Durian Mas Hari', lokasi='Surojoyo, Candimulyo', nomor=2, warna='merah', rating=4.9, ulasan=101, foto=foto('gantung'), kredit='FOTO SUASANA', cap='HAMPIR 5!', baris=[dict(ikon='jam', teks='06.34–00.34'), dict(ikon='cek', teks='100+ ulasan')])])
 # 8 Pak Mahmudi: panjat & dikerek
 tp, tt, ti = tk(8, 'pohon', 3.0), tk(8, 'terus', 5.4), tk(8, 'diikat', 7.5)
-S[8].update(judul='KEBUN PAK MAHMUDI', judul_pemicu=round(tp + .1, 2), pil=[dict(teks='DUSUN SURAN · SUROJOYO', warna='hijau', pemicu='kebun')], peta=dict(lon=110.2612, lat=-7.4972, zoom=15, gumpalan=[dict(penanda='3 · PAK MAHMUDI', pemicu=.35)]), kamera3d=orbit('3 · PAK MAHMUDI', L[8], 30, 100, 4.0, 2.1),
+S[8].update(judul='KEBUN PAK MAHMUDI', judul_pemicu=round(tp + .1, 2), pil=[dict(teks='DUSUN SURAN · SUROJOYO', warna='hijau', pemicu='kebun')], peta=dict(lon=110.26694, lat=-7.49139, zoom=15, gumpalan=[dict(penanda='3 · PAK MAHMUDI', pemicu=.35)]), kamera3d=orbit('3 · PAK MAHMUDI', L[8], 30, 100, 4.0, 2.1),
   popup=[layar('mahmudi', .8, tp - .8 + .2, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.52, .5], geser=.1), layar('panjat', round(tp + .15, 2), tt - tp, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.6, .45], zoom=1.02), dict(jenis='stiker', teks='30 METER!', pemicu='tiga', durasi=1.5, x=285, y=1040, fs=60, warna='hijau'),
          layar('pikul', round(ti, 2), L[8] - ti - .1, '3 · PAK MAHMUDI', 'TelusuRI', fokus=[.62, .5], geser=.4)],
   info=[info(round(tt + .1, 2), ti + .12, nama='Mahmudi Durian', lokasi='Suran, Surojoyo', nomor=3, warna='hijau', rating=4.4, ulasan=74, foto=foto('suran'), kredit='TELUSURI', baris=[dict(ikon='jam', teks='Buka 24 jam'), dict(ikon='uang', teks='Tunai saja')])])
 # 9 Pak Sadek
-S[9].update(judul='DURIAN PAK SADEK', judul_pemicu=.2, pil=[dict(teks='MASUK TVRI JOGJA · JULI 2025', warna='ungu', pemicu='Pak')], peta=dict(lon=110.2711, lat=-7.51527, zoom=15, gumpalan=[dict(penanda='4 · PAK SADEK', pemicu=.6)]), kamera3d=orbit('4 · PAK SADEK', L[9], 200, 265),
+S[9].update(judul='DURIAN PAK SADEK', judul_pemicu=.2, pil=[dict(teks='MASUK TVRI JOGJA · JULI 2025', warna='ungu', pemicu='Pak')], peta=dict(lon=110.26806, lat=-7.51, zoom=15, gumpalan=[dict(penanda='4 · PAK SADEK', pemicu=.6)]), kamera3d=orbit('4 · PAK SADEK', L[9], 200, 265),
   foto=[dict(gambar=foto('sadek'), pemicu=.9, judul='KETAN & MENTEGA', kredit='TVRI YOGYAKARTA', y=760, durasi=2.3, sisi=1)],
   info=[info(3.35, L[9] - .35, nama='Durian Pak Sadek', lokasi='Bogelan, Tegalsari', nomor=4, warna='ungu', rating=4.8, ulasan=18, foto=foto('sadek'), kredit='TVRI YOGYAKARTA', baris=[dict(ikon='jam', teks='09.00–22.00'), dict(ikon='uang', teks='Rp85–100 rb (2025)')])])
 # 10 jenis: kipas kartu
@@ -137,7 +137,7 @@ S[15].update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[dict(tek
 for s in S:
     for q in s.get('popup', []):
         for k in [k for k, v in q.items() if v is None]: q.pop(k)
-SB = dict(judul_video='Durian Candimulyo, Magelang', kredit='Citra: Esri · Peta: © OpenStreetMap · Batas: BIG · Rating: Google Maps · Foto: sumber tertera',
+SB = dict(judul_video='Durian Candimulyo, Magelang', kredit='Citra: Esri · Peta: © OpenStreetMap (OpenFreeMap) · Batas: BIG · Rating: Google Maps · Foto: sumber tertera',
   label_wilayah='KEC. CANDIMULYO', kata_kunci=['durian', 'Candimulyo', 'Mantenan', 'Muntilan', 'Blabak', 'Surojoyo', 'Mahmudi', 'Tohirin', 'Narti', 'Sadek', 'Tegalsari', 'Surodadi', 'anyep', 'dikerek', 'ketan', 'mentega', 'Candy', 'Bateh', 'Sutar', 'Heri', 'Gubuk', 'Galeri', 'legit', 'ngadem', 'zonk', 'dicicipi'],
   jeda_antar_adegan=JEDA, peta=dict(mosaic=['mosaic_esri_z13.jpg', 'mosaic_esri_z15.jpg'], wilayah='data/kec.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13),
     penanda={k: dict(lonlat=v[0], warna=v[1], gumpal=.10 if k in ('PUSAT DURIAN', 'BU SRI', 'PAK TOHIRIN', '1 · MANTENAN') else .16) for k, v in PIN.items()}, rute=R, model=[]),

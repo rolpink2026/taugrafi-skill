@@ -401,8 +401,8 @@ for m in pk.get("model", []):
     if m.get("hilang_adegan") is not None: m["hilang_t"] = waktu(SC[int(m["hilang_adegan"])], m.get("hilang_pemicu"))
     model.append(m)
 
-if len(SB.get("kredit", "")) > 105:   # satu baris 19 px: lewat ~105 huruf ujung kiri-kanannya terpotong layar
-    print(f"[peringatan] kredit {len(SB['kredit'])} huruf, terpotong di layar; ringkas jadi maks 105 dan pindahkan sisanya ke deskripsi")
+if len(SB.get("kredit", "")) > 109:   # satu baris 19 px: lewat ~109 huruf ujung kiri-kanannya terpotong layar
+    print(f"[peringatan] kredit {len(SB['kredit'])} huruf, terpotong di layar; ringkas jadi maks 109 dan pindahkan sisanya ke deskripsi")
 
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),

@@ -1,5 +1,5 @@
 # Contoh Daerah — Durian Candimulyo, Kab. Magelang
-±2:29 · 330 kata (dengan daftar kilat) · Jenis C (daftar lokasi) · gaya bicara Cerita Teman · gaya video `jalur_kuliner` + popup · contoh: `taugrafi-video-skill/contoh/candimulyo_durian`
+±2:35 · 340 kata (dengan intro & daftar kilat) · Jenis C (daftar lokasi) · gaya bicara Cerita Teman · gaya video `jalur_kuliner` + popup · contoh: `taugrafi-video-skill/contoh/candimulyo_durian`
 
 ## Fakta & Sumber (dicek 22 Des 2026)
 | Klaim | Status | Sumber |
@@ -24,6 +24,7 @@
 
 ## Naskah VO
 
+[Intro] Lagi musim durian! Ini lima titik pilihan di Candimulyo, Magelang.
 [Hook] Bawa seratus ribu ke kampung durian, kamu pilih yang mana?
 [Duel] Satu durian besar yang boleh dicicipi dulu, atau empat yang kecil tapi untung-untungan? Di Candimulyo, Magelang, dua-duanya ada.
 [Rute] Dari Jogja, kamu lurus terus lewat Muntilan. Sampai lampu merah Blabak, belok kanan. Nah, setengah kilo lagi, belok kiri ke arah Candimulyo. Kira-kira satu jam, sudah sampai.
@@ -42,7 +43,7 @@
 [Penutup] Jadi, seratus ribu tadi mau kamu apakan? Tim satu yang pasti, atau tim empat untung-untungan? Tulis di komentar ya!
 
 ## Storyboard
-Durian utuh terbelah → terjun ke Mantenan → duel Rp100 ribu (1 besar lawan 4 kecil) → rute Jogja–Blabak–Candimulyo dengan stiker KANAN!/KIRI! → 5 pin bernomor dengan gelembung foto → tiap lokasi: pin, foto, kartu info → kipas tiga varietas → mesin "Durian Lotre" → daftar tips tercentang → papan DAFTAR KILAT (8 lapak, pin Bateh jatuh) → Lembah Pinus → duel "Tim mana?" dan hujan durian.
+Intro cuplikan 6 detik: kamera mundur, lima pin berfoto jatuh → durian utuh terbelah → terjun ke Mantenan → duel Rp100 ribu (1 besar lawan 4 kecil) → rute Jogja–Blabak–Candimulyo dengan stiker KANAN!/KIRI! → 5 pin bernomor dengan gelembung foto → tiap lokasi: pin, foto, kartu info → kipas tiga varietas → mesin "Durian Lotre" → daftar tips tercentang → papan DAFTAR KILAT (8 lapak, pin Bateh jatuh) → Lembah Pinus → duel "Tim mana?" dan hujan durian.
 
 ## Caption
 Bawa Rp100 ribu ke kampung durian, kamu pilih yang mana? 🍈

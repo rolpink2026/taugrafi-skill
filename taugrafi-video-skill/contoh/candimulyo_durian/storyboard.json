@@ -1,6 +1,6 @@
 {
  "judul_video": "Durian Candimulyo, Magelang",
- "kredit": "Citra: Esri · Peta: © OpenStreetMap · Batas: BIG · Rating: Google Maps · Foto: sumber tertera",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap (OpenFreeMap) · Batas: BIG · Rating: Google Maps · Foto: sumber tertera",
  "label_wilayah": "KEC. CANDIMULYO",
  "kata_kunci": [
   "durian",
@@ -85,16 +85,16 @@
    },
    "3 · PAK MAHMUDI": {
     "lonlat": [
-     110.2612,
-     -7.4972
+     110.26694,
+     -7.49139
     ],
     "warna": "hijau",
     "gumpal": 0.16
    },
    "4 · PAK SADEK": {
     "lonlat": [
-     110.2711,
-     -7.51527
+     110.26806,
+     -7.51
     ],
     "warna": "ungu",
     "gumpal": 0.16
@@ -3617,8 +3617,8 @@
      "teks": "25+ TAHUN!",
      "pemicu": "dua",
      "durasi": 2.0,
-     "x": 830,
-     "y": 640,
+     "x": 250,
+     "y": 600,
      "fs": 50,
      "warna": "merah",
      "rot": 0.08
@@ -3754,8 +3754,8 @@
     }
    ],
    "peta": {
-    "lon": 110.2612,
-    "lat": -7.4972,
+    "lon": 110.26694,
+    "lat": -7.49139,
     "zoom": 15,
     "gumpalan": [
      {
@@ -3882,8 +3882,8 @@
     }
    ],
    "peta": {
-    "lon": 110.2711,
-    "lat": -7.51527,
+    "lon": 110.26806,
+    "lat": -7.51,
     "zoom": 15,
     "gumpalan": [
      {

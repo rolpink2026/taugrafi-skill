@@ -188,7 +188,8 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
 - `kilat`: maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
-- `kredit` maks ±105 huruf (satu baris); lebih dari itu ujungnya terpotong dan `siapkan3d.py` memberi peringatan. Dahulukan Esri & OpenStreetMap; sumber berita taruh di deskripsi IG.
+- **Intro cuplikan:** kalau ada potongan yang lebih menarik dari pembukanya (mis. pin ikhtisar berjatuhan), ulang di depan video dengan kalimat pembuka baru, ±6 detik: `contoh/candimulyo_durian/buat_intro.py`. Jangan salin mentah, suaranya akan mulai di tengah kalimat.
+- `kredit` maks 109 huruf (satu baris); lebih dari itu ujungnya terpotong dan `siapkan3d.py` memberi peringatan. Dahulukan Esri & OpenStreetMap; sumber berita taruh di deskripsi IG.
 - Gambar uji sambil render penuh berjalan: satu proses saja, empat sekaligus pernah menghabiskan memori.
 - Waktu kata disimpan di `vo/_kata_simpan.json`, jadi `siapkan3d.py` berikutnya hanya beberapa detik selama suaranya sama.
 
