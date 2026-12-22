@@ -1,10 +1,11 @@
-"""Penyusun storyboard.json Durian Candimulyo. Jalankan: python3 buat_sb.py"""
+"""Penyusun storyboard.json Durian Candimulyo. Jalankan di folder proyek: python3 buat_storyboard.py
+Jalan pertama memakai waktu perkiraan; sesudah siapkan3d.py, jalankan lagi supaya semua waktu mengikuti ucapan (dibaca dari proyek3d.json)."""
 import json, wave, os
 VO = json.load(open('scenes_vo.json')); JEDA = 0.5
 def dur(i, k):
     w = wave.open(f'vo/{i}_{k}.wav'); return w.getnframes() / w.getframerate()
 KATA = {}
-if os.path.exists('kata.json'): KATA = json.load(open('kata.json'))
+if os.path.exists('proyek3d.json'): KATA = {str(a['i']): [[w, round(x - a['t0'], 3)] for w, x, y in a['kata']] for a in json.load(open('proyek3d.json'))['adegan']}
 def tk(i, kata, bawaan, n=0):      # detik kata di dalam adegan (dari whisper), atau perkiraan
     c = [t for w, t in KATA.get(str(i), []) if w.lower().strip('.,?!') == kata.lower()]
     return round(c[n], 2) if len(c) > n else bawaan
@@ -142,5 +143,5 @@ SB = dict(intro=INTRO, judul_video='Durian Candimulyo, Magelang', kredit='Citra:
   label_wilayah='KEC. CANDIMULYO', kata_kunci=['durian', 'Candimulyo', 'Mantenan', 'Muntilan', 'Blabak', 'Surojoyo', 'Mahmudi', 'Tohirin', 'Narti', 'Sadek', 'Tegalsari', 'Surodadi', 'anyep', 'dikerek', 'ketan', 'mentega', 'Candy', 'Bateh', 'Sutar', 'Heri', 'Gubuk', 'Galeri', 'legit', 'ngadem', 'zonk', 'dicicipi'],
   jeda_antar_adegan=JEDA, peta=dict(mosaic=['mosaic_esri_z13.jpg', 'mosaic_esri_z15.jpg'], wilayah='data/kec.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=13),
     penanda={k: dict(lonlat=v[0], warna=v[1], gumpal=.10 if k in ('PUSAT DURIAN', 'BU SRI', 'PAK TOHIRIN', '1 · MANTENAN') else .16) for k, v in PIN.items()}, rute=R, model=[]),
-  **{'3d': dict(acuan='jalur_kuliner', bangunan_pusat=[110.2984, -7.4869], pohon_kota_km=0, riak_skala=.4)}, adegan=S)
+  **{'3d': dict(acuan='jelajah_popup', bangunan_pusat=[110.2984, -7.4869])}, adegan=S)
 json.dump(SB, open('storyboard.json', 'w'), ensure_ascii=False, indent=1); print('adegan', len(S), 'durasi', round(sum(L), 1), 'kata terukur' if KATA else 'perkiraan')

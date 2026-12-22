@@ -2896,13 +2896,11 @@
   "model": []
  },
  "3d": {
-  "acuan": "jalur_kuliner",
+  "acuan": "jelajah_popup",
   "bangunan_pusat": [
    110.2984,
    -7.4869
-  ],
-  "pohon_kota_km": 0,
-  "riak_skala": 0.4
+  ]
  },
  "adegan": [
   {

@@ -8,10 +8,10 @@ Mencetak total kata, angka per 100 kata, kata per kalimat, panjang hook, angka p
 serta peringatan bila keluar dari kalibrasi.
 """
 import re, sys
-BUD = {"ringkas": (180, 205, 3, 6.5), "rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5), "daftar": (240, 300, 0.8, 3.5)}
+BUD = {"ringkas": (180, 205, 3, 6.5), "rute1": (240, 270, 2.5, 6), "etape": (250, 280, 3, 7), "epik": (380, 420, 2.5, 6), "daerah": (115, 135, 0.5, 3.5), "daftar": (240, 300, 0.8, 3.5), "popup": (320, 350, 0.8, 5)}
 BEAT = [(r"^hook", 30), (r"persiapan", 20), (r"jalur 1|start", 62), (r"jalur 2", 36), (r"berhenti", 30), (r"sorotan|penyeberangan|etape", 45),
         (r"tiba|spot", 26), (r"aman", 32), (r"habis|biaya|modal", 38), (r"penutup", 24)]
-TOT = {"ringkas": (6, 13), "rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5), "daftar": (2, 10)}
+TOT = {"ringkas": (6, 13), "rute1": (7, 16), "etape": (7, 18), "epik": (8, 18), "daerah": (1, 5), "daftar": (2, 10), "popup": (2, 16)}
 p = sys.argv[1]; jenis = sys.argv[sys.argv.index("--jenis") + 1] if "--jenis" in sys.argv else None
 gaya = sys.argv[sys.argv.index("--gaya") + 1] if "--gaya" in sys.argv else "cerita_teman"
 s = open(p).read()
@@ -25,6 +25,7 @@ if gaya == "cerita_teman": NUM = r"(?:\d[\d.,]*|(?<!salah )(?<!per )(?!satu per 
 allt = " ".join(t for _, t in beats); w = allt.split(); n = len(re.findall(NUM, allt))
 sents = [x for x in re.split(r"[.?!]+", allt) if x.strip()]
 if not jenis and len(beats) >= 9 and 220 <= len(w) <= 320: jenis = "daftar"   # Jenis C: banyak beat titik
+if not jenis and len(beats) >= 14 and 320 < len(w) <= 360: jenis = "popup"    # Jenis C gaya Jelajah Popup
 if not jenis:
     jenis = "daerah" if len(w) < 200 else ("epik" if len(w) > 340 else "rute1")
 lo, hi, dlo, dhi = BUD[jenis]
@@ -41,7 +42,7 @@ for name, t in beats:
     k = len(re.findall(NUM, t)); kw = len(t.split())
     flag = ""
     if gaya != "cerita_teman" and k > 2 and not re.search(r"habis|biaya|modal|etape|penyeberangan", name, re.I): flag = "  <- terlalu banyak angka untuk beat ini"
-    if jenis == "daftar" and kw > 35: warn.append(f"beat '{name}' {kw} kata (daftar: maks ±35 kata per titik)")
+    if jenis in ("daftar", "popup") and kw > 35: warn.append(f"beat '{name}' {kw} kata (daftar: maks ±35 kata per titik)")
     for pat, mx in BEAT:
         if jenis == "rute1" and re.search(pat, name, re.I) and kw > mx:
             warn.append(f"beat '{name}' {kw} kata (anggaran maks {mx})"); break

@@ -11,6 +11,7 @@ Tanya user mau gaya yang mana bila belum jelas.
 | `"kabupaten_polaroid"` | `contoh/magelang_kabupaten` = Magelang draf 4 | turunan `nye_jogja` untuk **wilayah luas/kabupaten**: silau diturunkan, pin kecil, **polaroid ilustrasi AI** per tempat, terjun superhero dengan jarak disesuaikan (`terjun_dari` 1,5, `pembuka_jauh` 0,3). Judul preset J |
 | `"jalur_kuliner"` | `contoh/kaligesing_kecamatan` = Durian Kaligesing final | turunan `kabupaten_polaroid` untuk **berburu kuliner/tempat di daerah berbukit, siang hari**: citra satelit terang + **pohon 3D**, awan tipis, terjun superhero dari ±18 km (`terjun_dari` 7), **`kamera_mdpl`** (kamera tidak naik-turun mengikuti punggungan). Resep storyboard yang menyertainya: garis `rute` kuning terang dari kota asal (kamera mengikuti ujung garis), peta ikhtisar pin bernomor (`"1 · NAMA"`), satu pin utama per adegan (`miring` ≤ 60), **kartu `info`** (bintang menancap, angka menghitung naik, chip, cap stempel). Judul preset J |
 | `"rute_festival"` | `contoh/borobudur_magelang` = Tahun Baru 2027 Borobudur & Magelang final | turunan `jalur_kuliner` untuk **acara/festival yang tersebar di satu kabupaten**: terjun mendarat dekat (`terjun_dari` 1,5, `pembuka_jauh` 0,12), pin & riak diperkecil untuk wilayah luas (`pin_min` 0,005, `pin_skala` 0,7, `riak_skala` 0,25). Resep storyboard: adegan pembuka dipecah (terjun + orbit dekat landmark dengan kartu ringkasan, `off` −0,15 supaya pin di atas kartu), `suasana` per adegan sore → malam → fajar, rute ±28 km diikuti kamera lalu peta ikhtisar tegak 8 pin bernomor, tiap lokasi **polaroid ilustrasi SVG lalu kartu info bergambar**, tips & penutup juga berkartu (tidak boleh ada adegan kosong). Judul preset J |
+| `"jelajah_popup"` | `contoh/candimulyo_durian` = Durian Candimulyo final | turunan `jalur_kuliner` untuk **daftar tempat di satu kecamatan** (fotonya dicari sendiri, tidak minta ke user): popup foto di tiap adegan (`belah`, `duel`, `gelembung`, `layar`, `kipas`, `cek`, `kilat`, `stiker`) dan **intro cuplikan** + transisi lingkaran. Pohon sampai dekat pin (`pohon_kota_km` 0), riak kecil (`riak_skala` 0,4). Popup dan intro ditulis di storyboard, ikuti **`resep-jelajah-popup.md`**. Judul preset J |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 
 Uji kesetaraan: proyek lama dirender ulang dengan gaya bernamanya → still identik dengan video aslinya.
@@ -36,6 +37,9 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `web/kartu.js` | kartu foto 3D: masuk berputar dengan pegas, Ken Burns, kilau menyapu, keluar membalik |
 | `web/efek.js` | blur gerak (reproyeksi kamera), tilt-shift, grading (vinyet, aberasi, grain, split-tone) |
 | `web/hamparan.js` | lapisan 2D: awan pembuka, judul kinetik per huruf, pil pegas, subtitle karaoke, label pin/sungai/gunung/kota, HUD koordinat + kompas, transisi kilat + bocoran cahaya, CTA follow dengan kursor |
+| `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`) |
+| `intro_cuplikan.py` | intro ±6 detik dari potongan terbaik + transisi + audio menyambung |
+| `gaya_acuan.json` | setelan 6 gaya bernama (`"acuan"`) |
 | `web/main.js` | merangkai semuanya; `window.renderAt(t)` deterministik (frame bisa dirender acak/paralel) |
 
 ## Langkah
@@ -171,20 +175,21 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 
 | `jenis` | Hasil | Kunci penting |
 |---|---|---|
-| `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus` |
-| `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `utuh: true` untuk foto mendatar yang tidak boleh terpotong |
+| `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus`, `serpihan` (3 warna; bawaan kuning-hijau durian) |
+| `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `kredit` (tulisan sumber / FOTO SUASANA), `utuh: true` untuk foto mendatar yang tidak boleh terpotong |
 | `gelembung` | foto bundar bernomor menempel di pin (peta ikhtisar) | `gambar`, `penanda`, `nomor`, `dx`, `dy`, `r`, `nama` (label di bawah foto) |
-| `duel` | dua kartu foto bertabrakan, ledakan VS; yang disebut membesar | `judul`, `kiri`/`kanan`: `gambar`, `judul`, `sub`, `pemicu`, `sampai` |
-| `lotre` | mesin slot durian senang/sedih | `hasil` (3 kata), `henti` (kata atau detik), `judul`, `sub` |
-| `kipas` | kartu varietas; yang disebut maju ke depan | `isi[]`: `gambar`, `judul`, `sub`, `cap`, `pemicu`; `catatan` |
-| `cek` | daftar tips tercentang satu per satu | `judul`, `gambar`, `tinggi_foto`, `isi[]`: `teks`, `pemicu` |
-| `kilat` | papan daftar cepat: baris tempat menancap satu per satu + penghitung (3/8), untuk lapak yang tidak dapat adegan sendiri | `judul`, `durasi`, `y`, `tinggi_baris`, `isi[]`: `nama`, `lokasi`, `warna`, `rating`, `ulasan`, `jam`, `gambar` (tanpa foto = ikon durian), `pemicu` |
+| `duel` | dua kartu foto bertabrakan, ledakan VS; yang disebut membesar | `judul`, `kiri`/`kanan`: `gambar`, `judul`, `sub`, `pemicu`, `sampai` (kosong = sampai kartu satunya disebut), `durasi`, `y` |
+| `lotre` | mesin slot durian senang/sedih | `hasil` (3 kata; `ANYEP` = sedih, lainnya senang), `henti` (kata, atau detik dari awal popup), `judul`, `sub` |
+| `kipas` | kartu varietas; yang disebut maju ke depan | `isi[]`: `gambar`, `judul`, `sub`, `cap`, `pemicu`; `catatan`, `durasi`, `y` |
+| `cek` | daftar tips tercentang satu per satu | `judul`, `gambar`, `tinggi_foto`, `durasi`, `y`, `isi[]`: `teks`, `pemicu` |
+| `kilat` | papan daftar cepat: baris tempat menancap satu per satu + penghitung (3/8), untuk lapak yang tidak dapat adegan sendiri | `judul`, `durasi`, `y`, `tinggi_baris`, `isi[]`: `nama`, `lokasi`, `warna`, `rating`, `ulasan`, `jam`, `gambar` (tanpa foto = ikon durian, atau pin bila popupnya diberi `"ikon": "pin"`), `pemicu` |
 | `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
 | `hujan` | durian berjatuhan dan memantul | `durasi`, `n` |
 
 - Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).
 - `fokus: [x, y]` (0..1) menentukan bagian foto yang tampak di layar tegak. Judul ada di y≈400: jangan sampai menutupi wajah; tunda `judul_pemicu` atau pakai `judul_y` per adegan.
-- `layar` 2–2,6 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
+- `durasi` bawaan tetap (duel 5, kipas 8, cek 6, kilat 12, info 4,6 detik), tidak mengikuti panjang adegan: tulis sendiri.
+- `layar` 2–2,8 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
 - `kilat`: maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
@@ -322,22 +327,23 @@ Potongan aslinya tetap ada di tempatnya. Blok `"intro"` di `storyboard.json` (di
 
 | Kunci | Bawaan | Arti |
 |---|---|---|
-| `adegan` | wajib | nomor adegan yang dicuplik (dari 0). Pilih yang paling ramai: ikhtisar dengan pin berfoto berjatuhan |
+| `adegan` | wajib | urutan adegan yang dicuplik di daftar `adegan`, hook = 0 (hook, rute, ikhtisar → 2; hook, duel, rute, ikhtisar → 3). Bukan nomor beat di `struktur-daftar.md`; intro sendiri tidak ditulis di `adegan` maupun `scenes_vo.json`. **Seluruh adegan dipakai**, jadi pilih yang 4–5 detik dan paling ramai: ikhtisar dengan pin berfoto berjatuhan |
 | `teks` | wajib | kalimat pembuka, 9–12 kata, sebut momen + jumlah + tempat; `\|` = ganti baris subtitle |
 | `judul` | judul adegan sebelumnya | judul untuk bagian sebelum adegan itu |
-| `mundur` | 1.6 | mulai sekian detik sebelum adegan, supaya kamera sempat mundur |
+| `mundur` | 1.6 | mulai sekian detik sebelum adegan, supaya kamera sempat mundur. Pil adegan sebelumnya ikut terlihat; popup, kartu, dan fotonya tidak |
 | `transisi` | `lingkaran` | `lingkaran` membesar dari `pusat`, `tutup` mengecil ke `pusat`, `pudar`, `potong` |
 | `transisi_detik` | 0.7 | lama transisi; menumpuk dengan awal video, jadi durasinya tidak bertambah |
 | `pusat` | tengah layar | nama penanda atau `[x, y]` piksel |
 | `warna` | `#ffd23f` | warna cincin |
 
 Urutan: `siapkan3d.py` → `render3d.mjs --still` (menulis `sfx3d.json`) → `render3d.mjs --render utama.mp4 --bisu` →
-`intro_cuplikan.py <proyek> utama.mp4 keluar.mp4`. Alat ini membuat VO intro (aturan `tts.py` yang sama: gratis kecuali `VO_FINAL=1`),
+`intro_cuplikan.py <proyek> utama.mp4 keluar.mp4` (nama tanpa path = di folder proyek). Alat ini membuat VO intro (aturan `tts.py` yang sama: gratis kecuali `VO_FINAL=1`;
+dibuat ulang hanya kalau teksnya berubah atau draf naik ke final),
 merender cuplikan, menyusun audio utuh (musik tidak terputus di sambungan), membuat transisi + efek suaranya, lalu menyambung.
 Uji cepat tanpa render penuh: render 2 detik pertama (`--dari 0 --sampai 2 --bisu`) dan pakai sebagai video utama.
 Mengulang hanya sambungannya: tambah `--pakai-cuplikan`. Hasil sudah dikompres untuk dikirim.
 
 - Subtitle intro tidak boleh melintasi pergantian adegan; alat menggeser waktu VO sendiri dan memberi peringatan kalau tidak muat.
 - Kalimat intro harus selesai sebelum transisi (jendela ±6 detik → VO maks ±4,8 detik).
-- Pin berdempetan di ikhtisar: matikan label pinnya (`"label": false` di `gumpalan`) dan beri `nama` pada `gelembung`, supaya namanya tampil di bawah foto.
+- Pin berdempetan di ikhtisar: beri `nama` pada `gelembung` (namanya tampil di bawah foto, label kecil pinnya disembunyikan) dan `"label": false` di `gumpalan` (label besarnya mati).
 - Posisi pin di layar: `node render3d.mjs <proyek> --posisi "NAMA PIN" --detik 29.2`.

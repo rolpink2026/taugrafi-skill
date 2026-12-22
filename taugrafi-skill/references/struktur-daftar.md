@@ -10,6 +10,7 @@ di satu kecamatan/kabupaten dan ingin penonton tahu **lewat mana, di mana saja t
 Kalau hanya satu tempat/komoditas → Jenis B. Kalau inti ceritanya perjalanan asal → tujuan → Jenis A.
 
 Target: **±100–130 detik, 240–300 kata, 9–14 beat, total angka 2–10** (lihat `kalibrasi.md`).
+Gaya **Jelajah Popup** lebih panjang: 14–16 beat, 320–350 kata, ±2,5 menit (`cek_naskah.py --jenis popup`), dengan beat tambahan Pilihan, Jenis, dan Peringatan (`taugrafi-video-skill/references/resep-jelajah-popup.md`).
 Durasi 2 menit hanya kalau user mengizinkan; kalau tidak, pangkas jumlah titik (pilih 5–6 terbaik).
 Peringatan musim **boleh** (beat Tips), karena penonton benar-benar akan berangkat.
 
@@ -38,7 +39,8 @@ yang keliru). Wajib cek lewat tim riset; tulis bagian **"Dikoreksi/dibuang dari 
 Titik tanpa koordinat pasti: pin di dusun/desa dari alamatnya, nama lapak di pil/kartu (jangan berpura-pura tepat).
 
 ## Catatan visual (diserahkan ke skill video)
-- Gaya video: `"acuan": "jalur_kuliner"` (kecamatan, siang, kuliner) atau `"rute_festival"` (acara se-kabupaten,
+- Gaya video: `"acuan": "jelajah_popup"` (satu kecamatan, paling ramai: popup foto + intro cuplikan; fotonya dicari sendiri, jangan minta ke user),
+  `"jalur_kuliner"` (kecamatan, siang, kuliner, lebih kalem), atau `"rute_festival"` (acara se-kabupaten,
   suasana sore → malam → fajar). Lihat `taugrafi-video-skill/references/mesin-3d.md`.
 - Tiap titik: pin utama bernomor di tengah, **polaroid + kartu info bergambar** (bintang rating, chip jam/harga,
   cap stempel). **Tidak boleh ada adegan tanpa gambar**, termasuk hook, tips, dan penutup.

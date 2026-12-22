@@ -1,6 +1,6 @@
 # Contoh: Durian Candimulyo, Magelang (final, VO Citra)
 
-Jenis C (daftar lokasi), gaya bicara Cerita Teman, gaya video `jalur_kuliner` ditambah **popup & efek foto** (`web/popup.js`).
+Jenis C (daftar lokasi), gaya bicara Cerita Teman, gaya video **Jelajah Popup** (`"acuan": "jelajah_popup"`, resep: `references/resep-jelajah-popup.md`).
 Naskah dan sumber fakta: `taugrafi-skill/contoh/16-daerah-durian-candimulyo.md`. Sumber foto: `sumber_foto.md` (berkas fotonya tidak ikut di repo).
 
 - `buat_storyboard.py` menyusun `storyboard.json` dari panjang suara, waktu kata, dan rute OSRM.

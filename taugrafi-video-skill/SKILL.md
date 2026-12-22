@@ -19,7 +19,7 @@ Kalau user minta video tapi **belum ada naskah**:
 |---|---|---|
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
-| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **gaya acuan (`alat/sangar/gaya_acuan.json`, `"acuan"` di blok `"3d"`): `nye_jogja` bawaan = `contoh/jogja_tahun_baru/` (draf 9, malam neon); `sumbu_filosofi` = `contoh/jogja_sumbu/` (siang→neon + kartu sejarah, judul serif emas)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
+| **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **gaya acuan (`alat/sangar/gaya_acuan.json`, `"acuan"` di blok `"3d"`): `nye_jogja` bawaan = `contoh/jogja_tahun_baru/` (draf 9, malam neon); `sumbu_filosofi` = `contoh/jogja_sumbu/` (siang→neon + kartu sejarah, judul serif emas); `kabupaten_polaroid` = `contoh/magelang_kabupaten/` (neon, wilayah luas); `jalur_kuliner` = `contoh/kaligesing_kecamatan/` (siang, rute + kartu info); `rute_festival` = `contoh/borobudur_magelang/` (acara se-kabupaten); `jelajah_popup` = `contoh/candimulyo_durian/` (daftar tempat + popup foto + intro cuplikan, `references/resep-jelajah-popup.md`)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
 
 ## Langkah
 1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,
@@ -35,6 +35,7 @@ Kalau user minta video tapi **belum ada naskah**:
 4. **Gambar**: foto berlisensi bebas lewat `alat/commons.py` (catat lisensi + pemotret untuk `kartu_label`), kartu
    **ilustrasi rekonstruksi 3D** (`render3d.mjs --ilustrasi`, gratis, cocok untuk sejarah/bangunan), atau gambar AI lewat Canva
    (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1 gambar uji). **Tidak memakai foto Google/Bing.**
+   Gaya `jelajah_popup`: foto tiap tempat **dicari sendiri tanpa meminta ke user** (artikel media → YouTube → foto sekitar → FOTO SUASANA), urutan dan aturannya di `references/resep-jelajah-popup.md`.
 5. **Adegan**: rute → salin `contoh/ciamis_drini/render_lsa.py`, sesuaikan per beat storyboard;
    daerah → isi `storyboard.json` (kata pemicu tiap elemen).
 6. **Cek gambar diam dulu** (mode `still`), perbaiki tabrakan, baru render penuh (`render_all.sh`

@@ -267,7 +267,7 @@ export class Hamparan {
       const lx = clamp(q.x, w / 2 + 36, W - w / 2 - 36), ly = Math.max(q.y - ang, h + 40);
       const rect = [lx - w / 2, ly - h - 10, lx + w / 2, ly];
       if (q.x < -40 || q.x > W + 40 || q.y < 20 || q.y > 1880) continue;
-      if (kecil && (kena(rect, zona) || kena(rect, dipakai))) continue;
+      if (kecil && (this.popup.bernama(P.nama, t) || kena(rect, zona) || kena(rect, dipakai))) continue;
       dipakai.push([rect[0] - 8, rect[1] - 6, rect[2] + 8, rect[3] + 6]);
       const s = besar ? E.outBack(clamp(P.labelA)) : 1, a = (besar ? clamp(P.labelA * 2) : 0.88 * clamp(P.labelMini)) * F.petaA;
       g.save(); g.translate(lx, ly); g.scale(s, s); g.globalAlpha = a;

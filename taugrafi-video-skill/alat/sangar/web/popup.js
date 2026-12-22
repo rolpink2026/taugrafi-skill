@@ -66,6 +66,7 @@ export class Popup {
     }
     this.awal = this.L.some(p => p.jenis === 'belah' && p.t < 0.6);   // video dibuka foto: jangan mulai dari hitam
   }
+  bernama(nama, t) { return this.L.some(p => p.jenis === 'gelembung' && p.nama && p.penanda === nama && t >= p.t && t < p.t + (p.durasi ?? (p.a.t1 - p.t))); }   // nama sudah tertulis di bawah fotonya
   pin(F, nama) { const P = nama && F.pins.find(q => q.nama === nama); if (!P || !P.head) return null; const q = F.proj(P.head); return q.on ? q : null; }
   bawah(g, t, F) {
     let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
@@ -88,7 +89,7 @@ export class Popup {
       const v2 = g.createLinearGradient(0, 0, 0, H * 0.32); v2.addColorStop(0, 'rgba(0,0,0,0.45)'); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(0, 0, W, H);
       g.restore();
       if (lt > ti) {   // tepi irisan: daging kuning
-        g.save(); g.translate(cx + nx * off + getar, cy + ny * off); g.rotate(a + s * out * 0.22); const e = g.createLinearGradient(0, 0, 0, s * 34); e.addColorStop(0, '#fff6c8'); e.addColorStop(0.35, '#ffd23f'); e.addColorStop(1, 'rgba(240,160,20,0)');
+        g.save(); g.translate(cx + nx * off + getar, cy + ny * off); g.rotate(a + s * out * 0.22); const e = g.createLinearGradient(0, 0, 0, s * 34); const ti1 = p.serpihan ? warna(p.serpihan[0]) : null; e.addColorStop(0, ti1 ? '#ffffff' : '#fff6c8'); e.addColorStop(0.35, ti1 || '#ffd23f'); e.addColorStop(1, ti1 ? rgba(ti1, 0) : 'rgba(240,160,20,0)');
         g.fillStyle = e; g.fillRect(-2000, s > 0 ? 0 : -34, 4000, 34); g.restore();
       }
     }
@@ -100,7 +101,7 @@ export class Popup {
     }
     const u = lt - ti; if (u > 0) for (let i = 0; i < 46; i++) {   // serpihan
       const px = -560 + 1120 * hash(i * 2.7), sp = 500 + 900 * hash(i * 5.1), dir = i % 2 ? 1 : -1, x = cx + Math.cos(a) * px + nx * dir * sp * u + (hash(i) - 0.5) * 300 * u, y = cy + Math.sin(a) * px + ny * dir * sp * u + 1100 * u * u;
-      g.save(); g.globalAlpha = clamp(1.25 - u * 1.5); g.translate(x, y); g.rotate(u * 9 * (hash(i * 7) - 0.5) + i); g.fillStyle = i % 3 ? (i % 2 ? '#ffd23f' : '#fff1a8') : '#8a9a2c'; const z = 9 + 15 * hash(i * 9.3);
+      g.save(); g.globalAlpha = clamp(1.25 - u * 1.5); g.translate(x, y); g.rotate(u * 9 * (hash(i * 7) - 0.5) + i); g.fillStyle = p.serpihan ? warna(p.serpihan[i % p.serpihan.length]) : i % 3 ? (i % 2 ? '#ffd23f' : '#fff1a8') : '#8a9a2c'; const z = 9 + 15 * hash(i * 9.3);
       g.beginPath(); g.moveTo(-z * 0.5, z * 0.5); g.lineTo(0, -z); g.lineTo(z * 0.5, z * 0.5); g.closePath(); g.fill(); g.restore();
     }
   }
@@ -243,7 +244,7 @@ export class Popup {
       g.save(); g.translate(dx, yy); rr(g, x0 + 14, 4, w - 28, bh - 8, 20); g.fillStyle = '#fffdf7'; g.fill();
       if (u < 0.5) { g.fillStyle = rgba('#ffd23f', 0.75 * (1 - u / 0.5)); g.fill(); }
       rr(g, x0 + 14, 4, 12, bh - 8, 6); g.fillStyle = c; g.fill(); let x = x0 + 42;
-      const cx = x + r; g.save(); g.beginPath(); g.arc(cx, bh / 2, r, 0, 7); g.closePath(); g.fillStyle = c; g.fill(); if (img) { g.clip(); penuh(g, img, cx - r, bh / 2 - r, 2 * r, 2 * r, 1.1, q.fokus); } else { const z = r * 1.7; g.drawImage(durian(), cx - z / 2, bh / 2 - z / 2 - 2, z, z); } g.restore();
+      const cx = x + r; g.save(); g.beginPath(); g.arc(cx, bh / 2, r, 0, 7); g.closePath(); g.fillStyle = c; g.fill(); if (img) { g.clip(); penuh(g, img, cx - r, bh / 2 - r, 2 * r, 2 * r, 1.1, q.fokus); } else if (p.ikon === 'pin') { const z = r * 0.5, yy0 = bh / 2 - r * 0.16; g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, yy0, z, Math.PI * 0.86, Math.PI * 2.14); g.lineTo(cx, bh / 2 + r * 0.66); g.closePath(); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(cx, yy0, z * 0.42, 0, 7); g.fill(); } else { const z = r * 1.7; g.drawImage(durian(), cx - z / 2, bh / 2 - z / 2 - 2, z, z); } g.restore();
       g.lineWidth = 4; g.strokeStyle = c; g.beginPath(); g.arc(cx, bh / 2, r, 0, 7); g.stroke(); x += 2 * r + 20;
       const kanan = 312; g.textAlign = 'left'; g.fillStyle = '#161616'; pas(g, q.nama, x0 + w - 28 - kanan - x, 38); g.fillText(q.nama, x, bh / 2 - (q.lokasi ? 14 : -2)); if (q.lokasi) { g.fillStyle = '#6b6457'; g.font = '23px "TG Semi"'; g.fillText(q.lokasi, x, bh / 2 + 20); }
       const xr = x0 + w - 28 - kanan + 12, ub = clamp((u - 0.22) / 0.2);

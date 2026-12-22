@@ -349,6 +349,24 @@ if cfg3.get("bangunan"):
     fk = cfg3.get("bangunan_pusat") or [clon, clat]
     bangunan = bangunan_osm(near, fk, cfg3)
 
+# ------------------------------------------------------------------ salah tulis yang biasanya lolos tanpa pesan
+POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan")
+WARNA = ("oranye", "hijau", "biru", "merah", "kuning", "ungu", "tosca", "pink", "emas", "putih")
+def periksa(x, letak):
+    if isinstance(x, list): [periksa(v, letak) for v in x]
+    if not isinstance(x, dict): return
+    w = x.get("warna")
+    if isinstance(w, str) and w not in WARNA and not re.fullmatch("#[0-9a-fA-F]{6}", w): print(f"[peringatan] {letak}: warna '{w}' tidak dikenal (jadi hitam); pakai #rrggbb atau {', '.join(WARNA)}")
+    for k in ("gambar", "foto"):
+        if isinstance(x.get(k), str) and not os.path.exists(P(x[k])): print(f"[peringatan] {letak}: gambar {x[k]} tidak ada")
+    [periksa(v, letak) for v in x.values()]
+for s in SC:
+    for f in s.get("popup", []):
+        if f.get("jenis") not in POPUP: print(f"[peringatan] adegan {s['i']}: popup '{f.get('jenis')}' tidak ada" + (" (tulis sejajar dengan \"popup\", bukan di dalamnya)" if f.get("jenis") in ("info", "foto", "pil") else f"; pilihan: {', '.join(POPUP)}"))
+        if f.get("penanda") and f["penanda"] not in pk.get("penanda", {}): print(f"[peringatan] adegan {s['i']}: penanda '{f['penanda']}' tidak ada di peta.penanda")
+    periksa({k: s.get(k) for k in ("popup", "info", "foto", "pil")}, f"adegan {s['i']}")
+periksa(pk.get("penanda", {}), "peta.penanda")
+
 # ------------------------------------------------------------------ keluaran
 ad = []
 for s in SC:
@@ -376,6 +394,9 @@ for s in SC:
                     q[k] = dict(f[k])
                     if f[k].get("pemicu") is not None: q[k]["t"] = waktu(s, f[k]["pemicu"])
                     if f[k].get("sampai") is not None: q[k]["t1"] = waktu(s, f[k]["sampai"])
+            if q.get("jenis") == "duel":   # tanpa "sampai", kartu yang disebut dulu berhenti saat kartu lainnya disebut
+                kk = sorted((q[k] for k in ("kiri", "kanan") if q.get(k) and "t" in q[k]), key=lambda x: x["t"])
+                if len(kk) == 2 and kk[0]["t"] < kk[1]["t"]: kk[0].setdefault("t1", kk[1]["t"])
             a["popup"].append(q)
     if s.get("info"): a["info"] = [dict(f, t=waktu(s, f.get("pemicu"))) for f in s["info"]]   # kartu info lokasi (rating bintang, chip, cap)
     m = s.get("peta") or {}

@@ -1,5 +1,5 @@
 # Contoh Daerah — Durian Candimulyo, Kab. Magelang
-±2:35 · 340 kata (dengan intro & daftar kilat) · Jenis C (daftar lokasi) · gaya bicara Cerita Teman · gaya video `jalur_kuliner` + popup · contoh: `taugrafi-video-skill/contoh/candimulyo_durian`
+±2:35 · 340 kata (dengan intro & daftar kilat) · Jenis C (daftar lokasi) · gaya bicara Cerita Teman · gaya video Jelajah Popup (`jelajah_popup`) · contoh: `taugrafi-video-skill/contoh/candimulyo_durian`
 
 ## Fakta & Sumber (dicek 22 Des 2026)
 | Klaim | Status | Sumber |

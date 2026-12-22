@@ -4,7 +4,7 @@ dengan judul & kalimat pembuka sendiri, lalu masuk ke video aslinya lewat transi
 
 Isi blok "intro" di storyboard.json:
   "intro": {
-    "adegan": 3,                      nomor adegan yang dicuplik (bawaan yang disukai user: ikhtisar, pin berfoto berjatuhan)
+    "adegan": 3,                      urutan adegan yang dicuplik di daftar "adegan" (hook = 0, jadi minimal 1); seluruh adegan dipakai, pilih yang 4-5 detik
     "mundur": 1.6,                    mulai sekian detik SEBELUM adegan itu (kamera mundur dulu, baru pin jatuh)
     "judul": "MUSIM DURIAN!",         judul untuk bagian sebelum adegan (judul adegannya sendiri tetap)
     "teks": "Lagi musim durian!|Ini lima titik pilihan|di Candimulyo, Magelang.",   kalimat pembuka; | = ganti baris subtitle
@@ -17,10 +17,12 @@ Isi blok "intro" di storyboard.json:
 Pakai (sesudah siapkan3d.py dan video utama selesai dirender):
   python3 intro_cuplikan.py <proyek> video_utama.mp4 keluar.mp4      # VO intro -> render cuplikan -> audio -> sambung
   python3 intro_cuplikan.py <proyek> --siap                          # hanya VO + berkas proyek bantu (tanpa render)
-VO intro dibuat tts.py ke vo/intro.wav kalau belum ada, dengan aturan yang sama (gratis; Cartesia hanya bila VO_FINAL=1).
+Path video yang tidak absolut dihitung dari folder proyek (sama dengan render3d.mjs).
+VO intro dibuat tts.py ke vo/intro.wav dengan aturan yang sama (gratis; Cartesia hanya bila VO_FINAL=1). Dibuat ulang hanya bila teksnya
+berubah atau bila draf gratis naik ke VO_FINAL=1; vo/intro.wav buatan sendiri (tanpa vo/intro.json) dipakai apa adanya.
 Proyek bantu ada di <proyek>/_intro. Butuh sfx3d.json (ditulis render3d.mjs) untuk efek suara.
 """
-import copy, json, os, shutil, subprocess, sys
+import copy, json, os, re, shutil, subprocess, sys
 import numpy as np
 
 SINI = os.path.dirname(os.path.abspath(__file__)); W, H = 1080, 1920
@@ -29,18 +31,32 @@ arg = [a for a in sys.argv[1:] if not a.startswith('--')]; siap_saja = '--siap' 
 if not arg or (not siap_saja and len(arg) < 3): sys.exit(__doc__)
 P = os.path.abspath(arg[0]); I = P + '/_intro'; GB = I + '/gabung'
 SB = json.load(open(P + '/storyboard.json')); K = SB.get('intro') or sys.exit('blok "intro" belum ada di storyboard.json')
-d = json.load(open(P + '/proyek3d.json')); FPS = d['FPS']; A = d['adegan']; ad = A[K['adegan']]
-DARI = round((ad['t0'] - K.get('mundur', 1.6)) * FPS) / FPS; SAMPAI = round(ad['t1'] * FPS) / FPS; G = SAMPAI - DARI
+d = json.load(open(P + '/proyek3d.json')); FPS = d['FPS']; A = d['adegan']
+if not 1 <= K['adegan'] < len(A): sys.exit(f'intro.adegan harus 1..{len(A) - 1} (hook = 0 tidak perlu dicuplik)')
+ad = A[K['adegan']]
+DARI = max(0, round((ad['t0'] - K.get('mundur', 1.6)) * FPS)) / FPS; SAMPAI = round(ad['t1'] * FPS) / FPS; G = SAMPAI - DARI
 JENIS = K.get('transisi', 'lingkaran'); NT = 0 if JENIS == 'potong' else round(K.get('transisi_detik', 0.7) * FPS); GESER = G - NT / FPS
-potong = [c.split() for c in K['teks'].split('|')]; teks = ' '.join(k for c in potong for k in c)
+WARNA = dict(oranye='#f26b1d', hijau='#16a34a', biru='#1e6fe8', merah='#e11d48', kuning='#f5b400', ungu='#8b3fd9', tosca='#0fb5ae', pink='#ec4899', emas='#f7b733', putih='#ffffff')
+CINCIN = WARNA.get(K.get('warna', '#ffd23f'), K.get('warna', '#ffd23f'))
+if JENIS not in ('lingkaran', 'tutup', 'pudar', 'potong'): sys.exit(f'transisi "{JENIS}" tidak ada; pilihan: lingkaran, tutup, pudar, potong')
+if not re.fullmatch('#[0-9a-fA-F]{6}', CINCIN): sys.exit(f'warna "{CINCIN}" tidak dikenal; pakai #rrggbb atau: {", ".join(WARNA)}')
+if not siap_saja:
+    utama, keluar = (os.path.join(P, x) for x in arg[1:3])
+    if not os.path.exists(utama): sys.exit(f'video utama tidak ditemukan: {utama}')
+if not os.path.exists(P + '/sfx3d.json'): sys.exit('sfx3d.json belum ada; jalankan dulu render3d.mjs --still atau --render')
+potong = [c.split() for c in K['teks'].split('|') if c.strip()]; teks = ' '.join(k for c in potong for k in c)
 
 
 def siapkan():
-    wav = P + '/vo/intro.wav'
-    if not os.path.exists(wav):
+    wav = P + '/vo/intro.wav'; cap = P + '/vo/intro.json'; final = os.environ.get('VO_FINAL') == '1'
+    lama = json.load(open(cap)) if os.path.exists(cap) else None
+    if os.path.exists(wav) and (lama is None or (lama['teks'] == teks and (lama['final'] or not final))):
+        print('memakai vo/intro.wav yang sudah ada' + ('' if lama else ' (tanpa catatan teks: pastikan isinya masih cocok, hapus kalau tidak)'))
+    else:
         T = I + '/vo_intro'; os.makedirs(T + '/vo', exist_ok=True); json.dump([['intro', teks]], open(T + '/scenes_vo.json', 'w'), ensure_ascii=False)
         if os.path.exists(P + '/ucapan.json'): shutil.copy(P + '/ucapan.json', T)
         run([sys.executable, os.path.join(SINI, '..', 'tts.py')], env=dict(os.environ, PROJECT=T)); shutil.copy(T + '/vo/0_intro.wav', wav)
+        json.dump(dict(teks=teks, final=final), open(cap, 'w'), ensure_ascii=False)
     from faster_whisper import WhisperModel
     x = np.frombuffer(run(['ffmpeg', '-v', 'error', '-i', wav, '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     m = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=3)
@@ -52,22 +68,30 @@ def siapkan():
     kena = [s for s in A if s['t0'] < SAMPAI and s['t1'] > DARI]; batas = [s['t0'] for s in kena if s['t0'] > DARI]
     def susun(m0):
         it = iter(kata); return [[[k, *(round(m0 + v, 3) for v in next(it))] for k in c] for c in potong]
-    for m0 in np.arange(DARI + 0.1, SAMPAI - len(x) / 16000, 0.01):
+    panjang, ruang = len(x) / 16000, G - NT / FPS - 0.1
+    if panjang > ruang: print(f'[peringatan] VO intro {panjang:.1f} dtk, ruang sebelum transisi {ruang:.1f} dtk: pendekkan teks atau perbesar "mundur"')
+    for m0 in np.arange(DARI + 0.1, max(DARI + 0.11, SAMPAI - NT / FPS - panjang), 0.01):
         sub = susun(float(m0))
         if not any(c[0][1] < b - 1e-6 < c[-1][2] - .05 for c in sub for b in batas): break
     else: m0 = DARI + 0.1; sub = susun(m0); print('[peringatan] baris subtitle intro melintasi pergantian adegan; pendekkan baris atau ubah "mundur"')
     m0 = float(m0); utama = copy.deepcopy(d)
     for s in kena: s['sub'] = [c for c in sub if s['t0'] <= c[0][1] < s['t1']]
-    if K.get('judul') and kena[0] is not ad: kena[0]['judul'] = K['judul']
+    if K.get('judul') and kena[0] is not ad: kena[0]['judul'] = K['judul']; kena[0].setdefault('judul_t', DARI)
+    for s in kena:
+        if s is not ad:
+            for k in ('popup', 'info', 'foto'): s.pop(k, None)      # kartu & foto milik adegan sebelumnya tidak ikut ke intro (pil tetap)
     if os.path.isdir(GB): shutil.rmtree(GB)
     os.makedirs(GB + '/vo')
     for f in os.listdir(P):
-        if f in ('_intro', 'proyek3d.json', 'sfx3d.json', 'audio3d.wav', 'seg3d', 'pratinjau3d') or f.endswith(('.mp4', '.log')) or os.path.lexists(f'{I}/{f}'): continue
+        if f in ('_intro', 'proyek3d.json', 'sfx3d.json', 'audio3d.wav', 'seg3d', 'pratinjau3d') or f.endswith(('.mp4', '.log')): continue
+        if os.path.islink(f'{I}/{f}'): os.remove(f'{I}/{f}')         # proyek bisa saja disalin dari draf: tautan lama dibuat ulang
+        elif os.path.exists(f'{I}/{f}'): continue
         os.symlink(f'{P}/{f}', f'{I}/{f}')
     json.dump(d, open(I + '/proyek3d.json', 'w'), ensure_ascii=False)
     # audio utuh: intro di depan, seluruh video digeser
     utama['T'] += GESER
-    for s in utama['adegan']: s['t0'] += GESER; s['t1'] += GESER; shutil.copy(f"{P}/{s['wav']}", GB + '/vo/')
+    for s in utama['adegan']:
+        s['t0'] += GESER; s['t1'] += GESER; tj = f"vo/{s['i']}_{os.path.basename(s['wav'])}"; shutil.copy(os.path.join(P, s['wav']), f'{GB}/{tj}'); s['wav'] = tj
     utama['adegan'].insert(0, dict(i=-1, t0=m0 - DARI, t1=G, kartu=None, wav='vo/intro.wav')); shutil.copy(wav, GB + '/vo/')
     json.dump(utama, open(GB + '/proyek3d.json', 'w'), ensure_ascii=False)
     E = json.load(open(P + '/sfx3d.json')); tr = GESER
@@ -78,7 +102,7 @@ def siapkan():
 
 
 def baca(f, dari, n):
-    b = run(['ffmpeg', '-v', 'error', '-i', f, '-vf', f'trim=start_frame={dari}:end_frame={dari + n},setpts=PTS-STARTPTS', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    b = run(['ffmpeg', '-v', 'error', '-i', f, '-vf', f'trim=start_frame={dari}:end_frame={dari + n},setpts=PTS-STARTPTS', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE).stdout
     return np.frombuffer(b, np.uint8).reshape(-1, H, W, 3)
 
 
@@ -95,7 +119,7 @@ def pusat(shot_t):
 
 def transisi(a, b, out):
     """a = frame akhir cuplikan, b = frame awal video utama (jumlah sama)."""
-    n = len(a); warna = np.array([int(K.get('warna', '#ffd23f')[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+    n = len(a); warna = np.array([int(CINCIN[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32); c0 = pusat(SAMPAI - NT / FPS) if JENIS in ('lingkaran', 'tutup') else [0, 0]
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     for i in range(n):
@@ -117,7 +141,6 @@ def transisi(a, b, out):
 
 siapkan()
 if siap_saja: sys.exit()
-utama, keluar = map(os.path.abspath, arg[1:3])
 ada = I + '/intro.mp4'; nI = round(G * FPS)
 hitung = lambda f: int(run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip().strip(',') or 0)
 if '--pakai-cuplikan' not in sys.argv or not os.path.exists(ada):
