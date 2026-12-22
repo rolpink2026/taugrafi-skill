@@ -119,7 +119,7 @@ s('lotre').update(judul='AWAS ANYEP!', judul_pemicu=.1, pil=[], peta=peta(JAT, 1
   popup=[dict(jenis='lotre', pemicu=.4, durasi=round(l('lotre') - .8, 2), y=900, judul='DURIAN LOTRE', sub='murah boleh, tapi untung-untungan', hasil=['MANIS', 'LEGIT', 'ANYEP'], henti=['manis,', 'legit,', 'anyep.'])])
 tf, T = tk('festival', 'februari', 2.7), l('festival')
 s('festival').update(judul='FESTIVAL DURIAN', judul_pemicu=.2, pil=[pil('LAPANGAN MERDEKA RANDULANANG', 'pink', .6), pil('8 FEBRUARI 2026', 'emas', 'Februari')], peta=peta((110.55399, -7.660551), 15), 
-  popup=[layar('fest26', .35, tf - .3, P[5], 'Foto: detikJateng · 8 Februari 2026', fokus=[.7, .5]), layar('festpaket', tf + .15, T - tf - .4, P[5], 'Foto: Pemkab Klaten via Halo Semarang · Februari 2026', utuh=True), stiker('6.000 PAKET!', tk('festival', 'enam', 3.6), 2.1, x=560, y=1075, fs=52, warna='merah', rot=-.05)])
+  popup=[layar('fest25', .35, tf - .3, P[5], 'Foto: Kecamatan Jatinom · Festival Durian 2025'), layar('festpaket', tf + .15, T - tf - .4, P[5], 'Foto: Pemkab Klaten via Halo Semarang · Februari 2026', utuh=True), stiker('6.000 PAKET!', tk('festival', 'enam', 3.6), 2.1, x=560, y=1075, fs=52, warna='merah', rot=-.05)])
 kd = tk('kenzo', 'di', 4.6, 1)
 tempat('kenzo', 7, 'DURIAN KENZO', [pil('JL. JOGJA-SOLO · KLATEN UTARA', 'emas', 'pinggir')], kd + 2.15, dict(nama='Durian Kenzo', lokasi='Belang Wetan, Klaten Utara', rating=4.7, ulasan=138, foto=foto('kenzo'), kredit='UMKM KLATEN', cap='ADA KOPINYA!', baris=[dict(ikon='jam', teks='10.00–21.00'), dict(ikon='cek', teks='Parkir luas gratis')]),
   [layar('kopi', kd + .35, 1.75, P[6], 'FOTO CONTOH · KOPI & ES DURIAN · KOMPAS.COM', utuh=True)], fo=dict(gambar=foto('kenzo'), pemicu=2.75, judul='DURIAN KENZO', kredit='UMKM KLATEN', y=780, durasi=round(kd - 2.45, 2), sisi=-1), dari='kenzo')
@@ -135,7 +135,7 @@ def br(nama, lokasi, warna, pemicu, rating=None, ulasan=None, jam=None, f=None, 
     return q
 tj, T = tk('kilat1', 'di', 3.0), l('kilat1')
 s('kilat1').update(judul=None, pil=[], peta=peta(JAT, 14, *[G(n, tj + .2 + .25 * j, label=False) for j, (n, _) in enumerate(LAIN[:5])]), 
-  popup=[layar('lapak2026', .1, tj - .15, P[5], 'FOTO SUASANA · LAPAK RANDULANANG · DETIKJATENG', fokus=[.63, .62]), dict(jenis='kilat', pemicu=round(tj - .3, 2), durasi=round(T - .3 - (tj - .3), 2), y=1000, tinggi_baris=92, judul='JATINOM', warna='hijau', isi=[
+  popup=[layar('panen', .1, tj - .15, P[5], 'Foto: Radar Solo · Panen durian di Randulanang'), dict(jenis='kilat', pemicu=round(tj - .3, 2), durasi=round(T - .3 - (tj - .3), 2), y=1000, tinggi_baris=92, judul='JATINOM', warna='hijau', isi=[
     br('Jack Durian', 'Ngargopuspito', 'hijau', 'Jack', 4.7, 33, '08.00–18.00'), br('Bu Sogirah', 'Ngargopuro', 'hijau', 'Sogirah,', 4.3, 26, '08.00–20.00'), br('Pak Sehono', 'Mojopuro, Beteng', 'hijau', 'Sehono,', 4.8, 18, 'Buka 24 jam'), br('Pak Kebo', 'Dukuh, Randulanang', 'hijau', 'Kebo,', 4.7, 14, '08.30–20.00'), br('Ridho Durian', 'Mangis Tengah', 'hijau', 'Ridho')])])
 tb, T = tk('kilat2', 'terus', 6.4), l('kilat2')
 s('kilat2').update(judul=None, pil=[], peta=peta((110.53, -7.655), 14, *[G(n, .3 + .3 * j, label=False) for j, (n, _) in enumerate(LAIN[5:10])], G('BOBY DUREN', tb + .9)), 
@@ -144,7 +144,7 @@ s('kilat2').update(judul=None, pil=[], peta=peta((110.53, -7.655), 14, *[G(n, .3
 # ---------------- bonus & penutup
 ta, T = tk('bonus', 'airnya', 3.6), l('bonus'); PG = 'UMBUL PONGGOK'
 s('bonus').update(judul='UMBUL PONGGOK', judul_pemicu=.2, pil=[pil('POLANHARJO · KLATEN', 'tosca', 'Umbul')], peta=peta(PIN[PG][0], 13, G(PG, 2.0)), 
-popup=[layar('ponggok', ta + .15, 1.55, PG, 'Foto: Anton Wisuda / Mongabay Indonesia', fokus=[.6, .55], geser=.3)], info=[info(ta + 1.75, T - .25, nama='Umbul Ponggok', lokasi='Ponggok, Polanharjo', warna='tosca', rating=4.5, ulasan=23400, foto=foto('ponggokatas'), kredit='MONGABAY', baris=[dict(ikon='jam', teks='Sen–Jum 08–16'), dict(ikon='jam', teks='Sab–Min 07–17')])])
+popup=[layar('ponggok_biru', ta + .15, 1.55, PG, 'Foto: Anggara Wikan Prasetya / Kompas.com')], info=[info(ta + 1.75, T - .25, nama='Umbul Ponggok', lokasi='Ponggok, Polanharjo', warna='tosca', rating=4.5, ulasan=23400, foto=foto('ponggokatas'), kredit='MONGABAY', baris=[dict(ikon='jam', teks='Sen–Jum 08–16'), dict(ikon='jam', teks='Sab–Min 07–17')])])
 tq, T = tk('penutup', 'tulis', 4.8), l('penutup')
 s('penutup').update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[pil('TULIS DI KOMENTAR YA!', 'oranye', 'Tulis')], peta=peta(TENGAH, 13), 
   popup=[tiga('penutup', tk('penutup', 'pasar', 1.4), tk('penutup', 'kampung', 2.4), tk('penutup', 'pinggir', 3.4), tq + .1, ('TIM PASAR', 'TIM KAMPUNG', 'PINGGIR JALAN')), dict(jenis='hujan', pemicu=round(tq + .6, 2), durasi=2.4, n=30)])

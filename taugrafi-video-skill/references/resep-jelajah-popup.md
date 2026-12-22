@@ -25,6 +25,10 @@ dan berhenti di yang pertama berhasil (sama dengan yang dipakai di Candimulyo):
 | 5 | Tidak ada foto sama sekali | tempatnya masuk `kilat` memakai ikon, bukan adegan sendiri | 7 dari 8 baris daftar kilat |
 
 - Lihat tiap foto dengan alat Read sebelum dipakai. Buang yang buram, lebar < 600 px, penuh tulisan/tanda air besar, atau close-up pengunjung/anak.
+- **Foto selayar penuh (`layar`, `belah`) dihitung dari lebar potongan tegaknya**, bukan lebar fotonya: `min(lebar, tinggi × 9/16)`. Minimal **600 px**, ideal 1080. Foto media 1200×675 hanya punya 380 px →
+  melar 2,8 kali dan ditolak user ("buram, jelek"). Pilihan bila kurang: cari berkas aslinya (situs kecamatan/pemkab, blog, srcset terbesar), pakai `foto` polaroid, atau `"utuh": true`.
+  Siapkan dengan `contoh/klaten_18_lapak/siapfoto.py` (potong tegak, perbesar halus, pertajam ringan).
+- Ganti foto sesudah final tidak perlu render ulang semua: render potongannya saja (`--dari`, `--sampai`), tempel, lalu `intro_cuplikan.py ... --pakai-cuplikan`.
 - Situs menolak (403/429/captcha/minta login) → tinggalkan, turun ke sumber berikutnya. Jangan diakali. Tidak mengambil dari Google Images,
   Google Maps, Instagram, Facebook, TikTok.
 - Jangan mengaku-aku: foto yang belum pasti tempatnya tidak diberi nama tempat itu.

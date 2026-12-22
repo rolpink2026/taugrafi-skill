@@ -20,13 +20,13 @@ Sebelum upload: minta izin ke pemiliknya, atau tukar dengan foto sendiri memakai
 | `dagingfest.jpg` | rasa manis-pahit, kartu Rp50 ribu | YouTube NET. Biro Yogyakarta (gambar mini maxresdefault) | https://www.youtube.com/watch?v=Iy4a0WPL4NY |
 | `wur.jpg` | adegan Mbak Wur, kartu KAMPUNG, gelembung 6 | Solopos/Taufiq Sidik Prakoso, dimuat Harian Jogja | https://jogjapolitan.harianjogja.com/read/2025/12/26/648/1240400/musim-durian-jatinom-klaten-ramai-diserbu-pemburu-saat-libur-nataru |
 | `wurtumpuk.jpg` | kartu Rp10 ribu | YouTube Agusti Channel (gambar mini otomatis maxres3) | https://www.youtube.com/watch?v=ppN5nABmPLs |
-| `fest26.jpg` | festival | detikJateng/Achmad Husain Syauqi | https://www.detik.com/jateng/wisata/d-8346836/festival-durian-klaten-2026-di-jatinom-meriah-6-000-paket-durian-ludes |
+| `fest25.jpg` | festival (gunungan paket durian, 16 Februari **2025**) | Kecamatan Jatinom, Kabupaten Klaten | https://jatinom.klaten.go.id/dorrr-pecah-4500-vocer-gratis-durian-habis-di-acara-festival-durian-kecamatan-jatinom-2025 |
 | `festpaket.jpg` | festival | klatenkab.go.id, dimuat Halo Semarang | https://halosemarang.id/ribuan-warga-tumpah-ruah-ikuti-festival-durian-di-jatinom-klaten/ |
 | `kenzo.jpg` | polaroid, kartu & gelembung Kenzo | Durian Kenzo Store, lewat UMKM Klaten (umkmklaten.com) | https://umkmklaten.com/durian-kenzo/durian-spesialis-nusantara-import/ |
 | `kopi.jpg` | Kenzo (FOTO CONTOH, milik usaha lain) | Yuharrani Aisyah / Kompas.com | https://www.kompas.com/food/read/2023/10/31/163100675/sepongge-durian-dalam-segelas-kopi-lampung?page=all |
-| `lapak2026.jpg` | awal daftar kilat (FOTO SUASANA) | detikJateng/Achmad Husain Syauqi | https://www.detik.com/jateng/bisnis/d-8344184/cuan-durian-asli-jatinom-klaten-mulai-diburu-penghobi-luar-daerah |
+| `panen.jpg` | awal daftar kilat (petani memanen durian di Randulanang) | Radar Solo/Angga Purenda | https://radarsolo.jawapos.com/klaten/2602050017/hanya-durian-matang-pohon-yang-dibawa-ke-festival-durian-2026-begini-cara-petani-di-jatinom-klaten-memilih-buahnya |
 | `sunarni.jpg` | baris Bu Sunarni | Rizky Vanrio Pradhana Nusantara / detikTravel | https://travel.detik.com/cerita-perjalanan/d-5394318/pesta-durian-di-klaten |
-| `ponggok.jpg` | Umbul Ponggok | Anton Wisuda / Mongabay Indonesia | https://www.mongabay.co.id/2019/06/08/ponggok-mata-air-pembawa-berkah/ |
+| `ponggok_biru.jpg` | Umbul Ponggok | Kompas.com / Anggara Wikan Prasetya | https://asset.kompas.com/data/photo/2022/10/24/635630d4e9f69.jpg |
 | `ponggokatas.jpg` | polaroid & kartu Umbul Ponggok | Anton Wisuda / Mongabay Indonesia | https://www.mongabay.co.id/2019/06/08/ponggok-mata-air-pembawa-berkah/ |
 
 Belum ketemu foto yang pasti tempatnya: Rosyid Durian, Omah Durian Aris, Jack Durian, Bu Sogirah, Pak Sehono, Pak Kebo, Ridho Durian, LK Durian, Mas Wiji, Boby Duren.
