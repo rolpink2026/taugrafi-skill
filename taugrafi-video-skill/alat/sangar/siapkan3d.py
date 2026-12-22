@@ -144,7 +144,7 @@ def terrarium(zd, X0, Y0, X1, Y1):
                 u = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{zd}/{x}/{y}.png"
                 for a in range(4):
                     try:
-                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30).read()); break
+                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "VideoMapTool/0.2"}), timeout=30).read()); break
                     except Exception: time.sleep(1.5 * (a + 1))
             try: a = np.asarray(Image.open(p).convert("RGB"), np.float32)
             except Exception: print("[peringatan] tile DEM gagal", zd, x, y); continue
@@ -212,7 +212,7 @@ def osm_neon(ext, z=12):
     import mapbox_vector_tile
     d = P("osm_tiles"); os.makedirs(d, exist_ok=True)
     try:
-        tj = json.load(urllib.request.urlopen(urllib.request.Request("https://tiles.openfreemap.org/planet", headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30))
+        tj = json.load(urllib.request.urlopen(urllib.request.Request("https://tiles.openfreemap.org/planet", headers={"User-Agent": "VideoMapTool/0.2"}), timeout=30))
         url = tj["tiles"][0]
     except Exception as e:
         print("[info] OpenFreeMap tidak bisa diakses, lapisan neon OSM dilewati:", e); return None
@@ -236,7 +236,7 @@ def osm_neon(ext, z=12):
             if not os.path.exists(p):
                 for a in range(3):
                     try:
-                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30).read()); break
+                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "VideoMapTool/0.2"}), timeout=30).read()); break
                     except Exception: time.sleep(1.5 * (a + 1))
             try: T = mapbox_vector_tile.decode(open(p, "rb").read(), default_options={"y_coord_down": True})
             except Exception: continue
@@ -289,7 +289,7 @@ def bangunan_osm(ext, pusat_lonlat, cfg):
     import mapbox_vector_tile
     z = 14; d = P("osm_tiles"); os.makedirs(d, exist_ok=True)
     try:
-        url = json.load(urllib.request.urlopen(urllib.request.Request("https://tiles.openfreemap.org/planet", headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30))["tiles"][0]
+        url = json.load(urllib.request.urlopen(urllib.request.Request("https://tiles.openfreemap.org/planet", headers={"User-Agent": "VideoMapTool/0.2"}), timeout=30))["tiles"][0]
     except Exception as e:
         print("[info] OpenFreeMap tidak bisa diakses, gedung 3D dilewati:", e); return None
     KM = 40075.016686 * math.cos(math.radians(clat))
@@ -310,7 +310,7 @@ def bangunan_osm(ext, pusat_lonlat, cfg):
             if not os.path.exists(p):
                 for a in range(3):
                     try:
-                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "taugrafi-video/0.1"}), timeout=30).read()); break
+                        open(p, "wb").write(urllib.request.urlopen(urllib.request.Request(url.format(z=z, x=x, y=y), headers={"User-Agent": "VideoMapTool/0.2"}), timeout=30).read()); break
                     except Exception: time.sleep(1.5 * (a + 1))
             try: T = mapbox_vector_tile.decode(open(p, "rb").read(), default_options={"y_coord_down": True})
             except Exception: continue

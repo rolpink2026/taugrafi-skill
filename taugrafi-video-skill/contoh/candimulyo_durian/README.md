@@ -7,3 +7,5 @@ Naskah dan sumber fakta: `taugrafi-skill/contoh/16-daerah-durian-candimulyo.md`.
 - Popup yang dipakai: `belah` (pembuka), `duel` (Rp100 ribu & penutup), `hujan`, `stiker` (KANAN!/KIRI!), `gelembung` (ikhtisar), `layar`, `kipas` (varietas), `lotre` (rasa tidak seragam), `cek` (tips), `kilat` (8 lapak lainnya).
 - Batas kecamatan: BIG (layanan RBI, `Administrasi_AR_KelDesa_10K`, gabungan 19 desa).
 - Titik yang masih perkiraan: Pusat Durian Candimulyo, Pak Mahmudi (Suran), Pak Sadek (Bogelan).
+- Titik dusun (GeoNames, ketelitian ±200 m): Suran -7.49139,110.26694 · Bogelan ("Bagelan") -7.51,110.26806 · Mantenan -7.48611,110.29778 · Bergola -7.50611,110.29611 · Beningan Tengah -7.51056,110.29778. Pin Bateh = tengah Bergola–Beningan.
+- **Sebelum render final:** pin Pak Mahmudi (selisih ±0,9 km dari Suran) dan Pak Sadek (±0,7 km dari Bogelan) dipindah ke titik dusun di atas, atau ke titik Google Maps dari user.

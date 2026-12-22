@@ -19,7 +19,7 @@ def get(xy):
         u = f"https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"
     for a in range(4):
         try:
-            d = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "LewatSiniAjahVideoTool/0.1"}), timeout=30).read()
+            d = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "VideoMapTool/0.2"}), timeout=30).read()
             open(p, "wb").write(d); return
         except Exception as e: time.sleep(2 * (a + 1))
     print("FAIL", x, y)

@@ -23,7 +23,7 @@ PIN = {
  '1 · MANTENAN': ([110.2984, -7.4869], 'emas'), '2 · MAS HARI': ([110.26856, -7.49231], 'merah'), '3 · PAK MAHMUDI': ([110.2612, -7.4972], 'hijau'),
  '4 · PAK SADEK': ([110.2711, -7.51527], 'ungu'), '5 · LEMBAH PINUS': ([110.31989, -7.46419], 'tosca'),
  'PUSAT DURIAN': ([110.2991, -7.4874], 'oranye'), 'BU SRI': ([110.29742, -7.48741], 'pink'), 'PAK TOHIRIN': ([110.30077, -7.48601], 'emas')}
-PIN['BATEH'] = ([110.30847, -7.50367], 'biru')
+PIN['BATEH'] = ([110.29695, -7.50834], 'biru')
 LIMA = ['1 · MANTENAN', '2 · MAS HARI', '3 · PAK MAHMUDI', '4 · PAK SADEK', '5 · LEMBAH PINUS']
 TENGAH = (110.2885, -7.4945); IKH = (110.2960, -7.4770)
 def orbit(pin, L, a0, a1, d0=4.6, d1=2.1, m0=44, m1=56, **k):

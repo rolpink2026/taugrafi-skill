@@ -1,5 +1,5 @@
 import json, sys, time, urllib.request, urllib.parse, re, os
-UA = "LewatSiniAjahVideoTool/0.1 (one-off photo lookup)"
+UA = "VideoMapTool/0.2 (one-off photo lookup)"
 out = sys.argv[1]; queries = sys.argv[2:]
 res = {}
 for q in queries:
