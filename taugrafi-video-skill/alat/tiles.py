@@ -2,6 +2,7 @@ import math, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 T = sys.argv[1]; out = sys.argv[2]; z = int(sys.argv[3])
+os.makedirs(T, exist_ok=True)   # folder petak dibuat sendiri; tanpa ini unduhan gagal diam-diam di proyek baru
 # Sumber citra: TILES=eox (default, CC BY 4.0) atau TILES=esri (gaya Tau Grafi)
 lon0, lat0, lon1, lat1 = map(float, sys.argv[4:8])   # west, north, east, south
 def tx(lon, z): return (lon + 180) / 360 * 2**z
