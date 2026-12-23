@@ -89,8 +89,8 @@ export class Bumi {
   async siap(cam) {          // dipanggil sebelum menggambar frame: muat semua ubin yang dibutuhkan
     this.pakai++; this.pilih = this.pilihUbin(cam);
     await Promise.all(this.pilih.map(async u => { u.a = await this.sumber(u.z, u.x, u.y); u.b = u.z > this.zMin ? await this.sumber(u.z - 1, u.x >> 1, u.y >> 1) : u.a; if (u.z > this.zMin && u.b) { const s = u.b.s / 2; u.b = { t: u.b.t, s, ox: u.b.ox + (u.x & 1) * s, oy: u.b.oy + (1 - (u.y & 1)) * s }; } }));
-    if (this.tek.size > 900) for (const [k, e] of this.tek) if (e.pakai < this.pakai - 40 && e.tex) { e.tex.image.close?.(); e.tex.dispose(); this.tek.delete(k); }
-    if (this.ubin.size > 700) for (const [k, m] of this.ubin) if (m.userData.pakai < this.pakai - 40) { m.geometry.dispose(); m.material.dispose(); this.scene.remove(m); this.ubin.delete(k); }
+    if (this.tek.size > 420) for (const [k, e] of this.tek) if (e.pakai < this.pakai - 6 && e.tex) { e.tex.image.close?.(); e.tex.dispose(); this.tek.delete(k); }
+    if (this.ubin.size > 420) for (const [k, m] of this.ubin) if (m.userData.pakai < this.pakai - 6) { m.geometry.dispose(); m.material.dispose(); this.scene.remove(m); this.ubin.delete(k); }
     for (const K of this.kota) { const q = Math.hypot(cam.position.x - K.xz[0], cam.position.z - K.xz[1]); K.dekat = q < 9 && cam.position.y < 9; if (K.dekat && !K.g) await this.bangunKota(K); }
     for (const K of this.kota) if (!K.dekat && K.g && Math.hypot(cam.position.x - K.xz[0], cam.position.z - K.xz[1]) > 30) this.buangKota(K);
   }

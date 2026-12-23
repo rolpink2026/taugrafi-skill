@@ -1,14 +1,14 @@
 {
  "intro": {
   "adegan": 1,
-  "mundur": 0.9,
+  "mundur": 0.15,
   "judul": "14 TOKO DURIAN PREMIUM!",
   "teks": "Cari durian premium?|Ini empat belas toko|di Pulau Jawa!",
   "transisi": "lingkaran",
   "transisi_detik": 0.7,
   "pusat": "PASAR DURIAN",
   "warna": "#ffd23f",
-  "mbps": 14
+  "mbps": 20
  },
  "judul_video": "14 Toko Durian Premium se-Jawa",
  "kredit": "Citra: Esri · Bangunan: Overture, Google Open Buildings · © OpenStreetMap · Rating: Google Maps, Des 2026",
