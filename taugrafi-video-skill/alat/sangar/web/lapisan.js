@@ -220,7 +220,7 @@ export class Lapisan {
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
       const bounce = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 14)) * 0.9 : 0;
       const hover = 0.9 * sc + P.angkat + 0.08 * sc * Math.sin(t * 2.2 + P.base.x);
-      P.grp.position.set(P.base.x, P.base.y + hover + (drop * 14 + bounce) * sc, P.base.z);
+      P.grp.position.set(P.base.x, P.base.y + hover + (drop * (this.G.pin_jatuh ?? 14) + bounce) * sc, P.base.z);
       const sq = lt > 0 ? 1 + 0.35 * Math.exp(-lt * 9) * Math.sin(lt * 30) : 1;
       P.grp.scale.set(sc / Math.sqrt(sq), sc * sq, sc / Math.sqrt(sq));
       P.grp.rotation.y = t * 0.8;

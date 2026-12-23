@@ -278,7 +278,7 @@ export class Hamparan {
       const tx = clamp(q.x - lx, -w / 2 + 14, w / 2 - 14);  // ujung segitiga tetap menunjuk pin walau label digeser
       g.beginPath(); g.moveTo(tx - 12, -11); g.lineTo(tx + 12, -11); g.lineTo(tx, 4); g.closePath(); g.fill();
       g.shadowColor = 'transparent'; g.fillStyle = P.col; rrect(g, -w / 2, -h - 10, besar ? 10 : 8, h, 5); g.fill();
-      g.fillStyle = gelap(P.col, 0.8); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(P.nama, 5, -h / 2 - 10 + 2);
+      g.fillStyle = this.G.label_gelap ? '#1c1c1e' : gelap(P.col, 0.8); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(P.nama, 5, -h / 2 - 10 + 2);
       g.restore();
     }
     // sungai: nama mengikuti arah aliran
@@ -428,6 +428,13 @@ export class Hamparan {
       const ain = E.outCubic(clamp((t - c.t0) / 0.12)), aout = clamp((c.t1 - t) / 0.08), al = Math.min(ain, aout);
       g.save(); g.translate(540, y + (1 - ain) * 16); g.scale(c.sc * (0.94 + 0.06 * ain), c.sc * (0.94 + 0.06 * ain)); g.translate(-c.tw / 2, 0);
       g.globalAlpha = al; g.font = `${size}px "TG Tebal"`; g.textBaseline = 'middle'; g.lineJoin = 'round';
+      if (this.G.subtitle_rapi) {      // huruf menghitam hanya di dalam kotak kuning, jadi tidak ada kata yang hilang sekejap
+        let ai = -1; c.words.forEach((o, i) => { if (t >= o.t0 - 0.02) ai = i; });
+        for (const o of c.words) { g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 8; g.shadowOffsetY = 3; g.lineWidth = 9; g.strokeStyle = '#0d0d0d'; g.strokeText(o.w, o.x, 0); g.shadowColor = 'transparent'; g.fillStyle = o.kunci ? '#ffd84a' : '#ffffff'; g.fillText(o.w, o.x, 0); }
+        if (ai >= 0) { const o = c.words[ai], pv = c.words[Math.max(0, ai - 1)], k = ai === 0 ? 1 : E.outCubic(clamp((t - o.t0 + 0.02) / 0.09)), bx = lerp(pv.x, o.x, k), bw = lerp(pv.wd, o.wd, k), pop = ai === 0 ? Math.max(0.01, E.outBack(clamp((t - o.t0 + 0.02) / 0.16))) : 1;
+          g.save(); g.save(); g.translate(bx + bw / 2, 2); g.scale(pop, pop); rrect(g, -bw / 2 - 9, -size * 0.62, bw + 18, size * 1.24, 13); g.fillStyle = '#ffd84a'; g.fill(); g.restore(); g.clip(); g.fillStyle = '#151515'; for (const q of new Set([pv, o])) g.fillText(q.w, q.x, 0); g.restore(); }
+        g.restore(); continue;
+      }
       // kata aktif + kotak kuning yang meluncur
       let ai = -1; c.words.forEach((o, i) => { if (t >= o.t0 - 0.02) ai = i; });
       if (ai >= 0) {
@@ -483,7 +490,7 @@ export class Hamparan {
       const w = f.lebar || 960, pw = img ? 232 : 0, rows = Math.ceil((f.baris || []).length / 2), hasR = f.rating != null;
       const h = Math.max(img ? 272 : 0, 112 + (hasR ? 78 : 0) + rows * 62 + 20);
       const capT = f.t + 2.35, capHit = f.cap ? pulse(t - capT - 0.16, 0.35) : 0;
-      const x0 = 540 - w / 2 + 8 * capHit * Math.sin(t * 90) - kout * 1150, y0 = (f.y ?? 1000) + (1 - Math.min(1, kin)) * 560;
+      const spg = f.masuk === 'samping' ? 1 - Math.min(1, kin) : 0, x0 = 540 - w / 2 + 8 * capHit * Math.sin(t * 90) - kout * 1150 + spg * 1150, y0 = (f.y ?? 1000) + (spg || f.masuk === 'samping' ? 0 : (1 - Math.min(1, kin)) * 560);      // masuk dari samping: tidak melintasi subtitle
       g.save(); g.globalAlpha = clamp(lt / 0.15) * (1 - kout);
       g.translate(540, y0 + h / 2); g.rotate((1 - Math.min(1, kin)) * 0.1 - kout * 0.12); g.translate(-540, -(y0 + h / 2));
       g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = 18;

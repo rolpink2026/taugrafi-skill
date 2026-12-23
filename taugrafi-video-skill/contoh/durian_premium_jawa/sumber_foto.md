@@ -10,6 +10,7 @@ Foto tidak disimpan di repo, hanya sumbernya. Semua dipakai sebagai kutipan deng
 | solo | Kota Solo: Masjid Raya Sheikh Zayed | Setda Solo, dimuat GNFI | https://cdn2.gnfi.net/gnfi/uploads/images/2025/11/masjid-raya-sheikh-setdajpg-20251113043910.jpg |
 | kenzo | Durian Kenzo Klaten | YouTube SiDeToSiDe | https://i.ytimg.com/vi/OUDkcCKmZu0/oardefault.jpg |
 | pasar | Pasar Durian Official Semarang | YouTube Shorts 'Disini Pasar Durian Semarang #durian' (nama kanal tidak terbaca) | https://i.ytimg.com/vi/2u-ps6zHHbo/oardefault.jpg |
+| pasar2 | Pasar Durian Official Semarang (durian digantung) | YouTube Agus Sanifin | https://i.ytimg.com/vi/yGhGJkhqCHw/maxresdefault.jpg |
 | bronjong | Bronjong Durian | YouTube Shorts 'bronjong durian jogja #musangkingRI #blackthornRI' (nama kanal tidak terbaca) | https://i.ytimg.com/vi/ArevvSlCFj8/oardefault.jpg |
 | bawor1, bw | 4 Durian Bhineka Bawor Sarno Kemranjen; varietas Bawor | Blog resmi Sarno Ahmad Darsono (sarnoahmaddarsono.blogspot.com) | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzQKl95_2BAs9BXwcVshrc9SlxTIWSTplo5AMnoJaQn3khr9zvK1JwhD3QADHd0aKWAKURIHEHu8q-8urSSW1XMJgDh8N3-KfV1Op7rQTZj4TMGGVYmQW0YJ38KAy5nsVjb4iPtmujFgQ/s0/IMG-20190101-WA0080.jpg |
 | bawor2 | 4 Durian Bhineka Bawor Sarno Kemranjen | Blog resmi Sarno Ahmad Darsono (sarnoahmaddarsono.blogspot.com) | https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJ35V1cAuUsV-lc7SeRKhjUuxj-qSsyhyNIRuBsqoZHJWwp0huhgtUgCu2lT0nGyB2TzqiHaAG3xUoSYmOpaUApxi6nzGMdCVblcOu-u0GBevpdo7zLU68gGyIvTx2EX9tNAdHrhLWJ-E/s0/IMG-20190101-WA0074.jpg |

@@ -55,7 +55,7 @@ void main(){ if (uPotong != 0.0 && vH < 1.5 && vP.x*uPotong < 0.0) discard; vec3
   else if (vH < -0.5) { c = mix(vec3(0.16,0.10,0.05), vec3(0.34,0.24,0.13), n3(vP*vec3(30.0,6.0,30.0))); c *= max(nl,0.0)*1.1 + 0.5*langit; }
   else { float k = n3(vP*3.2), m = n3(vP*11.0 + vS*9.0); vec3 w = mix(uW0, uW1, smoothstep(0.02, 0.50, vH)); w = mix(w, uW2, smoothstep(0.66, 1.0, vH)*0.85); w *= mix(0.72, 1.28, k)*mix(0.86, 1.14, m)*mix(0.86, 1.14, vS); w = mix(w, w*vec3(1.25,1.05,0.62), smoothstep(0.45, 0.80, n3(vP*1.7 + 4.0))*0.7);
     float ao = mix(0.30, 1.0, smoothstep(0.0, 0.50, vH)), s = pow(max(dot(n, h), 0.0), 26.0)*0.20*ao, fr = pow(1.0 - max(dot(n, v), 0.0), 4.0)*0.16; c = w*(max(nl, 0.0)*1.70*vec3(1.0,0.95,0.86) + langit*0.78)*ao + s + fr*langit*ao; }
-  c *= uExpo*1.02; gl_FragColor = vec4(mix(c, uKabut, 1.0 - exp(-vD*uRapat)), 1.0); }`;
+  c *= uExpo*1.02; { float l = max(dot(c, vec3(0.299,0.587,0.114)), 1e-4); if (l > 0.60) c *= (0.60 + (l - 0.60)*0.42)/l; } gl_FragColor = vec4(mix(c, uKabut, 1.0 - exp(-vD*uRapat)), 1.0); }`;
 
 export class DurianRaksasa {
   constructor(D, peta, scene) {
@@ -72,7 +72,7 @@ export class DurianRaksasa {
     q.g.visible = false; this.scene.add(q.g); q.dasar = this.peta.v3(...q.p.lonlat, 0);
   }
   tick(t, cam, pins) {
-    const U = this.peta.uni; U.uBola.value.w = 0; for (const m of this.debu) m.visible = false; let nd = 0;
+    const U = this.peta.uni; U.uBola.value.w = 0; if (U.uGp) U.uGp.value.w = 0; for (const m of this.debu) m.visible = false; let nd = 0;
     for (const q of this.L) {
       const P = pins[q.nama]; if (!P || P.t === null) continue; const t0 = (q.o.t ?? P.t), lt = t - t0, d = cam.position.distanceTo(q.dasar || (q.dasar = this.peta.v3(...q.p.lonlat, 0))), rk = (q.o.jari_m || 40) / 1000; const pakai = d < (q.o.terlihat_km || 7) && lt > -0.75 && t < (q.o.sampai ?? 1e9);
       if (!pakai) { if (q.g) q.g.visible = false; if (d < (q.o.terlihat_km || 7)) { P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = false; P.head = null; } continue; }
@@ -82,6 +82,7 @@ export class DurianRaksasa {
       if (q.hadap === undefined || lt < (q.o.belah ?? 0.75)) q.hadap = hadap; let dh = hadap - q.hadap; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); q.g.rotation.y = q.hadap + dh * 0.85 + (1 - f) * 2.2 * 0;
       for (const b of q.bag) { b.b.visible = tb > 0.002; b.P.rotation.set(-0.30 * tb, b.s * 1.30 * tb, -b.s * 0.13 * tb); b.P.position.set(b.s * 0.86 * tb, 0.06 * tb, 0.10 * tb); }
       const pusat = new THREE.Vector3(q.dasar.x, q.dasar.y + jatuh + rk * 0.9, q.dasar.z); U.uBola.value.set(pusat.x, pusat.y, pusat.z, rk * (0.92 + 0.35 * tb));
+      if (U.uGp && lt > -0.05) { const y = q.g.rotation.y; U.uGp.value.set(q.dasar.x, q.dasar.z, rk * 0.66, clamp((lt + 0.05) / 0.12)); U.uGp2.value.set(Math.cos(y) * 0.86 * rk * tb, -Math.sin(y) * 0.86 * rk * tb, q.dasar.y - 0.002); }
       P.head = pusat.clone().add(new THREE.Vector3(0, rk * 1.18, 0)); if (lt < 0.05) P.labelMini = 0;
       if (lt > 0 && lt < 1.5) for (let i = 0; i < 46 && nd < 46; i++) { const m = this.debu[nd++], a = hash(i * 3.1) * 6.28, v = 0.6 + hash(i * 7.7) * 0.9, e = E.outCubic(clamp(lt / 1.5)), s = rk * (0.45 + 1.25 * e * v); m.visible = true; m.position.set(q.dasar.x + Math.cos(a) * rk * (0.6 + 2.1 * e * v), q.dasar.y + rk * (0.10 + 0.55 * e * hash(i * 1.9)), q.dasar.z + Math.sin(a) * rk * (0.6 + 2.1 * e * v)); m.scale.setScalar(s); m.quaternion.copy(cam.quaternion); m.material.opacity = 0.85 * (1 - smooth(0.25, 1.5, lt)) * smooth(0, 0.06, lt); }
     }

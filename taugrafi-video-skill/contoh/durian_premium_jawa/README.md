@@ -16,7 +16,7 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 | Kartu kaca | `gaya.kaca` |
 | Kartu info singkat | `info[].cepat` (1,8): bintang, angka, dan jam muncul lebih cepat supaya sempat dibaca |
 | Judul ganda | popup `{"jenis":"judul","teks","pemicu","durasi","y"}` |
-| Kamera | `terbang()` di `buat_storyboard.py`: naik, melaju, turun; kecepatan zoom dibatasi ±3,5 per detik, puncak = jarak ÷ (lama × 0,58) km, jeda adegan 1,2–1,3 dtk sebelum terbang jauh |
+| Kamera | `terbang()` di `buat_storyboard.py`: naik, melaju, turun; kecepatan zoom paling tinggi ±3 (logaritma) per detik, puncak = jarak ÷ (lama × 0,60) km, terbang jauh 4–5 dtk dengan jeda adegan 1,7–2,4 dtk |
 
 ## Membuat ulang
 
@@ -28,6 +28,11 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 6. Potret dulu detik-detik penting, baru render (±2,8 dtk per frame per proses, 3 proses: ±70 menit untuk 137 detik), lalu `intro_cuplikan.py`. Pakai `render_bertahap.sh <proyek> utama.mp4`: bila mesin restart, ulangi perintahnya dan potongan yang sudah jadi dilewati.
 
 ## Pelajaran
+
+- **Periksa ulang dengan mata baru sebelum render penuh.** Pada draf ini dua pemeriksa terpisah (fakta dan gambar ukuran penuh) menemukan bubungan atap 40 m, peta yang meloncat 6% saat durian mendarat, dan klaim tanpa sumber; semuanya tidak terlihat di lembar kecil.
+- Foto hidup tidak memakai latar buram (`buram` 0) dan `kuat` ≤ 1; lebih dari itu tepinya beriak dan fotonya dikira pecah.
+- `gaya`: `subtitle_rapi`, `label_gelap`, `pin_jatuh` 6; kartu info `masuk: "samping"` supaya tidak melintasi subtitle.
+- Kota di bawah durian ikut rata (`uGp` di `bumi.js`), jadi belahannya tidak terpotong atap.
 
 - Kamera yang mendarat harus berakhir **di titik toko**, bukan di ujung rute OSRM (tepi jalan terdekat), kalau tidak duriannya melenceng dari tengah.
 - Garis rute memudar begitu durian mendarat (`rute.hilang`), dan durian digambar sesudah garis.

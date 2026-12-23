@@ -113,7 +113,7 @@ export class Bumi {
     this.uni = {      // sebagian hanya supaya Lapisan & suasana lama tetap jalan
       uTime: { value: 0 }, uSun: { value: sun }, uDim: { value: 0 }, uTintAmt: { value: 0 }, uBlob: { value: V4(6) }, uBlobCol: { value: CO(6) }, uRing: { value: V4(6) }, uRingCol: { value: CO(6) },
       uCam: { value: new THREE.Vector3() }, uF: { value: 2637 }, uAmb: { value: this.amb }, uLeng: { value: 1 / (2 * RB) }, uAwan: { value: this.awanTek }, uAwanA: { value: 0 }, uAwanB: { value: new THREE.Vector2() },
-      uKabut: { value: new THREE.Color(0.60, 0.73, 0.90) }, uRapat: { value: this.G.kabut_bumi ?? 0.012 }, uExpo: { value: this.G.terang || 1.25 }, uSat: { value: this.G.jenuh ?? 1.12 }, uTumbuh: { value: 1 }, uGerak: { value: 0 },
+      uKabut: { value: new THREE.Color(0.60, 0.73, 0.90) }, uRapat: { value: this.G.kabut_bumi ?? 0.012 }, uExpo: { value: this.G.terang || 1.25 }, uSat: { value: this.G.jenuh ?? 1.12 }, uTumbuh: { value: 1 }, uGp: { value: new THREE.Vector4(0, 0, 0, 0) }, uGp2: { value: new THREE.Vector3() }, uGerak: { value: 0 },
       uBlobN: { value: this.G.bulatan ?? 1 }, uSd: { value: null }, uSM: { value: new THREE.Matrix4() }, uSA: { value: 0 }, uSunK: { value: sun.clone() }, uBola: { value: new THREE.Vector4() },
     };
     scene.fog = null; this.buildLangit(scene); this.buildAwan(scene); this.buildLalin(scene);
@@ -132,7 +132,7 @@ export class Bumi {
     this.langit.position.copy(cam.position); this.langit.scale.setScalar(Math.min(cam.far * 0.92, 60000) / 100);
     // awan: samar saat kamera dekat tanah, penuh dari ketinggian; bergerak pelan; menembus lapisan = putih sesaat
     const y = cam.position.y, g = this.G.awan_bumi ?? 0.85, H = this.tinggiAwan; U.uAwanB.value.set(t * 0.012, t * 0.004); U.uAwanA.value = g * smooth(5, 45, y) * (1 - 0.5 * smooth(150, 700, y));
-    for (const a of this.awan) { const jauh = Math.min(900 + y * 10, 5200); a.position.set(cam.position.x, a.userData.h, cam.position.z); a.scale.set(jauh, 1, jauh); a.material.uniforms.uA2.value = g * (y > a.userData.h ? smooth(a.userData.h * 1.15, a.userData.h * 12, y) * (1 - 0.45 * smooth(150, 700, y)) : smooth(a.userData.h, a.userData.h * 0.4, y) * 0.25); a.visible = a.material.uniforms.uA2.value > 0.01; }
+    for (const a of this.awan) { const jauh = Math.min(900 + y * 10, 5200); a.position.set(cam.position.x, a.userData.h, cam.position.z); a.scale.set(jauh, 1, jauh); a.material.uniforms.uA2.value = g * (y > a.userData.h ? smooth(a.userData.h * 2.5, a.userData.h * 22, y) * (1 - 0.45 * smooth(150, 700, y)) : smooth(a.userData.h, a.userData.h * 0.4, y) * 0.25); a.visible = a.material.uniforms.uA2.value > 0.01; }
     this.kabutAwan = g * Math.exp(-(((y - H) / (H * 0.16)) ** 2));
     let dk = null; for (const K of this.kota) if (K.g) { K.g.visible = K.dekat; if (K.dekat) { const q = Math.hypot(cam.position.x - K.xz[0], cam.position.z - K.xz[1]); if (!dk || q < dk[0]) dk = [q, K]; } }
     U.uSA.value = dk && dk[1].rt ? 1 : 0; if (U.uSA.value) { U.uSd.value = dk[1].rt.depthTexture; U.uSM.value.copy(dk[1].U.uSM.value); U.uSunK.value.copy(dk[1].U.uSun.value); }
@@ -180,7 +180,7 @@ export class Bumi {
       }
       if (at > 0 && n === 4) {      // atap limasan: bubungan sepanjang sisi panjang, menjorok sedikit
         const l1 = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]), l2 = Math.hypot(p[2][0] - p[1][0], p[2][1] - p[1][1]), q = l1 >= l2 ? p : [p[1], p[2], p[3], p[0]], pj = Math.max(l1, l2), lb = Math.min(l1, l2), m = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2], ov = 1 + 0.0012 / lb;
-        const o = q.map(c => [m[0] + (c[0] - m[0]) * ov, m[1] + (c[1] - m[1]) * ov]), ux = (q[1][0] - q[0][0]) / pj, uz = (q[1][1] - q[0][1]) / pj, r = Math.max(0.02, (pj - lb * (at > 1 ? 0.15 : 0.85)) / 2), yr = y1 + lb * 0.30 * EB, r1 = [m[0] - ux * r, m[1] - uz * r], r2 = [m[0] + ux * r, m[1] + uz * r];
+        const o = q.map(c => [m[0] + (c[0] - m[0]) * ov, m[1] + (c[1] - m[1]) * ov]), ux = (q[1][0] - q[0][0]) / pj, uz = (q[1][1] - q[0][1]) / pj, r = Math.max(0.0002, (pj - lb * (at > 1 ? 0.15 : 0.85)) / 2), yr = y1 + lb * 0.30 * EB, r1 = [m[0] - ux * r, m[1] - uz * r], r2 = [m[0] + ux * r, m[1] + uz * r];
         const muka = pts => { const a = pts[0], b = pts[1], c = pts[2], e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; let nn = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const L = Math.hypot(...nn) || 1; nn = nn.map(x => x / L * (nn[1] < 0 ? -1 : 1)); const id = pts.map(c => v(c[0], c[1], c[2], nn, 0, 0, w, -1)); for (let k = 1; k < id.length - 1; k++) I.push(id[0], id[k], id[k + 1]); };
         const y = y1 - 0.0002; muka([[o[0][0], y, o[0][1]], [o[1][0], y, o[1][1]], [r2[0], yr, r2[1]], [r1[0], yr, r1[1]]]); muka([[o[2][0], y, o[2][1]], [o[3][0], y, o[3][1]], [r1[0], yr, r1[1]], [r2[0], yr, r2[1]]]); muka([[o[1][0], y, o[1][1]], [o[2][0], y, o[2][1]], [r2[0], yr, r2[1]]]); muka([[o[3][0], y, o[3][1]], [o[0][0], y, o[0][1]], [r1[0], yr, r1[1]]]);
       } else { const t = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q[0], q[1])), []), id = p.map(q => v(q[0], y1, q[1], [0, 1, 0], 0, 0, w, -1)); for (const f of t) { const [a, b, c] = f.map(k => p[k]), hadap = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]); if (hadap > 0) I.push(id[f[0]], id[f[1]], id[f[2]]); else I.push(id[f[0]], id[f[2]], id[f[1]]); } }      // selalu menghadap ke atas
@@ -239,7 +239,8 @@ export class Bumi {
 const LENG = 'uniform float uLeng; uniform vec3 uCam; float turun(vec2 p){ vec2 d = p - uCam.xz; return uLeng*dot(d,d); }\n';
 const UDARA = `uniform vec3 uKabut, uSun; uniform float uRapat;
 vec3 udara(vec3 c, float d, float hKam, vec3 arah){      // kabut atmosfer: tebal di dekat tanah, menipis dengan ketinggian kamera; hangat ke arah matahari
-  float e = uRapat/(1.0 + max(hKam,0.0)*0.28), f = 1.0 - exp(-d*e); vec3 k = uKabut + vec3(0.30,0.18,0.02)*pow(max(dot(arah,uSun),0.0), 6.0); return mix(c, k, clamp(f, 0.0, 0.94)); }\n`;
+  float e = uRapat/(1.0 + max(hKam,0.0)*0.28), f = 1.0 - exp(-d*e); vec3 k = uKabut + vec3(0.30,0.18,0.02)*pow(max(dot(arah,uSun),0.0), 6.0); return mix(c, k, clamp(f, 0.0, 0.94)); }
+vec3 redam(vec3 c){ float l = max(dot(c, vec3(0.299,0.587,0.114)), 1e-4); return l > 0.66 ? c*((0.66 + (l - 0.66)*0.40)/l) : c; }      // atap putih & pasir tidak menyala\n`;
 const AWAN = 'uniform sampler2D uAwan; uniform vec2 uAwanB; uniform float uAwanA; float awan(vec2 p, float lap){ vec2 q = p*0.0105 + uAwanB*0.10 + lap*vec2(0.13,0.07); float a = texture2D(uAwan, q).r, b = texture2D(uAwan, p*0.0021 + uAwanB*0.03 + 0.37).g; float c = texture2D(uAwan, p*0.00047 + 0.11).g; return smoothstep(0.62 + lap*0.08, 0.98 + lap*0.04, a*0.66 + b*0.36 + c*0.26 - 0.02); }\n';
 
 const BAYANG = `uniform vec4 uBola; float bola(vec3 w, vec3 s){ if (uBola.w <= 0.0) return 1.0; vec3 L = uBola.xyz - w; float t = dot(L, s); if (t < 0.0) return 1.0; return smoothstep(uBola.w*0.80, uBola.w*(1.04 + t*1.2), length(L - s*t)); }
@@ -260,14 +261,15 @@ void main(){
   if (vD < 6.0) c *= mix(0.52, 1.0, mix(1.0, bayang(vW, 0.00035), smoothstep(6.0, 3.0, vD)))*mix(0.40, 1.0, bola(vW, uSunK));
   c *= 1.0 - 0.50*uAwanA*awan(vW.xz + uSun.xz/uSun.y*2.8, 0.0);
   for (int i=0;i<6;i++){ vec4 g = uRing[i]; if (g.w > 0.001) { float dd = length(vW.xz - g.xy); c += uRingCol[i]*exp(-pow((dd - g.z)/(0.0022 + 0.028*g.z), 2.0))*g.w*1.7; } vec4 q = uBlob[i]; if (uBlobN > 0.5 && q.w > 0.001) { float dd = length(vW.xz - q.xy); c = mix(c, uBlobCol[i], 0.20*smoothstep(q.z, q.z*0.2, dd)*q.w); c += uBlobCol[i]*smoothstep(q.z*0.90, q.z*0.985, dd)*smoothstep(q.z*1.04, q.z*0.985, dd)*q.w*1.6; } }
-  c *= uExpo; gl_FragColor = vec4(udara(c, vD, uCam.y, arah), 1.0);
+  c = redam(c*uExpo); gl_FragColor = vec4(udara(c, vD, uCam.y, arah), 1.0);
 }`;
 
 const VS_AWAN = LENG + 'varying vec3 vW; varying float vD, vT; void main(){ vT = max(abs(position.x), abs(position.z)); vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; w.y -= turun(w.xz); vec4 mv = viewMatrix*w; vD = length(mv.xyz); gl_Position = projectionMatrix*mv; }';
 const FS_AWAN = AWAN + UDARA + `uniform float uA2, uLap; uniform vec3 uCam; varying vec3 vW; varying float vD, vT; void main(){ float k = awan(vW.xz, uLap); if (k < 0.004) discard; float dpn = awan(vW.xz + uSun.xz*2.4, uLap), ls = clamp(0.62 + 0.55*(k - dpn) + 0.32*k, 0.0, 1.25);
   vec3 c = mix(vec3(0.55,0.62,0.74), vec3(1.10,1.07,1.02), ls); float a = k*uA2*(uLap < 0.5 ? 0.92 : 0.55)*smoothstep(1.0, 0.72, vT); gl_FragColor = vec4(udara(c, vD*0.7, uCam.y, normalize(vW - uCam)), a); }`;
 
-const VS_KOTA = LENG + 'attribute vec4 aT; varying vec4 vT; flat varying float vA; varying vec3 vN, vW; varying float vD; void main(){ vT = aT; vA = fract(aT.z*0.61803); vN = normal; vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; vec4 mv = modelViewMatrix*vec4(position,1.0); vD = length(mv.xyz); gl_Position = projectionMatrix*mv; }';
+const GEPENG = 'uniform vec4 uGp; uniform vec3 uGp2; float gepeng(vec2 p){ if (uGp.w < 0.001) return 0.0; vec2 a = p - uGp.xy, d = uGp2.xy; float t = clamp(dot(a, d)/max(dot(d, d), 1e-9), -1.0, 1.0); return uGp.w*smoothstep(uGp.z, uGp.z*0.84, length(a - d*t)); }\n';      // atap & pohon persis di bawah durian raksasa ikut rata
+const VS_KOTA = LENG + GEPENG + 'attribute vec4 aT; varying vec4 vT; flat varying float vA; varying vec3 vN, vW; varying float vD; void main(){ vT = aT; vA = fract(aT.z*0.61803); vN = normal; vec4 p = vec4(position,1.0), w = modelMatrix*p; float gp = gepeng(w.xz); p.y = mix(p.y, uGp2.z, gp); w.y = p.y; vW = w.xyz; vec4 mv = modelViewMatrix*p; vD = length(mv.xyz); gl_Position = projectionMatrix*mv; }';
 const ORTO = 'uniform sampler2D uO1, uO2; uniform vec4 uK1, uK2; vec3 orto(vec2 p){ vec2 a = (p - uK1.xy)/(uK1.zw - uK1.xy), b = (p - uK2.xy)/(uK2.zw - uK2.xy); float e = min(min(a.x, 1.0-a.x), min(a.y, 1.0-a.y)); vec3 k = texture2D(uO2, vec2(b.x, 1.0-b.y)).rgb, h = texture2D(uO1, vec2(a.x, 1.0-a.y)).rgb; return mix(k, h, smoothstep(0.0, 0.04, e)); }\n';
 const FS_KOTA = ORTO + UDARA + BAYANG + `uniform float uExpo, uSat; uniform vec3 uCam; varying vec4 vT; flat varying float vA; varying vec3 vN, vW; varying float vD; float h1(float x){ return fract(sin(x*78.233)*43758.5453); }
 void main(){ vec3 n = normalize(vN), arah = normalize(vW - uCam), c; float lam = max(dot(n, uSun), 0.0), sh = vD < 5.0 ? bayang(vW + n*0.0006, 0.0004) : 1.0, ter = min(lam, lam*sh);
@@ -277,8 +279,8 @@ void main(){ vec3 n = normalize(vN), arah = normalize(vW - uCam), c; float lam =
     float mx = smoothstep(0.5 - lb - fw.x, 0.5 - lb + fw.x, f.x)*smoothstep(0.5 + lb + fw.x, 0.5 + lb - fw.x, f.x), my = smoothstep(0.30 - fw.y, 0.30 + fw.y, f.y)*smoothstep(0.78 + fw.y, 0.78 - fw.y, f.y), jauh = smoothstep(0.75, 0.30, max(fw.x, fw.y)); float jd = mix(lb*(rumah ? 0.5 : 0.85), mx*my*jarang, jauh);
     vec3 kaca = mix(vec3(0.045,0.060,0.080), vec3(0.30,0.40,0.52), 0.18 + 0.5*h1(id + 0.5)); if (kc) cat = mix(cat, vec3(0.40,0.48,0.54), 0.6); cat *= 0.90 + 0.14*h1(floor(vT.y*0.7) + vA); c = mix(cat*0.62, kaca, jd*0.92);
     c *= mix(0.86, 1.0, smoothstep(0.0, 0.05 + fw.y, abs(f.y - 0.02))*jauh + 1.0 - jauh); c *= (0.40 + 0.92*ter)*mix(0.52, 1.0, smoothstep(0.0, 4.0, vT.y)); }
-  c *= mix(0.40, 1.0, bola(vW, uSun)); gl_FragColor = vec4(udara(c*uExpo, vD, uCam.y, arah), 1.0); }`;
-const VS_POHON = 'varying vec3 vN, vW, vL; varying float vD; void main(){ mat4 m = modelMatrix*instanceMatrix; vL = position; vN = normalize(mat3(m)*normal); vec4 w = m*vec4(position,1.0); vW = w.xyz; vec4 mv = viewMatrix*w; vD = length(mv.xyz); gl_Position = projectionMatrix*mv; }';
+  c *= mix(0.40, 1.0, bola(vW, uSun)); gl_FragColor = vec4(udara(redam(c*uExpo), vD, uCam.y, arah), 1.0); }`;
+const VS_POHON = GEPENG + 'varying vec3 vN, vW, vL; varying float vD; void main(){ mat4 m = modelMatrix*instanceMatrix; vL = position; vN = normalize(mat3(m)*normal); vec4 w = m*vec4(position,1.0); w.y = mix(w.y, uGp2.z, gepeng(w.xz)); vW = w.xyz; vec4 mv = viewMatrix*w; vD = length(mv.xyz); gl_Position = projectionMatrix*mv; }';
 const FS_POHON = ORTO + UDARA + BAYANG + `uniform float uExpo, uSat; uniform vec3 uCam; varying vec3 vN, vW, vL; varying float vD; float h3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
 void main(){ vec3 c = orto(vW.xz), n = normalize(vN); float l = dot(c, vec3(0.299,0.587,0.114)); vec3 hj = vec3(0.14,0.24,0.09)*(0.6 + 2.6*l); c = mix(c, hj, 0.35 + 0.4*smoothstep(0.30, 0.50, l)); c = mix(vec3(dot(c, vec3(0.299,0.587,0.114))), c, uSat);
   float r = h3(floor(vL*7.0) + floor(vW.xzx*300.0)*0.01), lam = max(dot(n, uSun), 0.0)*(vD < 4.0 ? mix(0.35, 1.0, bayang(vW + n*0.001, 0.0008)*bola(vW, uSun)) : 1.0); c *= (0.42 + 0.92*lam)*(0.76 + 0.42*r)*mix(0.55, 1.0, smoothstep(-0.7, 0.5, vL.y)); gl_FragColor = vec4(udara(c*uExpo, vD, uCam.y, normalize(vW - uCam)), 1.0); }`;

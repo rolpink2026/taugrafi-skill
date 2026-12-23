@@ -75,7 +75,10 @@ export class Popup {
     if (gl > 0) { g.save(); g.globalAlpha = gl; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.restore(); }   // peta digelapkan, judul & pil tetap terang
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'belah') this.belah(g, t, p);
   }
-  atas(g, t, F) { for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
+    const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30; rr(g, W - w - 36, 300, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, W - w / 2 - 36, 319); g.restore();
+  }
+  atas(g, t, F) { for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   belah(g, t, p) {
@@ -120,7 +123,7 @@ export class Popup {
       const fw = 1010, fh = Math.min(860, fw * img.height / img.width), m = Math.min(1.06, spring(lt - 0.12, 2.0, 0.5)), py = p.y_foto ?? 860;
       g.save(); g.translate(W / 2, py); g.rotate((p.rot ?? -0.02) + 0.012 * Math.sin(lt * 1.3)); g.scale(m, m); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 50; g.shadowOffsetY = 22; rr(g, -fw / 2, -fh / 2, fw, fh, 30); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent';
       rr(g, -fw / 2 + 14, -fh / 2 + 14, fw - 28, fh - 28, 20); g.clip(); penuh(g, img, -fw / 2 + 14, -fh / 2 + 14, fw - 28, fh - 28, 1.02 + 0.09 * clamp(lt / d), fk); g.restore();
-    } else if (this.dalam[p.gambar]) g.drawImage(this.hidup.gambar(img, this.dalam[p.gambar], clamp(lt / d), zoom, [fk[0] + gs * (lt / d - 0.5), fk[1]], p.gerak, p.kuat ?? 1), 0, 0);
+    } else if (this.dalam[p.gambar]) g.drawImage(this.hidup.gambar(img, this.dalam[p.gambar], clamp(lt / d), zoom, [fk[0] + gs * (lt / d - 0.5), fk[1]], p.gerak, p.kuat ?? 1, p.buram ?? 0), 0, 0);
     else penuh(g, img, 0, 0, W, H, zoom, [fk[0] + gs * (lt / d - 0.5), fk[1]]);
     const v = g.createLinearGradient(0, H * 0.55, 0, H); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.66)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
     const v2 = g.createLinearGradient(0, 0, 0, H * 0.32); v2.addColorStop(0, 'rgba(0,0,0,0.5)'); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(0, 0, W, H);

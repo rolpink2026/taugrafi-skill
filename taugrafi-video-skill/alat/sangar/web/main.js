@@ -99,7 +99,7 @@ async function mulai() {
     for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { sfx(g.t - 0.45, 'jatuh', 0.7); sfx(g.t, 'dug'); if (g.label !== false) sfx(g.t + 0.42, 'pop', 0.7); }
     if (a.sungai_t != null) sfx(a.sungai_t, 'air', 0.8);
   });
-  if (raksasa) for (const q of raksasa.L) { const t0 = q.o.t ?? lap.pins[q.nama]?.t; if (t0 == null) continue; sfx(t0 - 0.02, 'dentum', 0.9); sfx(t0, 'hantam', 0.6); gempa.push({ t: t0, d: 0.7, kuat: 0.16 }); if (q.o.belah !== false) { sfx(t0 + (q.o.belah ?? 0.75), 'krek', 1); sfx(t0 + (q.o.belah ?? 0.75), 'sabet', 0.6); } }   // durian raksasa mendarat lalu terbelah
+  if (raksasa) for (const q of raksasa.L) { const t0 = q.o.t ?? lap.pins[q.nama]?.t; if (t0 == null) continue; sfx(t0 - 0.02, 'dentum', 0.9); sfx(t0, 'hantam', 0.6); if (q.o.belah !== false) { sfx(t0 + (q.o.belah ?? 0.75), 'krek', 1); sfx(t0 + (q.o.belah ?? 0.75), 'sabet', 0.6); } }   // durian raksasa mendarat lalu terbelah
   for (const r of D.peta.rute || []) if (r.t != null) sfx(r.t, r.putus ? 'kibas' : 'garis', r.putus ? 0.6 : 0.8);
   const ctaD = G.cta_durasi || 3.0;
   sfx(D.T - ctaD, 'whoosh'); sfx(D.T - ctaD + 1.35, 'klik'); sfx(D.T - ctaD + 1.4, 'ding'); sfx(D.T - ctaD + 1.42, 'kilau', 0.8);

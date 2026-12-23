@@ -14,9 +14,9 @@ export class FotoHidup {
   }
   tek(img, mip) { let t = this.T.get(img); if (!t) { t = new THREE.Texture(img); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = mip; t.minFilter = mip ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4; t.needsUpdate = true; this.T.set(img, t); } return t; }
   // k = kemajuan 0..1 popup; zoom & fokus sama artinya dengan penuh(); gerak = arah geser kamera virtual
-  gambar(img, dalam, k, zoom, fokus, gerak = [1, 0.35], kuat = 1) {
+  gambar(img, dalam, k, zoom, fokus, gerak = [1, 0.35], kuat = 1, buram = 0) {
     const ar = img.width / img.height, cw = Math.min(1, (W / H) / ar) / zoom, ch = Math.min(1, ar / (W / H)) / zoom, m = (f, s) => Math.min(1 - s / 2, Math.max(s / 2, f)), s = k * 2 - 1;
-    this.u.uF.value = this.tek(img, true); this.u.uD.value = this.tek(dalam, false); this.u.uS.value.set(cw, -ch); this.u.uP.value.set(m(fokus[0], cw), m(fokus[1], ch)); this.u.uG.value.set(gerak[0] * 0.060 * s * cw * kuat, gerak[1] * 0.040 * s * ch * kuat); this.u.uZ.value = (0.05 + 0.20 * k) * kuat; this.u.uK.value = 1;
+    this.u.uF.value = this.tek(img, true); this.u.uD.value = this.tek(dalam, false); this.u.uS.value.set(cw, -ch); this.u.uP.value.set(m(fokus[0], cw), m(fokus[1], ch)); this.u.uG.value.set(gerak[0] * 0.060 * s * cw * kuat, gerak[1] * 0.040 * s * ch * kuat); this.u.uZ.value = (0.05 + 0.20 * k) * kuat; this.u.uK.value = buram;      // latar buram hanya bila diminta: penonton menganggapnya foto pecah
     this.r.render(this.sc, this.cam); return this.r.domElement;
   }
 }
