@@ -1,0 +1,37 @@
+# Contoh: 14 Toko Durian Premium se-Jawa (Bumi 3D)
+
+**Status: draf, menunggu persetujuan pemesan.** Sebelum disetujui, gaya ini belum masuk `daftar-gaya.md`; jangan dipakai sebagai bawaan.
+
+Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute kuning, cuplikan pembuka) dengan peta yang diganti seluruhnya: bumi utuh dari 1.200 km sampai atap rumah tanpa ganti gambar, kota tiga dimensi dari denah bangunan asli, durian raksasa jatuh lalu terbelah di titik toko, dan foto yang bergerak menurut kedalamannya. Naskah: `taugrafi-skill/contoh/20-daftar-durian-premium-jawa.md`. Sumber foto: `sumber_foto.md`.
+
+## Yang membuatnya berbeda
+
+| Bagian | Cara |
+|---|---|
+| Peta | `peta.bumi` (`web/bumi.js`): ubin Esri z7–z19 dipilih menurut jarak kamera, antartingkat dilebur halus; relief, laut, lengkung bumi, awan |
+| Kota | `siapkan_bumi.py … data`: denah Overture, tinggi Google Open Buildings 2.5D, atap dari citra, pohon, mobil, bayangan searah matahari pada citra |
+| Durian raksasa | `penanda["NAMA"].durian = {jenis, jari_m, belah, t}`; jenis: musangking, blackthorn, bawor, montong, anyep |
+| Tengara | `peta.bumi.tengara = [{jenis:"monas", lonlat, bersih_m}]`; bangunan OSM di tempat itu dibuang |
+| Foto hidup | `gaya.foto_hidup` + `kedalaman.py <folder foto>` (Depth Anything V2 Small) → `<foto>.dalam.png`; popup `layar` memakai `kuat`, `gerak` |
+| Kartu kaca | `gaya.kaca` |
+| Judul ganda | popup `{"jenis":"judul","teks","pemicu","durasi","y"}` |
+| Kamera | `terbang()` di `buat_storyboard.py`: naik, melaju, turun; kecepatan zoom dibatasi ±3,5 per detik, puncak = jarak ÷ (lama × 0,58) km, jeda adegan 1,2–1,3 dtk sebelum terbang jauh |
+
+## Membuat ulang
+
+1. `titik.json` (kota yang didarati) → `python siapkan_bumi.py <proyek> data` (paket: overturemaps, rasterio, shapely, scipy, pillow, mapbox-vector-tile). ±5 detik per kota.
+2. Rute antarkota: `rute_<nama>.json` dari router.project-osrm.org (urutan di `titik.json`, geometri penuh).
+3. Foto ke `foto/` (potongan 9:16, lebar ≥ 600 px), lalu `kedalaman.py foto`.
+4. Suara draf (`tts.py`), `buat_storyboard.py`, `siapkan3d.py storyboard.json`; ulangi sekali supaya waktu kata terukur dipakai.
+5. `render3d.mjs <proyek> --ubin 6` → `siapkan_bumi.py <proyek> ubin` (±13 ribu ubin, ±10 menit). **Ulangi setiap kali jalur kamera berubah**; ubin yang belum ada diganti ubin induk yang lebih buram.
+6. Potret dulu detik-detik penting, baru render (±2,8 dtk per frame per proses, 3 proses: ±70 menit untuk 137 detik), lalu `intro_cuplikan.py`.
+
+## Pelajaran
+
+- Kamera yang mendarat harus berakhir **di titik toko**, bukan di ujung rute OSRM (tepi jalan terdekat), kalau tidak duriannya melenceng dari tengah.
+- Garis rute memudar begitu durian mendarat (`rute.hilang`), dan durian digambar sesudah garis.
+- Awan hanya terlihat dari atas ±10 km; lebih rendah dari itu layar jadi putih.
+- Label pin dimatikan bila judul adegannya sama dengan nama toko.
+- Tiga toko satu kota: mendarat di satu toko, lalu naik sampai ketiga pin muat di atas papan daftar.
+
+Titik perkiraan (jangan didekati sampai satu rumah): D-King (±750 m), Bawor Sarno (±400 m), Durian Bali Jogja dan Garasi Thooyib (±350 m).
