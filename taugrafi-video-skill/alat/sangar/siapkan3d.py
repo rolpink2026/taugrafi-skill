@@ -35,7 +35,7 @@ GAP = SB.get("jeda_antar_adegan", 0.3)
 t = SB.get("mulai", 0.5); SC = []
 for i, s in enumerate(SB["adegan"]):
     wav = P(s.get("wav", f"vo/{i}.wav")); d = dur(wav)
-    SC.append(dict(s, i=i, t0=round(t, 3), vo_d=round(d, 3), wav=wav)); t += d + GAP
+    SC.append(dict(s, i=i, t0=round(t, 3), vo_d=round(d, 3), wav=wav)); t += d + s.get("jeda", GAP)
 for i in range(len(SC) - 1): SC[i]["t1"] = SC[i + 1]["t0"]
 SC[-1]["t1"] = round(t + SB.get("ekor", 2.6), 3)
 TOTAL = SC[-1]["t1"]
@@ -360,7 +360,7 @@ if cfg3.get("bangunan"):
     bangunan = bangunan_osm(near, fk, cfg3)
 
 # ------------------------------------------------------------------ salah tulis yang biasanya lolos tanpa pesan
-POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan")
+POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul")
 WARNA = ("oranye", "hijau", "biru", "merah", "kuning", "ungu", "tosca", "pink", "emas", "putih")
 def periksa(x, letak):
     if isinstance(x, list): [periksa(v, letak) for v in x]

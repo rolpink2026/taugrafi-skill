@@ -257,6 +257,7 @@ export class Lapisan {
       R.a.material.opacity = t >= (R.r.t || 0) ? 1 : 0; R.h.material.opacity = 0.45 * R.a.material.opacity;
       if (R.r.putus) R.a.material.dashOffset = -t * (R.r.alir ?? 0) * this.R;
       R.a.material.color.copy(R.c0).multiplyScalar(0.45 + 0.55 * this.rendah); R.h.material.opacity *= 0.3 + 0.7 * this.rendah;
+      if (R.r.hilang != null) { const f = 1 - clamp((t - (R.r.t || 0) - R.r.hilang) / 0.5); R.a.material.opacity *= f; R.h.material.opacity *= f; }      // garis memudar sekian detik sesudah mulai
       const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0) && (R.r.kepala !== false) && p < 1; R.ikon.position.set(q[0], q[1] + this.up * (R.r.kepala_naik ?? 1), q[2]);
       R.ikon.scale.setScalar(0.06 * cam.position.distanceTo(R.ikon.position));
     }

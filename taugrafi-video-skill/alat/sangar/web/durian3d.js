@@ -6,8 +6,8 @@ import { clamp, E, hash, rng, smooth } from './util.js';
 // warna: pangkal duri, tengah, ujung, daging (sRGB); bentuk: lebar, tinggi, jumlah & panjang duri
 export const RAGAM = {
   musangking: { w: ['#4d5a26', '#a3a856', '#c9b074'], d: '#f7b90a', lebar: 0.80, n: 640, duri: 0.150 },
-  blackthorn: { w: ['#434f33', '#8f9468', '#4a3b2c'], d: '#f07a0c', lebar: 0.94, n: 880, duri: 0.125 },
-  bawor: { w: ['#5a5a28', '#b0a357', '#c69a5a'], d: '#f29a1a', lebar: 0.86, n: 700, duri: 0.142 },
+  blackthorn: { w: ['#434f33', '#8f9468', '#4a3b2c'], d: '#f29412', lebar: 0.94, n: 880, duri: 0.125 },
+  bawor: { w: ['#5a5a28', '#b0a357', '#c69a5a'], d: '#f0a43a', lebar: 0.86, n: 700, duri: 0.142 },
   montong: { w: ['#75652f', '#c2ad62', '#b8904f'], d: '#f8dd86', lebar: 0.74, n: 600, duri: 0.165 },
   anyep: { w: ['#4a5128', '#8d9150', '#94845a'], d: '#d9d2b4', lebar: 0.80, n: 640, duri: 0.150 },
 };
@@ -68,7 +68,7 @@ export class DurianRaksasa {
   buat(q) {
     const j = q.o.jenis || 'musangking', R = RAGAM[j] || RAGAM.musangking; if (!this.geo[j]) this.geo[j] = [kulit(R, 2), isi(R, 2)]; const [k, i] = this.geo[j], U = this.peta.uni; q.g = new THREE.Group(); q.bag = [];
     for (const s of [1, -1]) { const P = new THREE.Group(), u = { uSun: U.uSunK || U.uSun, uKabut: U.uKabut, uCam: U.uCam, uExpo: U.uExpo, uRapat: U.uRapat, uW0: { value: lin(R.w[0]) }, uW1: { value: lin(R.w[1]) }, uW2: { value: lin(R.w[2]) }, uDg: { value: lin(R.d) }, uPotong: { value: s }, uLb: { value: R.lebar } };
-      const a = new THREE.Mesh(k, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide })), b = new THREE.Mesh(i, a.material); if (s > 0) b.rotation.y = Math.PI; a.position.y = b.position.y = 1; for (const m of [a, b]) { m.frustumCulled = false; m.renderOrder = 3; P.add(m); } q.g.add(P); q.bag.push({ P, b, s }); }
+      const a = new THREE.Mesh(k, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true })), b = new THREE.Mesh(i, a.material); if (s > 0) b.rotation.y = Math.PI; a.position.y = b.position.y = 1; for (const m of [a, b]) { m.frustumCulled = false; m.renderOrder = 8; P.add(m); } q.g.add(P); q.bag.push({ P, b, s }); }
     q.g.visible = false; this.scene.add(q.g); q.dasar = this.peta.v3(...q.p.lonlat, 0);
   }
   tick(t, cam, pins) {

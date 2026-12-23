@@ -11,6 +11,20 @@ import { merc } from './peta.js';
 const KM_EQ = 40075.016686, RB = 6371;
 const kunci = (z, x, y) => z + '_' + x + '_' + y;
 
+// tengara kota (opsional): peta.bumi.tengara = [{"jenis":"monas","lonlat":[..],"bersih_m":70}] ; ukuran asli dalam meter, bangunan OSM di tempat itu dibuang
+function badan(U, L, warna, kilap = 0) {      // L = [[tinggi, setengah lebar], ...] penampang persegi
+  const P = [], N = [], I = []; const k = Math.PI / 4;
+  for (let i = 0; i < L.length - 1; i++) for (let s = 0; s < 4; s++) { const [h0, r0] = L[i], [h1, r1] = L[i + 1], a = k + s * Math.PI / 2, b = a + Math.PI / 2, q = Math.SQRT2, T = (r, u, h) => [Math.cos(u) * r * q, h, Math.sin(u) * r * q], v = [T(r0, a, h0), T(r0, b, h0), T(r1, b, h1), T(r1, a, h1)], m = (a + b) / 2, dn = r0 - r1, dh = Math.max(h1 - h0, 1e-6), l = Math.hypot(dn, dh), n = [Math.cos(m) * dh / l, dn / l, Math.sin(m) * dh / l], c = P.length / 3; for (const w of v) { P.push(...w); N.push(...n); } I.push(c, c + 2, c + 1, c, c + 3, c + 2); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...U, uW: { value: new THREE.Color(warna) }, uKl: { value: kilap } }, vertexShader: 'varying vec3 vN, vP; void main(){ vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.0); vP = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
+    fragmentShader: 'uniform vec3 uSun, uW, uKabut, uCam; uniform float uRapat, uKl, uExpo; varying vec3 vN, vP; void main(){ vec3 n = normalize(vN), v = normalize(uCam - vP); float l = max(dot(n, uSun), 0.0), s = pow(max(dot(n, normalize(uSun + v)), 0.0), 24.0); vec3 c = uW*(0.34 + 0.86*l)*uExpo*0.8 + uKl*s*vec3(1.0,0.85,0.5); gl_FragColor = vec4(mix(c, uKabut, 1.0 - exp(-distance(uCam, vP)*uRapat)), 1.0); }' }));
+  m.frustumCulled = false; m.renderOrder = 1; return m;
+}
+const TENGARA = {
+  monas(U, EB) { const g = new THREE.Group(), k = 1 / 1000, q = L => L.map(([h, r]) => [h * k * EB, r * k]);
+    g.add(badan(U, q([[0, 58], [3, 58], [3, 0.1]]), '#a9a294'), badan(U, q([[3, 9], [8, 11], [13, 16], [17, 22.5], [19, 22.5], [19, 0.1]]), '#d9d5cb'), badan(U, q([[19, 6.4], [30, 4.8], [50, 3.7], [80, 2.9], [108, 2.5], [112, 3.2], [115, 5.4], [117.5, 5.4], [117.5, 0.1]]), '#efece4'));
+    g.add(badan(U, q([[117.5, 1.6], [120, 3.0], [124, 3.2], [128, 2.0], [132, 0.2]]), '#f2b632', 0.9)); return g; },
+};
 export class Bumi {
   constructor(D, base) {
     this.D = D; this.base = base; this.B = D.peta.bumi; this.G = D.gaya || {};
@@ -117,8 +131,8 @@ export class Bumi {
     }
     this.langit.position.copy(cam.position); this.langit.scale.setScalar(Math.min(cam.far * 0.92, 60000) / 100);
     // awan: samar saat kamera dekat tanah, penuh dari ketinggian; bergerak pelan; menembus lapisan = putih sesaat
-    const y = cam.position.y, g = this.G.awan_bumi ?? 0.85, H = this.tinggiAwan; U.uAwanB.value.set(t * 0.012, t * 0.004); U.uAwanA.value = g * smooth(1.2, 6, y);
-    for (const a of this.awan) { const jauh = Math.min(900 + y * 10, 5200); a.position.set(cam.position.x, a.userData.h, cam.position.z); a.scale.set(jauh, 1, jauh); const dy = Math.abs(y - a.userData.h); a.material.uniforms.uA2.value = g * (y > a.userData.h ? smooth(a.userData.h, a.userData.h * 2.2, y) : smooth(a.userData.h, a.userData.h * 0.4, y) * 0.25); a.visible = a.material.uniforms.uA2.value > 0.01; void dy; }
+    const y = cam.position.y, g = this.G.awan_bumi ?? 0.85, H = this.tinggiAwan; U.uAwanB.value.set(t * 0.012, t * 0.004); U.uAwanA.value = g * smooth(5, 45, y) * (1 - 0.5 * smooth(150, 700, y));
+    for (const a of this.awan) { const jauh = Math.min(900 + y * 10, 5200); a.position.set(cam.position.x, a.userData.h, cam.position.z); a.scale.set(jauh, 1, jauh); a.material.uniforms.uA2.value = g * (y > a.userData.h ? smooth(a.userData.h * 1.15, a.userData.h * 12, y) * (1 - 0.45 * smooth(150, 700, y)) : smooth(a.userData.h, a.userData.h * 0.4, y) * 0.25); a.visible = a.material.uniforms.uA2.value > 0.01; }
     this.kabutAwan = g * Math.exp(-(((y - H) / (H * 0.16)) ** 2));
     let dk = null; for (const K of this.kota) if (K.g) { K.g.visible = K.dekat; if (K.dekat) { const q = Math.hypot(cam.position.x - K.xz[0], cam.position.z - K.xz[1]); if (!dk || q < dk[0]) dk = [q, K]; } }
     U.uSA.value = dk && dk[1].rt ? 1 : 0; if (U.uSA.value) { U.uSd.value = dk[1].rt.depthTexture; U.uSM.value.copy(dk[1].U.uSM.value); U.uSunK.value.copy(dk[1].U.uSun.value); }
@@ -155,9 +169,10 @@ export class Bumi {
     const jadikan = () => { if (!I.length) return; const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); q.setAttribute('aT', new THREE.Float32BufferAttribute(T, 4)); q.setIndex(I);
       const m = new THREE.Mesh(q, new THREE.ShaderMaterial({ uniforms: U, vertexShader: VS_KOTA, fragmentShader: FS_KOTA })); m.position.set(cx, 0, cz); m.frustumCulled = false; m.renderOrder = 1; g.add(m); P = []; N = []; T = []; I = []; C = 0; };
     const v = (x, y, z, n, a, b, c, e) => { P.push(x, y, z); N.push(n[0], n[1], n[2]); T.push(a, b, c, e); return C++; };
-    let jml = 0;
+    let jml = 0; const tg = (this.B.tengara || []).map(m => { const [x, z] = this.xz(...m.lonlat); return { m, x, z, r: (m.bersih_m ?? 60) / 1000 }; }).filter(q => Math.hypot(q.x - cx, q.z - cz) < 2.5);
     for (let i = 0; i < d.length;) {
       const n = d[i], H = d[i + 1] * EB / 1000, at = d[i + 2], w = d[i + 3], p = []; for (let k = 0; k < n; k++) p.push([d[i + 4 + 2 * k], d[i + 5 + 2 * k]]); i += 4 + 2 * n; jml++;
+      if (tg.some(q => Math.hypot(p.reduce((a, c) => a + c[0], 0) / n + cx - q.x, p.reduce((a, c) => a + c[1], 0) / n + cz - q.z) < q.r)) continue;      // diganti model tengara
       let b = 1e9; for (const q of p) b = Math.min(b, this.h(cx + q[0], cz + q[1])); const y0 = b - 0.002, y1 = b + H; let s = 0;
       for (let k = 0; k < n; k++) {      // dinding: aT = (meter mendatar, tinggi meter, warna, 0)
         const a = p[k], q = p[(k + 1) % n], L = Math.hypot(q[0] - a[0], q[1] - a[1]); if (L < 1e-5) continue; const nn = [-(q[1] - a[1]) / L, 0, (q[0] - a[0]) / L], hm = d[i - 4 - 2 * n + 1];
@@ -168,11 +183,12 @@ export class Bumi {
         const o = q.map(c => [m[0] + (c[0] - m[0]) * ov, m[1] + (c[1] - m[1]) * ov]), ux = (q[1][0] - q[0][0]) / pj, uz = (q[1][1] - q[0][1]) / pj, r = Math.max(0.02, (pj - lb * (at > 1 ? 0.15 : 0.85)) / 2), yr = y1 + lb * 0.30 * EB, r1 = [m[0] - ux * r, m[1] - uz * r], r2 = [m[0] + ux * r, m[1] + uz * r];
         const muka = pts => { const a = pts[0], b = pts[1], c = pts[2], e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; let nn = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const L = Math.hypot(...nn) || 1; nn = nn.map(x => x / L * (nn[1] < 0 ? -1 : 1)); const id = pts.map(c => v(c[0], c[1], c[2], nn, 0, 0, w, -1)); for (let k = 1; k < id.length - 1; k++) I.push(id[0], id[k], id[k + 1]); };
         const y = y1 - 0.0002; muka([[o[0][0], y, o[0][1]], [o[1][0], y, o[1][1]], [r2[0], yr, r2[1]], [r1[0], yr, r1[1]]]); muka([[o[2][0], y, o[2][1]], [o[3][0], y, o[3][1]], [r1[0], yr, r1[1]], [r2[0], yr, r2[1]]]); muka([[o[1][0], y, o[1][1]], [o[2][0], y, o[2][1]], [r2[0], yr, r2[1]]]); muka([[o[3][0], y, o[3][1]], [o[0][0], y, o[0][1]], [r1[0], yr, r1[1]]]);
-      } else { const t = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q[0], q[1])), []), id = p.map(q => v(q[0], y1, q[1], [0, 1, 0], 0, 0, w, -1)); for (const f of t) I.push(id[f[0]], id[f[1]], id[f[2]]); }
+      } else { const t = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q[0], q[1])), []), id = p.map(q => v(q[0], y1, q[1], [0, 1, 0], 0, 0, w, -1)); for (const f of t) { const [a, b, c] = f.map(k => p[k]), hadap = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]); if (hadap > 0) I.push(id[f[0]], id[f[1]], id[f[2]]); else I.push(id[f[0]], id[f[2]], id[f[1]]); } }      // selalu menghadap ke atas
       if (C > potong) jadikan();
     }
     jadikan(); let np = 0;
     if (K.pohon) np = await this.tanamPohon(K, U);
+    for (const q of tg) if (TENGARA[q.m.jenis]) { const o = TENGARA[q.m.jenis](U, EB); o.position.set(q.x, this.h(q.x, q.z), q.z); o.rotation.y = (q.m.putar || 0) * Math.PI / 180; g.add(o); }
     this.bayangkan(K);
     if (K.jalan) this.isiLalin(K);
     console.log(`[sangar] kota ${K.nama}: ${jml} bangunan, ${np} pohon`);

@@ -164,6 +164,7 @@ export class Hamparan {
     }
     for (const a of D.adegan) if (t >= a.t0 - 0.05 && t < a.t1 + 0.05) {
       this.judul(t, a);
+      for (const p of a.popup || []) if (p.jenis === 'judul' && t < p.t + p.durasi) this.judul(t, { ...a, judul: p.teks, judul_t: p.t, judul_y: p.y ?? 330, tutup: p.t + p.durasi });   // judul tambahan dalam satu adegan
       const ps = a.pils || (a.pil ? [a.pil] : []);
       ps.forEach((p, i) => this.pil(t, a, p, ps[i + 1] ? ps[i + 1].t : null));
     }
@@ -209,7 +210,7 @@ export class Hamparan {
   }
 
   awanPembuka(t) {
-    const d = this.G.awan_pembuka ?? ((this.G.pembuka ?? 'superhero') === 'superhero' ? 0.55 : 1.35); if (t > d) return;
+    const d = this.G.awan_pembuka ?? ((this.G.pembuka ?? 'superhero') === 'superhero' ? 0.55 : 1.35); if (t > d || d <= 0) return;
     const g = this.g, k = t / d;
     g.save();
     g.globalAlpha = 0.95 * (1 - E.outCubic(clamp(k / 0.55))); g.fillStyle = '#eef4fa'; g.fillRect(0, 0, W, H);
@@ -258,7 +259,7 @@ export class Hamparan {
     const kena = (r, L) => L.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
     const dipakai = [], urut = F.pins.filter(P => P.head).sort((a, b) => (b.labelA || 0) - (a.labelA || 0));
     for (const P of urut) {
-      const besar = P.labelA > 0.02, kecil = !besar && P.labelMini > 0 && this.G.label_tetap !== false;
+      const besar = P.labelA > 0.02, kecil = !besar && P.labelMini > 0 && this.G.label_tetap !== false && !this.D.peta.penanda?.[P.nama]?.tanpa_label;
       if (!besar && !kecil) continue;
       const q = F.proj(P.head); if (!q.on) continue;
       if (KR && q.x > KR[0] && q.x < KR[2] && q.y - 44 > KR[1] && q.y - 100 < KR[3]) continue;
@@ -346,6 +347,7 @@ export class Hamparan {
   }
 
   akhir(a) {   // adegan terakhir berakhir saat ajakan follow masuk
+    if (a.tutup) return a.tutup;
     const A = this.D.adegan; return a === A[A.length - 1] ? Math.min(a.t1, this.D.T - (this.G.cta_durasi || 3.0) + 0.25) : a.t1;
   }
   judul(t, a) {
