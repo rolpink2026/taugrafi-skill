@@ -37570,12 +37570,13 @@
      "zoom": 1.5,
      "fokus": [
       0.68,
-      0.66
+      0.5
      ]
     },
     {
      "jenis": "kilat",
      "kredit": "Titik perkiraan · Foto: Bronjong Durian",
+     "kredit_y": 1318,
      "pemicu": 5.28,
      "durasi": 4.18,
      "y": 1010,
@@ -39159,6 +39160,7 @@
     {
      "jenis": "kilat",
      "kredit": "Titik perkiraan · Foto: Durian Excellence, Collector, EL-Durian",
+     "kredit_y": 1318,
      "pemicu": 3.78,
      "durasi": 6.33,
      "y": 1010,

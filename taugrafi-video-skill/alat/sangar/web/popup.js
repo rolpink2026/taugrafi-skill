@@ -76,7 +76,7 @@ export class Popup {
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'belah') this.belah(g, t, p);
   }
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
-    const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30; rr(g, W - w - 36, 300, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, W - w / 2 - 36, 319); g.restore();
+    const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
   atas(g, t, F) { for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
