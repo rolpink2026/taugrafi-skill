@@ -67,7 +67,7 @@ export class DurianRaksasa {
   }
   buat(q) {
     const j = q.o.jenis || 'musangking', R = RAGAM[j] || RAGAM.musangking; if (!this.geo[j]) this.geo[j] = [kulit(R, 2), isi(R, 2)]; const [k, i] = this.geo[j], U = this.peta.uni; q.g = new THREE.Group(); q.bag = [];
-    for (const s of [1, -1]) { const P = new THREE.Group(), u = { uSun: U.uSunK || U.uSun, uKabut: U.uKabut, uCam: U.uCam, uExpo: U.uExpo, uRapat: U.uRapat, uW0: { value: lin(R.w[0]) }, uW1: { value: lin(R.w[1]) }, uW2: { value: lin(R.w[2]) }, uDg: { value: lin(R.d) }, uPotong: { value: s }, uLb: { value: R.lebar } };
+    for (const s of [1, -1]) { const P = new THREE.Group(), u = { uSun: U.uSunK || U.uSun, uKabut: U.uKabut, uCam: U.uCam, uExpo: U.uExpo, uRapat: U.uRapat, uW0: { value: lin(R.w[0]) }, uW1: { value: lin(R.w[1]) }, uW2: { value: lin(R.w[2]) }, uDg: { value: lin(q.o.daging?.[s > 0 ? 0 : 1] || R.d) }, uPotong: { value: s }, uLb: { value: R.lebar } };
       const a = new THREE.Mesh(k, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true })), b = new THREE.Mesh(i, a.material); if (s > 0) b.rotation.y = Math.PI; a.position.y = b.position.y = 1; for (const m of [a, b]) { m.frustumCulled = false; m.renderOrder = 8; P.add(m); } q.g.add(P); q.bag.push({ P, b, s }); }
     q.g.visible = false; this.scene.add(q.g); q.dasar = this.peta.v3(...q.p.lonlat, 0);
   }

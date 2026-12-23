@@ -57,7 +57,7 @@ async function buka(tag) {
   if (gagal) throw new Error(gagal);
   return { browser, page };
 }
-const frameJPG = async (page, t, q = 0.92) => Buffer.from((await page.evaluate(([t, q]) => window.renderAt(t, q), [t, q])).split(',')[1], 'base64');
+const frameJPG = async (page, t, q = 0.92) => Buffer.from((await page.evaluate(([t, q, p]) => (p ? window.renderPolos : window.renderAt)(t, q), [t, q, has('polos')])).split(',')[1], 'base64');      // --polos: tanpa teks & panel (bahan sampul)
 
 // ---------------------------------------------------------------- mode
 const D = fs.existsSync(path.join(PROJ, 'proyek3d.json')) ? JSON.parse(fs.readFileSync(path.join(PROJ, 'proyek3d.json'), 'utf8')) : {};

@@ -27,6 +27,8 @@ Turunan Jelajah Popup (popup foto, kartu info, rute kuning), tetapi petanya bumi
 | 9 | Suara dan gabung | `audio3d.py <proyek>`, lalu ffmpeg `-crf 20 -maxrate 20M` |
 | 10 | Final | sesudah user bilang oke: VO Citra (`VO_FINAL=1`), ukur ulang waktu kata, ulangi langkah 5–9 |
 
+**Sampul:** buatkan sekalian saat final (user memintanya): `contoh/durian_premium_jawa/sampul/` (benda raksasa + landmark, judul dari hook).
+
 ## Ciri khas yang tidak boleh hilang
 
 - **Benda raksasa mendarat** di lokasi (`penanda.durian`: jenis, `jari_m`, `belah`, `t`): jatuh, debu, gelombang kejut, zona cahaya warna toko, lalu terbelah memperlihatkan dagingnya. Untuk topik lain buat bendanya di `web/durian3d.js`.

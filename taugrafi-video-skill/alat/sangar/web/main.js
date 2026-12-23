@@ -180,6 +180,7 @@ async function mulai() {
 
   window.posisiPin = (nama, t) => { render(t); const p = Object.values(lap.pins).find(x => x.nama === nama); return p && p.head ? proj(p.head) : null; };   // titik pin di layar (transisi intro)
   window.renderAt = async (t, q = 0.92) => { if (peta.siap) { kam.pose(t, hentak, guncang, gempa); await peta.siap(kam.cam); } return render(t).toDataURL('image/jpeg', q); };
+  window.renderPolos = async (t, q = 0.96) => { if (peta.siap) { kam.pose(t, hentak, guncang, gempa); await peta.siap(kam.cam); } render(t); return renderer.domElement.toDataURL('image/jpeg', q); };   // gambar 3D saja tanpa teks & panel (sampul)
   window.ubinPerlu = (T) => { const S = new Set(); for (const t of T) { kam.pose(t, hentak, guncang, gempa); for (const k of peta.perlu(kam.cam)) S.add(k); } return [...S]; };   // rencana unduh ubin (gaya Bumi 3D)
   // potret 3D (untuk polaroid): {t, penanda|lon/lat, jarak_km, miring, arah, fov} -> JPEG tanpa teks
   window.renderPotret = async (P) => {
