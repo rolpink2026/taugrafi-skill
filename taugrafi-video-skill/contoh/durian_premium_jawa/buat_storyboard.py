@@ -63,7 +63,7 @@ def ke(k, sebelum, tiba, pk=None, dari=None, adegan=None, **o):
 # ---------------------------------------------------------------- isi adegan
 def pil(teks, warna, t): return dict(teks=teks, warna=warna, pemicu=t)
 def layar(n, t, d, pin=None, kr=None, **k): return dict(jenis='layar', gambar=foto(n), pemicu=round(t, 2), durasi=round(d, 2), kredit=kr, **(dict(penanda=pin) if pin else {}), **k)
-def info(t, sampai, **k): return dict(pemicu=round(t, 2), durasi=round(sampai - t, 2), y=k.pop('y', 985), cap_y=-34, **k)
+def info(t, sampai, **k): return dict(pemicu=round(t, 2), durasi=round(sampai - t, 2), y=k.pop('y', 985), cap_y=-34, cepat=k.pop('cepat', 1.8), **k)
 def stiker(teks, t, d, **k): return dict(jenis='stiker', teks=teks, pemicu=round(t, 2), durasi=round(d, 2), **k)
 def G_(k, t, **o): return dict(penanda=NM.get(k, k), pemicu=round(t, 2), **o)
 peta = lambda p, *g: dict(lon=p[0], lat=p[1], zoom=15, gumpalan=list(g))
@@ -82,7 +82,7 @@ kunci(tt('alasan', lepas('alasan')), (111.6, -7.3), 1050, 30, ARAH['v'] + 8, 'in
 def mendarat(k, tiba, adegan=None): PINA[NM[k]]['durian'] = dict(jenis=PN[k][3], jari_m=50, belah=.60, t=round(tt(adegan or k, tiba + .15), 3)); return G_(k, tiba + .15, label=False)
 a, b = 2.35, l('nyidam'); terbang([(111.6, -7.3), TI['nyidam']], tt('alasan', lepas('alasan')), tt('nyidam', a), 1050, DP, None, a1=-20, m0=30, off0=0, garis=False)
 tc = tk('nyidam', 'cicipnya', 3.4); s('nyidam').update(judul='NYIDAM DUREN', judul_pemicu=a - .2, pil=[pil('MULYOSARI · SURABAYA', 'oranye', 'Surabaya,')], peta=peta(TI['nyidam'], mendarat('nyidam', a)), popup=[layar('nyidam1', max(tc, a + 1.55), 2.0, NM['nyidam'], 'Foto: YouTube Neza094', fokus=[.5, .5]), stiker('DITUKAR!', tk('nyidam', 'ditukar', 7.4) - .1, 1.0, x=835, y=905, fs=48, warna='hijau', rot=.08)],
-  info=[info(max(tc, a + 1.55) + 2.0, lepas('nyidam') + .05, nama='Nyidam Duren', lokasi='Mulyosari & Darmo, Surabaya', nomor=1, warna='oranye', rating=4.8, ulasan=2300, foto=foto('nyidam2'), kredit='NYIDAM DUREN', baris=[dict(ikon='jam', teks='09.00–23.50'), dict(ikon='cek', teks='Cicip satu biji')])]); putar(tt('nyidam', lepas('nyidam')), TI['nyidam'], 34)
+  info=[info(max(tc, a + 1.55) + 2.0, lepas('nyidam') + .05, nama='Nyidam Duren', lokasi='Mulyosari & Darmo, Surabaya', warna='oranye', rating=4.8, ulasan=2300, foto=foto('nyidam2'), kredit='NYIDAM DUREN', baris=[dict(ikon='jam', teks='09.00–23.50'), dict(ikon='cek', teks='Cicip satu biji')])]); putar(tt('nyidam', lepas('nyidam')), TI['nyidam'], 34)
 # 4 Tom Durian
 def toko(k, sebelum, tiba, judul, pils, foto_, info_, jarak_foto=1.45, lama=1.7, putar_=30, foto_di=None, **o):
     ke(k, sebelum, tiba, **o); T = l(k); tf = tiba + jarak_foto

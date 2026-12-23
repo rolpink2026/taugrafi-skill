@@ -474,12 +474,12 @@ export class Hamparan {
   // kartu info lokasi (opsional, adegan.info = [{pemicu, nama, lokasi, nomor, warna, rating, ulasan, baris:[{ikon,teks}], cap, foto, kredit, durasi, y}])
   // masuk pegas dari bawah, kilau menyapu, nomor pin meletup, bintang jatuh berputar lalu MENANCAP satu per satu (percikan + riak),
   // angka rating & ulasan menghitung naik, chip info muncul bergantian, cap stempel menghantam (kartu bergetar); keluar meluncur ke samping
-  info(t) {
+  info(tt) {
     const g = this.g;
     for (const a of this.D.adegan) for (const f of a.info || []) {
-      const d = f.durasi ?? 4.6, lt = t - f.t; if (lt < 0 || lt > d + 0.6) continue;
+      const d = f.durasi ?? 4.6, lr = tt - f.t; if (lr < 0 || lr > d + 0.6) continue; const t = f.cepat ? f.t + lr * f.cepat : tt, lt = t - f.t;      // cepat: isi kartu muncul lebih cepat (kartu yang tampil singkat)
       const col = warna(f.warna || 'oranye'), img = f.foto ? this.foto[f.foto] : null;
-      const kin = spring(lt, 1.6, 0.5), kout = prog(t, f.t + d, 0.5, E.inCubic);
+      const kin = spring(lt, 1.6, 0.5), kout = prog(tt, f.t + d, 0.5, E.inCubic);
       const w = f.lebar || 960, pw = img ? 232 : 0, rows = Math.ceil((f.baris || []).length / 2), hasR = f.rating != null;
       const h = Math.max(img ? 272 : 0, 112 + (hasR ? 78 : 0) + rows * 62 + 20);
       const capT = f.t + 2.35, capHit = f.cap ? pulse(t - capT - 0.16, 0.35) : 0;

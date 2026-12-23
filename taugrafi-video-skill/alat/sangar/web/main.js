@@ -91,9 +91,9 @@ async function mulai() {
     for (const f of a.foto || []) sfx(f.t, 'kibas', 0.9), sfx(f.t + 0.35, 'jepret', 0.8);
     for (const f of a.info || []) {      // kartu info: kibas masuk, tiap bintang menancap (dug), ding, chip pop, cap hantam
       sfx(f.t, 'kibas', 0.8);
-      if (f.rating != null) { for (let b = 0; b < Math.ceil(Math.min(5, f.rating)); b++) sfx(f.t + 0.55 + b * 0.17 + 0.2, 'dug', 0.45); sfx(f.t + 1.45, 'ding', 0.7); }
-      (f.baris || []).forEach((_, j) => sfx(f.t + 1.45 + j * 0.2, 'pop', 0.45));
-      if (f.cap) sfx(f.t + 2.5, 'hantam', 0.9);
+      if (f.rating != null) { for (let b = 0; b < Math.ceil(Math.min(5, f.rating)); b++) sfx(f.t + (0.55 + b * 0.17 + 0.2) / (f.cepat || 1), 'dug', 0.45); sfx(f.t + 1.45 / (f.cepat || 1), 'ding', 0.7); }
+      (f.baris || []).forEach((_, j) => sfx(f.t + (1.45 + j * 0.2) / (f.cepat || 1), 'pop', 0.45));
+      if (f.cap) sfx(f.t + 2.5 / (f.cepat || 1), 'hantam', 0.9);
     }
     if (a.kembang_api_t != null) for (let b = 0; b < 7; b++) { sfx(a.kembang_api_t + b * 0.5, 'roket', 0.6); sfx(a.kembang_api_t + b * 0.5 + 0.35, 'ledak', 0.8); }
     for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { sfx(g.t - 0.45, 'jatuh', 0.7); sfx(g.t, 'dug'); if (g.label !== false) sfx(g.t + 0.42, 'pop', 0.7); }

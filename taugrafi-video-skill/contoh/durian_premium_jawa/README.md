@@ -14,6 +14,7 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 | Tengara | `peta.bumi.tengara = [{jenis:"monas", lonlat, bersih_m}]`; bangunan OSM di tempat itu dibuang |
 | Foto hidup | `gaya.foto_hidup` + `kedalaman.py <folder foto>` (Depth Anything V2 Small) → `<foto>.dalam.png`; popup `layar` memakai `kuat`, `gerak` |
 | Kartu kaca | `gaya.kaca` |
+| Kartu info singkat | `info[].cepat` (1,8): bintang, angka, dan jam muncul lebih cepat supaya sempat dibaca |
 | Judul ganda | popup `{"jenis":"judul","teks","pemicu","durasi","y"}` |
 | Kamera | `terbang()` di `buat_storyboard.py`: naik, melaju, turun; kecepatan zoom dibatasi ±3,5 per detik, puncak = jarak ÷ (lama × 0,58) km, jeda adegan 1,2–1,3 dtk sebelum terbang jauh |
 
@@ -24,7 +25,7 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 3. Foto ke `foto/` (potongan 9:16, lebar ≥ 600 px), lalu `kedalaman.py foto`.
 4. Suara draf (`tts.py`), `buat_storyboard.py`, `siapkan3d.py storyboard.json`; ulangi sekali supaya waktu kata terukur dipakai.
 5. `render3d.mjs <proyek> --ubin 6` → `siapkan_bumi.py <proyek> ubin` (±13 ribu ubin, ±10 menit). **Ulangi setiap kali jalur kamera berubah**; ubin yang belum ada diganti ubin induk yang lebih buram.
-6. Potret dulu detik-detik penting, baru render (±2,8 dtk per frame per proses, 3 proses: ±70 menit untuk 137 detik), lalu `intro_cuplikan.py`.
+6. Potret dulu detik-detik penting, baru render (±2,8 dtk per frame per proses, 3 proses: ±70 menit untuk 137 detik), lalu `intro_cuplikan.py`. Pakai `render_bertahap.sh <proyek> utama.mp4`: bila mesin restart, ulangi perintahnya dan potongan yang sudah jadi dilewati.
 
 ## Pelajaran
 
