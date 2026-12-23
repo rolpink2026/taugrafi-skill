@@ -17,3 +17,49 @@
 [Ragam] Bingung pilih yang mana? Musang King itu manis, tapi pahitnya nendang. Black Thorn lebih creamy, pahitnya tipis. Bawor tebal dan legit. Kalau kamu nggak suka pahit, ambil Montong saja.
 [Tips] Sebelum dibelah, tanya dulu garansinya. Terus minta cicip, dan tanya harga per kilonya, biar nggak kaget.
 [Penutup] Jadi, kamu tim Musang King, Black Thorn, Bawor, atau Montong? Tulis di komentar ya, dan simpan dulu videonya.
+
+## Caption
+
+Capek beli durian mahal, eh dalamnya anyep? 😩 Simpan daftar ini dulu, 14 toko durian premium se-Pulau Jawa 👇
+
+SURABAYA
+📍 Nyidam Duren, Mulyosari & Darmo · 4,8
+📍 Tom Durian, Ngagel · 4,9
+
+SOLO, SEMARANG, KLATEN
+📍 Garasi Durian Thooyib, Mojosongo · 4,9
+📍 Pasar Durian Official, Jl. Pemuda · 4,7
+📍 Durian Kenzo, Jl. Raya Solo-Jogja · 4,7
+
+JOGJA
+📍 Bronjong Durian, Maguwoharjo · 4,9
+📍 Durian Bali Jogja, Berbah · 4,9
+📍 D-King, Nologaten · 5,0 (baru 21 ulasan)
+
+BANYUMAS
+📍 Durian Bhineka Bawor Sarno, Kemranjen · 4,3
+
+BANDUNG
+📍 Durian Excellence, Jl. Supratman · 4,8
+📍 Collector Durian, Antapani · 4,8
+📍 Garasi Durian, Setiabudi · 4,9
+
+JAKARTA & TANGERANG
+📍 Duree, PIK 4,6 · Gading Serpong 4,9
+📍 Duren Kenji, Kota Tangerang · 4,7
+
+Biar peluang zonknya kecil: tanya garansi sebelum dibelah, minta cicip, lalu tanya harga per kilonya.
+
+Rating Google Maps per Desember 2026. Harga, stok, dan jam buka bisa berubah, apalagi pas libur Natal dan Tahun Baru, jadi hubungi tokonya dulu ya.
+
+Kamu tim Musang King, Black Thorn, Bawor, atau Montong? 👇
+
+#durian #durianpremium #musangking #blackthorn #kulinerjawa
+
+## Catatan fakta
+
+- Garansi yang boleh disebut: Nyidam Duren (ditukar bila tidak enak, IDN Times 2025), Duree (ganti 1:1 untuk buah yang dibuka di toko, halaman tanya jawab resmi), Duren Kenji (materi resmi "100% garansi uang kembali"). Toko lain tidak disebut bergaransi.
+- 14 toko, 16 titik (Nyidam Duren dan Duree masing-masing dua cabang). Rating di kartu Duree = cabang PIK karena kamera mendarat di sana.
+- D-King 5,0 selalu ditulis bersama jumlah ulasannya (21).
+- Garasi Thooyib dan D-King: tidak ada sumber selain Google Maps, jadi hanya lokasi, jam, dan rating.
+- Pak Sarno disebut "pencipta durian Bawor" tanpa keterangan lain.

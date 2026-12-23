@@ -11,7 +11,7 @@
   "mbps": 14
  },
  "judul_video": "14 Toko Durian Premium se-Jawa",
- "kredit": "Citra: Esri · Bangunan: Overture, Google Open Buildings · © OpenStreetMap · Rating: Google Maps",
+ "kredit": "Citra: Esri · Bangunan: Overture, Google Open Buildings · © OpenStreetMap · Rating: Google Maps, Des 2026",
  "label_wilayah": "",
  "kata_kunci": [
   "durian",
@@ -37497,22 +37497,22 @@
      "durasi": 2.86,
      "y": 985,
      "cap_y": -34,
-     "nama": "Duree PIK & Gading Serpong",
-     "lokasi": "Toko durian premium",
+     "nama": "Duree PIK",
+     "lokasi": "Soho Rodeo Drive, Jakarta Utara",
      "warna": "emas",
-     "rating": 4.9,
-     "ulasan": 257,
+     "rating": 4.6,
+     "ulasan": 245,
      "foto": "foto/duree1.jpg",
      "kredit": "DUREE",
      "cap": "1 : 1",
      "baris": [
       {
        "ikon": "jam",
-       "teks": "Sampai malam"
+       "teks": "11.00–23.00"
       },
       {
        "ikon": "cek",
-       "teks": "Aturan resmi toko"
+       "teks": "Serpong: 4,9"
       }
      ]
     }
