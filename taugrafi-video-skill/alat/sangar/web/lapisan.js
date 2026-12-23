@@ -94,7 +94,7 @@ export class Lapisan {
     for (let k = 1; k <= 16; k++) { const a = -Math.PI / 2 + Math.PI * k / 16 * 0.999; prof.push(new THREE.Vector2(Math.max(0.0001, Math.cos(a) * R), C + R * Math.sin(a) + 0.0)); }
     const pinG = new THREE.LatheGeometry(prof.map(p => new THREE.Vector2(Math.max(p.x, 0.0001), p.y)), 32);
     const beamG = new THREE.CylinderGeometry(0.1, 0.32, 1, 24, 1, true); beamG.translate(0, 0.5, 0);
-    const sorotG = this.G.pin_lembut ? new THREE.CylinderGeometry(1, 1, 1, 40, 1, true) : null; sorotG?.translate(0, 0.5, 0);      // pin_lembut: sorot ramping, lebar sama dari bawah sampai atas, tepi melembut
+    const tapakG = this.G.pin_lembut ? new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2) : null;      // pin_lembut: gumpalan cahaya gaya popup sebagai bidang di tanah, ukurannya mengikuti layar
     for (const [nama, p] of Object.entries(this.D.peta.penanda || {})) {
       const col = warna(p.warna);
       const grp = new THREE.Group();
@@ -104,13 +104,21 @@ export class Lapisan {
         uniforms: { uT: { value: 0 }, uA: { value: 0 }, uCol: { value: linC(col, 2.2) } },
         vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
         fragmentShader: 'uniform float uT, uA; uniform vec3 uCol; varying vec2 vU; void main(){ float a = pow(1.0-vU.y,1.6); float s = 0.65+0.35*step(0.5, fract(vU.y*7.0 - uT*1.4)); float k = a*s*uA*0.5; gl_FragColor = vec4(uCol*k, k); }' }));
-      if (sorotG) { beam.geometry = sorotG; beam.material.side = THREE.FrontSide; beam.material.vertexShader = 'varying vec2 vU; varying vec3 vN, vV; void main(){ vU = uv; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }';
-        beam.material.fragmentShader = 'uniform float uT, uA; uniform vec3 uCol; varying vec2 vU; varying vec3 vN, vV; void main(){ vec3 s = normalize(cross(vV, vec3(viewMatrix[1].xyz))); float x = dot(normalize(vN), s), r = clamp(abs(x), 0.0, 1.0), k = (exp(-r*r*9.0)*0.75 + exp(-r*r*70.0)*0.85)*smoothstep(1.0, 0.8, r)*pow(1.0 - vU.y, 1.25)*(0.92 + 0.08*sin(uT*2.4))*uA; gl_FragColor = vec4(mix(uCol, vec3(1.6), 0.35*exp(-r*r*70.0))*k*0.62, k); }'; }
+      if (tapakG) beam.material.fragmentShader = 'uniform float uT, uA; uniform vec3 uCol; varying vec2 vU; void main(){ float a = pow(1.0-vU.y,1.6); float s = 0.72+0.28*smoothstep(0.35, 0.65, fract(vU.y*7.0 - uT*1.4)); float k = a*s*uA*0.42; gl_FragColor = vec4(uCol*k, k); }';
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC(col, 1.3), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const tapak = tapakG ? new THREE.Mesh(tapakG, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uT: { value: 0 }, uA: { value: 0 }, uIsi: { value: 1 }, uKejut: { value: -1 }, uS: { value: Object.keys(this.pins).length * 1.7 }, uCol: { value: linC(col, 1.15) } },
+        vertexShader: 'varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+        fragmentShader: `uniform float uT, uA, uIsi, uKejut, uS; uniform vec3 uCol; varying vec2 vP;
+          float riak(float d, float q){ q = fract(q); float r = mix(0.12, 0.97, 1.0 - pow(1.0 - q, 2.4)), w = 0.010 + 0.022*r; return exp(-pow((d - r)/w, 2.0))*(1.0 - q)*(1.0 - q); }
+          void main(){ float d = length(vP), a = atan(vP.y, vP.x), rr = 0.50*(1.0 + 0.10*sin(a*3.0 + uS) + 0.05*sin(a*5.0 + uS*0.6 + uT*0.6));
+            float isi = smoothstep(rr, rr*0.90, d)*(0.26 + 0.16*smoothstep(0.0, rr, d))*uIsi, tepi = smoothstep(rr*0.86, rr*0.985, d)*smoothstep(rr*1.06, rr*0.985, d), rk = riak(d, uT/2.6 + uS*0.13)*0.85 + riak(d, uT/2.6 + uS*0.13 + 0.5)*0.85;
+            float kj = uKejut >= 0.0 && uKejut < 1.0 ? exp(-pow((d - 0.98*(1.0 - pow(1.0 - uKejut, 2.6)))/0.05, 2.0))*(1.0 - uKejut)*1.4 : 0.0, inti = smoothstep(0.075, 0.045, d)*(0.75 + 0.25*sin(uT*4.0));
+            float A = clamp(isi + tepi*0.95 + rk*0.75 + kj + inti*0.9*uIsi, 0.0, 1.0)*uA*smoothstep(1.0, 0.94, d); vec3 c = uCol*(1.0 + tepi*0.9 + rk*0.5 + kj*0.8); c = mix(c, vec3(1.35), clamp(inti*uIsi + tepi*0.18, 0.0, 1.0)); gl_FragColor = vec4(c, A); }` })) : null;
+      if (tapak) { tapak.renderOrder = 6; tapak.frustumCulled = false; tapak.visible = false; this.scene.add(tapak); }
       grp.add(pin); this.scene.add(grp); this.scene.add(beam); this.scene.add(dot); this.scene.add(glow);
       pin.renderOrder = 8; dot.renderOrder = 9; beam.renderOrder = 7; glow.renderOrder = 7;
       const base = this.peta.v3(p.lonlat[0], p.lonlat[1], 0);
-      this.pins[nama] = { nama, col, grp, pin, dot, beam, glow, base, t: null, label: [], gumpal: p.gumpal, angkat: p.angkat_km || 0 };
+      this.pins[nama] = { nama, col, grp, pin, dot, beam, glow, tapak, base, t: null, label: [], gumpal: p.gumpal, angkat: p.angkat_km || 0 };
     }
     // waktu muncul & jendela label dari semua adegan
     for (const a of this.D.adegan) for (const g of a.gumpalan || []) {
@@ -210,7 +218,8 @@ export class Lapisan {
     // pin + gumpalan + riak
     let bi = 0;
     for (const P of Object.values(this.pins)) {
-      if (P.t === null || t < P.t - 0.6) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; P.labelA = 0; continue; }
+      if (P.t === null || t < P.t - 0.6) { P.grp.visible = P.beam.visible = P.dot.visible = P.glow.visible = false; if (P.tapak) P.tapak.visible = false; P.labelA = 0; continue; }
+      if (this.G.pin_lembut) { P.base0 ||= P.base.clone(); P.base.copy(P.base0); P.base.y -= (this.peta.lengkung || 0) * ((P.base0.x - cam.position.x) ** 2 + (P.base0.z - cam.position.z) ** 2); }      // ikut lengkung bumi, supaya pin tidak bergeser dari petanya saat zoom
       const lt = t - P.t, dist = cam.position.distanceTo(P.base);
       // pin lain yang terlalu dekat kamera (bukan pin adegan ini) jadi gumpalan raksasa buram -> sembunyikan sementara
       let aktif = false; for (const [a0, a1, , tg] of P.label) if (t >= a0 && t < a1 && t >= tg - 0.6) aktif = true;
@@ -224,7 +233,7 @@ export class Lapisan {
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
       const bounce = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 14)) * 0.9 : 0;
-      const hover = 0.9 * sc + P.angkat + 0.08 * sc * Math.sin(t * 2.2 + P.base.x);
+      const hover = (this.G.pin_lembut ? 0.62 : 0.9) * sc + P.angkat + 0.08 * sc * Math.sin(t * 2.2 + P.base.x);
       P.grp.position.set(P.base.x, P.base.y + hover + (drop * (this.G.pin_jatuh ?? 14) + bounce) * sc, P.base.z);
       const sq = lt > 0 ? 1 + 0.35 * Math.exp(-lt * 9) * Math.sin(lt * 30) : 1;
       P.grp.scale.set(sc / Math.sqrt(sq), sc * sq, sc / Math.sqrt(sq)); if (PL) P.grp.scale.multiplyScalar(Math.max(v, 1e-3));
@@ -234,10 +243,10 @@ export class Lapisan {
       P.dot.quaternion.copy(cam.quaternion); P.dot.scale.setScalar(PL ? sc * Math.max(v, 1e-3) : sc);
       const beamA = prog(t, P.t + 0.1, 0.5, E.outCubic);
       P.beam.position.copy(P.base); P.beam.scale.set(sc * 1.4, (3 + 7 * beamA) * sc, sc * 1.4);
-      if (PL) P.beam.scale.set(sc * 0.34, (3 + 7 * beamA) * sc, sc * 0.34);
+      if (PL) { const jauh = clamp((dist - 260) / 500), m = P.tapak.material.uniforms; P.tapak.position.copy(P.base); P.tapak.scale.setScalar(sc * 2.3 * (1 - 0.42 * jauh) * (1 + 0.5 * (1 - v)) * Math.max(0.01, E.outBack(clamp(lt / 0.55)))); m.uT.value = t; m.uA.value = v * clamp(lt / 0.12) * (1 - 0.25 * jauh); m.uIsi.value = 1 - 0.45 * jauh; m.uKejut.value = lt > 0 ? lt / 0.9 : -1; P.tapak.visible = lt > 0 && v > 0.005; }
       P.beam.material.uniforms.uA.value = beamA * S.sorot * (PL ? v : rendah); P.beam.material.uniforms.uT.value = t;
       P.glow.position.copy(P.base).add(new THREE.Vector3(0, 0.008 * this.R, 0));
-      P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = (PL ? 0.55 : 0.8) * beamA * (PL ? v : 0.3 + 0.7 * rendah); if (PL) P.glow.scale.setScalar(sc * 1.25);
+      P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = (PL ? 0.45 : 0.8) * beamA * (PL ? v : 0.3 + 0.7 * rendah);
       P.head = sembunyi ? null : head; P.sc = sc;
       // gumpalan warna (gaya Tau Grafi) + riak sonar di relief
       if (bi < 6) {

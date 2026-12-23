@@ -254,7 +254,7 @@ void main(){
   vec3 a = texture2D(uA, vUv*uUA.x + uUA.yz).rgb, b = texture2D(uB, vUv*uUB.x + uUB.yz).rgb; float px = uTx*uF/max(vD, 0.01); vec3 c = mix(b, a, smoothstep(0.52*uAmb, 0.80*uAmb, px));
   float l = dot(c, vec3(0.299,0.587,0.114)); vec3 n = normalize(vN), arah = normalize(vW - uCam);
   // laut & danau: datar, gelap, kebiruan -> gelombang halus + kilau matahari
-  float air = smoothstep(0.004, 0.0, vW.y)*smoothstep(0.0, 0.03, c.b - c.r)*smoothstep(0.30, 0.16, l);
+  float air = smoothstep(0.004, 0.0, vW.y)*smoothstep(-0.01, 0.11, c.b - c.r)*smoothstep(0.40, 0.08, l);
   if (air > 0.01) { float s = clamp(uCam.y*0.035, 0.03, 4.0), hp = smoothstep(uCam.y*9.0 + 1.0, uCam.y*1.2, vD); vec2 q = vW.xz/s; vec3 nn = normalize(vec3((n2(q*2.1 + uTime*0.5) + 0.6*n2(q.yx*4.7 - uTime*0.7) - 0.8)*0.20*hp, 1.0, (n2(q.yx*2.3 + 9.0 - uTime*0.4) + 0.6*n2(q*5.1 + 4.0 + uTime*0.6) - 0.8)*0.20*hp)); vec3 r = reflect(arah, nn); float sp = max(dot(r, uSun), 0.0), gl = pow(sp, 90.0)*0.55 + pow(sp, 10.0)*0.16;
     float fr = pow(1.0 - max(-arah.y, 0.0), 4.0); c = mix(c, c*0.72 + vec3(0.012,0.055,0.105) + uKabut*0.30*fr, air*0.85) + vec3(1.0,0.93,0.78)*gl*air; }
   c = max(mix(vec3(l), c, uSat) - 0.010, 0.0)*1.10; float lam = max(dot(n, uSun), 0.0); c *= mix(1.0, 0.46 + 0.80*lam, 0.85*(1.0 - air));

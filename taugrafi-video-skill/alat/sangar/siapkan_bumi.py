@@ -12,7 +12,7 @@ relief AWS Terrain Tiles; jalan OpenStreetMap lewat OpenFreeMap. Butuh: overture
 import hashlib, io, json, math, os, subprocess, sys, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 P = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd(); J = lambda *a: os.path.join(P, *a)
 UA = {"User-Agent": "VideoMapTool/0.2"}; KM_EQ = 40075.016686
@@ -198,12 +198,34 @@ LEBAR = {"motorway": 20, "trunk": 15, "primary": 12, "secondary": 9, "tertiary":
 MINZ = {"motorway": 8, "trunk": 9, "primary": 11, "secondary": 12, "tertiary": 13, "minor": 15}
 PXMIN = {"motorway": 2.3, "trunk": 2.0, "primary": 1.9, "secondary": 1.6, "tertiary": 1.35, "minor": 1.0}
 ALFA = {"motorway": .66, "trunk": .62, "primary": .60, "secondary": .52, "tertiary": .44, "minor": .32}
+def laut_osm(z, x, y):                                    # poligon laut OpenStreetMap pada ubin ini (koordinat 0..1), dari ubin vektor yang sama dengan jalan
+    import mapbox_vector_tile
+    zv = min(z, 14); q = 2 ** (z - zv); xv, yv = x // q, y // q; vektor(zv, xv, yv); out = []
+    try: V = mapbox_vector_tile.decode(open(J("jalan_ubin", f"{zv}_{xv}_{yv}.pbf"), "rb").read(), default_options={"y_coord_down": True}).get("water", {})
+    except Exception: return []
+    e = V.get("extent", 4096)
+    for f in V.get("features", []):
+        g = f["geometry"]
+        if f["properties"].get("class") != "ocean": continue
+        for pol in [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"] if g["type"] == "MultiPolygon" else []: out.append([np.asarray(r, float) / e * q - (x - xv * q, y - yv * q) for r in pol])
+    return out
+def laut_rata(im, z, x, y):                               # laut lepas pantai memakai warna ubin z9: citra laut antartingkat zoom sering beda warna sehingga tampak bertambal
+    L = laut_osm(z, x, y)
+    if not L: return im
+    from scipy.ndimage import gaussian_filter
+    S = im.size[0]; M = Image.new("L", (S, S), 0); d = ImageDraw.Draw(M)
+    for pol in L:
+        for i, r in enumerate(pol): d.polygon([tuple(p) for p in r * S], fill=0 if i else 255)
+    w = np.clip((gaussian_filter(np.asarray(M, np.float32) / 255, 9, mode="nearest") - .62) / .34, 0, 1); w = w * w * (3 - 2 * w); q = 2 ** (z - 9); c = citra(9, x // q, y // q)
+    if w.max() < .02 or c is None: return im
+    c = np.asarray(c.filter(ImageFilter.GaussianBlur(2)).resize((S, S), Image.BICUBIC, box=((x % q) / q * 256, (y % q) / q * 256, (x % q + 1) / q * 256, (y % q + 1) / q * 256)), np.float32); a = np.asarray(im, np.float32); return Image.fromarray(np.clip(a + (c - a) * w[..., None], 0, 255).astype(np.uint8))
 def satu_ubin(k):
     z, x, y = map(int, k.split("_")); o = J("ubin", k + ".jpg")
     if os.path.exists(o): return 1
     im = citra(z, x, y)
     if im is None: return 0
     S = 512; im = im.resize((S, S), Image.BICUBIC)
+    if z >= 10: im = laut_rata(im, z, x, y)
     if z >= 8:
         zv = min(z, 14); q = 2 ** (z - zv); xv, yv = x // q, y // q; lat = lonlat(0, (y + .5) / 2 ** z)[1]; mpp = KM_EQ * 1000 * math.cos(math.radians(lat)) / 2 ** z / 256; A = Image.new("L", (S * 2, S * 2), 0); G = Image.new("L", (S * 2, S * 2), 0); da, dg = ImageDraw.Draw(A), ImageDraw.Draw(G)
         V = vektor(zv, xv, yv)
