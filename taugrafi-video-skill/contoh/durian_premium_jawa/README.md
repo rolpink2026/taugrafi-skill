@@ -2,7 +2,7 @@
 
 **Status: draf, menunggu persetujuan pemesan.** Sebelum disetujui, gaya ini belum masuk `daftar-gaya.md`; jangan dipakai sebagai bawaan.
 
-Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute kuning, cuplikan pembuka) dengan peta yang diganti seluruhnya: bumi utuh dari 1.200 km sampai atap rumah tanpa ganti gambar, kota tiga dimensi dari denah bangunan asli, durian raksasa jatuh lalu terbelah di titik toko, dan foto yang bergerak menurut kedalamannya. Naskah: `taugrafi-skill/contoh/20-daftar-durian-premium-jawa.md`. Sumber foto: `sumber_foto.md`.
+Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute kuning) dengan peta yang diganti seluruhnya: bumi utuh dari 1.200 km sampai atap rumah tanpa ganti gambar, kota tiga dimensi dari denah bangunan asli, durian raksasa jatuh lalu terbelah di titik toko, dan foto yang bergerak menurut kedalamannya. Naskah: `taugrafi-skill/contoh/20-daftar-durian-premium-jawa.md`. Sumber foto: `sumber_foto.md`.
 
 ## Yang membuatnya berbeda
 
@@ -16,7 +16,7 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 | Kartu kaca | `gaya.kaca` |
 | Kartu info singkat | `info[].cepat` (1,8): bintang, angka, dan jam muncul lebih cepat supaya sempat dibaca |
 | Judul ganda | popup `{"jenis":"judul","teks","pemicu","durasi","y"}` |
-| Kamera | `terbang()` di `buat_storyboard.py`: naik, melaju, turun; kecepatan zoom paling tinggi ±3 (logaritma) per detik, puncak = jarak ÷ (lama × 0,60) km, terbang jauh 4–5 dtk dengan jeda adegan 1,7–2,4 dtk |
+| Kamera | `terbang()` di `buat_storyboard.py` memakai lintasan van Wijk & Nuij: makin jauh jaraknya makin tinggi terbangnya (252 km → ±300 km). `NYAMAN` 2,0 = batas laju di layar; bila terlalu cepat, waktu terbang (`JD`) dan ketinggian yang ditambah, bukan kecepatannya. Hasil: geser ≤ 1,4 layar/dtk, zoom ≤ 3/dtk, putar ≤ 43°/dtk. Selama terbang tampil jarak jalannya ("SURABAYA KE SOLO · 252 KM") |
 
 ## Membuat ulang
 
@@ -25,14 +25,16 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 3. Foto ke `foto/` (potongan 9:16, lebar ≥ 600 px), lalu `kedalaman.py foto`.
 4. Suara draf (`tts.py`), `buat_storyboard.py`, `siapkan3d.py storyboard.json`; ulangi sekali supaya waktu kata terukur dipakai.
 5. `render3d.mjs <proyek> --ubin 6` → `siapkan_bumi.py <proyek> ubin` (±13 ribu ubin, ±10 menit). **Ulangi setiap kali jalur kamera berubah**; ubin yang belum ada diganti ubin induk yang lebih buram.
-6. Potret dulu detik-detik penting, baru render (±2,8 dtk per frame per proses, 3 proses: ±70 menit untuk 137 detik), lalu `intro_cuplikan.py`. Pakai `render_bertahap.sh <proyek> utama.mp4`: bila mesin restart, ulangi perintahnya dan potongan yang sudah jadi dilewati.
+6. Potret dulu detik-detik penting, baru render (±2,8 dtk per frame per proses, 3 proses: ±70 menit untuk 137 detik), lalu `audio3d.py` dan gabung. Pakai `render_bertahap.sh <proyek> utama.mp4`: bila mesin restart, ulangi perintahnya dan potongan yang sudah jadi dilewati.
 
 ## Pelajaran
 
 - Memori: 3 proses render memakai ±10 GB. Pernah mati kehabisan memori saat bidikan satu kota (ribuan ubin), jadi simpanan ubin dibatasi 420 di `bumi.js`; bila masih kurang, pakai 2 proses untuk potongan itu.
 - `intro.mbps` 20 (±300 MB untuk 2,5 menit): kota penuh atap butuh bitrate lebih tinggi daripada peta datar (14).
-- Cuplikan pembuka jangan mulai dari durian anyep di bawah judul "premium": `mundur` 0,15.
-- **Cahaya pin** (koreksi pemesan): `gaya.pin_lembut = {dekat: 2.6, jauh: 22}` km. Sorotnya ramping bertepi lembut dengan lebar tetap, dan pin + cahaya mengecil pelan saat didekati; jangan pernah hilang mendadak.
+- Tanpa cuplikan pembuka: ikhtisar 14 pin sudah muncul di detik 4, jadi mengulangnya di depan terasa dobel (keputusan pemesan).
+- Laut: warna citra Esri beda-beda antartingkat zoom; `siapkan_bumi.py` menyeragamkannya di dalam batas laut OpenStreetMap.
+- **Cahaya pin** (dua kali dikoreksi pemesan): pakai gumpalan gaya Jelajah Popup, yaitu bidang di tanah bertepi menyala, titik pusat, dan riak, dengan sorot di atasnya. Ukurannya tetap di layar pada semua ketinggian, menancap di lokasi (ikut lengkung bumi), dan memudar pelan saat didekati (`gaya.pin_lembut = {dekat: 2.6, jauh: 22}` km). Sorot ramping tanpa gumpalan ditolak: titiknya terlalu kecil dan tampak bergeser.
+- Durian mendarat: gelombang kejut + zona cahaya warna toko di sekelilingnya.
 - `judul_sampai` per adegan: judul dan pil selesai saat kamera berangkat ke toko berikutnya.
 - **Periksa ulang dengan mata baru sebelum render penuh.** Pada draf ini dua pemeriksa terpisah (fakta dan gambar ukuran penuh) menemukan bubungan atap 40 m, peta yang meloncat 6% saat durian mendarat, dan klaim tanpa sumber; semuanya tidak terlihat di lembar kecil.
 - Foto hidup tidak memakai latar buram (`buram` 0) dan `kuat` ≤ 1; lebih dari itu tepinya beriak dan fotonya dikira pecah.

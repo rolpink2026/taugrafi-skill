@@ -35,6 +35,7 @@ SB = json.load(open(P + '/storyboard.json')); K = SB.get('intro') or sys.exit('b
 d = json.load(open(P + '/proyek3d.json')); FPS = d['FPS']; A = d['adegan']
 if not 1 <= K['adegan'] < len(A): sys.exit(f'intro.adegan harus 1..{len(A) - 1} (hook = 0 tidak perlu dicuplik)')
 ad = A[K['adegan']]
+if ad['t0'] < 25: print(f"[peringatan] adegan yang dicuplik sudah mulai di detik {ad['t0']:.0f}: terlalu dekat dari depan, penonton melihatnya dua kali. Lewati intro atau pilih adegan yang lebih jauh.")
 DARI = max(0, round((ad['t0'] - K.get('mundur', 1.6)) * FPS)) / FPS; SAMPAI = round(ad['t1'] * FPS) / FPS; G = SAMPAI - DARI
 JENIS = K.get('transisi', 'lingkaran'); NT = 0 if JENIS == 'potong' else round(K.get('transisi_detik', 0.7) * FPS); GESER = G - NT / FPS
 WARNA = dict(oranye='#f26b1d', hijau='#16a34a', biru='#1e6fe8', merah='#e11d48', kuning='#f5b400', ungu='#8b3fd9', tosca='#0fb5ae', pink='#ec4899', emas='#f7b733', putih='#ffffff')

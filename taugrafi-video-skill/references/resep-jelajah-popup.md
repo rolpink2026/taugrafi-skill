@@ -8,7 +8,7 @@ Isinya tiga hal, semuanya harus ada:
 1. **Blok `"3d"`**: `{"acuan": "jelajah_popup", "bangunan_pusat": [lon, lat]}` = Jalur Kuliner + pohon sampai dekat pin + riak kecil.
    `bangunan_pusat` = titik tempat paling ramai (gedung 3D hanya muncul ±3 km di sekitarnya).
 2. **Popup foto di tiap adegan** (tabel di bawah). Blok `"3d"` saja tidak memunculkan popup.
-3. **Intro cuplikan** dengan transisi lingkaran: blok `"intro"`, dikerjakan `intro_cuplikan.py` (rincian di `mesin-3d.md`).
+3. **Intro cuplikan** dengan transisi lingkaran: blok `"intro"`, dikerjakan `intro_cuplikan.py` (rincian di `mesin-3d.md`). **Jangan dipakai bila adegan aslinya sudah dekat dari awal (mulai sebelum detik ±25)**: penonton melihat potongan yang sama dua kali berurutan. Pakai hanya bila bagian menariknya jauh di belakang, atau pilih potongan lain yang jauh.
 
 Suara: gaya Cerita Teman, VO final Citra (`citra_cerita_teman`), hanya sesudah user bilang oke. Selama draf: gTTS gratis.
 

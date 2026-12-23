@@ -352,6 +352,8 @@ Naskah dramatis: kalimat pendek, pertanyaan retoris ("Tapi tahukah kamu?"), jeda
 - Teks di layar memakai font proyek (`fonts/`): Playfair Display ExtraBold (judul), Poppins ExtraBold/SemiBold.
 
 ## Intro cuplikan + transisi (`intro_cuplikan.py`)
+**Jangan dipakai bila adegan aslinya sudah dekat dari awal (mulai sebelum detik ±25)**: penonton melihat potongan yang sama dua kali berurutan. Pakai hanya bila bagian menariknya jauh di belakang, atau pilih potongan lain yang jauh.
+
 Disetujui user sebagai intro bawaan video daftar lokasi: penonton langsung melihat bagian yang paling ditunggu, baru videonya mulai.
 Potongan aslinya tetap ada di tempatnya. Blok `"intro"` di `storyboard.json` (diabaikan mesin lain):
 

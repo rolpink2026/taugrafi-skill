@@ -48,6 +48,7 @@ User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (9 
 7. **Intro cuplikan** (bawaan untuk video daftar lokasi/kuliner, pilihan user karena menahan penonton): ±6 detik potongan
    paling menarik diulang di depan dengan judul & kalimat pembuka sendiri, lalu lingkaran membesar masuk ke video aslinya.
    Isi blok `"intro"` di `storyboard.json`, lalu sesudah video utama jadi:
+   **Jangan dipakai bila adegan aslinya sudah dekat dari awal (mulai sebelum detik ±25)**: penonton melihat potongan yang sama dua kali berurutan. Pakai hanya bila bagian menariknya jauh di belakang, atau pilih potongan lain yang jauh.
    `python3 alat/sangar/intro_cuplikan.py <proyek> video_utama.mp4 keluar.mp4`. Rincian: `references/mesin-3d.md`.
 
 Panduan bergambar semua kemampuan (preset judul A–J, cahaya, kamera, suara): `panduan/index.html`.
