@@ -27,7 +27,7 @@ User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (10
 
 ## Langkah
 1. **Siapkan proyek**: `PROJECT=/path/proyek`, `bash alat/fonts.sh`, pasang `gTTS pycairo numpy scipy pillow`,
-   pastikan ada `ffmpeg`.
+   pastikan ada `ffmpeg`. **Komputer baru** (PC user, Windows): ikuti `PASANG.md`, lalu `python alat/cek_pasang.py` menunjukkan apa yang masih kurang.
 2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
    menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).

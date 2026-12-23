@@ -1,0 +1,13 @@
+# Dipasang sekali di komputer baru: pip install -r syarat.txt      (panduan: PASANG.md)
+numpy
+scipy
+pillow
+pycairo
+opencv-python-headless
+shapely
+rasterio
+mapbox-vector-tile
+faster-whisper
+gTTS
+aiohttp
+soundfile
