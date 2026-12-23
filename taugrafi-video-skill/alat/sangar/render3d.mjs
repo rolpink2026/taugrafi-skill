@@ -96,6 +96,13 @@ if (opt('posisi')) {   // posisi pin di layar: --posisi "NAMA PIN" --detik 29.2 
   await browser.close(); server.close(); process.exit(0);
 }
 
+if (opt('ubin')) {   // gaya Bumi 3D: daftar ubin citra yang akan dilihat kamera (tiap n frame) -> ubin_perlu.json
+  const { browser, page } = await buka('[w0]'), n = parseInt(opt('ubin')) || 6, T = []; for (let f = 0; f < Math.round(D.T * FPS); f += n) T.push(f / FPS);
+  const S = new Set(); for (let i = 0; i < T.length; i += 60) for (const k of await page.evaluate(t => window.ubinPerlu(t), T.slice(i, i + 60))) S.add(k);
+  fs.writeFileSync(path.join(PROJ, 'ubin_perlu.json'), JSON.stringify([...S])); console.log('ubin perlu:', S.size);
+  await browser.close(); server.close(); process.exit(0);
+}
+
 if (opt('still')) {
   const { browser, page } = await buka('[w0]');
   const info = await page.evaluate(() => ({ INFO: window.INFO, SFX: window.SFX }));

@@ -9,6 +9,7 @@
 //  kilat     papan daftar cepat: baris tempat menancap satu per satu (nama, bintang, jam), dikelompokkan warna
 //  stiker    ledakan komik berisi teks pendek
 //  hujan     durian berjatuhan dan memantul
+import { FotoHidup } from './fotohidup.js';
 import { E, clamp, prog, spring, warna, hash, lerp } from './util.js';
 
 const W = 1080, H = 1920;
@@ -58,9 +59,10 @@ export function durian(wajah = '') {   // sprite durian (gambar vektor), wajah: 
 }
 
 export class Popup {
-  constructor(D, base) { this.D = D; this.base = base; this.img = {}; this.L = []; }
+  constructor(D, base) { this.D = D; this.base = base; this.img = {}; this.dalam = {}; this.L = []; }
   async load() {
-    const muat = async f => { if (!f || this.img[f]) return; try { this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob()); } catch (e) { console.log('[sangar] foto popup gagal ' + f); } };
+    const muat = async f => { if (!f || this.img[f]) return; try { this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob()); } catch (e) { console.log('[sangar] foto popup gagal ' + f); }
+      if (this.D.gaya?.foto_hidup) { const r = await fetch(this.base + f.replace(/\.\w+$/, '.dalam.png')); if (r.ok) { this.dalam[f] = await createImageBitmap(await r.blob()); this.hidup ||= new FotoHidup(); } } };
     for (const a of this.D.adegan) for (const p of a.popup || []) {
       this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) await muat(q.gambar);
     }
@@ -118,7 +120,8 @@ export class Popup {
       const fw = 1010, fh = Math.min(860, fw * img.height / img.width), m = Math.min(1.06, spring(lt - 0.12, 2.0, 0.5)), py = p.y_foto ?? 860;
       g.save(); g.translate(W / 2, py); g.rotate((p.rot ?? -0.02) + 0.012 * Math.sin(lt * 1.3)); g.scale(m, m); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 50; g.shadowOffsetY = 22; rr(g, -fw / 2, -fh / 2, fw, fh, 30); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent';
       rr(g, -fw / 2 + 14, -fh / 2 + 14, fw - 28, fh - 28, 20); g.clip(); penuh(g, img, -fw / 2 + 14, -fh / 2 + 14, fw - 28, fh - 28, 1.02 + 0.09 * clamp(lt / d), fk); g.restore();
-    } else penuh(g, img, 0, 0, W, H, zoom, [fk[0] + gs * (lt / d - 0.5), fk[1]]);
+    } else if (this.dalam[p.gambar]) g.drawImage(this.hidup.gambar(img, this.dalam[p.gambar], clamp(lt / d), zoom, [fk[0] + gs * (lt / d - 0.5), fk[1]], p.gerak, p.kuat ?? 1), 0, 0);
+    else penuh(g, img, 0, 0, W, H, zoom, [fk[0] + gs * (lt / d - 0.5), fk[1]]);
     const v = g.createLinearGradient(0, H * 0.55, 0, H); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.66)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
     const v2 = g.createLinearGradient(0, 0, 0, H * 0.32); v2.addColorStop(0, 'rgba(0,0,0,0.5)'); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(0, 0, W, H);
     const kc = prog(lt, 0.45, 0.8, E.inOutSine); if (kc > 0 && kc < 1) { const x = -300 + kc * (W + 600), gr = g.createLinearGradient(x - 160, 0, x + 160, 60); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,244,200,0.30)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }

@@ -6,6 +6,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Peta } from './peta.js';
+import { Bumi } from './bumi.js';
+import { DurianRaksasa } from './durian3d.js';
 import { Lapisan } from './lapisan.js';
 import { Kartu } from './kartu.js';
 import { Kamera } from './kamera.js';
@@ -40,18 +42,18 @@ async function mulai() {
   if (A[0].kartu && A[0].kartu_t == null) A[0].kartu_t = Math.min(A[0].t1 - 1, (A[0].wilayah_t != null ? wt + 1.1 : A[0].t0 + 0.05));
 
   const scene = new THREE.Scene();
-  const peta = new Peta(D, BASE); await peta.load(); peta.build(scene);
+  const peta = D.peta.bumi ? new Bumi(D, BASE) : new Peta(D, BASE); peta.renderer = renderer; await peta.load(); peta.build(scene);
   scene.add(new THREE.HemisphereLight(0xdfeaff, 0x40402c, 1.3));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(30, 60, 20); scene.add(sun);
   const bangunan = new Bangunan(D, BASE, peta); await bangunan.load(scene);
   const pohon = new Pohon(D, peta); pohon.build(scene);
-  const lap = new Lapisan(D, peta, scene);
+  const lap = new Lapisan(D, peta, scene), raksasa = D.peta.bumi ? new DurianRaksasa(D, peta, scene) : null;
   const kam = new Kamera(D, peta, lap);
   const kartu = new Kartu(D, BASE); await kartu.load();
   const ham = new Hamparan(D, BASE, peta); await ham.load();
 
   // ---------------------------------------------------------------- pasca-proses
-  const composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
+  const composer = new EffectComposer(renderer, D.peta.bumi && (G.halus_tepi ?? 4) ? new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: G.halus_tepi ?? 4 }) : undefined); composer.setPixelRatio(1); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, kam.cam));
   const mb = motionBlurPass(); composer.addPass(mb); mb.uniforms.uK.value *= G.blur_gerak ?? 1;   // 0 = tanpa blur gerak
   const tsH = tiltShiftPass([1, 0]), tsV = tiltShiftPass([0, 1]); composer.addPass(tsH); composer.addPass(tsV);
@@ -152,11 +154,11 @@ async function mulai() {
     mb.uniforms.uPlaneY.value = peta.h(ps.p.x, ps.p.z);
     const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 1.2);
     tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
-    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); pohon.tick(S);
+    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); raksasa?.tick(t, kam.cam, lap.pins); pohon.tick(S);
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
     const kinfo = kartu.tick(t, yaw);
     bloom.strength = lerp(BL.siang, BL.malam, S.malam); bloom.radius = BL.radius; bloom.threshold = BL.ambang;
-    grade.uniforms.uT.value = t; grade.uniforms.uBlack.value = (G.hitam ?? 0.035) * S.malam; grade.uniforms.uCA.value = G.ca ?? 0.35; grade.uniforms.uWarm.value = lerp(0.3, -0.2, S.malam);
+    grade.uniforms.uT.value = t; grade.uniforms.uBlack.value = (G.hitam ?? 0.035) * S.malam; grade.uniforms.uCA.value = G.ca ?? 0.35; grade.uniforms.uWarm.value = lerp(G.hangat ?? 0.3, -0.2, S.malam); if (G.vinyet != null) grade.uniforms.uVig.value = G.vinyet;
     grade.uniforms.uFade.value = 1; grade.uniforms.uFlash.value = 0;
     composer.render();
     const aPeta = transisi(t, i => iPeta[i] ? 1 : 0), cta = smooth(D.T - ctaD - 0.2, D.T - ctaD + 0.2, t);
@@ -176,7 +178,8 @@ async function mulai() {
   }
 
   window.posisiPin = (nama, t) => { render(t); const p = Object.values(lap.pins).find(x => x.nama === nama); return p && p.head ? proj(p.head) : null; };   // titik pin di layar (transisi intro)
-  window.renderAt = async (t, q = 0.92) => render(t).toDataURL('image/jpeg', q);
+  window.renderAt = async (t, q = 0.92) => { if (peta.siap) { kam.pose(t, hentak, guncang, gempa); await peta.siap(kam.cam); } return render(t).toDataURL('image/jpeg', q); };
+  window.ubinPerlu = (T) => { const S = new Set(); for (const t of T) { kam.pose(t, hentak, guncang, gempa); for (const k of peta.perlu(kam.cam)) S.add(k); } return [...S]; };   // rencana unduh ubin (gaya Bumi 3D)
   // potret 3D (untuk polaroid): {t, penanda|lon/lat, jarak_km, miring, arah, fov} -> JPEG tanpa teks
   window.renderPotret = async (P) => {
     const simpan = kam.keys, tm = kam.tmap; const pn = P.penanda && D.peta.penanda[P.penanda];

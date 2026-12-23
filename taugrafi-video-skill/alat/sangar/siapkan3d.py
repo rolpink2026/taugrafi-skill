@@ -166,10 +166,11 @@ def dem_grid(ext, zd, gw, name):
     print(f"DEM {name}: {gw}x{gh}, z{zd}, tinggi {H.min():.0f}..{H.max():.0f} m")
     return dict(dem=name, gw=gw, gh=gh)
 
-pk = SB["peta"]; mos = sorted((tile_ext(m) for m in pk["mosaic"]), key=lambda e: e["z"])
-far, near = mos[0], mos[-1]
+pk = SB["peta"]; BUMI = bool(pk.get("bumi"))      # gaya Bumi 3D: petanya dari bumi.json (siapkan_bumi.py), bukan mosaik
+mos = [] if BUMI else sorted((tile_ext(m) for m in pk["mosaic"]), key=lambda e: e["z"])
+far, near = (mos[0], mos[-1]) if mos else (None, None)
 cfg3 = SB.get("3d", {})
-near.update(dem_grid(near, cfg3.get("dem_zoom_dekat", min(12, near["z"] - 2)), cfg3.get("grid_dekat", 512), "dem_near.bin"))
+if near: near.update(dem_grid(near, cfg3.get("dem_zoom_dekat", min(12, near["z"] - 2)), cfg3.get("grid_dekat", 512), "dem_near.bin"))
 if far is not near:
     far.update(dem_grid(far, cfg3.get("dem_zoom_jauh", max(7, far["z"] - 1)), cfg3.get("grid_jauh", 256), "dem_far.bin"))
 # citra rinci (opsional): "rinci": ["rinci/lapak.jpg", ...] di "peta" = petak citra zoom tinggi yang ditempel di atas citra dasar
@@ -290,7 +291,7 @@ def osm_neon(ext, z=12):
           + f", sungai={len(out['sungai'])}, air={len(out['air'])}, puncak={len(out['puncak'])}, kota={len(out['tempat'])}")
     return "osm.json"
 
-osm = osm_neon(near, cfg3.get("osm_zoom", 12)) if cfg3.get("neon", True) else None
+osm = osm_neon(near, cfg3.get("osm_zoom", 12)) if cfg3.get("neon", True) and not BUMI else None
 
 def bangunan_osm(ext, pusat_lonlat, cfg):
     """gedung OSM (OpenFreeMap z14) di sekitar titik fokus -> bangunan.bin (Float32: [n, tinggi_m, x0, z0, ...] km lokal).
@@ -437,7 +438,7 @@ if len(SB.get("kredit", "")) > 109:   # satu baris 19 px: lewat ~109 huruf ujung
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
-           peta=dict(dekat=near, jauh=far if far is not near else None, **({"rinci": rinci} if rinci else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
+           peta=dict(dekat=near, jauh=far if far is not near else None, **({"bumi": {**json.load(open(P("bumi.json"))), **pk["bumi"]}} if BUMI else {}), **({"rinci": rinci} if rinci else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
                      penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)

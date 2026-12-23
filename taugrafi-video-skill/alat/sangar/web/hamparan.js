@@ -141,7 +141,7 @@ export class Hamparan {
   // ---------------------------------------------------------------- per frame
   // src: kanvas WebGL; F: info dari main (proj, adegan aktif, pin, kartu, kamera, suasana)
   draw(t, src, F) {
-    const g = this.g, D = this.D;
+    const g = this.g, D = this.D; this.kacaSumber = src;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     const gc = F.guncang || 0;
     if (gc > 0.002) {
@@ -175,7 +175,7 @@ export class Hamparan {
     this.kembangApi(t);
     this.cta(t, F);
     this.kredit(t, F);
-    const fade = Math.min(this.popup.awal ? 1 : clamp(t / 0.3), clamp((D.T - t) / 0.45));
+    const fade = Math.min(this.popup.awal || this.G.langsung ? 1 : clamp(t / 0.3), clamp((D.T - t) / 0.45));
     if (fade < 1) { g.globalAlpha = 1 - fade; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
     return this.cv;
   }
@@ -486,6 +486,11 @@ export class Hamparan {
       g.translate(540, y0 + h / 2); g.rotate((1 - Math.min(1, kin)) * 0.1 - kout * 0.12); g.translate(-540, -(y0 + h / 2));
       g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = 18;
       rrect(g, x0, y0, w, h, 30); g.fillStyle = 'rgba(255,253,247,0.97)'; g.fill(); g.shadowColor = 'transparent';
+      if (this.G.kaca) {      // kartu kaca buram: peta di belakangnya terlihat samar, tepi memantulkan cahaya
+        const c = (this.kacaC ||= Object.assign(document.createElement('canvas'), { width: 90, height: 160 })), q = c.getContext('2d'); if (this.kacaT !== t) { q.filter = 'blur(2px) saturate(1.5)'; q.drawImage(this.kacaSumber || g.canvas, 0, 0, 90, 160); q.filter = 'none'; this.kacaT = t; }
+        g.save(); rrect(g, x0, y0, w, h, 30); g.clip(); g.imageSmoothingQuality = 'high'; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(c, 0, 0, 1080, 1920); g.restore(); const kg = g.createLinearGradient(x0, y0, x0 + w, y0 + h); kg.addColorStop(0, 'rgba(255,255,255,0.86)'); kg.addColorStop(0.5, 'rgba(255,255,255,0.74)'); kg.addColorStop(1, 'rgba(255,255,255,0.82)'); g.fillStyle = kg; g.fillRect(x0, y0, w, h); g.restore();
+        rrect(g, x0 + 1.5, y0 + 1.5, w - 3, h - 3, 29); const kt = g.createLinearGradient(x0, y0, x0, y0 + h); kt.addColorStop(0, 'rgba(255,255,255,1)'); kt.addColorStop(1, 'rgba(255,255,255,0.35)'); g.lineWidth = 3; g.strokeStyle = kt; g.stroke();
+      }
       g.save(); rrect(g, x0, y0, w, h, 30); g.clip();
       g.fillStyle = col; g.fillRect(x0, y0, 12, h);                                       // garis aksen kiri
       if (img) {

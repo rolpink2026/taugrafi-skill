@@ -151,10 +151,11 @@ export class Lapisan {
   buildRute() {   // opsional: peta.rute = [{titik:[[lon,lat],..], warna, t, durasi, putus, lebar, kepala}]
     this.rute = (this.D.peta.rute || []).map(r => {
       const pts = r.titik.map(([lo, la]) => this.peta.xz(lo, la)), R = this.R;
-      const p3 = rapat(this.peta, pts, Math.min(0.3, 0.016 * R), this.up * (r.naik || 1.4));
+      const p3 = rapat(this.peta, pts, r.langkah ?? Math.min(0.3, 0.016 * R), this.up * (r.naik || 1.4));      // langkah besar = titik dipakai apa adanya (waktu garis ditentukan penyusun adegan)
       const lb = r.lebar || 7, op = r.putus ? { dashed: true, dash: (r.putus[0] ?? 0.04) * R, gap: (r.putus[1] ?? 0.03) * R } : {};
       const a = garis(p3, linC(r.warna || 'oranye', r.terang || 2.6), lb, op), h = garis(p3, linC(r.warna || 'oranye', 1.2), lb * 2.5, { order: 5 });
       if (r.halo === false) h.visible = false;
+      if (r.tembus) a.material.depthTest = h.material.depthTest = false;
       if (r.putus) a.computeLineDistances();
       this.scene.add(a); this.scene.add(h);
       const ikon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC('#ffffff', 4), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
@@ -214,7 +215,7 @@ export class Lapisan {
       P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = true;   // pin selalu tampil (sorot & pendar saja yang diredam di bidikan rendah)
       const sembunyi = this.G.pin_sembunyi_rendah && this.rendah <= 0.04;   // gaya lama (sumbu_filosofi): pin hilang di bidikan rendah
       if (sembunyi) P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = false;
-      const sc = clamp(dist / 19, (this.G.pin_min ?? 0.02) * this.R, 6) * (this.G.pin_skala || 1);
+      const sc = clamp(dist / 19, (this.G.pin_min ?? 0.02) * this.R, this.G.pin_maks ?? 6) * (this.G.pin_skala || 1);
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
       const bounce = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 14)) * 0.9 : 0;
