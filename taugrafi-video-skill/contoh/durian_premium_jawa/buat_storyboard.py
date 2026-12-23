@@ -16,9 +16,9 @@ def lintasan(J, d0, d1):                                  # -> panjang S, posisi
     return S_, lambda x: w0 / r2 * (math.cosh(r0) * math.tanh(RHO * x + r0) - math.sinh(r0)), lambda x: w0 * math.cosh(r0) / math.cosh(RHO * x + r0) / LAYAR
 lama_terbang = lambda J, d0, d1: lintasan(J, d0, d1)[0] / (1 - RAMP) / NYAMAN
 TIBA = dict(tom=1.9, solo=2.9, semarang=2.7, kenzo=2.6, jogja=2.2, bawor=2.9, bandung=2.1, duree=2.9, kenji=2.1)      # detik mendarat sesudah kalimat toko dimulai
-TAHAN = dict(solo=.8, kenji=.0)                           # kamera berangkat sekian detik sesudah suara selesai (bawaan -0,4)
+TAHAN = dict(solo=.8, kenji=.0, nyidam=.0, tom=-.2)                           # kamera berangkat sekian detik sesudah suara selesai (bawaan -0,4)
 LEWAT = [('nyidam', 'tom', TI['nyidam'], TI['tom'], .74, .74), ('tom', 'solo', TI['tom'], TI['thooyib'], .74, .9), ('solo', 'semarang', TI['thooyib'], TI['semarang'], .82, .74), ('semarang', 'kenzo', TI['semarang'], TI['kenzo'], .74, .74), ('kenzo', 'jogja', TI['kenzo'], TI['bronjong'], .74, .74), ('jogja', 'bawor', (110.4403, -7.7835), TI['bawor'], 44.6, .80), ('bawor', 'bandung', TI['bawor'], TI['excellence'], .70, .74), ('bandung', 'duree', (107.6310, -6.9002), TI['duree'], 28.8, .74), ('duree', 'kenji', TI['duree'], TI['kenji'], .74, .74)]
-JD = dict(hook=.75, alasan=1.2, kenji=.5, tips=.9)
+JD = dict(hook=1.05, alasan=1.2, kenji=.5, tips=.9)
 for a_, b_, p_, q_, d0_, d1_ in LEWAT: JD[a_] = round(max(.4, TAHAN.get(a_, -.4) + lama_terbang(km(p_, q_) * 1.06, d0_, d1_) - TIBA[b_]), 3)
 L = [dur(i, k) + JD.get(k, JEDA) for i, (k, _) in enumerate(VO)]; T0 = [.5]; [T0.append(T0[-1] + x) for x in L]
 l = lambda k: L[NO[k]]; tt = lambda k, x=0: T0[NO[k]] + x; ujung = lambda k, x=0: T0[NO[k]] + l(k) + x
@@ -84,7 +84,7 @@ peta = lambda p, *g: dict(lon=p[0], lat=p[1], zoom=15, gumpalan=list(g))
 
 # 0 hook: Monas, durian anyep
 tb, ty = tk('hook', 'dibuka', 1.75), tk('hook', 'anyep', 2.35); PINA['MONAS']['durian'] = dict(jenis='anyep', jari_m=62, belah=round(max(.35, tb - .75), 2)); s('hook').update(peta=peta(TI['monas'], G_('MONAS', .45, label=False)), judul='DURIAN MAHAL', judul_y=330, judul_pemicu=0.0,
-  popup=[stiker('ANYEP?!', ty, l('hook') - ty - .55, x=540, y=1190, fs=92, warna='merah', rot=-.06)])
+  popup=[stiker('ANYEP?!', ty, l('hook') - ty - .60, x=540, y=1190, fs=92, warna='merah', rot=-.06)])
 kunci(0, TI['monas'], 1.15, 64, -34, off=-.06); putar(tt('hook', l('hook') - .80), TI['monas'], 26, d=.70, m=61, off=-.06, ease='outCubic')
 # 1 janji: naik ke angkasa, 14 pin berjatuhan
 JAWA = (109.95, -7.27); s('janji').update(judul='14 TOKO DURIAN PREMIUM', judul_y=330, judul_pemicu=tk('janji', 'empat', .7), peta=peta(JAWA, *[G_(k, 2.1 + .15 * j, label=False) for j, k in enumerate(['kenji', 'duree', 'garasi', 'excellence', 'collector', 'bawor', 'dking', 'bronjong', 'balijogja', 'semarang', 'kenzo', 'thooyib', 'tom', 'nyidam'])]), pil=[pil('SE-PULAU JAWA', 'oranye', 'Pulau')])
@@ -117,7 +117,7 @@ def br(nama, lokasi, warna, pemicu, rating, ulasan, jam, f=None): return dict(na
 PUSAT = {}
 def tiga(k, titik, tiba, tq, pusat, jauh, arah, judul, pils, foto_, papan_, da, naik=-.165):      # satu kota tiga toko: mendarat di satu toko, lalu naik memperlihatkan ketiganya
     T = l(k); s(k).update(judul=judul, judul_pemicu=.3, pil=pils, peta=peta(TI[titik], mendarat(titik, tiba, k), *[G_(q, tq + .5 + .5 * j) for j, q in enumerate(papan_[1])]), popup=([layar(foto_[0], tiba + 1.4, tq - tiba - 1.75, NM[titik], foto_[1], **(foto_[2] if len(foto_) > 2 else {}))] if tq - tiba > 2.9 else []) + [papan(papan_[0], papan_[2], papan_[3], tq - .1, lepas(k) + .25 - tq, 'Titik perkiraan · Foto: Durian Excellence, Collector, EL-Durian' if k == 'bandung' else 'Titik perkiraan · Foto: Bronjong Durian')])
-    putar(tt(k, tq - .55), TI[titik], da); kunci(tt(k, tq + 1.25), pusat, jauh, 30, rumpang(ARAH['v'], arah), 'inOutSine', off=naik); kunci(tt(k, lepas(k)), pusat, jauh * .93, 32, ARAH['v'] + 7, 'inOutSine', off=naik); PUSAT[k] = (pusat, jauh * .93); s(k)['judul_sampai'] = round(tq - .25, 3)      # papan daftar punya kepala sendiri: judul mundur supaya ketiga pin lega
+    putar(tt(k, tq - .30), TI[titik], da); kunci(tt(k, tq + 1.45), pusat, jauh, 30, rumpang(ARAH['v'], arah), 'inOutSine', off=naik); kunci(tt(k, lepas(k)), pusat, jauh * .93, 32, ARAH['v'] + 7, 'inOutSine', off=naik); PUSAT[k] = (pusat, jauh * .93); s(k)['judul_sampai'] = round(tq - .25, 3)      # papan daftar punya kepala sendiri: judul mundur supaya ketiga pin lega
 tiga('jogja', 'bronjong', TIBA['jogja'], tq, (110.4403, -7.7835), 48, -138, 'JOGJA ADA TIGA!', [pil('MAGUWOHARJO · SLEMAN', 'oranye', 'Bronjong')], ('bronjong', 'Foto: YouTube Shorts · Bronjong Durian', dict(zoom=1.5, fokus=[.68, .50])), ('JOGJA', ['balijogja', 'dking'], 'oranye', [
     br('Bronjong Durian', 'Maguwoharjo, Sleman', 'oranye', round(tq, 2), 4.9, 305, '15.00–22.30', 'bronjong'), br('Durian Bali Jogja', 'Jogotirto, Berbah', 'biru', tk('jogja', 'Bali', 6.0), 4.9, 219, '07.00–21.00'), br('D-King Premium', 'Nologaten, Caturtunggal', 'ungu', tk('jogja', 'D-King', 8.0), 5.0, 21, 's.d. 18.00–21.00')]), 24, naik=-.165)
 # 9 Bawor Sarno, Kemranjen
@@ -153,7 +153,7 @@ for a in S:
     a['pil'] = [p for p in a['pil'] if p]
     for q in a.get('popup', []) + a.get('info', []):
         for k in [k for k, v in q.items() if v is None]: q.pop(k)
-G3 = dict(acuan='jelajah_popup', mode='siang', cahaya='bersih', relief=1.35, neon=False, pohon=False, bangunan=False, pembuka='biasa', langsung=True, foto_hidup=True, kaca=True, tilt_shift=0, awan_pembuka=0, blur_gerak=.05, terang=1.24, jenuh=1.24, awan_bumi=.62, hangat=.08, vinyet=.30, kilat_transisi=0, riak_skala=.02, bulatan=0, pin_min=.002, pin_maks=100, pin_skala=.70, guncang=.35, awan3d=True, subtitle_rapi=True, label_gelap=True, pin_jatuh=6, pin_lembut=dict(dekat=2.6, jauh=22))
+G3 = dict(acuan='bumi_3d')
 SB = dict(judul_video='14 Toko Durian Premium se-Jawa', kredit='Citra: Esri · Bangunan: Overture, Google Open Buildings · © OpenStreetMap · Rating: Google Maps, Des 2026', label_wilayah='', kata_kunci=['durian', 'premium', 'Jawa', 'anyep', 'zonk', 'Surabaya', 'Nyidam', 'Duren', 'ditukar', 'Tom', 'Ngagel', 'Solo', 'Thooyib', 'Semarang', 'Pasar', 'Pemuda', 'Klaten', 'Kenzo', 'kopi', 'Jogja', 'Bronjong', 'Bali', 'Berbah', 'D-King', 'Nologaten', 'Kemranjen', 'Banyumas', 'Sarno', 'Bawor', 'Bandung', 'Excellence', 'Supratman', 'Collector', 'Antapani', 'Garasi', 'Setiabudi', 'Jakarta', 'Tangerang', 'Duree', 'PIK', 'Serpong', 'Kenji', 'Musang', 'King', 'Black', 'Thorn', 'Montong', 'cicip', 'garansinya'],
   jeda_antar_adegan=JEDA, peta=dict(bumi=dict(zoom_umum=16, zoom_min=5, tinggi_awan_km=3.2, tengara=[dict(jenis='monas', lonlat=[106.82715, -6.17539], bersih_m=75)]), kamera=dict(lon=TT['pusat'][0], lat=TT['pusat'][1], zoom=6), penanda=PINA, rute=RUTE, model=[]), **{'3d': G3}, adegan=S)
 json.dump(SB, open('storyboard.json', 'w'), ensure_ascii=False, indent=1); print('adegan', len(S), 'durasi', round(sum(L), 1), 'kata terukur' if KATA else 'perkiraan', 'kunci kamera', len(KAM) if KAM else sum(len(a.get('kamera3d', [])) for a in S))

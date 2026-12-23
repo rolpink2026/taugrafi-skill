@@ -14,7 +14,7 @@ Kalau user minta video tapi **belum ada naskah**:
 - Tidak terpasang → minta naskahnya, atau tulis naskah sederhana dan katakan bahwa standar
   narasi Tau Grafi + riset fakta ada di `taugrafi-skill`.
 
-User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (9 gaya bernama).
+User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (10 gaya bernama).
 
 ## Pilih mesin
 | Jenis video | Mesin | Contoh jadi |
@@ -22,6 +22,7 @@ User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (9 
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
 | **Daerah, versi 3D "sangar"** (bawaan kalau user minta keren/banyak gerak/neon/map motion) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **gaya acuan (`alat/sangar/gaya_acuan.json`, `"acuan"` di blok `"3d"`): `nye_jogja` bawaan = `contoh/jogja_tahun_baru/` (draf 9, malam neon); `sumbu_filosofi` = `contoh/jogja_sumbu/` (siang→neon + kartu sejarah, judul serif emas); `kabupaten_polaroid` = `contoh/magelang_kabupaten/` (neon, wilayah luas); `jalur_kuliner` = `contoh/kaligesing_kecamatan/` (siang, rute + kartu info); `rute_festival` = `contoh/borobudur_magelang/` (acara se-kabupaten); `jelajah_popup` = `contoh/candimulyo_durian/` (daftar tempat + popup foto + intro cuplikan, `references/resep-jelajah-popup.md`)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
+| **Bumi 3D** (daftar tempat lintas kota/provinsi, atau kalau user mau paling realistis) | mesin 3D yang sama dengan `"acuan": "bumi_3d"` + `peta.bumi` dari `siapkan_bumi.py`: kota dari bangunan asli, benda raksasa mendarat, foto bergerak 3D. Render ±65 menit | `contoh/durian_premium_jawa/`, langkah lengkap: `references/resep-bumi-3d.md` |
 | **Peta Diorama** (kalau user mau yang tenang & ringkas 50–60 detik, seperti seri "sentra durian" Tau Grafi) | `alat/diorama/render_diorama.py` (peta datar + benda miniatur 3D dari `miniatur.py`), render ±1–2 menit, sekalian sampulnya | `contoh/klaten_durian/`, aturan lengkap: `references/gaya-peta-diorama.md`. Variannya, gaya 8 **"Kang Duren"** (maskot durian) dan gaya 9 **"Bu Duren"** (ibu-ibu pasar): pakai hanya kalau namanya disebut |
 
 ## Langkah

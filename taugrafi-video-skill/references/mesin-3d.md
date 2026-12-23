@@ -12,6 +12,7 @@ Tanya user mau gaya yang mana bila belum jelas.
 | `"jalur_kuliner"` | `contoh/kaligesing_kecamatan` = Durian Kaligesing final | turunan `kabupaten_polaroid` untuk **berburu kuliner/tempat di daerah berbukit, siang hari**: citra satelit terang + **pohon 3D**, awan tipis, terjun superhero dari ±18 km (`terjun_dari` 7), **`kamera_mdpl`** (kamera tidak naik-turun mengikuti punggungan). Resep storyboard yang menyertainya: garis `rute` kuning terang dari kota asal (kamera mengikuti ujung garis), peta ikhtisar pin bernomor (`"1 · NAMA"`), satu pin utama per adegan (`miring` ≤ 60), **kartu `info`** (bintang menancap, angka menghitung naik, chip, cap stempel). Judul preset J |
 | `"rute_festival"` | `contoh/borobudur_magelang` = Tahun Baru 2027 Borobudur & Magelang final | turunan `jalur_kuliner` untuk **acara/festival yang tersebar di satu kabupaten**: terjun mendarat dekat (`terjun_dari` 1,5, `pembuka_jauh` 0,12), pin & riak diperkecil untuk wilayah luas (`pin_min` 0,005, `pin_skala` 0,7, `riak_skala` 0,25). Resep storyboard: adegan pembuka dipecah (terjun + orbit dekat landmark dengan kartu ringkasan, `off` −0,15 supaya pin di atas kartu), `suasana` per adegan sore → malam → fajar, rute ±28 km diikuti kamera lalu peta ikhtisar tegak 8 pin bernomor, tiap lokasi **polaroid ilustrasi SVG lalu kartu info bergambar**, tips & penutup juga berkartu (tidak boleh ada adegan kosong). Judul preset J |
 | `"jelajah_popup"` | `contoh/candimulyo_durian` = Durian Candimulyo final | turunan `jalur_kuliner` untuk **daftar tempat di satu kecamatan** (fotonya dicari sendiri, tidak minta ke user): popup foto di tiap adegan (`belah`, `duel`, `gelembung`, `layar`, `kipas`, `cek`, `kilat`, `stiker`) dan **intro cuplikan** + transisi lingkaran. Pohon sampai dekat pin (`pohon_kota_km` 0), riak kecil (`riak_skala` 0,4). Popup dan intro ditulis di storyboard, ikuti **`resep-jelajah-popup.md`**. Judul preset J |
+| `"bumi_3d"` | `contoh/durian_premium_jawa` (final) | bumi utuh sampai atap rumah, kota 3D asli, benda raksasa mendarat, foto hidup; butuh `peta.bumi`, langkah di `resep-bumi-3d.md` |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 
 Uji kesetaraan: proyek lama dirender ulang dengan gaya bernamanya → still identik dengan video aslinya.
@@ -40,7 +41,10 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `jalan_putih.py` | garis jalan putih transparan dari OSM (`jalan_dekat.png`, `jalan_jauh.png`), dipanggil `siapkan3d.py` bila `peta.jalan_putih` |
 | `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`) |
 | `intro_cuplikan.py` | intro ±6 detik dari potongan terbaik + transisi + audio menyambung |
-| `gaya_acuan.json` | setelan 6 gaya bernama (`"acuan"`) |
+| `gaya_acuan.json` | setelan 7 gaya bernama (`"acuan"`) |
+| `siapkan_bumi.py`, `web/bumi.js`, `web/durian3d.js` | gaya Bumi 3D: bumi utuh, kota dari bangunan asli, benda raksasa (`resep-bumi-3d.md`) |
+| `kedalaman.py`, `web/fotohidup.js` | foto selayar bergerak 3D (`"foto_hidup": true`), bisa dipakai gaya lain |
+| `render_bertahap.sh` | render panjang per potongan, bisa dilanjutkan bila terputus |
 | `web/main.js` | merangkai semuanya; `window.renderAt(t)` deterministik (frame bisa dirender acak/paralel) |
 
 ## Langkah

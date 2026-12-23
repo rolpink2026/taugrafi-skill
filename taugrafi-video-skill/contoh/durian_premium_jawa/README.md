@@ -1,6 +1,6 @@
-# Contoh: 14 Toko Durian Premium se-Jawa (Bumi 3D)
+# Contoh: 14 Toko Durian Premium se-Jawa (gaya Bumi 3D)
 
-**Status: draf, menunggu persetujuan pemesan.** Sebelum disetujui, gaya ini belum masuk `daftar-gaya.md`; jangan dipakai sebagai bawaan.
+Contoh resmi gaya **Bumi 3D** (`bumi_3d`, disetujui user 23-12-2026). Resep umum: `references/resep-bumi-3d.md`. VO final: Citra (`citra_cerita_teman`), 1.906 huruf, sekali buat; `kata.json` = waktu kata suara final.
 
 Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute kuning) dengan peta yang diganti seluruhnya: bumi utuh dari 1.200 km sampai atap rumah tanpa ganti gambar, kota tiga dimensi dari denah bangunan asli, durian raksasa jatuh lalu terbelah di titik toko, dan foto yang bergerak menurut kedalamannya. Naskah: `taugrafi-skill/contoh/20-daftar-durian-premium-jawa.md`. Sumber foto: `sumber_foto.md`.
 
@@ -29,6 +29,7 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 
 ## Pelajaran
 
+- Suara Citra: ucapan khusus "Thooyib" → "Toyib", "Duree" → "Duré", "Excellence" → "Ekselens", "Collector" → "Kolektor", "Bhineka" → "Bineka", "creamy" → "krimi". Kata pertama "Capek" sempat terpotong oleh pemotong sunyi: dengarkan ulang tiap awal baris, lalu potong ulang dari `_raw.wav` (tanpa kuota).
 - Memori: 3 proses render memakai ±10 GB. Pernah mati kehabisan memori saat bidikan satu kota (ribuan ubin), jadi simpanan ubin dibatasi 420 di `bumi.js`; bila masih kurang, pakai 2 proses untuk potongan itu.
 - `intro.mbps` 20 (±300 MB untuk 2,5 menit): kota penuh atap butuh bitrate lebih tinggi daripada peta datar (14).
 - Tanpa cuplikan pembuka: ikhtisar 14 pin sudah muncul di detik 4, jadi mengulangnya di depan terasa dobel (keputusan pemesan).

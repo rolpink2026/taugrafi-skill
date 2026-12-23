@@ -39,6 +39,7 @@ yang keliru). Wajib cek lewat tim riset; tulis bagian **"Dikoreksi/dibuang dari 
 Titik tanpa koordinat pasti: pin di dusun/desa dari alamatnya, nama lapak di pil/kartu (jangan berpura-pura tepat).
 
 ## Catatan visual (diserahkan ke skill video)
+- Tempatnya tersebar di beberapa kota/provinsi, atau user minta paling realistis → **Bumi 3D** (`"acuan": "bumi_3d"`, `taugrafi-video-skill/references/resep-bumi-3d.md`): kelompokkan titik per kota menurut urutan jalan, 1–3 titik per kota, contoh naskah `contoh/20-daftar-durian-premium-jawa.md`.
 - Gaya video: `"acuan": "jelajah_popup"` (satu kecamatan, paling ramai: popup foto + intro cuplikan; fotonya dicari sendiri, jangan minta ke user),
   `"jalur_kuliner"` (kecamatan, siang, kuliner, lebih kalem), atau `"rute_festival"` (acara se-kabupaten,
   suasana sore → malam → fajar). Lihat `taugrafi-video-skill/references/mesin-3d.md`.
