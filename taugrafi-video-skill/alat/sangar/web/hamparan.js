@@ -352,7 +352,7 @@ export class Hamparan {
   }
   judul(t, a) {
     const tj = a.judul_t; if (!a.judul || tj == null || t < tj) return;
-    const out = prog(t, this.akhir(a) - 0.3, 0.28, E.inCubic); if (out >= 1) return;
+    const out = prog(t, (a.judul_sampai != null ? a.t0 + a.judul_sampai : this.akhir(a)) - 0.3, 0.28, E.inCubic); if (out >= 1) return;      // judul_sampai (detik adegan): judul & pil selesai saat kamera berangkat
     const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : (this.G.judul_y_peta ?? 400));
     og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, 300);
     const klasik = this.G.judul_gaya === 'klasik';      // bawaan: modern (Poppins ExtraBold, outline putih); 'klasik' = Playfair emas
@@ -397,7 +397,7 @@ export class Hamparan {
 
   pil(t, a, p, tNext) {   // tNext: pil berikutnya di adegan yang sama -> pil ini keluar lebih dulu
     if (!p || p.t == null || t < p.t) return;
-    const out = prog(t, tNext != null ? tNext - 0.2 : this.akhir(a) - 0.26, tNext != null ? 0.18 : 0.24, E.inCubic); if (out >= 1) return;
+    const out = prog(t, tNext != null ? tNext - 0.2 : (a.judul_sampai != null ? a.t0 + a.judul_sampai : this.akhir(a)) - 0.26, tNext != null ? 0.18 : 0.24, E.inCubic); if (out >= 1) return;
     const g = this.g, lt = t - p.t, col = warna(p.warna), y = p.y || (a.kartu ? 1150 : 1300);
     g.save(); g.font = '36px "TG Tebal"'; g.letterSpacing = '1px';
     const tw = g.measureText(p.teks).width, w = Math.min(W - 60, tw + 84), h = 80, k = Math.min(1, (W - 120) / tw);

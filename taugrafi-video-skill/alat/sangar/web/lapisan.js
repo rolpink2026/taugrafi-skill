@@ -94,6 +94,7 @@ export class Lapisan {
     for (let k = 1; k <= 16; k++) { const a = -Math.PI / 2 + Math.PI * k / 16 * 0.999; prof.push(new THREE.Vector2(Math.max(0.0001, Math.cos(a) * R), C + R * Math.sin(a) + 0.0)); }
     const pinG = new THREE.LatheGeometry(prof.map(p => new THREE.Vector2(Math.max(p.x, 0.0001), p.y)), 32);
     const beamG = new THREE.CylinderGeometry(0.1, 0.32, 1, 24, 1, true); beamG.translate(0, 0.5, 0);
+    const sorotG = this.G.pin_lembut ? new THREE.CylinderGeometry(1, 1, 1, 40, 1, true) : null; sorotG?.translate(0, 0.5, 0);      // pin_lembut: sorot ramping, lebar sama dari bawah sampai atas, tepi melembut
     for (const [nama, p] of Object.entries(this.D.peta.penanda || {})) {
       const col = warna(p.warna);
       const grp = new THREE.Group();
@@ -103,6 +104,8 @@ export class Lapisan {
         uniforms: { uT: { value: 0 }, uA: { value: 0 }, uCol: { value: linC(col, 2.2) } },
         vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
         fragmentShader: 'uniform float uT, uA; uniform vec3 uCol; varying vec2 vU; void main(){ float a = pow(1.0-vU.y,1.6); float s = 0.65+0.35*step(0.5, fract(vU.y*7.0 - uT*1.4)); float k = a*s*uA*0.5; gl_FragColor = vec4(uCol*k, k); }' }));
+      if (sorotG) { beam.geometry = sorotG; beam.material.side = THREE.FrontSide; beam.material.vertexShader = 'varying vec2 vU; varying vec3 vN, vV; void main(){ vU = uv; vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }';
+        beam.material.fragmentShader = 'uniform float uT, uA; uniform vec3 uCol; varying vec2 vU; varying vec3 vN, vV; void main(){ vec3 s = normalize(cross(vV, vec3(viewMatrix[1].xyz))); float x = dot(normalize(vN), s), r = clamp(abs(x), 0.0, 1.0), k = (exp(-r*r*9.0)*0.75 + exp(-r*r*70.0)*0.85)*smoothstep(1.0, 0.8, r)*pow(1.0 - vU.y, 1.25)*(0.92 + 0.08*sin(uT*2.4))*uA; gl_FragColor = vec4(mix(uCol, vec3(1.6), 0.35*exp(-r*r*70.0))*k*0.62, k); }'; }
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC(col, 1.3), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
       grp.add(pin); this.scene.add(grp); this.scene.add(beam); this.scene.add(dot); this.scene.add(glow);
       pin.renderOrder = 8; dot.renderOrder = 9; beam.renderOrder = 7; glow.renderOrder = 7;
@@ -216,22 +219,25 @@ export class Lapisan {
       const sembunyi = this.G.pin_sembunyi_rendah && this.rendah <= 0.04;   // gaya lama (sumbu_filosofi): pin hilang di bidikan rendah
       if (sembunyi) P.grp.visible = P.dot.visible = P.glow.visible = P.beam.visible = false;
       const sc = clamp(dist / 19, (this.G.pin_min ?? 0.02) * this.R, this.G.pin_maks ?? 6) * (this.G.pin_skala || 1);
+      // pin_lembut {dekat, jauh} km: pin & cahayanya mengecil dan memudar pelan saat didekati (atau muncul pelan saat ditinggal)
+      const PL = this.G.pin_lembut, lx = PL ? clamp(Math.log(dist / PL.dekat) / Math.log(PL.jauh / PL.dekat)) : 1, v = lx * lx * (3 - 2 * lx); P.lembut = v;
       // jatuh dari langit lalu memantul
       const fall = clamp((lt + 0.45) / 0.45), drop = 1 - E.inCubic(fall);
       const bounce = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 14)) * 0.9 : 0;
       const hover = 0.9 * sc + P.angkat + 0.08 * sc * Math.sin(t * 2.2 + P.base.x);
       P.grp.position.set(P.base.x, P.base.y + hover + (drop * (this.G.pin_jatuh ?? 14) + bounce) * sc, P.base.z);
       const sq = lt > 0 ? 1 + 0.35 * Math.exp(-lt * 9) * Math.sin(lt * 30) : 1;
-      P.grp.scale.set(sc / Math.sqrt(sq), sc * sq, sc / Math.sqrt(sq));
+      P.grp.scale.set(sc / Math.sqrt(sq), sc * sq, sc / Math.sqrt(sq)); if (PL) P.grp.scale.multiplyScalar(Math.max(v, 1e-3));
       P.grp.rotation.y = t * 0.8;
-      const head = P.grp.position.clone().add(new THREE.Vector3(0, 1.0 * sc * sq, 0));
-      P.dot.position.copy(head).add(cam.position.clone().sub(head).normalize().multiplyScalar(0.44 * sc));
-      P.dot.quaternion.copy(cam.quaternion); P.dot.scale.setScalar(sc);
+      const head = P.grp.position.clone().add(new THREE.Vector3(0, 1.0 * sc * sq * (PL ? v : 1), 0));
+      P.dot.position.copy(head).add(cam.position.clone().sub(head).normalize().multiplyScalar(0.44 * sc * (PL ? v : 1)));
+      P.dot.quaternion.copy(cam.quaternion); P.dot.scale.setScalar(PL ? sc * Math.max(v, 1e-3) : sc);
       const beamA = prog(t, P.t + 0.1, 0.5, E.outCubic);
       P.beam.position.copy(P.base); P.beam.scale.set(sc * 1.4, (3 + 7 * beamA) * sc, sc * 1.4);
-      P.beam.material.uniforms.uA.value = beamA * S.sorot * rendah; P.beam.material.uniforms.uT.value = t;
+      if (PL) P.beam.scale.set(sc * 0.34, (3 + 7 * beamA) * sc, sc * 0.34);
+      P.beam.material.uniforms.uA.value = beamA * S.sorot * (PL ? v : rendah); P.beam.material.uniforms.uT.value = t;
       P.glow.position.copy(P.base).add(new THREE.Vector3(0, 0.008 * this.R, 0));
-      P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = 0.8 * beamA * (0.3 + 0.7 * rendah);
+      P.glow.scale.setScalar(sc * (1.9 + 0.25 * Math.sin(t * 3 + P.base.z))); P.glow.material.opacity = (PL ? 0.55 : 0.8) * beamA * (PL ? v : 0.3 + 0.7 * rendah); if (PL) P.glow.scale.setScalar(sc * 1.25);
       P.head = sembunyi ? null : head; P.sc = sc;
       // gumpalan warna (gaya Tau Grafi) + riak sonar di relief
       if (bi < 6) {
@@ -244,7 +250,7 @@ export class Lapisan {
       }
       // label muncul +0,45 dtk sesudah mendarat (dalam jendela adegan yang memakainya)
       let la = 0; for (const [a0, a1, on, tg] of P.label) if (on && t >= a0 && t < a1) la = prog(t, Math.max(tg, a0) + 0.4, 0.35);
-      P.labelA = la; P.labelMini = prog(t, P.t + 0.85, 0.4);
+      P.labelA = la; P.labelMini = prog(t, P.t + 0.85, 0.4); if (PL) { P.labelA *= v; P.labelMini *= v; P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = v > 0.005; if (v < 0.02) P.head = null; }
     }
     for (; bi < 6; bi++) { U.uBlob.value[bi].w = 0; U.uRing.value[bi].w = 0; }
     // percikan cahaya saat pin mendarat

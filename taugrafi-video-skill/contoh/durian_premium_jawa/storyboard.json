@@ -32873,13 +32873,17 @@
   "riak_skala": 0.02,
   "bulatan": 0,
   "pin_min": 0.002,
-  "pin_maks": 70,
-  "pin_skala": 0.75,
+  "pin_maks": 100,
+  "pin_skala": 0.64,
   "guncang": 0.35,
   "awan3d": true,
   "subtitle_rapi": true,
   "label_gelap": true,
-  "pin_jatuh": 6
+  "pin_jatuh": 6,
+  "pin_lembut": {
+   "dekat": 2.6,
+   "jauh": 22
+  }
  },
  "adegan": [
   {
@@ -33743,7 +33747,8 @@
      "off": -0.029,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 5.685
   },
   {
    "vo": "Kita mulai dari Surabaya, di Nyidam Duren. Cicipnya boleh satu biji utuh, dan kalau tidak enak, duriannya langsung ditukar.",
@@ -34236,7 +34241,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 8.154
   },
   {
    "vo": "Masih di Surabaya, ada Tom Durian di Ngagel, yang durennya datang dari Sumatra, Jawa, sampai Sulawesi.",
@@ -34754,7 +34760,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 7.206
   },
   {
    "vo": "Terbang ke Solo, ada Garasi Durian Thooyib, yang sudah buka dari jam tujuh pagi.",
@@ -35302,7 +35309,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 4.49
   },
   {
    "vo": "Di Semarang, mampir ke Pasar Durian di Jalan Pemuda. Letaknya pas di tengah kota, dan bukanya sampai jam sebelas malam.",
@@ -35871,7 +35879,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 7.558
   },
   {
    "vo": "Lanjut ke Klaten, ada Durian Kenzo yang persis di pinggir jalan Jogja-Solo, lengkap dengan kopi duriannya.",
@@ -36351,7 +36360,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 6.299
   },
   {
    "vo": "Nah, di Jogja malah ada tiga. Bronjong Durian yang ada sejak dua ribu delapan belas, terus Durian Bali Jogja di Berbah, sama D-King di Nologaten.",
@@ -36952,7 +36962,8 @@
      "off": -0.081,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 9.759
   },
   {
    "vo": "Yang ini spesial. Di Kemranjen, Banyumas, ada kebun Pak Sarno, pencipta Bhineka Bawor. Dagingnya tebal, warnanya kuning sampai oranye, manis legit dengan sedikit pahit.",
@@ -37589,7 +37600,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 11.954
   },
   {
    "vo": "Di Bandung juga ada tiga. Durian Excellence di Supratman, Collector Durian di Antapani, dan Garasi Durian di Setiabudi. Yang terakhir ini buka sampai tengah malam.",
@@ -38203,7 +38215,8 @@
      "off": -0.092,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 10.414
   },
   {
    "vo": "Terakhir kita ke Jakarta dan Tangerang. Duree di PIK dan Gading Serpong punya aturan ganti satu banding satu, kalau buah yang dibuka di toko ternyata mentah atau berair.",
@@ -38708,7 +38721,8 @@
      "off": -0.085,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 9.857
   },
   {
    "vo": "Terus di Kota Tangerang ada Duren Kenji. Konsepnya kafe, jadi enak buat ngajak keluarga.",
@@ -38956,7 +38970,8 @@
      "off": -0.085,
      "ease": "inOutSine"
     }
-   ]
+   ],
+   "judul_sampai": 5.479
   },
   {
    "vo": "Bingung pilih yang mana? Musang King itu manis, tapi pahitnya nendang. Black Thorn lebih creamy, pahitnya tipis. Bawor tebal dan legit. Kalau kamu nggak suka pahit, ambil Montong saja.",
@@ -39309,7 +39324,8 @@
      "off": -0.067,
      "ease": "lin"
     }
-   ]
+   ],
+   "judul_sampai": 7.068
   },
   {
    "vo": "Jadi, kamu tim Musang King, Black Thorn, Bawor, atau Montong? Tulis di komentar ya, dan simpan dulu videonya.",

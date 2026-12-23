@@ -75,15 +75,15 @@ export class DurianRaksasa {
     const U = this.peta.uni; U.uBola.value.w = 0; if (U.uGp) U.uGp.value.w = 0; for (const m of this.debu) m.visible = false; let nd = 0;
     for (const q of this.L) {
       const P = pins[q.nama]; if (!P || P.t === null) continue; const t0 = (q.o.t ?? P.t), lt = t - t0, d = cam.position.distanceTo(q.dasar || (q.dasar = this.peta.v3(...q.p.lonlat, 0))), rk = (q.o.jari_m || 40) / 1000; const pakai = d < (q.o.terlihat_km || 7) && lt > -0.75 && t < (q.o.sampai ?? 1e9);
-      if (!pakai) { if (q.g) q.g.visible = false; if (d < (q.o.terlihat_km || 7)) { P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = false; P.head = null; } continue; }
-      if (!q.g) this.buat(q); P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = false; q.g.visible = true;
+      if (!pakai) { if (q.g) q.g.visible = false; if (d < (q.o.terlihat_km || 7) && !this.D.gaya?.pin_lembut) { P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = false; P.head = null; } continue; }
+      if (!q.g) this.buat(q); const lembut = this.D.gaya?.pin_lembut; if (!lembut) P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = false; q.g.visible = true;
       const f = clamp((lt + 0.6) / 0.6), jatuh = (1 - Math.pow(f, 1.7)) * 1.0, pantul = lt > 0 ? Math.exp(-lt * 6) * Math.abs(Math.sin(lt * 9.5)) * 0.16 * rk : 0, tb = q.o.belah === false ? 0 : E.inOutCubic(clamp((lt - (q.o.belah ?? 0.75)) / 0.75)), duduk = -0.10 * rk;
       q.g.position.set(q.dasar.x, q.dasar.y + jatuh + pantul + duduk, q.dasar.z); q.g.scale.setScalar(rk); const hadap = Math.atan2(cam.position.x - q.dasar.x, cam.position.z - q.dasar.z);      // belahan selalu menghadap kamera saat mulai terbuka
       if (q.hadap === undefined || lt < (q.o.belah ?? 0.75)) q.hadap = hadap; let dh = hadap - q.hadap; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); q.g.rotation.y = q.hadap + dh * 0.85 + (1 - f) * 2.2 * 0;
       for (const b of q.bag) { b.b.visible = tb > 0.002; b.P.rotation.set(-0.30 * tb, b.s * 1.30 * tb, -b.s * 0.13 * tb); b.P.position.set(b.s * 0.86 * tb, 0.06 * tb, 0.10 * tb); }
       const pusat = new THREE.Vector3(q.dasar.x, q.dasar.y + jatuh + rk * 0.9, q.dasar.z); U.uBola.value.set(pusat.x, pusat.y, pusat.z, rk * (0.92 + 0.35 * tb));
       if (U.uGp && lt > -0.05) { const y = q.g.rotation.y; U.uGp.value.set(q.dasar.x, q.dasar.z, rk * 0.66, clamp((lt + 0.05) / 0.12)); U.uGp2.value.set(Math.cos(y) * 0.86 * rk * tb, -Math.sin(y) * 0.86 * rk * tb, q.dasar.y - 0.002); }
-      P.head = pusat.clone().add(new THREE.Vector3(0, rk * 1.18, 0)); if (lt < 0.05) P.labelMini = 0;
+      if (!lembut || P.lembut < 0.25) P.head = pusat.clone().add(new THREE.Vector3(0, rk * 1.18, 0)); if (lt < 0.05) P.labelMini = 0; else if (lembut && P.lembut < 0.25) P.labelMini = 0;      // nama toko sudah jadi judul
       if (lt > 0 && lt < 1.5) for (let i = 0; i < 46 && nd < 46; i++) { const m = this.debu[nd++], a = hash(i * 3.1) * 6.28, v = 0.6 + hash(i * 7.7) * 0.9, e = E.outCubic(clamp(lt / 1.5)), s = rk * (0.45 + 1.25 * e * v); m.visible = true; m.position.set(q.dasar.x + Math.cos(a) * rk * (0.6 + 2.1 * e * v), q.dasar.y + rk * (0.10 + 0.55 * e * hash(i * 1.9)), q.dasar.z + Math.sin(a) * rk * (0.6 + 2.1 * e * v)); m.scale.setScalar(s); m.quaternion.copy(cam.quaternion); m.material.opacity = 0.85 * (1 - smooth(0.25, 1.5, lt)) * smooth(0, 0.06, lt); }
     }
   }

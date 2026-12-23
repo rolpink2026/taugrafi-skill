@@ -385,6 +385,7 @@ for s in SC:
              kartu=s.get("kartu"), judul=s.get("judul"), wav=os.path.relpath(s["wav"], PROJ))
     if s.get("kartu_pemicu") is not None: a["kartu_t"] = waktu(s, s["kartu_pemicu"])
     if s.get("judul"): a["judul_t"] = waktu(s, s.get("judul_pemicu"))
+    if s.get("judul_sampai") is not None: a["judul_sampai"] = s["judul_sampai"]
     if isinstance(s.get("pil"), list): a["pil"] = [dict(q, t=waktu(s, q.get("pemicu"))) for q in s["pil"]]
     elif s.get("pil"): a["pil"] = dict(s["pil"], t=waktu(s, s["pil"].get("pemicu")))
     for k in ("kartu_label", "suasana", "radar", "gempa_durasi", "gempa_kuat"):

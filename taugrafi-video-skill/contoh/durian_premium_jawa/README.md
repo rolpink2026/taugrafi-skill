@@ -29,6 +29,8 @@ Turunan Jelajah Popup (popup, foto selayar, kartu info, garis jalan putih, rute 
 
 ## Pelajaran
 
+- **Cahaya pin** (koreksi pemesan): `gaya.pin_lembut = {dekat: 2.6, jauh: 22}` km. Sorotnya ramping bertepi lembut dengan lebar tetap, dan pin + cahaya mengecil pelan saat didekati; jangan pernah hilang mendadak.
+- `judul_sampai` per adegan: judul dan pil selesai saat kamera berangkat ke toko berikutnya.
 - **Periksa ulang dengan mata baru sebelum render penuh.** Pada draf ini dua pemeriksa terpisah (fakta dan gambar ukuran penuh) menemukan bubungan atap 40 m, peta yang meloncat 6% saat durian mendarat, dan klaim tanpa sumber; semuanya tidak terlihat di lembar kecil.
 - Foto hidup tidak memakai latar buram (`buram` 0) dan `kuat` ≤ 1; lebih dari itu tepinya beriak dan fotonya dikira pecah.
 - `gaya`: `subtitle_rapi`, `label_gelap`, `pin_jatuh` 6; kartu info `masuk: "samping"` supaya tidak melintasi subtitle.
