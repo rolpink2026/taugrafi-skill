@@ -41,6 +41,26 @@
    "antar_baris": 0.4,
    "draf": {"mesin": "gtts", "tempo_cadangan": 1.32},
    "samakan_draf": {"aktif": false}
+  },
+  "siti_ceria": {
+   "_asal": "Suara cewek selain Citra, diminta user 24-12-2026 untuk Karanganyar versi pendek (TTS_PROFIL=siti_ceria). Dipilih karena satu-satunya suara cewek Indonesia di Cartesia yang dibuat untuk iklan dan cerita; Intan, Anisa, Safira, Ratna, Risa bernada layanan pelanggan. Semangat per adegan: emosi.json di proyek.",
+   "final": {
+    "mesin": "cartesia",
+    "model": "sonic-3.6",
+    "nama": "Siti (cewek dewasa; ceria, narator iklan)",
+    "voice_id": "b441c4fd-4910-4c55-ae56-f0291057e2cc",
+    "bahasa": "id",
+    "speed": 1.25,
+    "pitch": 0,
+    "emosi": "happy",
+    "sample_rate": 44100,
+    "lufs": -16.0,
+    "puncak_db": -1.5
+   },
+   "jeda": {"?": 0.42, ".": 0.32, "!": 0.32},
+   "antar_baris": 0.4,
+   "draf": {"mesin": "gtts", "tempo_cadangan": 1.32},
+   "samakan_draf": {"aktif": false}
   }
  }
 }

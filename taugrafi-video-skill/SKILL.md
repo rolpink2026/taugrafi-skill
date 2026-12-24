@@ -32,7 +32,7 @@ User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (11
 2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
    menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
-3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3.6, "Citra - Interactive Agent"** (pilihan user; alternatif "Safira - Digital Host")
+3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3.6, "Citra - Interactive Agent"** (pilihan user). Suara lain lewat `TTS_PROFIL`: `siti_ceria` (cewek, ceria), `galang_dokumenter` (cowok)
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
    **Suara gokil/ekspresif gratis**: `alat/vo_lokal.py` (VoxCPM2, tanpa kuota; gaya diatur per kalimat, kejelasan dan tanda baca dicek otomatis; suara `gokil` dan `ibu_pasar`, bisa dialog). User menilai Galang kurang semangat untuk video lucu.
    Cek pelafalan dengan transkripsi balik; ejaan khusus di `ucapan.json`.
