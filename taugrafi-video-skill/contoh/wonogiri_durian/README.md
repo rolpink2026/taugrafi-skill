@@ -1,15 +1,16 @@
-# Contoh: 5 Titik Durian Wonogiri (Jelajah Popup, satu kabupaten luas, titik sedikit)
+# Contoh: 7 Titik Durian Wonogiri (Jelajah Popup, satu kabupaten luas, titik sedikit)
 
 Turunan `klaten_18_lapak`. Naskah, fakta, caption: `taugrafi-skill/contoh/21-daftar-durian-wonogiri.md`. Status: draf suara gTTS, menunggu persetujuan user.
 
 Yang beda dari Klaten:
-- **Titik jawaban ditunda**: hook menyebut "satu dusun", peta 5 titik menunjuk ujungnya ("DUSUNNYA DI SINI!"), dusunnya baru didatangi terakhir dan diberi 3 adegan. Peta diputar menghadap timur (`arah` 84) supaya deretan titik barat-timur jadi tegak lurus di layar tegak.
+- **Titik jawaban ditunda**: hook menyebut "satu dusun", peta 7 titik menunjuk ujungnya ("DUSUNNYA DI SINI!"), dusunnya baru didatangi terakhir dan diberi 3 adegan. Peta diputar menghadap timur (`arah` 84) supaya deretan titik barat-timur jadi tegak lurus di layar tegak.
 - **Pembuka dua foto jadi satu** (mi ayam bakso di atas, durian di bawah, sambungan miring 14°) lalu `belah` dengan `sudut` -14 tepat di kata "Tapi"; `iris` dan `mendarat_t` dihitung dari waktu katanya. Bunyi `menukik` di `sfx3d.json` digeser ke waktu terjun.
 - **Kebun dilihat dari satelit**: kamera turun ke 0,8 km, `miring` 14, pin disembunyikan (`pin_sembunyi_dekat`). Selalu cek dulu titiknya di citra: kebun yang rapi langsung kelihatan, jadi sekaligus bukti lokasi.
 - **Foto mendatar ditaruh di atas peta tajam**: `layar` + `"utuh": true, "latar": "peta"` (tanpa latar buram). `hujan` + `"belakang": true` supaya durian tidak menutupi tulisan.
 - **Kabupaten luas** (R ±33 km): `kamera_min` 0,012 (bawaan 0,05 R = kamera tertahan 1,6 km), `tirai` 0,05 (titik 200 m dari batas tertutup tirai cahaya), `gumpal` kecil.
 - **Terbang jauh (30+ km)**: `tiba()` memanjang sampai 6,2 dtk dan puncaknya dihitung dari jarak; `naik`/`dulu` = kamera naik dulu, baru bergeser, lalu turun. Laju maks ±1,6 layar/detik (`laju.py`).
 - **Memori**: petak z18 cukup 2.816 px dan pakai 2 pekerja (±4–5 GB per pekerja). Tiga pekerja kehabisan memori di mesin 16 GB.
+- **Foto selayar bergerak 3D**: 8 foto tegak kiriman user + `foto/<nama>.dalam.png` + `"foto_hidup": true`. Kunci `gerak` berisi dua angka, bukan kata (salah isi = layar cokelat polos).
 - Titik desa yang tidak punya lapak bernama ditulis apa adanya: pil "TITIK DESA, BUKAN LAPAK", chip "Titik perkiraan", chip "Harga Jan 2026".
 
-Membuat ulang: `osrm_solo_orchard.json`, `osrm_gunan.json`, `osrm_sedayu.json`, `osrm_dimdim.json`, `osrm_pogog.json` dari router.project-osrm.org (titik di `S1`), `data/kab.json` = batas OSM (Nominatim) karena server BIG sedang mati, citra `unduh_citra.sh`, kedalaman foto Gunan `kedalaman.py`. `petik_foto.py <nomor> <halaman...>` mengumpulkan gambar besar dari halaman artikel.
+Membuat ulang: `osrm_solo_orchard.json`, `osrm_{ida,nung,bolo,gibran,dimdim,pogog}.json` dari router.project-osrm.org (titik di `S1`), `data/kab.json` = batas OSM (Nominatim) karena server BIG sedang mati, citra `unduh_citra.sh`, kedalaman foto selayar `kedalaman.py`. `petik_foto.py <nomor> <halaman...>` mengumpulkan gambar besar dari halaman artikel.

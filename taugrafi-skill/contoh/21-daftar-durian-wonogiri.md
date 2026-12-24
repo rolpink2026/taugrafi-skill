@@ -1,27 +1,41 @@
-# Contoh 21: 5 Titik Durian Wonogiri (gaya video Jelajah Popup)
+# Contoh 21: 7 Titik Durian Wonogiri (gaya video Jelajah Popup)
 
 Permintaan user: "versi Durian di Wonogiri dan Karanganyar, ada berapa dan kamu petakan, kayak video Durian Klaten; kalau kebanyakan Wonogiri dulu". Daftarnya dicari sendiri (kuota SearchApi habis, Google Maps tidak dibuka).
 
 ## Pola yang dipakai
 - **Kontras + janji ditunda**: hook menyebut hal yang sudah terkenal (ibu kota mi ayam bakso), lalu "satu dusun" yang aneh. Namanya baru dijawab di titik terakhir, jadi penonton menunggu sampai ujung peta.
-- Titiknya sedikit (5), jadi titik terakhir diberi **tiga adegan** (asal-usul, cara jual, rekor), bukan daftar kilat.
+- Titiknya sedikit (7), jadi titik terakhir diberi **tiga adegan** (asal-usul, cara jual, rekor), bukan daftar kilat.
 - Desa yang tidak punya lapak bernama disebut sebagai **desa**, bukan toko.
 
-## Naskah VO
+## Naskah VO (draf 2, 7 titik)
 [Hook] Wonogiri itu ibu kotanya mi ayam bakso. Tapi ada satu dusun di sana, yang hampir semua warganya malah nanam durian!
-[Ikhtisar] Dusunnya di mana? Sabar, nanti kita sampai ke sana. Aku sudah petakan lima titik durian di Wonogiri, dan dusun itu ada di paling ujung.
+[Ikhtisar] Dusunnya di mana? Sabar, nanti kita sampai ke sana. Aku sudah petakan tujuh titik durian di Wonogiri, dan dusun itu ada di paling ujung.
 [Rute] Dari Solo, kamu ke selatan dulu lewat Sukoharjo, terus masuk Wonogiri dari sisi utara.
-[Orchard Farm] Titik pertama ada di Wonoharjo, namanya Kebun Durian Orchard Farm. Dari satelit saja, barisan pohonnya kelihatan rapi. Isinya durian premium, dari Musang King, Ochee, sampai Bawor, tapi kalau mau ke kebunnya, reservasi dulu ya.
-[Gunan] Sekarang kita ke timur, soalnya durian Wonogiri kebanyakan memang di sana. Di Desa Gunan, warganya nanam Musang King, montong, sampai duri hitam. Dan lucunya, desa ini punya dusun yang namanya Duren.
-[Sedayu] Geser sedikit ke Desa Sedayu. Lapaknya belum bisa aku pastikan, tapi tahun dua ribu dua puluh lima, ada warga yang panen montong seberat tujuh kilo!
-[Dim Dim] Kalau mau langsung duduk terus makan, mampir ke Dim Dim Durian di Desa Soco. Buahnya matang pohon, dan kalau nggak enak, diganti. Pedagang dari kawasan Ngebel di Ponorogo juga ikut kulakan di sini.
+[Orchard] Titik pertama ada di Wonoharjo, namanya Kebun Durian Orchard. Dari satelit saja, barisan pohonnya kelihatan rapi. Isinya Musang King, Black Thorn, sampai Bawor, dan bukanya dari jam sepuluh pagi sampai jam empat sore.
+[Ida Puguh] Masih satu desa, ada Kebun Durian Ida Puguh. Ulasannya baru delapan, tapi semuanya bintang lima. Katanya sih manis, legit, dan creamy.
+[Nung] Terus geser ke Ngadirojo, ada Nung Durian di Desa Kasihan. Sebulan terakhir banyak yang mampir, dan ceritanya hampir sama. Harganya murah, duriannya enak, dan penjualnya jujur.
+[Bolo] Masih di Ngadirojo, ada Bolo Duren yang buka sampai jam delapan malam. Kalau yang kamu bawa pulang ternyata mentah, difoto saja. Katanya bisa diganti, atau dapat potongan harga.
+[Gibran] Sekarang kita ke timur, masuk Slogohimo. Di Desa Gunan ada Gibran Durian, dan di Google Maps bukanya sampai jam sebelas malam. Lucunya, desa ini punya dusun yang namanya Duren.
+[Dim Dim] Kalau mau duduk terus makan, mampir ke Dim Dim Durian di Desa Soco. Buahnya matang pohon, dan kalau nggak enak, diganti. Pedagang dari kawasan Ngebel di Ponorogo juga ikut kulakan di sini.
 [Pogog] Nah, ini dia dusunnya, namanya Pogog, di Kecamatan Puhpelem. Awalnya cuma enam puluh tiga orang yang nanam. Sekarang, dari seratus lima puluh keluarga, hampir semuanya punya pohon durian.
 [Jatuh Sendiri] Terus apa uniknya? Di sini, duriannya nggak dipetik. Yang dijual cuma buah yang sudah jatuh sendiri, terus ditimbang, dan di tangkainya ditulis berat sama kode petaninya.
-[Rekor] Yang paling besar, satu buah pernah sampai sepuluh kilo! Boleh dicicipi sebelum bayar, tapi sebaiknya pesan dulu, jangan langsung datang.
+[Rekor] Yang paling besar, satu buah pernah sampai sepuluh kilo! Tapi jangan bayangkan tempat wisata ya. Ini desa biasa, jadi sebaiknya pesan dulu sebelum datang.
 [Dompet] Harganya gimana? Ini catatan musim-musim lalu ya. Lokal mulai dua puluh lima ribu per buah, montong lima puluh sampai enam puluh ribu per kilo, dan Musang King sekitar dua ratus ribu per kilo.
-[Tips] Sebelum berangkat, hubungi dulu penjualnya, soalnya catatanku dari musim lalu, dan panennya kadang mundur. Terus cek cuaca, bawa uang tunai, dan sepakati harganya sebelum dibuka.
-[Bonus] Kalau sudah kenyang, sekalian mampir ke Air Terjun Girimanik di Slogohimo. Air terjunnya ada tiga, yang tertinggi tujuh puluh meter, tapi hati-hati, jalurnya licin kalau hujan.
-[Penutup] Jadi, kamu tim lokal, tim montong, atau tim Musang King? Tulis di komentar ya, dan simpan dulu videonya. Habis ini, giliran Karanganyar yang aku petakan.
+[Tips] Sebelum berangkat, hubungi dulu penjualnya, soalnya pertengahan Desember ini ada yang belum panen raya. Terus cek cuaca, bawa uang tunai, dan sepakati harganya sebelum dibuka.
+[Penutup] Jadi, kamu tim kebun, tim lapak, atau tim Dusun Pogog? Tulis di komentar ya, dan simpan dulu videonya. Habis ini, giliran Karanganyar yang aku petakan.
+
+## Data Google Maps dari user (dibaca 24 Des 2026, nomor telepon tidak disimpan)
+| No | Tempat | Rating | Jam | Titik | Dipakai di video |
+|---|---|---|---|---|---|
+| 1 | Kebun Durian Orchard Blumbang Farm, Wonoharjo | 4,6 (26) | 10.00–16.00 tiap hari | -7.7451929, 110.9682517 | Musang King, Black Thorn, Bawor; ulasan ±17 Des 2026: enak, belum panen raya |
+| 2 | Kebun Durian Ida Puguh, Setro, Wonoharjo | 5,0 (8) | - | -7.7495118, 110.9625197 | manis, legit, creamy |
+| 3 | Nung Durian, Trawas, Kasihan, Ngadirojo | 5,0 (11) | - | -7.7705511, 111.0099419 | 6 ulasan sebulan terakhir: murah, enak, jujur, bergaransi |
+| 4 | Bolo Duren, Rejosari, Ngadirojo Kidul | 4,6 (10) | 09.00–20.00 | -7.8151206, 111.0116846 | mentah/rusak: foto, lalu diganti atau potongan harga |
+| 5 | Gibran Durian, Bulak Kulon, Gunan, Slogohimo | 5,0 (6) | 09.00–23.00 (Senin 11.00) | -7.8059461, 111.1719486 | ulasannya 5–6 tahun lalu, jadi jamnya disebut "di Google Maps" |
+| 7 | Desa Wisata Durian Pogog | 4,3 (141) | - | -7.772306, 111.255515 | "hanya desa biasa", sebaiknya pesan dulu |
+| - | Kebun Durian Kwarasan, Nguntoronadi | 4,8 (9) | 24 jam | -7.92072, 110.960945 | **tidak dipakai**: fotonya kebun yang baru ditanam, satu-satunya ulasan bertulisan bertanya "Jual durian nggk?" |
+
+No 6 (Dim Dim) tidak ada di data ini; titiknya tetap perkiraan kantor Desa Soco. Desa Sedayu dan Air Terjun Girimanik (ada di draf 1) dilepas supaya semua titik benar-benar tempat beli durian.
 
 ## Fakta & Sumber (dicek 24 Des 2026)
 | Klaim | Sumber | Status |
@@ -42,41 +56,42 @@ Tidak dipakai: Pogog "varietas asli" (itu montong yang ditanam di sana), "Desa P
 Hindari: lelucon banjir/longsor (Eromoko, 18-12-2026), pohon tumbang, ngebut di Jatisrono–Slogohimo (kecelakaan September 2026), keracunan (Jatisrono, Oktober 2026).
 
 ## Titik peta
-Tepat: Orchard Farm, Pogog (±300 m). **Perkiraan setingkat desa**: Gunan, Sedayu, Dim Dim (kantor Desa Soco, bisa meleset ±700 m), Girimanik.
+Tepat (Google Maps): Orchard, Ida Puguh, Nung, Bolo, Gibran, Pogog. **Perkiraan**: Dim Dim (kantor Desa Soco, bisa meleset ±700 m).
 
 ## Caption
 Wonogiri itu ibu kotanya mi ayam bakso 🍜 Tapi ada satu dusun yang hampir semua warganya malah nanam durian! 🍈
 
-Ini 5 titik durian Wonogiri yang sudah aku petakan 👇
+Ini 7 titik durian Wonogiri yang sudah aku petakan 👇
 
-📍 1. Kebun Durian Orchard Farm, Wonoharjo (Kec. Wonogiri)
-Musang King, Ochee, Bawor. Reservasi dulu ya.
-📍 2. Desa Gunan, Slogohimo
-Musang King, montong, duri hitam, ditanam warga.
-📍 3. Desa Sedayu, Slogohimo
-Februari 2025 ada yang panen montong 7 kg. Ini titik desa, lapaknya belum bisa aku pastikan.
-📍 4. Dim Dim Durian, Desa Soco, Slogohimo
-Makan di tempat, nggak enak diganti. Rp25–100 ribu/buah (Jan 2026).
-📍 5. Dusun Pogog, Desa Tengger, Puhpelem
-Cuma jual yang jatuh sendiri dari pohon. Rekornya 10 kg! Rp50 ribu/kg (Des 2023), sebaiknya pesan dulu.
+🌳 WONOHARJO
+📍 1. Kebun Durian Orchard Blumbang Farm · 4,6 · 10.00–16.00
+📍 2. Kebun Durian Ida Puguh · 5,0
+
+🛵 NGADIROJO
+📍 3. Nung Durian, Kasihan · 5,0
+📍 4. Bolo Duren, Ngadirojo Kidul · 4,6 · 09.00–20.00
+
+🌄 SLOGOHIMO & PUHPELEM
+📍 5. Gibran Durian, Gunan · 5,0 · 09.00–23.00 (Senin dari 11.00)
+📍 6. Dim Dim Durian, Desa Soco (titik di peta masih perkiraan)
+📍 7. Dusun Pogog, Desa Tengger · 4,3. Cuma jual yang jatuh sendiri, rekornya 10 kg!
 
 ➕ Ada juga Kebun Durian Bintoro di Purwantoro & Slogohimo, titiknya cek di akunnya ya.
-💧 Pulangnya mampir ke Air Terjun Girimanik, hati-hati licin kalau hujan.
 
 ✅ BIAR NGGAK ZONK
-• pastikan sudah buka, soalnya catatanku dari musim lalu dan panennya kadang mundur
+• pastikan sudah buka, pertengahan Desember ada yang belum panen raya
 • cek cuaca, bawa uang tunai
 • sepakati harga sebelum dibuka
 
-Titik Gunan, Sedayu, Dim Dim, dan Girimanik di peta masih perkiraan. Harga bisa berubah.
+Rating & jam: Google Maps, 24 Desember 2026. Harga di video dari musim 2023–2026, bisa berubah.
 
-Kamu tim LOKAL, tim MONTONG, atau tim MUSANG KING? 👇
-Punya lapak langganan di Wonogiri yang belum masuk? Tulis juga ya!
+Kamu tim KEBUN, tim LAPAK, atau tim POGOG? 👇
+Punya langganan lain di Wonogiri? Tulis juga ya!
 
-Foto: Radar Solo, Kabar Wonogiri, Joglosemar News, Portalika, Koran Media Rakyat, detikJateng, Desa Sedayu, WONOGIREN, Johor Kaki, Year of the Durian, blog Sarno Ahmad Darsono, Visit Jawa Tengah, Solo Nights, Pexels/Suryq.
+Foto: ulasan Google Maps, Radar Solo, Joglosemar News, Portalika, Koran Media Rakyat, detikJateng, WONOGIREN, Johor Kaki, Year of the Durian, Pexels/Suryq.
 
-#durianwonogiri #wonogiri #slogohimo #durianpogog #kulinerwonogiri #durianlokal #lewatsiniajah
+#durianwonogiri #wonogiri #ngadirojo #slogohimo #durianpogog #kulinerwonogiri #lewatsiniajah
 
 ## Yang masih perlu dicek
-- Panen musim ini di Pogog, Gunan, dan Dim Dim (tidak ada berita Desember 2026 yang bisa dibuka).
+- Titik pas dan jam Dim Dim; panen musim ini di Pogog dan Gibran.
 - Izin semua foto (`taugrafi-video-skill/contoh/wonogiri_durian/sumber_foto.md`).

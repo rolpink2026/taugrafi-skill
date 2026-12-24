@@ -18,5 +18,8 @@
 | Rekor 2019 10 kg | rekor10 (potongan pojok gambar mini) | YouTube WONOGIREN | youtube.com/watch?v=oCQUm4VSf_U |
 | Montong | mt | Year of the Durian | FOTO CONTOH, idem |
 | Girimanik | girimanik, girilebar | solo-nights-surakarta.blogspot.com; Visit Jawa Tengah | 2013; visitjawatengah.jatengprov.go.id |
+| **Draf 2:** orchpohon, orchdaging, orchsaung, idakebun, idadaging, idadaging2, nungdaging, nungbelah, bololapak, bolomeja, gibranpohon, gibrandaging, pogogtali | kiriman user | pengulas Google Maps | halaman Google Maps tiap tempat, 24-12-2026; hak ada di pengunggahnya |
+
+Draf 2 tidak lagi memakai: gunan, sedayu, girimanik, girilebar, bw.
 
 Semua foto media perlu izin atau ditukar sebelum diunggah.
