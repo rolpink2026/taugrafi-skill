@@ -4,6 +4,15 @@ Gaya video **7 Titik Durian Wonogiri** (dinilai 10 oleh user, 24-12-2026: "perlu
 (durian, kuliner, wisata, pasar, oleh-oleh) kalau user tidak menyebut gaya lain. Contoh: `contoh/wonogiri_durian/` (7 titik, jarak jauh) dan `contoh/karanganyar_durian/` (18 titik, 6 kecamatan).
 Turunan Jelajah Popup: aturan foto, popup, dan kamera di `resep-jelajah-popup.md` tetap berlaku; yang di bawah ini menang bila berbeda.
 
+## Jangan mengarang: empat berkas yang wajib dibuka (permintaan user, 24-12-2026)
+"Setiap detail harus tertulis jelas, biar hasilnya ke depan tidak halu." Nilai apa pun (ukuran, warna, posisi, detik, angka) diambil dari berkas ini, **bukan dari ingatan**:
+1. **`references/spek-jelajah-menyala.md`**: semua nilai desain (huruf, warna hex, posisi px, animasi, peta, kamera, bunyi, encode) lengkap dengan berkas dan baris kodenya.
+2. **`contoh/wonogiri_durian/RINCIAN.md`**: isi video Wonogiri detik demi detik, dibuat otomatis dari berkas yang dibaca mesin (`alat/rinci_video.py`).
+3. **`fakta.json`** di tiap proyek (`alat/fakta_maps.py durian.txt fakta.json`): satu-satunya sumber bintang, ulasan, jam, alamat, koordinat. Fakta dari riset sendiri ditambahkan dengan `"sumber"` dan `"dibaca"`; titik yang tidak pasti `"perkiraan": true`.
+4. **`alat/cek_gaya.py <proyek> --deskripsi …`**: wajib **0 SALAH** sebelum render penuh. Alat ini membandingkan setelan dengan contoh dan setiap angka di kartu dengan `fakta.json`. Kalau SALAH, betulkan datanya, jangan alatnya.
+
+Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating kosong → tanpa bintang. Tidak ada foto → kartu tanpa foto, jangan memakai foto tempat lain.
+
 ## Ciri yang tidak boleh hilang
 1. **Detik 0 = poster raksasa** huruf kartun 3D ("7 TITIK / DURIAN / DI WONOGIRI!") di atas sinar warna, langsung terisi di frame pertama (jadi sampul otomatis). Sesudah ±1,7 detik mengecil ke atas.
 2. **Peta menyala**: garis batas kabupaten digambar, isinya keemasan, luarnya meredup. Pin jatuh per jenis sesuai ucapan, dan **tiap kecamatan menyala dengan warnanya sendiri** (warna pin, kartu, pil = warna kecamatan).
@@ -14,7 +23,8 @@ Turunan Jelajah Popup: aturan foto, popup, dan kamera di `resep-jelajah-popup.md
 6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`).
 7. Rute kuning mengikuti jalan asli, kamera makin tinggi kalau makin jauh, tidak ada gambar buram.
 8. Penutup: tiga kartu "KAMU TIM MANA?", lalu peta lengkap yang **sama letaknya** dengan pembuka, ditahan ±3 detik supaya bisa di-screenshot.
-9. Kirim sekalian **thumbnail** (`alat/sangar/sampul.mjs`) dan **deskripsi**.
+9. **Tanda air tipis `@lewatsiniajah` yang berpindah tiap 7 detik** (`alat/tanda_air.py`, dipasang di `selesai.sh`; permintaan user 24-12-2026).
+10. Kirim sekalian **thumbnail** (`alat/sangar/sampul.mjs`) dan **deskripsi**.
 
 ## Blok `"3d"`
 ```json
@@ -46,5 +56,5 @@ Setiap klaim dicocokkan dulu ke ulasan/berita; harga lebih tua dari 12 bulan tid
 3. Foto: lihat semuanya, pilih, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda umum untuk hook: `alat/stiker/` atau AI + `stiker_potong.py`.
 4. Suara draf gratis (`tts.py`), lalu `siapkan3d.py` → susun ulang storyboard dengan waktu kata terukur → `siapkan3d.py`.
 5. Cek: `laju.py` (≤ 1,6 layar/detik, ≤ 45°/detik; yang tertutup foto boleh lebih), tiap kartu ≥ 1,5 detik, lalu gambar diam di **semua** adegan. Yang sering salah: stiker menimpa label/pil, pin tertutup judul, label titik kejutan bocor (`tanpa_label_sampai`).
-6. Render bertahap 2 pekerja: ±2 jam untuk 2 menit 50 detik. Kirim potongan intro lebih dulu kalau gayanya baru.
+6. **`cek_gaya.py` sampai 0 SALAH**, lalu render bertahap 2 pekerja: ±2 jam untuk 2 menit 50 detik. Kirim potongan intro lebih dulu kalau gayanya baru.
 7. Sesudah user bilang oke: VO final Citra sekali buat, waktu diukur ulang, render ulang.

@@ -1,0 +1,153 @@
+{
+ "dibaca": "24 Desember 2026",
+ "tempat": [
+  {
+   "nama": "Kebun Durian Orchard Blumbang Farm",
+   "jenis": "Kebun Buah",
+   "rating": 4.6,
+   "ulasan": 26,
+   "alamat": "Blumbang, Wonoharjo, Kec. Wonogiri, Kabupaten Wonogiri, Jawa Tengah 57615",
+   "jam": {
+    "Kamis": "10.00–16.00",
+    "Jumat": "10.00–16.00",
+    "Sabtu": "10.00–16.00",
+    "Minggu": "10.00–16.00",
+    "Senin": "10.00–16.00",
+    "Selasa": "10.00–16.00",
+    "Rabu": "10.00–16.00"
+   },
+   "koordinat": [
+    -7.7451929,
+    110.9682517
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026"
+  },
+  {
+   "nama": "Desa Wisata Durian Pogog",
+   "jenis": "Pondok pedesaan",
+   "rating": 4.3,
+   "ulasan": 141,
+   "alamat": "Desa Pogog, Tengger, Puhpelem, Tengger, Puhpelem, Central Java 57698",
+   "jam": null,
+   "koordinat": [
+    -7.772306,
+    111.255515
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026"
+  },
+  {
+   "nama": "Kebun Durian Kwarasan",
+   "jenis": "Tujuan Wisata",
+   "rating": 4.8,
+   "ulasan": 9,
+   "alamat": "3XH6+P98, Godang, Kedungrejo, Kec. Nguntoronadi, Kabupaten Wonogiri, Jawa Tengah 57671",
+   "jam": {
+    "Kamis": "Buka 24 jam",
+    "Jumat": "Buka 24 jam",
+    "Sabtu": "Buka 24 jam",
+    "Minggu": "Buka 24 jam",
+    "Senin": "Buka 24 jam",
+    "Selasa": "Buka 24 jam",
+    "Rabu": "Buka 24 jam"
+   },
+   "koordinat": [
+    -7.92072,
+    110.960945
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026",
+   "dipakai": false,
+   "alasan": "kebun muda, tidak ada bukti menjual"
+  },
+  {
+   "nama": "Bolo Duren",
+   "jenis": "Grosir Buah",
+   "rating": 4.6,
+   "ulasan": 10,
+   "alamat": "52M6+XMG, Jl. Kepyar, Rejosari, Ngadirojo Kidul, Kec. Ngadirojo, Kabupaten Wonogiri, Jawa Tengah 57681",
+   "jam": {
+    "Kamis": "09.00–20.00",
+    "Jumat": "09.00–20.00",
+    "Sabtu": "09.00–20.00",
+    "Minggu": "09.00–20.00",
+    "Senin": "09.00–20.00",
+    "Selasa": "09.00–20.00",
+    "Rabu": "09.00–20.00"
+   },
+   "koordinat": [
+    -7.8151206,
+    111.0116846
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026"
+  },
+  {
+   "nama": "NUNG DURIAN",
+   "jenis": "Toko Buah dan Sayuran",
+   "rating": 5.0,
+   "ulasan": 11,
+   "alamat": "RT.01/RW.01, Trawas, Kasihan, Kec. Ngadirojo, Kabupaten Wonogiri, Jawa Tengah 57681",
+   "jam": null,
+   "koordinat": [
+    -7.7705511,
+    111.0099419
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026"
+  },
+  {
+   "nama": "Kebun Durian Ida Puguh",
+   "jenis": "Kebun Buah",
+   "rating": 5.0,
+   "ulasan": 8,
+   "alamat": "6XX6+CJ, Setro, Wonoharjo, Kec. Wonogiri, Kabupaten Wonogiri, Jawa Tengah 57615",
+   "jam": null,
+   "koordinat": [
+    -7.7495118,
+    110.9625197
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026"
+  },
+  {
+   "nama": "Gibran durian",
+   "jenis": "Grosir Buah",
+   "rating": 5.0,
+   "ulasan": 6,
+   "alamat": "Bulak Kulon, Gunan, Kec. Slogohimo, Kabupaten Wonogiri, Jawa Tengah 57694",
+   "jam": {
+    "Kamis": "09.00–23.00",
+    "Jumat": "09.00–23.00",
+    "Sabtu": "09.00–23.00",
+    "Minggu": "09.00–23.00",
+    "Senin": "11.00–23.00",
+    "Selasa": "09.00–23.00",
+    "Rabu": "09.00–23.00"
+   },
+   "koordinat": [
+    -7.8059461,
+    111.1719486
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "24 Desember 2026"
+  },
+  {
+   "nama": "Dim Dim Durian",
+   "jenis": "Pusat durian",
+   "rating": null,
+   "ulasan": null,
+   "alamat": "Desa Soco, Kec. Slogohimo, Kabupaten Wonogiri",
+   "jam": null,
+   "koordinat": [
+    -7.824146,
+    111.200816
+   ],
+   "perkiraan": true,
+   "sumber": "Joglosemar News 5-1-2026, Koran Media Rakyat 20-1-2026, Portalika Januari 2024; titik = kantor Desa Soco (bisa meleset ±700 m)",
+   "dibaca": "23 Desember 2026",
+   "harga": "Rp25.000-100.000 per buah (Januari 2026)"
+  }
+ ]
+}
