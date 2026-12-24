@@ -13,6 +13,17 @@ Turunan Jelajah Popup: aturan foto, popup, dan kamera di `resep-jelajah-popup.md
 
 Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating kosong → tanpa bintang. Tidak ada foto → kartu tanpa foto, jangan memakai foto tempat lain.
 
+## Catatan = standar minimal, videonya boleh makin bagus (permintaan user, 24-12-2026: "kalau makin bagus saya suka")
+| Harus persis catatan | Bebas dibuat lebih bagus di setiap video |
+|---|---|
+| fakta: bintang, ulasan, jam, harga, alamat, letak titik | benda dan lelucon hook (bakso, durian diketuk; jangan diulang terus) |
+| ciri gaya di bawah ini, huruf, keterbacaan, tidak buram | warna sinar poster, kalimat stiker, susunan foto, sudut kamera |
+| urutan: poster + peta menyala, hook, rute, tempat, jawaban, tim | satu kejutan visual baru per video yang cocok dengan ceritanya |
+
+- Minimal **satu ide baru** per video, dan beri tahu user apa yang baru. Kirim cuplikannya dulu kalau perubahannya besar.
+- Setelan mesin yang sengaja diubah ditulis di storyboard `"3d": {"peningkatan": ["nama_kunci"]}`; pengecek melaporkannya sebagai AWAS, bukan SALAH. Fakta tidak punya pengecualian.
+- **Kalau user memuji, catat jadi standar baru**: tambahkan ke resep ini, `spek-menyala/`, dan contohnya. Kalau user menolak, catat juga sebagai larangan. Jadi catatannya selalu ikut naik.
+
 ## Ciri yang tidak boleh hilang
 1. **Detik 0 = poster raksasa** huruf kartun 3D ("7 TITIK / DURIAN / DI WONOGIRI!") di atas sinar warna, langsung terisi di frame pertama (jadi sampul otomatis). Sesudah ±1,7 detik mengecil ke atas.
 2. **Peta menyala**: garis batas kabupaten digambar, isinya keemasan, luarnya meredup. Pin jatuh per jenis sesuai ucapan, dan **tiap kecamatan menyala dengan warnanya sendiri** (warna pin, kartu, pil = warna kecamatan).

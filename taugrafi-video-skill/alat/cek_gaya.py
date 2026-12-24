@@ -11,7 +11,7 @@ def cek(b, t, awas=False):
 AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json')))['gaya']['jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
 for k, v in AC.items():
-    if not k.startswith('_'): cek(G.get(k) == v, f"setelan 3d.{k} = {G.get(k)}, seharusnya {v}")
+    if not k.startswith('_'): cek(G.get(k) == v, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=k in (G.get('peningkatan') or []))
 semua = ' '.join(t for _, t in VO); kata = len(semua.split()); popup = lambda a, *j: [p for p in a.get('popup') or [] if p['jenis'] in j]
 kota = {k for k in PT['penanda'] if not re.match(r'\d+ · ', k)}; TT = [k for k in PT['penanda'] if k not in kota]; n = len(TT)
 # 2. pembuka
