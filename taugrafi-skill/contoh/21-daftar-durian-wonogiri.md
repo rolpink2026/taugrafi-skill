@@ -88,9 +88,9 @@ Rating & jam: Google Maps, 24 Desember 2026. Harga di video dari musim 2023–20
 Kamu tim KEBUN, tim LAPAK, atau tim POGOG? 👇
 Punya langganan lain di Wonogiri? Tulis juga ya!
 
-Foto: ulasan Google Maps, Radar Solo, Joglosemar News, Portalika, Koran Media Rakyat, detikJateng, WONOGIREN, Johor Kaki, Year of the Durian, Pexels/Suryq.
+Foto: ulasan Google Maps, Radar Solo, Joglosemar News, Portalika, Koran Media Rakyat, detikJateng, WONOGIREN, Johor Kaki, Year of the Durian. Gambar mi ayam bakso di pembuka: ilustrasi AI. Batas wilayah: BPS/OCHA.
 
-#durianwonogiri #wonogiri #ngadirojo #slogohimo #durianpogog #kulinerwonogiri #lewatsiniajah
+#durianwonogiri #wonogiri #durian #ngadirojo #slogohimo #durianpogog #kulinerwonogiri #solorayakuliner #lewatsiniajah
 
 ## Yang masih perlu dicek
 - Titik pas dan jam Dim Dim; panen musim ini di Pogog dan Gibran.

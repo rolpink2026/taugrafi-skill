@@ -11,4 +11,4 @@ m = a.point(lambda v: 255 if v > 110 else 0); b = m.getbbox(); p = T + 12
 C = Image.new("RGB", (b[2] - b[0] + 2 * p, b[3] - b[1] + 2 * p), "white"); o = Image.new("L", C.size, 0)
 C.paste(ImageEnhance.Color(im.convert("RGB")).enhance(J).crop(b), (p, p), a.crop(b)); o.paste(m.crop(b), (p, p))
 for _ in range(max(1, round(T / 4))): o = o.filter(ImageFilter.MaxFilter(9))
-o = o.filter(ImageFilter.GaussianBlur(4)).point(lambda v: max(0, min(255, (v - 100) * 5))); C.putalpha(o); C.save(keluar); print(keluar, C.size)
+o = o.filter(ImageFilter.GaussianBlur(12)).point(lambda v: 255 if v > 112 else 0).filter(ImageFilter.GaussianBlur(3)).point(lambda v: max(0, min(255, (v - 90) * 4))); C.putalpha(o); C.save(keluar); print(keluar, C.size)

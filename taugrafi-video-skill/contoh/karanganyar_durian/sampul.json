@@ -1,0 +1,76 @@
+{
+ "sinar_warna": [
+  "#e0b3ff",
+  "#7a3fd6",
+  "#260f5e",
+  "rgba(30,8,84,0.42)"
+ ],
+ "pusat_sinar": 1120,
+ "lencana": "PETA LENGKAP",
+ "lencana_y": 262,
+ "baris": [
+  {
+   "teks": "18 TITIK",
+   "warna": "oranye",
+   "fs": 250,
+   "y": 420
+  },
+  {
+   "teks": "DURIAN",
+   "warna": "krem",
+   "fs": 250,
+   "y": 640
+  },
+  {
+   "teks": "DI KARANGANYAR!",
+   "warna": "biru",
+   "fs": 125,
+   "y": 825
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/ketuk_stiker.png",
+   "x": 520,
+   "y": 1190,
+   "lebar": 655,
+   "rot": -0.03
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "TOK!",
+   "warna": "kuning",
+   "fs": 118,
+   "x": 880,
+   "y": 985,
+   "rot": 0.1
+  },
+  {
+   "teks": "TOK!",
+   "warna": "krem",
+   "fs": 92,
+   "x": 940,
+   "y": 1105,
+   "rot": -0.06
+  },
+  {
+   "teks": "TOK!",
+   "warna": "oranye",
+   "fs": 78,
+   "x": 880,
+   "y": 1425,
+   "rot": 0.07
+  },
+  {
+   "teks": "BIAR NGGAK ZONK!",
+   "warna": "merah",
+   "fs": 125,
+   "x": 540,
+   "y": 1588,
+   "rot": -0.03,
+   "lebar": 1000
+  }
+ ]
+}

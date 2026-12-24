@@ -27,6 +27,93 @@ Untuk Kabupaten Karanganyar ada 9 tempat "pakai" di 5 kecamatan.
 
 URL foto yang kutandai "dites hidup" memang merespons, tetapi gambarnya belum kulihat. Periksa isinya sebelum dipakai.
 
+## Naskah VO (draf 1, 429 kata)
+[ikhtisar] Aku sudah petakan delapan belas titik durian di Karanganyar. Ada kebunnya, ada lapaknya, dan ada yang malah jual gemblong isi durian!
+[hook] Kamu suka ngetuk-ngetuk durian, padahal nggak paham bunyinya? Sama, aku juga. Ujungnya asal tunjuk, terus pasrah. Biar nggak zonk gimana? Jawabannya di titik terakhir.
+[rute] Dari Solo, kamu tinggal ke timur lewat Jaten. Sambil jalan, aku jodohkan lapaknya sama tipe kamu.
+[imam] Buat yang mager, ini yang paling dekat, Rumah Durian Mbah Imam di kompleks perumahan. Katanya kamu disuguhi teh, kalau beruntung dapat kopi.
+[barokah] Kalau nggak mau naik gunung, di Karanganyar kota ada Barokah Durian. Duriannya digantung di teras, persis kayak jemuran.
+[kota] Yang bingung milih, ke Duri Durian. Kata langganannya, buahnya dipilah per kelas dan bedanya dijelaskan. Kalau takut durinya, ada Gemblong Duren tiga lima tujuh, singkong isi selai durian.
+[parno] Yang mau hemat, belok ke Jumantono, ada Duren Pak Parno atau Mbak Tari. Musim lalu, ada yang seratus ribu dapat tiga. Kalau busuk, kata pembelinya, harganya dipotong.
+[jumantono] Kata pengulas, di Pak Loso tinggal bilang minta yang enak, nanti dicarikan. Di Sampleng, rasanya manis pahit, jangan lupa tanya harga. Di Sayogya delapan enam, tempat Mbak Tri, musim ini ada yang dua puluh ribuan.
+[tarni] Kalau malas belah sendiri, di Durian Mbak Tarni ada durpas, durian kupas dalam kotak. Uniknya, katanya juga jual telur.
+[lereng] Naik ke Karangpandan, ada Javenir Rumah Durian, di Jalan Raya Solo Tawangmangu. Cek dulu bukanya ya. Terus di Mojogedang ada Kebun Durian Sentul. Kata pengunjungnya, buahnya jatuhan. Durian runtuh beneran!
+[ndeso] Masih satu desa, ada kebun Ndeso Buah. Katanya, pemiliknya kekeh nggak mau jual yang belum layak. Kalau ditolak, jangan baper ya.
+[tamansari] Masuk Kerjo, ini buat yang suka cek bintang. Omah Durian Tamansari masih bulat lima, dari delapan puluhan ulasan. Duriannya dibelah di atas tunggul kayu.
+[yanto] Yang nggak enakan nawar, ke Pengepul Durian Mas Yanto. Katanya duriannya sudah dipisah sesuai harga, jadi nggak perlu pura-pura pergi biar dipanggil lagi.
+[andri] Nah, empat titik berikutnya ngumpul di satu desa, Gempolan. Yang ulasannya paling banyak Gudang Durian Mas Andri. Kebunnya ditanam orang tuanya sejak tahun tujuh puluh empat.
+[gempolan] Dekat situ ada Wisata Durian Kesongo, di Google Maps bukanya sampai jam sebelas malam. Terus Darsono Durian, yang sekarang diteruskan anaknya.
+[narto] Ini titik terakhirnya, Durian Pak Narto. Di sini ada dahan yang rendah, sampai duriannya bisa dipegang sambil berdiri. Dipegang ya, bukan dipetik.
+[jawaban] Jadi biar nggak zonk gimana? Kata pengulas musim ini, di sini boleh cicip dulu! Di lapak mana pun, sepakati harga dulu, baru dibuka di tempat. Biar yang bikin kaget rasanya, bukan totalnya.
+[penutup] Kamu tim mager, tim hemat, atau tim cicip dulu? Tulis di komentar, dan simpan videonya, biar nggak modal ketuk-ketuk lagi.
+
+## Caption
+Kamu suka ngetuk-ngetuk durian padahal nggak paham bunyinya? Sama 😅 Ini 18 titik durian Karanganyar yang sudah aku petakan 👇
+
+🏠 JATEN
+📍 1. Rumah Durian Mbah Imam, Ngringo · 4,7
+
+🌆 KARANGANYAR KOTA
+📍 2. Barokah Durian, Jungke · 4,7
+📍 3. Duri Durian, Jantiharjo · 4,3 · 07.00–21.00
+📍 4. Gemblong Duren 357, Popongan · 4,6 (jajanan singkong isi selai durian)
+
+🛵 JUMANTONO
+📍 5. Duren Pak Parno / Mbak Tari, Ngunut · 4,4 · 08.00–20.00
+📍 6. Pondok Durian Pak Loso, Kebak · 4,1 · 08.00–18.00
+📍 7. Durian Sampleng, Genengan · 4,6
+📍 8. Sayogya86 (Mbak Tri), Genengan · 4,4 · 07.30–22.00
+📍 9. Durian Mbak Tarni, Genengan · 4,8 · 07.00–21.00
+
+⛰️ KARANGPANDAN & MOJOGEDANG
+📍 10. Javenir Rumah Durian, Karangpandan · 4,2 · 07.00–19.00 (cek dulu bukanya ya)
+📍 11. Kebun Durian Sentul, Sewurejo · 4,8 · 09.00–17.00
+📍 12. Ndeso Buah Durian Plantation, Sewurejo · 4,5 · 06.00–18.00
+
+🌄 KERJO
+📍 13. Omah Durian Tamansari · 5,0
+📍 14. Pengepul Durian Mas Yanto, Karangrejo · 4,3
+📍 15. Gudang Durian Mas Andri, Gempolan · 4,1 · 07.00–20.00
+📍 16. Wisata Durian Kesongo, Gempolan · 4,9 · 09.00–23.00
+📍 17. Darsono Durian, Gempolan · 4,4 · 07.00–21.00
+📍 18. Durian Pak Narto, Gempolan · 4,8
+
+✅ BIAR NGGAK ZONK
+• cicip dulu kalau boleh
+• sepakati harga sebelum dibuka
+• buka di tempat, jangan di rumah
+
+Rating & jam: Google Maps, 24 Desember 2026, bisa berubah. Aturan cicip dan tukar tiap lapak bisa beda.
+
+Kamu tim MAGER, tim HEMAT, atau tim CICIP DULU? 👇
+Punya langganan lain di Karanganyar? Tulis juga ya!
+
+Foto: ulasan Google Maps. Gambar durian di pembuka: ilustrasi AI. Batas wilayah: BPS/OCHA.
+
+#duriankaranganyar #karanganyar #durian #jumantono #kerjo #gempolan #kulinerkaranganyar #solorayakuliner #lewatsiniajah
+
+## Catatan cek fakta
+- [Ringkasan cerita utama] '100 ribu dapat 3 muncul di tiga lapak musim ini' terlalu kuat. Yang jelas hanya Sayogya86 dan Kesongo (ukuran kecil), sedangkan ulasan Pak Parno musim ini rancu.
+- [Masih perlu dicek sebelum tayang] Rating Tamansari di hari unggah, dan apakah Javenir masih buka: tidak ada bukti yang lebih baru dari 3 tahun, dan dosir 22 menyarankan tidak memasukkannya. Tetap disebut karena ada di daftar 18 titik kiriman user.
+- 1. DURI DURIAN KARANGANYAR: Jangan sebut angka harga: daftar harga yang disebut ulasan sudah 4 tahun. Jangan jadikan cerita "3 buah digratiskan" sebagai kebiasaan, itu satu kejadian 3 tahun lalu. Jangan bilang pasti bagus: ada ulasan 1 bintang setahun lalu soal daging kehijauan. Foto 01 menampilkan spanduk mie ayam bakso, bukan lapak durian. Dosir kami dulu membuang tempat ini karena sumber webnya tidak bisa dibuka; dasarnya sekarang hanya Google Maps.
+- 2. Ndeso Buah Durian Plantation: Jangan sebut Rp60–80 ribu/kg (ulasan 4–5 tahun lalu) atau musang king Rp250 ribu/kg (2020). Jangan bilang boleh petik sendiri: pemilik melarang (Radar Solo 2020). Jangan menjanjikan langsung makan di tempat: ulasan 5 tahun lalu mengeluh dapat buah belum matang. Slogan jatuhan sebaiknya untuk Kebun Sentul saja, karena bukti di sini berumur 5–7 tahun. Jangan meniru sebutan "Koko" dari ulasan.
+- 3. Barokah Durian: Jangan sebut "200 ribu dapat 3" (2 tahun lalu). Rentang Rp25.000–50.000 di Google Maps tidak bertanggal; pakai hanya sebagai "kisaran di Google Maps". Jangan bilang "durian asli Karanganyar": seorang pengulas menyebut kebanyakan dari Ponorogo (2 tahun lalu). Jangan sebut jam buka. Semua ulasan yang tampil berumur 2 tahun atau lebih. Foto 01 memuat nomor telepon, tutup.
+- 4. Pondok Durian Pak Loso Jumantono: Tidak ada angka harga di ulasan mana pun. Jangan bilang pelayanannya ramah: dua ulasan 10 bulan lalu mengeluh jutek dan tidak dilayani. Cerita unik "Surganya Duren + Sepatu 2nd Branded" hanya dari satu ulasan setahun lalu, tahan dulu kecuali sudah dicek. Video 03 bertanda tanggal 26 Januari 2025, bukan musim ini.
+- 5. Darsono Durian: Jangan sebut "100 ribu dapat 5" atau "100 ribu dapat 2 kecil-kecil": ulasannya setahun lalu, berupa keluhan harga naik. Jangan pakai Rp20.000–100.000: itu harga lapak Bang Madit. Jangan sebut warna durian ketan (sumber saling beda). Garansi hanya untuk buah yang dibuka di tempat.
+- 6. Wisata Durian Kesongo: Jangan bilang murah: dua ulasan (2 minggu dan 10 bulan lalu) mengeluh mahal. Jangan bilang musang king dari kebunnya: sekitar 50 pohon premiumnya belum berbuah. Jangan bilang petik langsung dari pohon. Jangan angkat isu plat luar kota atau bahasa. Jangan pakai "owner ganteng". Tidak ada foto kiriman untuk titik ini.
+- 7. Rumah Durian Mbah Imam: "3 buah besar 130 ribu" sudah setahun lebih. Rentang Rp50.000–75.000 di Google Maps tidak bertanggal. Jangan ucapkan "termurah se-Solo Raya": itu kata pengulas. Jangan bilang teh menawarkan efek durian atau menyehatkan. Jangan menjanjikan stok lengkap: 3 bulan lalu pilihannya sedikit dan hanya lokal. Ucapkan "di Google tertulis 24 jam".
+- 8. OMAH DURIAN TAMANSARI: Jangan bilang "terbaik" atau "paling enak se-Karanganyar". Semua ulasan yang tampil baru sekitar sebulan terakhir, dan spanduknya memasang kode QR Google Maps, jadi sebut angka ratingnya saja. Label harga berasal dari foto: tulis sebagai contoh, bukan daftar harga. Foto 01 memuat nomor telepon dan QR, tutup. Foto 03 tampak seperti foto promosi.
+- 9. Gudang Durian Mas Andri: Jangan bilang murah: ulasan 2 hari dan 11 bulan lalu sama-sama mengeluh mahal. Jangan mengutip "ugal-ugalan". Jangan menjanjikan 10 macam itu selalu ada: ulasan 3 tahun lalu bilang yang tersedia cuma beberapa. Jangan ulang klaim "durian non-kolesterol". Jangan sebut pejabat yang ada di artikelnya. Jangan samakan musang king lokal dengan Musang King Malaysia. Mulai Rp30.000 (Januari 2025) sudah basi.
+- 10. Kebun Durian Sentul: Klaim jatuhan berasal dari satu pengunjung: ucapkan "kata pengunjungnya", jangan "hanya menjual jatuhan" sebagai aturan kebun. Jangan bilang murah dengan angka: tidak ada angkanya. Jangan bilang tinggal datang: ulasan menyarankan mengabari dulu, dan pernah ada buah matang yang habis dipesan. Tidak ada foto kiriman, dan pencarian web tidak menemukan sumber lain. Titiknya beda dari Ndeso Buah walau satu desa (sekitar 3 km garis lurus).
+- 11. Durian Pak Narto: Tidak ada angka harga. Jangan bilang boleh petik sendiri: foto hanya menunjukkan buahnya dipegang. Jangan ucapkan pasti buka 24 jam, itu cuma isian Google. Jangan disamakan dengan Rumah Durian Bang Madit walau dusun dan RT-nya sama: hubungannya tidak terbukti. Ulasannya paling sedikit (38), jangan disebut favorit. Foto 04 dan 05 memuat nomor telepon, tutup.
+- 12. Durian Sampleng: Harga di bawah 100 ribu atau 50 ribu itu 3 tahun lalu. Jangan bilang bergaransi: ulasan 10 bulan lalu menulis tidak ada garansi. Jangan menjelekkan soal harga; cukup beri tips tanya harga sebelum dibuka (ulasan 4 minggu dan seminggu lalu). Festival itu milik dusun dan sudah lewat, bukan acara lapak ini. Foto 05 memuat potongan nomor telepon dan foto anak di spanduk.
+- 13. Durian Mb Tarni: Tidak ada angka harga. Kotak gratis hanya dari ulasan setahun lalu: jangan dijanjikan. Soal telur cukup selingan, sumbernya satu ulasan. Jangan bilang semua puas: ada ulasan 1 bintang 11 bulan lalu soal stok dan tidak bisa ditawar. Foto 01 memuat nomor telepon, tutup.
+- 14. DUREN Pak Parno Jumantono / mbak Tari: Jangan pakai "start 50 ribu" (setahun lalu) atau "25 ribuan" (3 tahun lalu). Jangan ulang "beli 3 bonus 1" (4 tahun lalu). Potongan harga ucapkan sebagai kata pembeli, bukan janji resmi. Ulasan seminggu lalu agak rancu: "dapat 3" bisa berarti total. Jangan pakai Foto 02 (wajah anak) dan Foto 03 (interior yang tampaknya kafe lain). Foto 01 memuat nomor telepon dan pelat mobil.
+- 15. Pengepul Durian MAS YANTO: Tidak ada angka harga; seorang pengulas menyebutnya kelas tengah (10 bulan lalu). Jangan bilang garansinya pasti memuaskan: ulasan 10 bulan lalu bilang buah pengganti sama saja. Ulasan "Diedit 3 minggu lalu" sebenarnya bercerita kunjungan 28 Januari, bukan bukti stok Desember 2026. Jangan menjanjikan stok sore: ada saran pesan dulu. Foto 05 memuat nomor telepon.
+- 16. Javenir Rumah Durian: Bukti paling lama dari semua titik: ulasan termuda 3 tahun, foto termuda Desember 2022. Jangan bilang "sekarang ramai" atau "menunya masih lengkap"; cek dulu apakah masih buka. Rp1–25.000 di Google Maps tidak bertanggal, jangan jadi harga. Jangan sebut "80 ribu durian kecil" (7 tahun lalu). Di luar musim buahnya beku, jangan bilang selalu segar. Jangan ulang papan "memang nomor satu".
+- 17. Sayogya86 Durian (mbak Tri): Harga durian merica Rp10.000–50.000 itu Desember 2023, jangan dipakai. Ulasan terbaru tidak menyebut merica: jangan bilang pasti ada stoknya. Akun "singgihsayogya" di spanduk mirip nama Singgih di Radar Solo 11 Desember 2026, tetapi tidak terbukti orang yang sama. Jangan sebut Anis Suri sebagai pemilik. Dosir menaruhnya di titik dusun; pakai titik Google Maps. Foto 01 dan 03 memuat nomor telepon.
+- 18. Gemblong Duren 357: Jangan bilang "gemblong ketan": semua sumber menyebut singkong sebagai bahan, ketan hanya disebut sebagian. Jangan sebut Rp18.000 isi 5 (artikel 2023–2024, dan namanya ditulis "537"); sumber lain menulis Rp25.000–28.000. Rp1–50.000 di Google Maps tidak bertanggal. Jam buka hanya terbaca di cuplikan direktori. Jangan ucapkan 537: Google Maps dan detik menulis 357. Tidak ada foto kiriman; jangan pakai foto gemblong lain seolah dari toko ini.
+
 ## Data Google Maps dari user (dibaca 24 Des 2026, nomor telepon tidak disimpan)
 | No | Tempat | Rating | Alamat | Jam (Kamis) | Titik |
 |---|---|---|---|---|---|

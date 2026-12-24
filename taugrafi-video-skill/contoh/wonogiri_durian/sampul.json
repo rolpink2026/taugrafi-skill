@@ -1,0 +1,59 @@
+{
+ "sinar_warna": [
+  "#39c2b0",
+  "#0b6f78",
+  "#03323f",
+  "rgba(2,34,46,0.55)"
+ ],
+ "pusat_sinar": 1120,
+ "lencana": "PETA LENGKAP",
+ "lencana_y": 262,
+ "baris": [
+  {
+   "teks": "7 TITIK",
+   "warna": "oranye",
+   "fs": 250,
+   "y": 420
+  },
+  {
+   "teks": "DURIAN",
+   "warna": "krem",
+   "fs": 250,
+   "y": 640
+  },
+  {
+   "teks": "DI WONOGIRI!",
+   "warna": "biru",
+   "fs": 150,
+   "y": 825
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/durian_halus.png",
+   "x": 705,
+   "y": 1145,
+   "lebar": 700,
+   "rot": 0.03
+  },
+  {
+   "gambar": "foto/bakso_stiker.png",
+   "x": 312,
+   "y": 1290,
+   "lebar": 560,
+   "rot": -0.05
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "BUKAN CUMA BAKSO!",
+   "warna": "merah",
+   "fs": 120,
+   "x": 540,
+   "y": 1588,
+   "rot": -0.03,
+   "lebar": 1000
+  }
+ ]
+}

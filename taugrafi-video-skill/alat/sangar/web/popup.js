@@ -294,7 +294,7 @@ export class Popup {
   suara() {
     const L = []; for (const p of this.L) {
       const a = (t, j, v = 1) => L.push([t, j, v]), d = p.durasi;
-      if (p.jenis === 'belah') { a(p.t + (p.iris ?? 0.8) - 0.12, 'sabet', 1); a(p.t + (p.iris ?? 0.8) + 0.02, 'krek', 1); for (const b of p.poster?.baris || []) { a(p.t + (b.tunda ?? 0.12) + 0.05, 'pop', 1); a(p.t + (b.tunda ?? 0.12) + 0.08, 'dug', 0.6); } }
+      if (p.jenis === 'belah') { a(p.t + (p.iris ?? 0.8) - 0.12, 'sabet', 1); a(p.t + (p.iris ?? 0.8) + 0.02, 'krek', 1); for (const q of p.poster?.gambar_isi || []) for (const v of q.ketuk || []) a(p.t + v, 'dug', 1); for (const b of p.poster?.baris || []) { a(p.t + (b.tunda ?? 0.12) + 0.05, 'pop', 1); a(p.t + (b.tunda ?? 0.12) + 0.08, 'dug', 0.6); } }
       else if (p.jenis === 'layar') { a(p.t, 'whoosh', 0.8); a(p.t + 0.35, 'jepret', 0.8); a(p.t + (d ?? 2.6) - 0.42, 'kibas', 0.7); }
       else if (p.jenis === 'gelembung') { a(p.t, 'pop', 0.8); }
       else if (p.jenis === 'duel') { a(p.t, 'whoosh', 0.9); a(p.t + 0.36, 'hantam', 1); for (const q of [p.kiri, p.kanan]) if (q.t != null) a(q.t, 'pop', 0.8); a(p.t + (d ?? 5), 'kibas', 0.7); }

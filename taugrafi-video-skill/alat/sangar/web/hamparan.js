@@ -260,7 +260,7 @@ export class Hamparan {
     const kena = (r, L) => L.some(z => r[0] < z[2] && r[2] > z[0] && r[1] < z[3] && r[3] > z[1]);
     const dipakai = [], urut = F.pins.filter(P => P.head).sort((a, b) => (b.labelA || 0) - (a.labelA || 0));
     for (const P of urut) {
-      const besar = P.labelA > 0.02, kecil = !besar && P.labelMini > 0 && this.G.label_tetap !== false && !this.D.peta.penanda?.[P.nama]?.tanpa_label;
+      const besar = P.labelA > 0.02, kecil = !besar && P.labelMini > 0 && this.G.label_tetap !== false && !this.D.peta.penanda?.[P.nama]?.tanpa_label && !(t < (this.D.peta.penanda?.[P.nama]?.tanpa_label_sampai ?? -1));
       if (!besar && !kecil) continue;
       const q = F.proj(P.head); if (!q.on) continue;
       if (KR && q.x > KR[0] && q.x < KR[2] && q.y - 44 > KR[1] && q.y - 100 < KR[3]) continue;
