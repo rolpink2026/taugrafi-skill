@@ -4,6 +4,7 @@ Turunan `wonogiri_durian`. Naskah, fakta, dan data Google Maps: `taugrafi-skill/
 
 - **Pembuka**: poster "18 TITIK", tiap kecamatan menyala saat pinnya jatuh; gelembung foto diberi nama **kecamatan + jumlah titik** (18 nama sekaligus tidak terbaca).
 - **Hook**: durian diketuk (`belah` + `poster`, gambar `alat/stiker/durian_ketuk.png`, `ketuk: [detik, …]` membuat durian tersentak dan berbunyi "dug"). Pertanyaannya dijawab di titik terakhir, jadi label titik itu disembunyikan dulu dengan `penanda.<nama>.tanpa_label_sampai`.
+- **Koreksi pembuka tanpa render ulang penuh**: kalau yang berubah cuma adegan awal, buat selisih panjang VO kelipatan 0,1 detik (tambah hening), pastikan adegan sesudahnya sama persis kecuali bergeser, render pembukanya saja, lalu sambung dengan `trim` + `concat` di titik kamera bergerak cepat. Draf 2 selesai ±25 menit, bukan ±1,5 jam.
 - **Beberapa lapak dalam satu adegan**: `pindah(titik, detik)` = kamera menyusuri jalan di tengah adegan; judul adegannya memakai nama wilayah, bukan nama satu lapak.
 - **Kartu**: `kartu()`; tiap kartu minimal 1,5 detik supaya angkanya sempat dibaca.
 - **Citra**: mesin memuat paling banyak **12 petak rinci**; titik yang berdekatan digabung di z17, sisanya z18, jalur z15.

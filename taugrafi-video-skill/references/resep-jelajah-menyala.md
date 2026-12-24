@@ -27,6 +27,7 @@ Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating 
 ## Ciri yang tidak boleh hilang
 1. **Detik 0 = poster raksasa** huruf kartun 3D ("7 TITIK / DURIAN / DI WONOGIRI!") di atas sinar warna, langsung terisi di frame pertama (jadi sampul otomatis). **Tampil penuh cuma ±1 detik**, lalu mengecil ke atas (`"kecil": 1.7`).
    **Pin pertama menancap paling lambat detik 2**, lalu beruntun tiap ±0,12 detik sampai nama daerahnya selesai disebut. Kamera pembuka sudah di tengah kabupaten sejak frame 0, supaya pin pertama jatuh di layar, bukan di pinggir. (Kata user 24-12-2026: "pemirsa saya itu suka efek langsung pas pin nancap2"; Wonogiri masih memakai waktu lama, jangan ditiru bagian ini.)
+   Karena bunyi pinnya rapat, jalankan `contoh/karanganyar_durian/kecilkan.py` di folder proyek sebelum `audio3d.py`: pin pertama tetap keras, sisanya dikecilkan supaya kalimat pertama jelas (tanpa ini "Karanganyar" terdengar "karangannya").
 2. **Peta menyala**: garis batas kabupaten digambar, isinya keemasan, luarnya meredup. Pin jatuh per jenis sesuai ucapan, dan **tiap kecamatan menyala dengan warnanya sendiri** (warna pin, kartu, pil = warna kecamatan).
    Menyala lagi saat kamera berangkat ke sana, dan semuanya di penutup.
 3. **Stiker berpanah** ke titik yang paling bikin penasaran ("PALING UNIK!", "KOK GEMBLONG?").
