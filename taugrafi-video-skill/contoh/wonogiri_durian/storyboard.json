@@ -1,6 +1,6 @@
 {
  "judul_video": "7 Titik Durian Wonogiri",
- "kredit": "Citra: Esri · Peta: © OpenStreetMap · Rating: Google Maps 24 Des 2026 · Foto: Pexels/Suryq, Radar Solo",
+ "kredit": "Citra: Esri · Peta: © OpenStreetMap · Rating: Google Maps 24 Des 2026 · Foto: Radar Solo · Mangkok: ilustrasi AI",
  "label_wilayah": "KAB. WONOGIRI",
  "kata_kunci": [
   "durian",
@@ -15438,24 +15438,52 @@
    "popup": [
     {
      "jenis": "belah",
-     "gambar": "foto/hook.jpg",
+     "gambar": "foto/bakso_stiker.png",
      "pemicu": 0.0,
      "masuk": "lingkaran",
      "iris": 2.58,
      "sudut": -14,
-     "tengah": 0.5,
-     "zoom": 1.0
-    },
-    {
-     "jenis": "stiker",
-     "teks": "MI AYAM|BAKSO!",
-     "pemicu": 1.3,
-     "durasi": 1.16,
-     "fs": "91|116",
-     "x": 330,
-     "y": 250,
-     "warna": "krem|merah",
-     "rot": -0.05
+     "tengah": 0.56,
+     "zoom": 1.0,
+     "poster": {
+      "sinar_warna": [
+       "#ffcf4a",
+       "#f2651f",
+       "#8f1410",
+       "rgba(120,14,8,0.42)"
+      ],
+      "y": 960,
+      "teks_y": -470,
+      "baris": [
+       {
+        "teks": "MI AYAM",
+        "warna": "krem",
+        "fs": 225,
+        "tunda": 1.28
+       },
+       {
+        "teks": "BAKSO!",
+        "warna": "oranye",
+        "fs": 285,
+        "tunda": 1.86
+       }
+      ],
+      "gambar_isi": [
+       {
+        "gambar": "foto/bakso_stiker.png",
+        "x": 0,
+        "y": 265,
+        "lebar": 1010,
+        "rot": 0.0,
+        "tunda": 0.05
+       }
+      ],
+      "uap": [
+       0,
+       -90,
+       120
+      ]
+     }
     },
     {
      "jenis": "stiker",

@@ -63,11 +63,11 @@ export function durian(wajah = '') {   // sprite durian (gambar vektor), wajah: 
 export class Popup {
   constructor(D, base) { this.D = D; this.base = base; this.img = {}; this.dalam = {}; this.L = []; }
   async load() {
-    this.komik = this.D.gaya?.huruf === 'komik' || this.D.adegan.some(a => (a.popup || []).some(p => p.jenis === 'poster')); if (this.komik) await muatKomik();
+    this.komik = this.D.gaya?.huruf === 'komik' || this.D.adegan.some(a => (a.popup || []).some(p => p.jenis === 'poster' || p.poster)); if (this.komik) await muatKomik();
     const muat = async f => { if (!f || this.img[f]) return; try { this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob()); } catch (e) { console.log('[sangar] foto popup gagal ' + f); }
       if (this.D.gaya?.foto_hidup) { const r = await fetch(this.base + f.replace(/\.\w+$/, '.dalam.png')); if (r.ok) { this.dalam[f] = await createImageBitmap(await r.blob()); this.hidup ||= new FotoHidup(); } } };
     for (const a of this.D.adegan) for (const p of a.popup || []) {
-      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) await muat(q.gambar); for (const q of p.gambar_isi || []) await muat(q.gambar);
+      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) await muat(q.gambar); for (const q of [...(p.gambar_isi || []), ...(p.poster?.gambar_isi || [])]) await muat(q.gambar);
     }
     this.awal = this.L.some(p => (p.jenis === 'belah' || p.jenis === 'poster') && p.t < 0.6);   // video dibuka foto: jangan mulai dari hitam
   }
@@ -85,8 +85,11 @@ export class Popup {
   atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
+  kanvasPoster(p, t) {      // belah + poster: gambar yang terbelah = poster hidup (komik.js), bukan foto
+    const c = this.kp ||= Object.assign(document.createElement('canvas'), { width: W, height: H }), q = c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); poster(q, t, { kecil: 99, durasi: 99, sinar_alfa: 1, ...p.poster, t: p.t }, this.img); return c;
+  }
   belah(g, t, p) {
-    const img = this.img[p.gambar], ti = p.iris ?? 0.8, lt = t - p.t; if (!img || lt < 0 || lt > ti + 1.0) return; const buka = p.masuk === 'lingkaran' && lt < 0.45; if (buka) { g.save(); g.beginPath(); g.arc(W / 2, H / 2, 1120 * E.inOutCubic(lt / 0.45), 0, 7); g.clip(); }
+    const ti = p.iris ?? 0.8, lt = t - p.t, img = p.poster && lt >= 0 && lt <= ti + 1.0 ? this.kanvasPoster(p, t) : this.img[p.gambar]; if (!img || lt < 0 || lt > ti + 1.0) return; const buka = p.masuk === 'lingkaran' && lt < 0.45; if (buka) { g.save(); g.beginPath(); g.arc(W / 2, H / 2, 1120 * E.inOutCubic(lt / 0.45), 0, 7); g.clip(); }
     const a = (p.sudut ?? -28) * Math.PI / 180, out = E.inCubic(clamp((lt - ti - 0.1) / 0.75)), cx = W / 2, cy = H * (p.tengah ?? 0.46);
     const nx = -Math.sin(a), ny = Math.cos(a), zoom = (p.zoom ?? 1.08) + 0.10 * lt + 0.05 * Math.exp(-Math.max(0, lt - ti) * 9) * (lt > ti ? 1 : 0);
     const getar = lt > ti - 0.04 && lt < ti + 0.28 ? 14 * (1 - (lt - ti) / 0.28) * Math.sin(lt * 95) : 0;
@@ -291,7 +294,7 @@ export class Popup {
   suara() {
     const L = []; for (const p of this.L) {
       const a = (t, j, v = 1) => L.push([t, j, v]), d = p.durasi;
-      if (p.jenis === 'belah') { a(p.t + (p.iris ?? 0.8) - 0.12, 'sabet', 1); a(p.t + (p.iris ?? 0.8) + 0.02, 'krek', 1); }
+      if (p.jenis === 'belah') { a(p.t + (p.iris ?? 0.8) - 0.12, 'sabet', 1); a(p.t + (p.iris ?? 0.8) + 0.02, 'krek', 1); for (const b of p.poster?.baris || []) { a(p.t + (b.tunda ?? 0.12) + 0.05, 'pop', 1); a(p.t + (b.tunda ?? 0.12) + 0.08, 'dug', 0.6); } }
       else if (p.jenis === 'layar') { a(p.t, 'whoosh', 0.8); a(p.t + 0.35, 'jepret', 0.8); a(p.t + (d ?? 2.6) - 0.42, 'kibas', 0.7); }
       else if (p.jenis === 'gelembung') { a(p.t, 'pop', 0.8); }
       else if (p.jenis === 'duel') { a(p.t, 'whoosh', 0.9); a(p.t + 0.36, 'hantam', 1); for (const q of [p.kiri, p.kanan]) if (q.t != null) a(q.t, 'pop', 0.8); a(p.t + (d ?? 5), 'kibas', 0.7); }

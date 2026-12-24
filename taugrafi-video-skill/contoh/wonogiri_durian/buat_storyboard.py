@@ -73,7 +73,9 @@ s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=1.25, label_wilayah
 # ---------------- hook: mi ayam bakso / durian, terbelah saat "Tapi"
 tb, td, th = tk('hook', 'tapi', 2.7), tk('hook', 'dusun', 3.5), tk('hook', 'hampir', 4.9); MEND = round(T0[NO['hook']] + tb + 1.15, 2)
 s('hook').update(judul='DUSUN DURIAN?!', judul_pemicu=round(td + .35, 2), pil=[], peta=peta(PG, 15),
-  popup=[dict(jenis='belah', gambar=foto('hook'), pemicu=0.0, masuk='lingkaran', iris=round(tb - .08, 2), sudut=-14, tengah=.5, zoom=1.0), stiker('MI AYAM|BAKSO!', tk('hook', 'mi', 1.4) - .1, tb - tk('hook', 'mi', 1.4) - .1, x=330, y=250, fs='52|66', warna='krem|merah', rot=-.05),
+  popup=[dict(jenis='belah', gambar='foto/bakso_stiker.png', pemicu=0.0, masuk='lingkaran', iris=round(tb - .08, 2), sudut=-14, tengah=.56, zoom=1.0,
+              poster=dict(sinar_warna=['#ffcf4a', '#f2651f', '#8f1410', 'rgba(120,14,8,0.42)'], y=960, teks_y=-470, baris=[dict(teks='MI AYAM', warna='krem', fs=225, tunda=round(tk('hook', 'mi', 1.4) - .12, 2)), dict(teks='BAKSO!', warna='oranye', fs=285, tunda=round(tk('hook', 'bakso', 1.96) - .1, 2))],
+                          gambar_isi=[dict(gambar='foto/bakso_stiker.png', x=0, y=265, lebar=1010, rot=0.0, tunda=.05)], uap=[0, -90, 120])),
          stiker('HAMPIR SEMUA|NANAM DURIAN!', th - .1, l('hook') - th - .1, x=540, y=1090, fs='50|56', warna='krem|oranye', rot=-.04), dict(jenis='hujan', pemicu=round(th - .2, 2), durasi=1.9, n=20, belakang=True)])
 # ---------------- rute dari Solo
 tso = tk('rute', 'solo', 5.4); RS = (round(max(tso + .35, 5.3), 2), l('rute') + 2.1); DULU, NAIK = .87, .10; ts = tk('rute', 'sukoharjo', 7.0)
@@ -168,7 +170,7 @@ NY = {'Wonogiri': [nyala(il, JP[0], l('ikhtisar')), nyala(NO['rute'], RS[0] + 1.
 for i_, (k_, _, _) in enumerate(KEC): NY[k_].append(nyala(pn, tq + .5 + .22 * i_, l('penutup') + 3))
 AREA = dict(berkas='data/kec.geojson', isi=[dict(nama=k, warna=w, asal=a, nyala=NY[k]) for k, w, a in KEC])
 RINCI = [f'rinci/{n}.jpg' for n in ('dekat16', 'jalurA', 'jalur3', 'timur1', 'timur2', 'orchard', 'orchard19', 'nung', 'bolo', 'gibran', 'dimdim', 'pogog') if os.path.exists(f'rinci/{n}.jpg')]
-SB = dict(judul_video='7 Titik Durian Wonogiri', kredit='Citra: Esri · Peta: © OpenStreetMap · Rating: Google Maps 24 Des 2026 · Foto: Pexels/Suryq, Radar Solo', label_wilayah='KAB. WONOGIRI',
+SB = dict(judul_video='7 Titik Durian Wonogiri', kredit='Citra: Esri · Peta: © OpenStreetMap · Rating: Google Maps 24 Des 2026 · Foto: Radar Solo · Mangkok: ilustrasi AI', label_wilayah='KAB. WONOGIRI',
   kata_kunci=['durian', 'Wonogiri', 'mi', 'ayam', 'bakso', 'dusun', 'Solo', 'Sukoharjo', 'Wonoharjo', 'Orchard', 'Ida', 'Puguh', 'Nung', 'Bolo', 'Gibran', 'Ngadirojo', 'Kasihan', 'Thorn', 'Black', 'bintang', 'murah', 'enak', 'jujur', 'mentah', 'kebun', 'lapak', 'satelit', 'Musang', 'King', 'Ochee', 'Bawor', 'reservasi', 'timur', 'Gunan', 'montong', 'hitam', 'Duren', 'Sedayu', 'tujuh', 'kilo', 'Dim', 'Soco', 'diganti', 'Ngebel', 'Pogog', 'Puhpelem', 'jatuh', 'ditimbang', 'sepuluh', 'dicicipi', 'pesan', 'lokal', 'tunai', 'cuaca', 'Girimanik', 'Slogohimo', 'Karanganyar'],
   jeda_antar_adegan=JEDA, peta=dict(mosaic=['mosaic_esri_z12.jpg', 'mosaic_esri_z14.jpg'], rinci=RINCI, jalan_putih=True, area=AREA, wilayah='data/kab.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=11), penanda={k: dict(lonlat=v[0], warna=v[1], gumpal=.008 if 'ORCHARD' in k or 'IDA' in k else .022) for k, v in PIN.items()}, rute=RUTE, model=[]),
   **{'3d': dict(acuan='jelajah_popup', bangunan_pusat=PG, mendarat_t=MEND, terjun_dari=1.5, pembuka_jauh=.12, pin_min=.005, pin_skala=.7, riak_skala=.018, tilt_shift=0, blur_gerak=.2, riak_lebar=.0005, rona_wilayah=.62, kabut_rapat=.0018, kilat_transisi=.3, pohon=False, bangunan=False, terang=1.4, tirai=1, tirai_jauh=True, redup=1.05, huruf='komik', kamera_min=.012, foto_hidup=True, subtitle_rapi=True, pin_sembunyi_dekat=.035)}, adegan=S)

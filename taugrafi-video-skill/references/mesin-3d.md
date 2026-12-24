@@ -231,7 +231,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 
 | `jenis` | Hasil | Kunci penting |
 |---|---|---|
-| `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus`, `serpihan` (3 warna; bawaan kuning-hijau durian) |
+| `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus`, `serpihan` (3 warna; bawaan kuning-hijau durian); `masuk: "lingkaran"`; `poster: {…}` = yang terbelah bukan foto, tapi **poster hidup** (huruf kartun + stiker + sinar warna + uap), isinya sama dengan popup `poster`, ditambah `sinar_warna` (3 warna + warna garis), `teks_y`, `uap: [x, y, jarak]`, dan `tunda` per baris supaya hurufnya muncul pas katanya diucapkan |
 | `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `kredit` (tulisan sumber / FOTO SUASANA), `utuh: true` untuk foto mendatar yang tidak boleh terpotong; tambah `latar: "peta"` supaya di belakangnya peta tajam, bukan foto yang diblur |
 | `gelembung` | foto bundar bernomor menempel di pin (peta ikhtisar) | `gambar`, `penanda`, `nomor`, `dx`, `dy`, `r`, `nama` (label di bawah foto) |
 | `duel` | dua kartu foto bertabrakan, ledakan VS; yang disebut membesar | `judul`, `kiri`/`kanan`: `gambar`, `judul`, `sub`, `pemicu`, `sampai` (kosong = sampai kartu satunya disebut), `durasi`, `y` |

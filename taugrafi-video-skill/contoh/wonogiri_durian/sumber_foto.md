@@ -2,8 +2,8 @@
 
 | Dipakai di | Berkas | Pemilik | Halaman |
 |---|---|---|---|
-| Hook atas (mi ayam bakso) | hook | Pexels / Suryq | popmama.com, "Wonogiri deklarasi jadi Ibu Kota Mi Ayam Bakso", 16-7-2026 |
-| Hook bawah, kartu Gunan, tips | gunanlebar, gunan2 | Radar Solo | radarsolo.jawapos.com/wonogiri/845553632 (Januari 2025) |
+| Hook (mi ayam bakso) | bakso_stiker | **Ilustrasi AI (Canva), 24-12-2026**, dipotong `alat/stiker_potong.py` | bukan foto warung tertentu; tulis "ilustrasi AI" di kredit |
+| Kartu Gunan, tips | gunanlebar, gunan2 | Radar Solo | radarsolo.jawapos.com/wonogiri/845553632 (Januari 2025) |
 | Gunan selayar (foto hidup) | gunan | Kabar Wonogiri | kabarwonogiri.com, "Durian Lokal Wonogiri: Telat Panen", 21-1-2025 |
 | Orchard Farm | orchardsat | Citra: Esri | titik dari Linktree resmi kebun |
 | Varietas Musang King, Ochee | mk, bt | Johor Kaki | FOTO CONTOH, sama dengan `durian_premium_jawa/sumber_foto.md` |
@@ -20,6 +20,6 @@
 | Girimanik | girimanik, girilebar | solo-nights-surakarta.blogspot.com; Visit Jawa Tengah | 2013; visitjawatengah.jatengprov.go.id |
 | **Draf 2:** orchpohon, orchdaging, orchsaung, idakebun, idadaging, idadaging2, nungdaging, nungbelah, bololapak, bolomeja, gibranpohon, gibrandaging, pogogtali | kiriman user | pengulas Google Maps | halaman Google Maps tiap tempat, 24-12-2026; hak ada di pengunggahnya |
 
-Draf 2 tidak lagi memakai: gunan, sedayu, girimanik, girilebar, bw.
+Draf 3 tidak lagi memakai: hook (Pexels/Suryq), gunan, sedayu, girimanik, girilebar, bw.
 
 Semua foto media perlu izin atau ditukar sebelum diunggah.
