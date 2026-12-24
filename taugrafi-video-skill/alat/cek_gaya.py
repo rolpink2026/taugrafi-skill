@@ -39,7 +39,7 @@ if AR:
     for x in AR['isi']: cek(any(y['t'] < a0['t1'] for y in x['nyala']), f"{x['nama']} tidak menyala di pembuka"); cek(any(y['t1'] >= S[-1]['t1'] - .1 for y in x['nyala']), f"{x['nama']} tidak menyala di penutup"); cek(len(x['nyala']) >= 3, f"{x['nama']} tidak menyala saat kamera ke sana")
 # 5. angka kartu harus sama dengan fakta.json
 FK = J('fakta.json')['tempat'] if ada('fakta.json') else None; cek(FK, 'fakta.json tidak ada: angka kartu tidak bisa dibuktikan')
-kartu = [(a, f) for a in S for f in a.get('info') or []]; nomor = {f.get('nomor') for _, f in kartu}
+kartu = [(a, f) for a in S for f in a.get('info') or []]; nomor = {f.get('nomor') for _, f in kartu}; papan = [q for a in S for p in popup(a, 'kilat') for q in p['isi']]; nomor |= {int(q['nama'].split(' ')[0]) for q in papan if re.match(r'\d+ · ', q['nama'])}
 for k in TT: cek(int(k.split(' ')[0]) in nomor or 'DARSONO' in k and any(isinstance(q, dict) for a in S for q in a.get('foto') or []), f'{k} tidak punya kartu info', awas=True)
 for a, f in kartu:
     cek(f['durasi'] >= 1.45, f"kartu {f['nama']} hanya {f['durasi']:.1f} detik (min 1,5)"); pin = next((PT['penanda'][k]['lonlat'] for k in TT if k.startswith(f"{f.get('nomor')} · ")), None)
@@ -54,6 +54,13 @@ for a, f in kartu:
         elif re.search(r'\d\d\.\d\d', t): cek(any(re.search(r'\d\d\.\d\d', t)[0] in v for v in (x['jam'] or {}).values()), f"{f['nama']}: jam \"{t}\" tidak ada di fakta")
         if '24 jam' in t: cek(any('24 jam' in v for v in (x['jam'] or {}).values()), f"{f['nama']}: 24 jam tidak ada di fakta")
     if x.get('perkiraan'): cek(any('perkiraan' in b['teks'].lower() for b in f.get('baris') or []), f"{f['nama']}: titiknya perkiraan, harus ditulis di kartu")
+for q in papan:      # papan daftar (versi pendek): nomor = nomor pin, angka dan jam = fakta
+    m = re.match(r'(\d+) · ', q['nama']); pin = next((PT['penanda'][k]['lonlat'] for k in TT if m and k.startswith(m[0])), None); cek(pin, f"papan daftar: \"{q['nama']}\" tidak punya nomor pin yang cocok")
+    if not (FK and pin): continue
+    d = lambda x: math.hypot((x['koordinat'][1] - pin[0]) * 110.3, (x['koordinat'][0] - pin[1]) * 110.6) * 1000 if x.get('koordinat') else 9e9; x = min(FK, key=d); J_ = (x['jam'] or {}).values()
+    cek(d(x) < 60 and q.get('rating') == x['rating'] and q.get('ulasan') == x['ulasan'], f"papan daftar {q['nama']}: {q.get('rating')}/{q.get('ulasan')}, fakta {x['rating']}/{x['ulasan']}"); t = q.get('jam') or ''
+    cek(not t or any(t == v.replace('-', '–') for v in J_) or '24 jam' in t and any('24 jam' in v for v in J_), f"papan daftar {q['nama']}: jam \"{t}\" tidak ada di fakta")
+if papan: b = max(p['t'] + p['durasi'] - max(q['t'] for q in p['isi']) for a in S for p in popup(a, 'kilat')); cek(b >= 3, f'papan daftar lengkap cuma {b:.1f} detik (minimal 3, supaya sempat di-screenshot)')
 for x in FK or []: cek(x.get('sumber'), f"fakta {x['nama']} tanpa sumber")
 # 5b. tulisan kecil di kartu tidak boleh terpotong jadi "…" (ruangnya dihitung sama dengan mesin: hamparan.js info())
 HF = next((f for f in (os.path.join(P, 'fonts/Poppins-SemiBold.ttf'),) if os.path.exists(f)), None); cek(HF, 'fonts/Poppins-SemiBold.ttf tidak ada di proyek: panjang tulisan kartu tidak bisa diukur', awas=True)
@@ -73,7 +80,8 @@ for a in S:
 # 7. tulisan dan aturan umum
 teks = json.dumps(SB, ensure_ascii=False) + semua; ds = open(sys.argv[sys.argv.index('--deskripsi') + 1], encoding='utf-8').read() if '--deskripsi' in sys.argv else ''
 cek(not re.search(r'(?<![\d.,])(\+62|08\d{2})[\s-]?\d{3,4}[\s-]?\d{3,5}', teks + ds), 'ada nomor telepon'); cek(len(D['kredit']) <= 109, 'kredit lebih dari 109 huruf'); cek('Esri' in D['kredit'] and 'OpenStreetMap' in D['kredit'], 'kredit peta kurang'); cek('AI' in D['kredit'] or not hk, 'gambar AI belum disebut di kredit', awas=True)
-cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); cek(380 <= kata <= 450 or kata >= 330 and n <= 7, f'naskah {kata} kata (380-450)', awas=True); cek(14 <= len(S) <= 19, f'{len(S)} adegan (14-19)', awas=True); cek(150 <= D['T'] <= 200, f"panjang {D['T']:.0f} detik (150-200)", awas=True)
+cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); KT_, AD_, DT_ = ((220, 330), (11, 15), (105, 134)) if papan else ((330 if n <= 7 else 380, 450), (14, 19), (150, 200))      # ada papan daftar = versi pendek ±2 menit
+for v, (lo, hi), t in ((kata, KT_, 'naskah {} kata'), (len(S), AD_, '{} adegan'), (round(D['T']), DT_, 'panjang {} detik')): cek(lo <= v <= hi, t.format(v) + f' ({lo}-{hi})', awas=True)
 for a in S:
     for q in popup(a, 'stiker'): cek(q['durasi'] >= .75, f"adegan {a['i']}: stiker {q['teks']} hanya {q['durasi']:.1f} detik"); cek(q['teks'].upper() == q['teks'], f"stiker {q['teks']} harus huruf besar")
     for q in popup(a, 'layar'): cek(ada(q['gambar']), f"{q['gambar']} tidak ada"); cek(q.get('kredit'), f"foto {q['gambar']} tanpa kredit")

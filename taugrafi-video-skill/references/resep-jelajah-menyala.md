@@ -60,7 +60,13 @@ Nomor telepon tidak pernah dipakai; yang tercetak di spanduk ditutup (`siapfoto.
 | dompet dan/atau tips | harga **dengan waktunya**; cek buka, tunai, sepakati harga | |
 | penutup | "kamu tim …, …, atau …?" + simpan + video berikutnya | |
 
-Lebih dari 8 titik: 8–9 tempat punya adegan sendiri, sisanya digabung 2–3 per adegan (`pindah()` di `karanganyar_durian/buat_storyboard.py`); di peta pembuka gelembung foto diberi nama kecamatan + jumlah titik.
+**Lebih dari 8 titik = versi pendek ±2 menit (maksimal 2 menit 13 detik)**, permintaan user 24-12-2026 ("kepanjangan … nunjukin 7–8 saja, selebihnya di list aja"; sedang dicoba di Karanganyar). Contoh jadi: `contoh/karanganyar_durian/pendek/` (18 titik, 268 kata, 13 adegan, 122 detik).
+- **7–8 tempat dijelaskan**. Pilih yang: dipakai tiga kartu TIM di penutup, dijanjikan di pembuka ("gemblong"), punya cerita lucu/unik dari ulasan, fotonya bagus, dan tersebar di beberapa kecamatan. Titik terakhir tetap jawaban hook.
+- **Sisanya di papan daftar** (popup `kilat`, judul adegan "SCREENSHOT INI!") tepat **sebelum titik terakhir**, supaya penonton bertahan sampai jawaban. Baris menancap tiap 0,28 detik, papan lengkap ditahan minimal 3 detik. 11 baris muat: `"tinggi_baris": 76, "y": 968`.
+- **Nomor pin = nomor di papan = nomor di deskripsi**: yang dijelaskan 1–6, yang di papan 7–17, titik terakhir 18. Jadi peta penutup dan papan bisa di-screenshot berpasangan.
+- Kalimat adegan yang dipertahankan jangan diubah supaya rekaman suara dan sebagian gambarnya bisa dipakai lagi; kalimat baru cukup untuk papan daftar dan sambungan yang berubah ("Masih satu desa" → "Naik ke Mojogedang").
+- Kamera papan: `naik_turun()` (jarak berubah logaritmik) dari titik terakhir yang dijelaskan ke 58 km, lalu turun ke titik penutup.
+Versi panjang (semua tempat punya adegan, 2–3 lapak digabung lewat `pindah()`) hanya kalau user meminta; di peta pembuka gelembung foto selalu diberi nama kecamatan + jumlah titik.
 Setiap klaim dicocokkan dulu ke ulasan/berita; harga lebih tua dari 12 bulan tidak diucapkan tanpa tahunnya; ulasan jelek dijadikan tips halus, bukan menjelekkan usahanya.
 
 ## Langkah
