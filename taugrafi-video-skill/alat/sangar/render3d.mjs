@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Perender video 3D "sangar" (three.js di Chromium headless, tanpa GPU: SwiftShader).
+// Perender video 3D "sangar" (three.js di Chromium headless). Bawaan: prosesor (SwiftShader). Kartu grafis: tambahkan --gpu atau SANGAR_GPU=1.
+//   node render3d.mjs --cek-gpu                              -> kartu grafis di komputer ini terpakai atau tidak, dan berapa kali lebih cepat
 //
 //   node render3d.mjs <folder_proyek> --still 1,5.4,31.6      -> pratinjau3d/t_01.0.jpg ...
 //   node render3d.mjs <folder_proyek> --render video3d.mp4 [--workers 2] [--dari 0] [--sampai 54.2] [--audio audio3d.wav]
@@ -22,7 +23,7 @@ const argv = process.argv.slice(2);
 const PROJ = path.resolve(argv[0] || '.');
 const opt = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : undefined; };
 const has = k => argv.includes('--' + k);
-if (!opt('ilustrasi') && !fs.existsSync(path.join(PROJ, 'proyek3d.json'))) { console.error('proyek3d.json tidak ada di ' + PROJ + ' (jalankan siapkan3d.py dulu)'); process.exit(1); }
+if (!has('cek-gpu') && !opt('ilustrasi') && !fs.existsSync(path.join(PROJ, 'proyek3d.json'))) { console.error('proyek3d.json tidak ada di ' + PROJ + ' (jalankan siapkan3d.py dulu)'); process.exit(1); }
 
 let THREE_DIR = path.join(HERE, 'node_modules', 'three');
 if (!fs.existsSync(THREE_DIR)) { try { THREE_DIR = path.dirname(require.resolve('three/package.json')); } catch { console.error('three belum terpasang: cd ' + HERE + ' && npm install'); process.exit(1); } }
@@ -46,8 +47,38 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const URL0 = `http://127.0.0.1:${server.address().port}/web/index.html?proj=/proj/`;
 
 const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--disable-gpu-sandbox'];
+// Mode kartu grafis: --gpu atau SANGAR_GPU=1 (bawaan: prosesor, hasilnya sama di semua komputer). Beberapa cara dicoba berurutan sampai ketemu yang benar-benar memakai kartu grafis.
+const PAKAI_GPU = has('gpu') || has('cek-gpu') || process.env.SANGAR_GPU === '1', UMUM = ['--ignore-gpu-blocklist', '--enable-webgl', '--enable-gpu', '--disable-gpu-sandbox', '--disable-software-rasterizer'];
+const ANGLE = process.env.SANGAR_ANGLE ? [process.env.SANGAR_ANGLE] : { win32: ['d3d11', 'gl', 'vulkan'], darwin: ['metal'] }[process.platform] || ['vulkan', 'gl-egl', 'gl'];
+const LUNAK = /swiftshader|llvmpipe|softpipe|basic render|software/i;
+async function namaGL(b) { const p = await b.newPage(); try { return await p.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return null; const e = g.getExtension('WEBGL_debug_renderer_info'); return String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); }); } catch { return null; } finally { await p.close(); } }
+let PILIHAN = null;
+async function cariGPU() {
+  for (const channel of [undefined, 'chromium', 'chrome', 'msedge']) for (const a of ANGLE) {
+    let b; try { b = await chromium.launch({ channel, args: [`--use-angle=${a}`, ...UMUM], timeout: 20000 }); const n = await namaGL(b); await b.close(); if (n && !LUNAK.test(n)) return { channel, args: [`--use-angle=${a}`, ...UMUM], nama: n }; } catch { try { await b?.close(); } catch {} }
+  }
+  return null;
+}
+async function luncur() {
+  if (PAKAI_GPU && PILIHAN === null) PILIHAN = cariGPU().then(k => { console.log(k ? `kartu grafis dipakai: ${k.nama}` : 'kartu grafis tidak ketemu, memakai prosesor (lebih lambat, hasilnya sama)'); return k; });
+  const k = await PILIHAN; return k ? chromium.launch({ channel: k.channel, args: k.args }) : chromium.launch({ args: ARGS });
+}
+async function ujiCepat(b) {      // berapa milidetik satu gambar 1080x1920 dengan shader berat (gambaran beban peta)
+  const p = await b.newPage(); const ms = await p.evaluate(() => {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('webgl2'); if (!g) return null; const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }, P = g.createProgram();
+    g.attachShader(P, sh(g.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
+    g.attachShader(P, sh(g.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;uniform float t;out vec4 o;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}void main(){float v=0.;for(int i=0;i<48;i++)v+=n(gl_FragCoord.xy*.01*float(i+1)+t);o=vec4(fract(v));}'));
+    g.linkProgram(P); g.useProgram(P); const u = g.getUniformLocation(P, 't'), px = new Uint8Array(4), satu = i => { g.uniform1f(u, i); g.drawArrays(g.TRIANGLES, 0, 3); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
+    satu(0); const a = performance.now(); let k = 0; while (k < 3 || performance.now() - a < 1500) satu(++k); return (performance.now() - a) / k; }); await p.close(); return ms;
+}
+if (has('cek-gpu')) {
+  const k = await cariGPU(), lama = await chromium.launch({ args: ARGS }), c = await ujiCepat(lama); await lama.close(); console.log(`prosesor (cara sekarang): ${c.toFixed(1)} ms per gambar uji`);
+  if (!k) console.log('kartu grafis: tidak ketemu, atau drivernya belum terpasang');
+  else { const b = await chromium.launch({ channel: k.channel, args: k.args }), m = await ujiCepat(b); await b.close(); console.log(`kartu grafis: ${k.nama}\ncara: ${k.channel || 'chromium bawaan'} ${k.args[0]}\n${m.toFixed(1)} ms per gambar uji = ${(c / m).toFixed(1)}x lebih cepat dari prosesor\nPakai dengan menambahkan --gpu, atau setel SANGAR_GPU=1`); }
+  server.close(); process.exit(0);
+}
 async function buka(tag) {
-  const browser = await chromium.launch({ args: ARGS });
+  const browser = await luncur();
   const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 1 });
   page.on('console', m => { const s = m.text(); if (s.startsWith('[sangar]')) console.log(`${tag} ${s}`); });
   page.on('pageerror', e => console.log(`${tag} ERROR ${e.message}`));
@@ -65,7 +96,7 @@ const FPS = D.FPS || 30;
 
 if (opt('ilustrasi')) {   // kartu ilustrasi 3D dari spek JSON: [{keluar, objek, kamera, label, ...}]
   const specs = JSON.parse(fs.readFileSync(path.resolve(PROJ, opt('ilustrasi')), 'utf8'));
-  const browser = await chromium.launch({ args: ARGS });
+  const browser = await luncur();
   const page = await browser.newPage({ viewport: { width: 400, height: 300 } });
   page.on('console', m => { const s = m.text(); if (s.startsWith('[ilustrasi]')) console.log(s); });
   page.on('pageerror', e => console.log('ERROR ' + e.message));

@@ -53,7 +53,31 @@ python alat\cek_pasang.py
 
 Skill ini dibuat dan diuji di Linux. Di Windows asli belum pernah diuji. Kalau ada yang macet, WSL (Ubuntu) paling mirip dengan tempat ujinya.
 
-## 3. Tambahan, pasang kalau perlu saja
+## 3. Pakai kartu grafis supaya render cepat
+
+Bawaannya render memakai prosesor. Kartu grafis, **termasuk yang on board** (Intel UHD 730 di i5-11400), bisa dipakai kalau drivernya terpasang. Tes dulu, di PowerShell:
+
+```powershell
+cd "$HOME\.claude\skills\taugrafi-video-skill\alat\sangar"
+node render3d.mjs --cek-gpu
+```
+
+Hasilnya menyebut nama kartu grafis dan berapa kali lebih cepat dari prosesor. Kalau ketemu, nyalakan untuk seterusnya, lalu buka ulang PowerShell dan Claude Code:
+
+```powershell
+setx SANGAR_GPU 1
+```
+
+| Kartu grafis | Pekerja (angka terakhir di `render_bertahap.sh . keluar.mp4 11 1`) |
+|---|---|
+| On board, RAM 16 GB | 1 |
+| 6–8 GB | 2 |
+| 12 GB | 3 |
+
+Tiap pekerja memakai ±2,5 GB memori kartu grafis dan ±1,5–3,6 GB RAM. Mode ini belum pernah diuji di Windows: bandingkan dulu 2–3 gambar `--still` dengan hasil prosesor sebelum render penuh, dan jangan mencampur potongan dari dua cara dalam satu video.
+Kalau "tidak ketemu": perbarui driver, lalu coba `setx SANGAR_ANGLE vulkan` (pilihan lain: `d3d11`, `gl`).
+
+## 4. Tambahan, pasang kalau perlu saja
 
 | Untuk | Perintah | Catatan |
 |---|---|---|
@@ -62,11 +86,11 @@ Skill ini dibuat dan diuji di Linux. Di Windows asli belum pernah diuji. Kalau a
 | Suara gratis Kang Duren dan Bu Duren | lihat bagian atas `alat/vo_lokal.py` | Model 4,7 GB, RAM sekitar 8 GB. |
 | Membuat benda miniatur baru (Peta Diorama) | `pip install bpy` di venv terpisah | 42 gambar benda jadi sudah ikut. |
 
-## 4. Coba
+## 5. Coba
 
 > Buat naskah 5 tempat sarapan di Solo pakai taugrafi-skill.
 
-> Buat video 5 pantai di Tanjungsari, pakai gaya Jelajah Popup.
+> Buat video 12 tempat bakso di Boyolali. *(otomatis memakai gaya 11, Jelajah Menyala, lengkap dengan thumbnail dan deskripsi)*
 
 Contoh permintaan lain dan gambar tiap gaya: buka `panduan/index.html` di browser.
 
