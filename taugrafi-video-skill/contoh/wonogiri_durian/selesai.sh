@@ -1,7 +1,7 @@
 #!/bin/bash
 # render draf bertahap (2 pekerja, memori ±5 GB masing-masing), suara, gabung, periksa. Aman dijalankan ulang.
 cd $(dirname "$(readlink -f "$0")") || exit 1; S=${SK:?isi SK=.../taugrafi-video-skill/alat}/sangar; K=${1:-durian_wonogiri_final.mp4}
-BAGIAN=bagian1 $S/render_bertahap.sh . utama1.mp4 11 2 || { echo GAGAL; exit 1; }
+BAGIAN=bagian1 $S/render_bertahap.sh . utama1.mp4 11 3 || { echo GAGAL; exit 1; }
 python3 - <<'P'
 import json; S=json.load(open('sfx3d.json')); M=json.load(open('storyboard.json'))['3d']['mendarat_t']
 for s in S:

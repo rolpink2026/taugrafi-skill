@@ -67,5 +67,5 @@ Setiap klaim dicocokkan dulu ke ulasan/berita; harga lebih tua dari 12 bulan tid
 3. Foto: lihat semuanya, pilih, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda umum untuk hook: `alat/stiker/` atau AI + `stiker_potong.py`.
 4. Suara draf gratis (`tts.py`), lalu `siapkan3d.py` → susun ulang storyboard dengan waktu kata terukur → `siapkan3d.py`.
 5. Cek: `laju.py` (≤ 1,6 layar/detik, ≤ 45°/detik; yang tertutup foto boleh lebih), tiap kartu ≥ 1,5 detik, lalu gambar diam di **semua** adegan. Yang sering salah: stiker menimpa label/pil, pin tertutup judul, label titik kejutan bocor (`tanpa_label_sampai`).
-6. **`cek_gaya.py` sampai 0 SALAH**, lalu render bertahap 2 pekerja: ±2 jam untuk 2 menit 50 detik. Kirim potongan intro lebih dulu kalau gayanya baru.
+6. **`cek_gaya.py` sampai 0 SALAH**, lalu render bertahap **3 pekerja** (`render_bertahap.sh . utama1.mp4 11 3`; ±3,6 GB per pekerja sejak salinan tekstur dibuang, 24-12-2026; di mesin 16 GB jangan 4). Kirim potongan intro lebih dulu kalau gayanya baru.
 7. Sesudah user bilang oke: VO final Citra sekali buat, waktu diukur ulang, render ulang.

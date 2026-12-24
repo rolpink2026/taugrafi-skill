@@ -30,10 +30,11 @@ export class Peta {
 
   async load() {
     const get = async (f, type) => { const r = await fetch(this.base + f); if (!r.ok) throw new Error('gagal memuat ' + f); return type === 'buf' ? r.arrayBuffer() : r.blob(); };
+    const lepas = t => { t.onUpdate = () => { t.onUpdate = null; t.image.close?.(); }; return t; };      // sesudah terpasang di GPU, salinan di memori dibuang (±1,5 GB per pekerja)
     const tex = async f => {
       const bmp = await createImageBitmap(await get(f), { imageOrientation: 'flipY' });
       const t = new THREE.Texture(bmp); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false;
-      t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t;
+      t.anisotropy = 4; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return lepas(t);
     };
     this.L = [];
     for (const key of ['jauh', 'dekat']) {
@@ -43,7 +44,7 @@ export class Peta {
         H: new Float32Array(await get(e.dem, 'buf')), tex: await tex(e.img) };
       if (e.jalan) {      // jarak ke jalan (meter) -> garis putih transparan di shader; data, bukan warna: tanpa mipmap & tanpa konversi warna
         const T = new THREE.Texture(await createImageBitmap(await get(e.jalan), { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' }));
-        T.flipY = false; T.generateMipmaps = false; T.minFilter = T.magFilter = THREE.LinearFilter; T.needsUpdate = true; L.jalan = T;
+        T.flipY = false; T.generateMipmaps = false; T.minFilter = T.magFilter = THREE.LinearFilter; T.needsUpdate = true; L.jalan = lepas(T);
       }
       this.L.push(L);
     }
