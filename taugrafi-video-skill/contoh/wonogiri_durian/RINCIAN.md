@@ -136,7 +136,7 @@ Waktu dalam detik video; angka dalam kurung = detik sejak adegan mulai. Layar 10
 | 6,23 (5,73) | gelembung | gambar foto/pogogpohon.jpg; penanda 7 · DUSUN POGOG; durasi 2,1; dx 245; dy 62; r 78; warna emas; nomor 7; nama DUSUN POGOG; fokus [0,28, 0,45] |
 | 6,43 (5,93) | stiker | "PALING/UNIK!"; durasi 1,8; fs 80/80; penanda 7 · DUSUN POGOG; x -300; y 60; warna krem/merah; rot -0,06; panah [120, -40, -34, 6] |
 
-**Bunyi:** 0 menukik (1), hantam (0,9); 1,7 whoosh (1); 1,8 kilau (1); 2,4 radar (0,8); 3,2 jatuh (0,7); 3,5 jatuh (0,7); 3,7 dug (1); 4 dug (1), pop (0,8); 4,3 pop (0,8), jatuh (0,7); 4,5 jatuh (0,7); 4,7 dug (1); 4,8 jatuh (0,7); 5 dug (1), jatuh (0,7), pop (0,8); 5,2 dug (1); 5,3 pop (0,8); 5,5 dug (1), jatuh (0,7), pop (0,8); 5,8 pop (0,8); 5,9 dug (1); 6,2 pop (0,8); 6,4 pop (1); 6,5 dug (0,5); 8,3 whoosh (1)
+**Bunyi:** 0 hantam (0,9); 1,7 whoosh (1); 1,8 kilau (1); 2,4 radar (0,8); 3,2 jatuh (0,7); 3,5 jatuh (0,7); 3,7 dug (1); 4 dug (1), pop (0,8); 4,3 pop (0,8), jatuh (0,7); 4,5 jatuh (0,7); 4,7 dug (1); 4,8 jatuh (0,7); 5 dug (1), jatuh (0,7), pop (0,8); 5,2 dug (1); 5,3 pop (0,8); 5,5 dug (1), jatuh (0,7), pop (0,8); 5,8 pop (0,8); 5,9 dug (1); 6,2 pop (0,8); 6,4 pop (1); 6,5 dug (0,5); 8,3 whoosh (1)
 
 **Kamera** (jarak km, miring derajat dari tegak lurus, arah derajat):
 | Detik | Bujur, lintang | Jarak | Miring | Arah | Gerak |
@@ -158,7 +158,7 @@ Waktu dalam detik video; angka dalam kurung = detik sejak adegan mulai. Layar 10
 | 13,33 (4,9) | hujan | durasi 1,9; n 20; belakang True |
 | 13,43 (5) | stiker | "HAMPIR SEMUA/NANAM DURIAN!"; durasi 2,49; fs 88/98; x 540; y 1090; warna krem/oranye; rot -0,04 |
 
-**Bunyi:** 10,1 pop (1), dug (0,6); 10,6 pop (1); 10,7 dug (0,6); 11,2 sabet (1); 11,4 krek (1); 12,3 lambat (0,9); 12,5 dentum (1); 12,9 hantam (1); 13,3 kilau (0,7); 13,4 pop (1); 13,5 dug (0,5); 14,1 dug (0,35); 14,2 dug (0,35), dug (0,35), dug (0,35); 14,6 dug (0,35), dug (0,35); 14,7 dug (0,35); 14,9 dug (0,35); 15,4 dug (0,35); 16 whoosh (1)
+**Bunyi:** 10,1 pop (1), dug (0,6); 10,6 pop (1); 10,7 dug (0,6); 11,1 menukik (1); 11,2 sabet (1); 11,4 krek (1); 12,3 lambat (0,9); 12,5 dentum (1); 12,9 hantam (1); 13,3 kilau (0,7); 13,4 pop (1); 13,5 dug (0,5); 14,1 dug (0,35); 14,2 dug (0,35), dug (0,35), dug (0,35); 14,6 dug (0,35), dug (0,35); 14,7 dug (0,35); 14,9 dug (0,35); 15,4 dug (0,35); 16 whoosh (1)
 
 **Kamera** (jarak km, miring derajat dari tegak lurus, arah derajat):
 | Detik | Bujur, lintang | Jarak | Miring | Arah | Gerak |
