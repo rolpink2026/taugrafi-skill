@@ -106,8 +106,8 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 4.41,
-       "durasi": 3.88,
+       "pemicu": 1.2,
+       "durasi": 7.09,
        "kuat": 1
       },
       {
@@ -134,8 +134,8 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 4.5,
-       "durasi": 3.8,
+       "pemicu": 1.46,
+       "durasi": 6.83,
        "kuat": 1
       },
       {
@@ -162,8 +162,8 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 4.67,
-       "durasi": 3.63,
+       "pemicu": 1.8,
+       "durasi": 6.49,
        "kuat": 1
       },
       {
@@ -190,8 +190,8 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 5.09,
-       "durasi": 3.2,
+       "pemicu": 2.4,
+       "durasi": 5.9,
        "kuat": 1
       },
       {
@@ -218,8 +218,8 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 3.41,
-       "durasi": 4.88,
+       "pemicu": 3.51,
+       "durasi": 4.78,
        "kuat": 1
       },
       {
@@ -246,14 +246,14 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 5.17,
-       "durasi": 3.12,
+       "pemicu": 2.51,
+       "durasi": 5.78,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 7.86,
-       "durasi": 5.65,
+       "pemicu": 3.58,
+       "durasi": 5.43,
        "kuat": 1
       },
       {
@@ -291,7 +291,7 @@
      -7.5495671
     ],
     "warna": "biru",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "2 · BAROKAH": {
@@ -300,7 +300,7 @@
      -7.5997245
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "3 · DURI DURIAN": {
@@ -309,7 +309,7 @@
      -7.6213234
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "4 · GEMBLONG 357": {
@@ -318,7 +318,7 @@
      -7.6142301
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "5 · PAK PARNO": {
@@ -327,7 +327,7 @@
      -7.6537162
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "6 · PAK LOSO": {
@@ -336,7 +336,7 @@
      -7.6729383
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "7 · SAMPLENG": {
@@ -345,7 +345,7 @@
      -7.6634042
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "8 · SAYOGYA86": {
@@ -354,7 +354,7 @@
      -7.6588607
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.01
    },
    "9 · MBAK TARNI": {
@@ -363,7 +363,7 @@
      -7.6595431
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.01
    },
    "10 · JAVENIR": {
@@ -372,7 +372,7 @@
      -7.6154728
     ],
     "warna": "pink",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "11 · KEBUN SENTUL": {
@@ -381,7 +381,7 @@
      -7.5920472
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "12 · NDESO BUAH": {
@@ -390,7 +390,7 @@
      -7.5812205
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "13 · OMAH TAMANSARI": {
@@ -399,7 +399,7 @@
      -7.5631105
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "14 · MAS YANTO": {
@@ -408,7 +408,7 @@
      -7.5378735
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "15 · MAS ANDRI": {
@@ -417,7 +417,7 @@
      -7.554733
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.01
    },
    "16 · KESONGO": {
@@ -426,7 +426,7 @@
      -7.5525625
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.01
    },
    "17 · MBAH DARSONO": {
@@ -435,7 +435,7 @@
      -7.5640166
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    },
    "18 · PAK NARTO": {
@@ -444,7 +444,7 @@
      -7.5721344
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 156.48,
+    "tanpa_label_sampai": 151.98,
     "gumpal": 0.022
    },
    "SOLO": {
@@ -453,7 +453,7 @@
      -7.5716
     ],
     "warna": "merah",
-    "tanpa_label_sampai": 20.71,
+    "tanpa_label_sampai": 16.21,
     "gumpal": 0.022
    }
   },
@@ -26259,7 +26259,7 @@
    111.0879618,
    -7.5721344
   ],
-  "mendarat_t": 18.1,
+  "mendarat_t": 13.82,
   "terjun_dari": 1.5,
   "pembuka_jauh": 0.12,
   "pin_min": 0.005,
@@ -26290,7 +26290,7 @@
    "kartu": null,
    "radar": false,
    "judul": null,
-   "wilayah_pemicu": 1.25,
+   "wilayah_pemicu": 0.75,
    "label_wilayah_pemicu": 99,
    "pil": [],
    "peta": {
@@ -26300,92 +26300,92 @@
     "gumpalan": [
      {
       "penanda": "1 · MBAH IMAM",
-      "pemicu": 4.41,
+      "pemicu": 1.2,
       "label": false
      },
      {
       "penanda": "2 · BAROKAH",
-      "pemicu": 4.5,
+      "pemicu": 1.46,
       "label": false
      },
      {
       "penanda": "3 · DURI DURIAN",
-      "pemicu": 4.58,
+      "pemicu": 1.68,
       "label": false
      },
      {
       "penanda": "4 · GEMBLONG 357",
-      "pemicu": 6.26,
+      "pemicu": 6.46,
       "label": false
      },
      {
       "penanda": "5 · PAK PARNO",
-      "pemicu": 4.67,
+      "pemicu": 1.8,
       "label": false
      },
      {
       "penanda": "6 · PAK LOSO",
-      "pemicu": 4.75,
+      "pemicu": 1.92,
       "label": false
      },
      {
       "penanda": "7 · SAMPLENG",
-      "pemicu": 4.83,
+      "pemicu": 2.04,
       "label": false
      },
      {
       "penanda": "8 · SAYOGYA86",
-      "pemicu": 4.92,
+      "pemicu": 2.16,
       "label": false
      },
      {
       "penanda": "9 · MBAK TARNI",
-      "pemicu": 5.0,
+      "pemicu": 2.28,
       "label": false
      },
      {
       "penanda": "10 · JAVENIR",
-      "pemicu": 5.09,
+      "pemicu": 2.4,
       "label": false
      },
      {
       "penanda": "11 · KEBUN SENTUL",
-      "pemicu": 3.41,
+      "pemicu": 3.51,
       "label": false
      },
      {
       "penanda": "12 · NDESO BUAH",
-      "pemicu": 3.66,
+      "pemicu": 3.86,
       "label": false
      },
      {
       "penanda": "13 · OMAH TAMANSARI",
-      "pemicu": 5.17,
+      "pemicu": 2.51,
       "label": false
      },
      {
       "penanda": "14 · MAS YANTO",
-      "pemicu": 5.26,
+      "pemicu": 2.63,
       "label": false
      },
      {
       "penanda": "15 · MAS ANDRI",
-      "pemicu": 5.35,
+      "pemicu": 2.75,
       "label": false
      },
      {
       "penanda": "16 · KESONGO",
-      "pemicu": 5.43,
+      "pemicu": 2.87,
       "label": false
      },
      {
       "penanda": "17 · MBAH DARSONO",
-      "pemicu": 5.52,
+      "pemicu": 2.99,
       "label": false
      },
      {
       "penanda": "18 · PAK NARTO",
-      "pemicu": 5.6,
+      "pemicu": 3.11,
       "label": false
      }
     ]
@@ -26395,7 +26395,7 @@
      "jenis": "poster",
      "pemicu": -1.25,
      "durasi": 9.27,
-     "kecil": 2.75,
+     "kecil": 1.7,
      "y": 640,
      "y_kecil": 318,
      "skala_kecil": 0.47,
@@ -26431,8 +26431,8 @@
      "jenis": "gelembung",
      "gambar": "foto/imamrak.jpg",
      "penanda": "1 · MBAH IMAM",
-     "pemicu": 4.86,
-     "durasi": 3.33,
+     "pemicu": 4.56,
+     "durasi": 3.63,
      "dx": -132,
      "dy": -250,
      "r": 67,
@@ -26447,8 +26447,8 @@
      "jenis": "gelembung",
      "gambar": "foto/barkartu.jpg",
      "penanda": "2 · BAROKAH",
-     "pemicu": 4.95,
-     "durasi": 3.25,
+     "pemicu": 4.69,
+     "durasi": 3.5,
      "dx": -340,
      "dy": -232,
      "r": 67,
@@ -26463,8 +26463,8 @@
      "jenis": "gelembung",
      "gambar": "foto/samdaging.jpg",
      "penanda": "7 · SAMPLENG",
-     "pemicu": 5.29,
-     "durasi": 2.91,
+     "pemicu": 4.82,
+     "durasi": 3.37,
      "dx": 235,
      "dy": -90,
      "r": 67,
@@ -26479,8 +26479,8 @@
      "jenis": "gelembung",
      "gambar": "foto/javpapan.jpg",
      "penanda": "10 · JAVENIR",
-     "pemicu": 5.54,
-     "durasi": 2.65,
+     "pemicu": 4.95,
+     "durasi": 3.24,
      "dx": 310,
      "dy": -110,
      "r": 67,
@@ -26495,8 +26495,8 @@
      "jenis": "gelembung",
      "gambar": "foto/ndesodahan.jpg",
      "penanda": "12 · NDESO BUAH",
-     "pemicu": 4.11,
-     "durasi": 4.08,
+     "pemicu": 4.16,
+     "durasi": 4.03,
      "dx": -314,
      "dy": -230,
      "r": 67,
@@ -26511,8 +26511,8 @@
      "jenis": "gelembung",
      "gambar": "foto/nartobesar.jpg",
      "penanda": "18 · PAK NARTO",
-     "pemicu": 6.05,
-     "durasi": 2.14,
+     "pemicu": 5.08,
+     "durasi": 3.11,
      "dx": -314,
      "dy": -205,
      "r": 67,
@@ -26545,31 +26545,21 @@
    "kamera3d": [
     {
      "pemicu": -0.5,
-     "lon": 110.955,
-     "lat": -7.62,
-     "jarak_km": 128,
-     "miring": 20,
-     "arah": 40,
-     "off": 0.0,
-     "ease": "lin"
-    },
-    {
-     "pemicu": 1.1,
-     "lon": 110.955,
-     "lat": -7.62,
-     "jarak_km": 122,
-     "miring": 20,
-     "arah": 46,
-     "off": 0.0,
-     "ease": "lin"
-    },
-    {
-     "pemicu": 3.66,
      "lon": 111.036,
      "lat": -7.603,
-     "jarak_km": 103,
+     "jarak_km": 124,
+     "miring": 20,
+     "arah": 54,
+     "off": 0.0,
+     "ease": "lin"
+    },
+    {
+     "pemicu": 1.6,
+     "lon": 111.036,
+     "lat": -7.603,
+     "jarak_km": 104,
      "miring": 22,
-     "arah": 76,
+     "arah": 74,
      "off": 0.0,
      "ease": "inOutSine"
     },
@@ -26579,19 +26569,19 @@
      "lat": -7.603,
      "jarak_km": 97,
      "miring": 22,
-     "arah": 82,
+     "arah": 80,
      "off": 0.0,
      "ease": "inOutSine"
     }
    ]
   },
   {
-   "vo": "Kamu suka ngetuk-ngetuk durian, padahal nggak paham bunyinya? Sama, aku juga. Ujungnya asal tunjuk, terus pasrah. Biar nggak zonk gimana? Jawabannya di titik terakhir.",
+   "vo": "Suka ngetuk durian, padahal nggak paham bunyinya? Sama! Biar nggak zonk, jawabannya di titik terakhir.",
    "wav": "vo/1_hook.wav",
    "kartu": null,
    "radar": false,
    "judul": "BIAR NGGAK ZONK?",
-   "judul_pemicu": 9.21,
+   "judul_pemicu": 4.73,
    "pil": [],
    "peta": {
     "lon": 111.0879618,
@@ -26605,7 +26595,7 @@
      "gambar": "foto/ketuk_stiker.png",
      "pemicu": 0.0,
      "masuk": "lingkaran",
-     "iris": 8.06,
+     "iris": 3.78,
      "sudut": -14,
      "tengah": 0.52,
      "zoom": 1.0,
@@ -26628,11 +26618,10 @@
         "rot": -0.02,
         "tunda": 0.05,
         "ketuk": [
-         0.45,
-         0.87,
-         1.29,
-         4.68,
-         4.98
+         0.36,
+         0.76,
+         1.16,
+         3.24
         ]
        }
       ]
@@ -26641,8 +26630,8 @@
     {
      "jenis": "stiker",
      "teks": "TOK!",
-     "pemicu": 0.45,
-     "durasi": 3.13,
+     "pemicu": 0.36,
+     "durasi": 2.68,
      "fs": "112",
      "x": 800,
      "y": 270,
@@ -26652,8 +26641,8 @@
     {
      "jenis": "stiker",
      "teks": "TOK!",
-     "pemicu": 0.87,
-     "durasi": 2.71,
+     "pemicu": 0.76,
+     "durasi": 2.28,
      "fs": "126",
      "x": 905,
      "y": 460,
@@ -26663,8 +26652,8 @@
     {
      "jenis": "stiker",
      "teks": "TOK!",
-     "pemicu": 1.29,
-     "durasi": 2.29,
+     "pemicu": 1.16,
+     "durasi": 1.88,
      "fs": "102",
      "x": 760,
      "y": 640,
@@ -26673,32 +26662,10 @@
     },
     {
      "jenis": "stiker",
-     "teks": "SAMA, AKU JUGA",
-     "pemicu": 3.63,
-     "durasi": 2.12,
-     "fs": "116",
-     "x": 540,
-     "y": 330,
-     "warna": "krem",
-     "rot": -0.04
-    },
-    {
-     "jenis": "stiker",
-     "teks": "ASAL TUNJUK...",
-     "pemicu": 5.8,
-     "durasi": 1.45,
-     "fs": "116",
-     "x": 540,
-     "y": 330,
-     "warna": "biru",
-     "rot": 0.03
-    },
-    {
-     "jenis": "stiker",
-     "teks": "PASRAH!",
-     "pemicu": 7.2,
-     "durasi": 0.84,
-     "fs": "161",
+     "teks": "SAMA!",
+     "pemicu": 3.06,
+     "durasi": 0.78,
+     "fs": "182",
      "x": 540,
      "y": 330,
      "warna": "merah",
@@ -26707,8 +26674,8 @@
     {
      "jenis": "stiker",
      "teks": "DI TITIK|TERAKHIR!",
-     "pemicu": 9.68,
-     "durasi": 2.03,
+     "pemicu": 5.12,
+     "durasi": 2.09,
      "fs": "88|116",
      "x": 540,
      "y": 1080,
@@ -26723,7 +26690,7 @@
      "lat": -7.603,
      "jarak_km": 97,
      "miring": 22,
-     "arah": 82.3,
+     "arah": 80.3,
      "off": 0.0,
      "ease": "inOutSine"
     },
@@ -26739,7 +26706,7 @@
      "fov": 58
     },
     {
-     "pemicu": 7.557,
+     "pemicu": 3.277,
      "lon": 111.087962,
      "lat": -7.572134,
      "jarak_km": 12,
@@ -26750,7 +26717,7 @@
      "fov": 58
     },
     {
-     "pemicu": 9.007,
+     "pemicu": 4.727,
      "lon": 111.087962,
      "lat": -7.572134,
      "jarak_km": 2.5,
@@ -26761,7 +26728,7 @@
      "fov": 60
     },
     {
-     "pemicu": 9.307,
+     "pemicu": 5.027,
      "lon": 111.087962,
      "lat": -7.572134,
      "jarak_km": 1.7,
@@ -26771,7 +26738,7 @@
      "ease": "outCubic"
     },
     {
-     "pemicu": 9.912,
+     "pemicu": 5.412,
      "lon": 111.087962,
      "lat": -7.572134,
      "jarak_km": 1.7,

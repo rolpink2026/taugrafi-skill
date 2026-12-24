@@ -25,11 +25,12 @@ Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating 
 - **Kalau user memuji, catat jadi standar baru**: tambahkan ke resep ini, `spek-menyala/`, dan contohnya. Kalau user menolak, catat juga sebagai larangan. Jadi catatannya selalu ikut naik.
 
 ## Ciri yang tidak boleh hilang
-1. **Detik 0 = poster raksasa** huruf kartun 3D ("7 TITIK / DURIAN / DI WONOGIRI!") di atas sinar warna, langsung terisi di frame pertama (jadi sampul otomatis). Sesudah ±1,7 detik mengecil ke atas.
+1. **Detik 0 = poster raksasa** huruf kartun 3D ("7 TITIK / DURIAN / DI WONOGIRI!") di atas sinar warna, langsung terisi di frame pertama (jadi sampul otomatis). **Tampil penuh cuma ±1 detik**, lalu mengecil ke atas (`"kecil": 1.7`).
+   **Pin pertama menancap paling lambat detik 2**, lalu beruntun tiap ±0,12 detik sampai nama daerahnya selesai disebut. Kamera pembuka sudah di tengah kabupaten sejak frame 0, supaya pin pertama jatuh di layar, bukan di pinggir. (Kata user 24-12-2026: "pemirsa saya itu suka efek langsung pas pin nancap2"; Wonogiri masih memakai waktu lama, jangan ditiru bagian ini.)
 2. **Peta menyala**: garis batas kabupaten digambar, isinya keemasan, luarnya meredup. Pin jatuh per jenis sesuai ucapan, dan **tiap kecamatan menyala dengan warnanya sendiri** (warna pin, kartu, pil = warna kecamatan).
    Menyala lagi saat kamera berangkat ke sana, dan semuanya di penutup.
 3. **Stiker berpanah** ke titik yang paling bikin penasaran ("PALING UNIK!", "KOK GEMBLONG?").
-4. **Hook** dibuka lingkaran: satu benda besar yang menggugah atau lucu, bergaris putih di atas sinar warna (mangkok bakso, durian diketuk), hurufnya muncul pas katanya diucapkan, lalu **layar terbelah** ke peta. Jawabannya ditunda sampai titik terakhir.
+4. **Hook** dibuka lingkaran: satu benda besar yang menggugah atau lucu, bergaris putih di atas sinar warna (mangkok bakso, durian diketuk), hurufnya muncul pas katanya diucapkan, lalu **layar terbelah** ke peta. Jawabannya ditunda sampai titik terakhir. **Gambar bendanya maksimal 4 detik** (`iris` ≤ 4): 8 detik ditolak user ("kelamaan"). Caranya pendekkan kalimatnya, bukan cepatkan suaranya.
 5. **Huruf kartun 3D di mana-mana** (`"huruf": "komik"`). Stiker bintang ledakan dilarang ("jelek banget kuno lawas").
 6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`).
 7. Rute kuning mengikuti jalan asli, kamera makin tinggi kalau makin jauh, tidak ada gambar buram.
@@ -51,7 +52,7 @@ Nomor telepon tidak pernah dipakai; yang tercetak di spanduk ditutup (`siapfoto.
 | Adegan | Isi | Contoh Wonogiri |
 |---|---|---|
 | ikhtisar (6–8 dtk) | "Aku sudah petakan N titik … Ada …-nya, ada …-nya, dan yang paling …" | "…dan yang paling unik ada di paling ujung!" |
-| hook (7–11 dtk) | kontras atau kebiasaan lucu + pertanyaan yang dijawab di akhir | ibu kota mi ayam bakso, tapi satu dusun malah nanam durian |
+| hook (±7 dtk: benda ≤ 4 dtk + peta ±3 dtk) | satu kebiasaan lucu/kontras sekali ucap, lalu "jawabannya di titik terakhir" (±15 kata) | Karanganyar: "Suka ngetuk durian, padahal nggak paham bunyinya? Sama! Biar nggak zonk, jawabannya di titik terakhir." |
 | rute | dari kota terdekat, sebutkan jalannya | Solo → Sukoharjo → sisi utara |
 | tempat, dari yang terdekat | satu ciri khas per tempat dari ulasan/berita, bukan pujian umum | "kalau mentah, difoto saja, bisa diganti" |
 | titik terakhir (1–3 adegan) | jawaban hook, keunikan, angka paling besar | Dusun Pogog: jatuh sendiri, 10 kilo |

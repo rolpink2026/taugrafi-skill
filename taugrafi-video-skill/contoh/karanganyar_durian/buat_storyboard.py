@@ -75,21 +75,24 @@ tt = lambda k, x=0: T0[NO[k]] + x
 ujung = lambda k, x=0: T0[NO[k]] + l(k) + x
 # ================ 0. poster + peta menyala
 tk1, tk2, tg = tk('ikhtisar', 'kebunnya', 3.7), tk('ikhtisar', 'lapaknya', 4.8), tk('ikhtisar', 'gemblong', 6.6)
-LP = [k for k in KU if k not in ('sentul', 'ndeso', 'gemblong')]; JP = {'sentul': tk1 - .15, 'ndeso': tk1 + .1, 'gemblong': tg - .3}; JP.update({k: tk2 - .25 + .085 * i for i, k in enumerate(LP)})
+# pembuka cepat (permintaan user): poster penuh cuma 1 detik, pin pertama menancap sebelum detik 2, lalu beruntun sampai nama daerah selesai disebut
+LP = [k for k in KU if k not in ('sentul', 'ndeso', 'gemblong')]; JA = [1.2, 1.46, 1.68]; JZ = max(2.9, min(3.4, tk('ikhtisar', 'karanganyar.', 2.4) + .75)); JA += [JA[-1] + (JZ - JA[-1]) * i / (len(LP) - 3) for i in range(1, len(LP) - 2)]
+JP = {'sentul': tk1 - .05, 'ndeso': tk1 + .3, 'gemblong': tg - .1}; JP.update({k: JA[i] for i, k in enumerate(LP)})
 KLP = [('imam', 'JATEN · 1', 'imamrak', -132, -250, [.5, .6]), ('barokah', 'KOTA · 3', 'barkartu', -340, -232, [.5, .5]), ('sampleng', 'JUMANTONO · 5', 'samdaging', 235, -90, [.5, .45]), ('javenir', 'KARANGPANDAN · 1', 'javpapan', 310, -110, [.5, .42]), ('ndeso', 'MOJOGEDANG · 2', 'ndesodahan', -314, -230, [.5, .55]), ('narto', 'KERJO · 6', 'nartobesar', -314, -205, [.5, .45])]
-def gel(t, akhir, jeda=0): return [dict(jenis='gelembung', gambar=foto(g), penanda=LB[k], pemicu=round((JP[k] + .45 if jeda == 0 else t + jeda * i), 2), durasi=round(akhir - (JP[k] + .45 if jeda == 0 else t + jeda * i), 2), dx=dx, dy=dy, r=67, warna=NM[k][1], nama=n, fokus=fk) for i, (k, n, g, dx, dy, fk) in enumerate(KLP)]
-s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=1.25, label_wilayah_pemicu=99, pil=[], peta=peta(TENGAH, 11, *[G(LB[k], JP[k], label=False) for k in KU]),
-  popup=[dict(jenis='poster', pemicu=-1.25, durasi=round(l('ikhtisar') + .98, 2), kecil=2.75, y=640, y_kecil=318, skala_kecil=.47, lencana='PETA LENGKAP', baris=[dict(teks='18 TITIK', warna='oranye', fs=250), dict(teks='DURIAN', warna='krem', fs=262), dict(teks='DI KARANGANYAR!', warna='biru', fs=122)],
+GB = {k: tk2 - .1 + .13 * i for i, (k, *_) in enumerate(q for q in KLP if q[0] != 'ndeso')}; GB['ndeso'] = JP['ndeso'] + .3      # gelembung foto: kebun saat "kebunnya", lapak saat "lapaknya"
+def gel(t, akhir, jeda=0): return [dict(jenis='gelembung', gambar=foto(g), penanda=LB[k], pemicu=round((GB[k] if jeda == 0 else t + jeda * i), 2), durasi=round(akhir - (GB[k] if jeda == 0 else t + jeda * i), 2), dx=dx, dy=dy, r=67, warna=NM[k][1], nama=n, fokus=fk) for i, (k, n, g, dx, dy, fk) in enumerate(KLP)]
+s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=.75, label_wilayah_pemicu=99, pil=[], peta=peta(TENGAH, 11, *[G(LB[k], JP[k], label=False) for k in KU]),
+  popup=[dict(jenis='poster', pemicu=-1.25, durasi=round(l('ikhtisar') + .98, 2), kecil=1.7, y=640, y_kecil=318, skala_kecil=.47, lencana='PETA LENGKAP', baris=[dict(teks='18 TITIK', warna='oranye', fs=250), dict(teks='DURIAN', warna='krem', fs=262), dict(teks='DI KARANGANYAR!', warna='biru', fs=122)],
       gambar_isi=[dict(gambar='foto/durian_stiker.png', x=10, y=590, lebar=690, rot=-.04)])] + gel(0, l('ikhtisar') - .1)
       + [stiker('KOK|GEMBLONG?', tg - .05, l('ikhtisar') - tg - .2, penanda=LB['gemblong'], x=270, y=345, fs='44|44', warna='krem|merah', rot=.05, panah=[-60, -90, -8, -14])])
 # ================ hook: ketuk-ketuk durian
-h1, h2, h3, h4, h5, h6 = tk('hook', 'ngetuk-ngetuk', .8), tk('hook', 'sama,', 4.0), tk('hook', 'asal', 5.9), tk('hook', 'pasrah.', 7.2), tk('hook', 'biar', 7.9), tk('hook', 'jawabannya', 9.6); MEND = round(tt('hook', h5) + 1.15, 2)
-KT = [round(h1 + .05 + .42 * i, 2) for i in range(3)]; KT2 = [round(h2 + 1.0 + .3 * i, 2) for i in range(2)]
-s('hook').update(judul='BIAR NGGAK ZONK?', judul_pemicu=round(h5 + 1.05, 2), pil=[], peta=peta(PG, 15),
+h1, h2, h5, h6 = tk('hook', 'ngetuk', .3), tk('hook', 'sama', 3.2), tk('hook', 'biar', 3.9), tk('hook', 'jawabannya', 5.0); MEND = round(tt('hook', h5) + 1.15, 2)      # ketuk durian maksimal 4 detik (permintaan user)
+KT = [round(.36 + .4 * i, 2) for i in range(3)]; KT2 = [round(h2 + .12, 2)]
+s('hook').update(judul='BIAR NGGAK ZONK?', judul_pemicu=round(h5 + .85, 2), pil=[], peta=peta(PG, 15),
   popup=[dict(jenis='belah', gambar='foto/ketuk_stiker.png', pemicu=0.0, masuk='lingkaran', iris=round(h5 - .1, 2), sudut=-14, tengah=.52, zoom=1.0,
               poster=dict(sinar_warna=['#d7a6ff', '#7a3fd6', '#260f5e', 'rgba(30,8,84,0.42)'], y=960, teks_y=-640, baris=[], gambar_isi=[dict(gambar='foto/ketuk_stiker.png', x=30, y=-10, lebar=850, rot=-.02, tunda=.05, ketuk=KT + KT2)])),
-         *[stiker('TOK!', KT[i], h2 - KT[i] - .1, x=(800, 905, 760)[i], y=(330, 520, 700)[i] - 60, fs=(64, 72, 58)[i], warna=('kuning', 'krem', 'oranye')[i], rot=(-.1, .1, -.05)[i]) for i in range(3)],
-         stiker('SAMA, AKU JUGA', h2 - .05, h3 - h2 - .1, x=540, y=330, fs=66, warna='krem', rot=-.04), stiker('ASAL TUNJUK...', h3 - .1, h4 - h3 + .05, x=540, y=330, fs=66, warna='biru', rot=.03), stiker('PASRAH!', h4 - .1, h5 - h4 - .02, x=540, y=330, fs=92, warna='merah', rot=-.05),
+         *[stiker('TOK!', KT[i], h2 - KT[i] - .08, x=(800, 905, 760)[i], y=(330, 520, 700)[i] - 60, fs=(64, 72, 58)[i], warna=('kuning', 'krem', 'oranye')[i], rot=(-.1, .1, -.05)[i]) for i in range(3)],
+         stiker('SAMA!', h2 - .06, h5 - h2 + .02, x=540, y=330, fs=104, warna='merah', rot=-.05),
          stiker('DI TITIK|TERAKHIR!', h6 + .1, l('hook') - h6 - .3, x=540, y=1080, fs='50|66', warna='krem|merah', rot=-.04)])
 # ================ rute Solo -> Jaten
 r1, r2, r3 = tk('rute', 'timur', 2.0), tk('rute', 'jaten.', 2.8), tk('rute', 'jodohkan', 4.4); RS = (3.1, l('rute') + 2.2)
@@ -174,7 +177,7 @@ s('penutup').update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[d
   popup=[tiga(tk('penutup', 'mager,', .8), tk('penutup', 'hemat,', 1.8), tk('penutup', 'cicip', 2.9), .1, tq + .15)] + gel(tq + 1.5, T - .1, .1) + [stiker('SIMPAN DULU!', tk('penutup', 'simpan', 5.0), T - tk('penutup', 'simpan', 5.0) - .1, x=540, y=1735, fs=40, warna='merah', rot=-.03)])
 # ================ kamera
 def ikk(t, dd=0, dm=0, da=None): kunci(t, TENGAH, IKK['jarak_km'] + dd, IKK['miring'] + dm, rumpang(ARAH['v'], IKK['arah']) if da is None else ARAH['v'] + da, 'inOutSine')
-kunci(0, KABT, 128, 20, 40); kunci(tt('ikhtisar', 1.1), KABT, 122, 20, 46, 'lin'); kunci(tt('ikhtisar', tk1 + .1), TENGAH, IKK['jarak_km'] + 6, IKK['miring'], IKK['arah'] - 6, 'inOutSine'); ikk(ujung('ikhtisar', -.05), da=6); ikk(tt('hook', .45), da=.3)
+kunci(0, TENGAH, 124, 20, 54); kunci(tt('ikhtisar', 1.6), TENGAH, IKK['jarak_km'] + 7, IKK['miring'], IKK['arah'] - 8, 'inOutSine'); ikk(ujung('ikhtisar', -.05), da=6); ikk(tt('hook', .45), da=.3)
 kunci(tt('hook', .47), PG, 15, 38, -58, 'lin', fov=58); kunci(MEND - 1.75, PG, 12, 40, -50, fov=58); kunci(MEND - .3, PG, 2.5, 50, -7, 'inCubic', fov=60); kunci(MEND, PG, DP, 52, 0, 'outCubic')
 putar(ujung('hook', -2.0), PG, 10, off=0); SL = PIN['SOLO'][0]; kunci(tt('rute', 1.0), (111.02, -7.571), 38, 34, ARAH['v'] + 24, 'inOutSine'); kunci(tt('rute', RS[0]), SL, 13, 42, ARAH['v'] + 30, 'inOutSine')
 terbang(A, tt('rute', RS[0]), tt('rute', RS[1]), 13, DP, 6.4, m0=42, off0=0, putar=36); kini = S1['imam']

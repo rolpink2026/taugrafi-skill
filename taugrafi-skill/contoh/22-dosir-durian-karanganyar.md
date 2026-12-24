@@ -27,9 +27,9 @@ Untuk Kabupaten Karanganyar ada 9 tempat "pakai" di 5 kecamatan.
 
 URL foto yang kutandai "dites hidup" memang merespons, tetapi gambarnya belum kulihat. Periksa isinya sebelum dipakai.
 
-## Naskah VO (draf 1, 429 kata)
+## Naskah VO (draf 2, 420 kata; hook dipendekkan dari 11,4 ke 6,9 detik karena kata user kelamaan)
 [ikhtisar] Aku sudah petakan delapan belas titik durian di Karanganyar. Ada kebunnya, ada lapaknya, dan ada yang malah jual gemblong isi durian!
-[hook] Kamu suka ngetuk-ngetuk durian, padahal nggak paham bunyinya? Sama, aku juga. Ujungnya asal tunjuk, terus pasrah. Biar nggak zonk gimana? Jawabannya di titik terakhir.
+[hook] Suka ngetuk durian, padahal nggak paham bunyinya? Sama! Biar nggak zonk, jawabannya di titik terakhir.
 [rute] Dari Solo, kamu tinggal ke timur lewat Jaten. Sambil jalan, aku jodohkan lapaknya sama tipe kamu.
 [imam] Buat yang mager, ini yang paling dekat, Rumah Durian Mbah Imam di kompleks perumahan. Katanya kamu disuguhi teh, kalau beruntung dapat kopi.
 [barokah] Kalau nggak mau naik gunung, di Karanganyar kota ada Barokah Durian. Duriannya digantung di teras, persis kayak jemuran.

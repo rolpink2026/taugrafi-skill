@@ -22,6 +22,12 @@ cek(VO[0][1].startswith('Aku sudah petakan'), 'kalimat pertama harus dibuka "Aku
 jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
 # 3. hook
 hk = [q for a in S[1:3] for q in popup(a, 'belah')]; cek(hk and hk[0].get('poster') and hk[0].get('masuk') == 'lingkaran', 'hook harus belah + poster hidup, masuk lingkaran')
+# 3b. pembuka cepat (permintaan user 24-12-2026: "pemirsa saya suka efek langsung pas pin nancap"). Contoh lama yang sudah final: "3d": {"waktu_lama": true}
+if not G.get('waktu_lama'):
+    if ps: q = ps[0]['t'] + ps[0].get('kecil', 1.6); cek(q <= 1.15, f"poster penuh sampai detik {q:.2f}, maksimal ±1 detik (kecil = 1,7)")
+    JT = sorted(g['t'] for g in a0.get('gumpalan') or []); cek(JT and JT[0] <= 2, f"pin pertama baru menancap di detik {JT[0] if JT else '-'}, paling lambat detik 2")
+    cek(len([x for x in JT if x <= 4]) >= min(n, 5), 'sebelum detik 4 pin yang menancap terlalu sedikit (minimal 5, beruntun)')
+    if hk: q = hk[0].get('iris') or hk[0].get('durasi') or 99; cek(q <= 4, f"gambar benda hook tampil {q:.1f} detik, maksimal 4: pendekkan kalimatnya")
 # 4. kecamatan menyala, warna pin = warna kecamatan
 from shapely.geometry import shape, Point
 AR = PT.get('area'); cek(AR, 'peta.area (kecamatan menyala) tidak ada')

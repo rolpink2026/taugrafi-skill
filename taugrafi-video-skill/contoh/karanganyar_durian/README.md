@@ -1,6 +1,6 @@
 # Contoh: 18 Titik Durian Karanganyar (Jelajah Popup, satu kabupaten, 6 kecamatan menyala)
 
-Turunan `wonogiri_durian`. Naskah, fakta, dan data Google Maps: `taugrafi-skill/contoh/22-dosir-durian-karanganyar.md`. Status: draf 1 terkirim 24 Des 2026 (192,6 detik, 5.778 frame, −14,1 LUFS, suara gTTS, tanda air), menunggu persetujuan suara Citra. Beda dari draf 1: kartu Barokah Durian kini "Makan di tempat" (tulisan lamanya terpotong).
+Turunan `wonogiri_durian`. Naskah, fakta, dan data Google Maps: `taugrafi-skill/contoh/22-dosir-durian-karanganyar.md`. Status: draf 2, 24 Des 2026 (188,1 detik, 5.643 frame, suara gTTS, tanda air), menunggu persetujuan suara Citra. Draf 1 (192,6 detik) dikoreksi user: poster depan dan adegan ketuk durian kelamaan. Draf 2: poster penuh 1 detik, pin pertama menancap di detik 1,70, 15 pin beruntun sampai 3,61, ketuk durian 3,9 detik, kartu Barokah "Makan di tempat". **Contoh acuan untuk waktu pembuka** (Wonogiri masih memakai waktu lama).
 
 - **Pembuka**: poster "18 TITIK", tiap kecamatan menyala saat pinnya jatuh; gelembung foto diberi nama **kecamatan + jumlah titik** (18 nama sekaligus tidak terbaca).
 - **Hook**: durian diketuk (`belah` + `poster`, gambar `alat/stiker/durian_ketuk.png`, `ketuk: [detik, …]` membuat durian tersentak dan berbunyi "dug"). Pertanyaannya dijawab di titik terakhir, jadi label titik itu disembunyikan dulu dengan `penanda.<nama>.tanpa_label_sampai`.

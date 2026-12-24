@@ -37,6 +37,7 @@ Berkas relatif dari `alat/`; `proyek:` = berkas di folder proyek Wonogiri (`cont
 | Isi poster video ini | lencana "PETA LENGKAP"; baris "7 TITIK" oranye 262 px, "DURIAN" krem 262 px, "DI WONOGIRI!" biru 158 px | `proyek:buat_sb.py` baris 70 |
 | Waktu poster | mulai t = -0,75 dtk (jadi di frame 0 sudah berumur 0,75 dtk dan utuh), durasi 8,91 dtk (sampai 8,16 dtk), lalu memudar 0,3 dtk; tidak ada pudar masuk dari hitam | `proyek:buat_sb.py` baris 70 |
 | Mengecil ke atas | mulai 2,45 dtk sesudah poster mulai (detik video 1,70), lama 0,6 dtk, gerak inOutCubic; pusat x 540; y 640 menjadi 318; skala 1 menjadi 0,47 | `sangar/web/komik.js` baris 55 |
+| Waktu poster untuk video BARU (menggantikan baris di atas) | `kecil` 1,7: penuh sampai detik video 0,95, selesai mengecil detik 1,55 (contoh: `karanganyar_durian`). Diperiksa `cek_gaya.py` bagian 3b: penuh maksimal 1,15 dtk | permintaan user 24-12-2026 |
 | Keluar poster | 0,3 dtk inCubic: pudar ke 0 sambil mengecil lagi 30% | `sangar/web/komik.js` baris 55 |
 | Latar sinar: gradasi bundar | radius 60 sampai 1350 px; #2fa79a (0), #0e6a72 (0,45), #04303f (1); kepekatan 0,86; hilang bersamaan dengan poster mengecil | `sangar/web/komik.js` baris 57 |
 | Latar sinar: bilah berputar | 18 bilah rgba(2,34,46,0.62), panjang 2300 px, lebar tiap bilah 10 derajat, berputar 0,10 rad/dtk | `sangar/web/komik.js` baris 58 |

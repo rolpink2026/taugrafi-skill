@@ -15123,6 +15123,7 @@
  },
  "3d": {
   "acuan": "jelajah_popup",
+  "waktu_lama": true,
   "bangunan_pusat": [
    111.255515,
    -7.772306
