@@ -2,7 +2,8 @@
 
 | No | Nama (sebut ini) | Cocok untuk | Contoh video | Mesin / kunci |
 |---|---|---|---|---|
-| 1 | **Malam Tahun Baru** | acara malam di satu kota: neon, gedung 3D, terjun ala superhero | Tahun Baru Jogja (draf 9) | 3D, `nye_jogja` (bawaan mesin 3D) |
+| 11 ⭐ | **Jelajah Menyala** (GAYA UTAMA, bawaan untuk daftar tempat) | daftar tempat se-kabupaten: poster huruf kartun 3D, kecamatan menyala, kartu bintang, foto 3D, layar terbelah | 7 Titik Durian Wonogiri, 18 Titik Durian Karanganyar | 3D, `jelajah_menyala` + `references/resep-jelajah-menyala.md` |
+| 1 | **Malam Tahun Baru** | acara malam di satu kota: neon, gedung 3D, terjun ala superhero | Tahun Baru Jogja (draf 9) | 3D, `nye_jogja` (dulu gaya utama; tetap nilai bawaan mesin kalau `acuan` tidak ditulis) |
 | 2 | **Sumbu Filosofi** | sejarah dan budaya: siang ke neon, kartu ilustrasi 3D, judul emas | Sumbu Filosofi Jogja | 3D, `sumbu_filosofi` |
 | 3 | **Kabupaten Polaroid** | wilayah luas, tempat berjauhan: malam, foto polaroid | Tahun Baru Magelang (draf 4) | 3D, `kabupaten_polaroid` |
 | 4 | **Jalur Kuliner** | berburu kuliner + rute: siang, pohon 3D, kartu info | Durian Kaligesing | 3D, `jalur_kuliner` |
@@ -13,6 +14,7 @@
 | 9 | **Bu Duren** | lucu: ibu-ibu pasar, dialog dua suara | Durian Pekalongan versi Ibu | diorama, `contoh/pekalongan_durian/ibu_pasar/` |
 | 10 | **Bumi 3D** | daftar tempat lintas kota/provinsi, tampilan paling realistis: turun dari angkasa ke kota 3D asli, benda raksasa mendarat, foto bergerak 3D | 14 Toko Durian Premium se-Jawa | 3D, `bumi_3d` + `references/resep-bumi-3d.md` |
 
+Nomor tidak pernah digeser: nomor 1 = yang dulu utama, nomor 11 = yang utama sekarang.
 Gaya 8 dan 9 dipakai hanya kalau user menyebut namanya (penilaian user 22-12-2026: "jelek semua").
 Mesin lama di luar daftar: Rute 2D "Lewat Sini Ajah" (`contoh/ciamis_drini/`) dan Daerah 2D (`contoh/durian_tg/`).
 Gaya baru: tambahkan di sini, di `panduan/index.html`, dan di `SKILL.md`.

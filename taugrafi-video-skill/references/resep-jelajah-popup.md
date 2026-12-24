@@ -1,5 +1,7 @@
 # Resep gaya "Jelajah Popup" (`jelajah_popup`)
 
+> Untuk video baru pakai penerusnya, **Jelajah Menyala** (`resep-jelajah-menyala.md`, gaya utama). Berkas ini tetap acuan untuk aturan foto, popup, dan kamera.
+
 Gaya video final Durian Candimulyo (disetujui user). Dipakai untuk **daftar tempat di satu kecamatan/wilayah kecil**:
 kuliner, wisata, pasar, oleh-oleh. User cukup bilang **"pakai gaya Jelajah Popup"** dan menyebut tempatnya.
 **Fotonya dicari sendiri, jangan minta ke user** (bagian "Foto" di bawah).

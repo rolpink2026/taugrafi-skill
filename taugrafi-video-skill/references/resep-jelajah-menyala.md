@@ -1,0 +1,50 @@
+# Resep gaya "Jelajah Menyala" (gaya 11, `jelajah_menyala`): GAYA UTAMA
+
+Gaya video **7 Titik Durian Wonogiri** (dinilai 10 oleh user, 24-12-2026: "perlu dijadikan utama"). **Pakai ini untuk semua video daftar tempat di satu kabupaten atau kota**
+(durian, kuliner, wisata, pasar, oleh-oleh) kalau user tidak menyebut gaya lain. Contoh: `contoh/wonogiri_durian/` (7 titik, jarak jauh) dan `contoh/karanganyar_durian/` (18 titik, 6 kecamatan).
+Turunan Jelajah Popup: aturan foto, popup, dan kamera di `resep-jelajah-popup.md` tetap berlaku; yang di bawah ini menang bila berbeda.
+
+## Ciri yang tidak boleh hilang
+1. **Detik 0 = poster raksasa** huruf kartun 3D ("7 TITIK / DURIAN / DI WONOGIRI!") di atas sinar warna, langsung terisi di frame pertama (jadi sampul otomatis). Sesudah ±1,7 detik mengecil ke atas.
+2. **Peta menyala**: garis batas kabupaten digambar, isinya keemasan, luarnya meredup. Pin jatuh per jenis sesuai ucapan, dan **tiap kecamatan menyala dengan warnanya sendiri** (warna pin, kartu, pil = warna kecamatan).
+   Menyala lagi saat kamera berangkat ke sana, dan semuanya di penutup.
+3. **Stiker berpanah** ke titik yang paling bikin penasaran ("PALING UNIK!", "KOK GEMBLONG?").
+4. **Hook** dibuka lingkaran: satu benda besar yang menggugah atau lucu, bergaris putih di atas sinar warna (mangkok bakso, durian diketuk), hurufnya muncul pas katanya diucapkan, lalu **layar terbelah** ke peta. Jawabannya ditunda sampai titik terakhir.
+5. **Huruf kartun 3D di mana-mana** (`"huruf": "komik"`). Stiker bintang ledakan dilarang ("jelek banget kuno lawas").
+6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`).
+7. Rute kuning mengikuti jalan asli, kamera makin tinggi kalau makin jauh, tidak ada gambar buram.
+8. Penutup: tiga kartu "KAMU TIM MANA?", lalu peta lengkap yang **sama letaknya** dengan pembuka, ditahan ±3 detik supaya bisa di-screenshot.
+9. Kirim sekalian **thumbnail** (`alat/sangar/sampul.mjs`) dan **deskripsi**.
+
+## Blok `"3d"`
+```json
+"3d": {"acuan": "jelajah_menyala", "bangunan_pusat": [lon, lat titik terakhir], "mendarat_t": detik_mendarat}
+```
+Ditambah `peta.area` (batas kecamatan), `peta.rinci` (maks **12** petak), `peta.wilayah` (batas kabupaten). Rinciannya di `mesin-3d.md` → "Area menyala".
+
+## Bahan yang diminta ke user (kalau ada, jangan dipaksa)
+Data Google Maps tiap tempat (nama, rating, jumlah ulasan, jam, alamat, koordinat, beberapa ulasan) + foto/video dalam zip. Tanpa itu: riset sendiri, titik yang tidak pasti ditulis "Titik perkiraan".
+Nomor telepon tidak pernah dipakai; yang tercetak di spanduk ditutup (`siapfoto.py`). Foto pengulas perlu izin sebelum diunggah: ingatkan user.
+
+## Susunan naskah (±400–430 kata, ±2 menit 50 detik)
+| Adegan | Isi | Contoh Wonogiri |
+|---|---|---|
+| ikhtisar (6–8 dtk) | "Aku sudah petakan N titik … Ada …-nya, ada …-nya, dan yang paling …" | "…dan yang paling unik ada di paling ujung!" |
+| hook (7–11 dtk) | kontras atau kebiasaan lucu + pertanyaan yang dijawab di akhir | ibu kota mi ayam bakso, tapi satu dusun malah nanam durian |
+| rute | dari kota terdekat, sebutkan jalannya | Solo → Sukoharjo → sisi utara |
+| tempat, dari yang terdekat | satu ciri khas per tempat dari ulasan/berita, bukan pujian umum | "kalau mentah, difoto saja, bisa diganti" |
+| titik terakhir (1–3 adegan) | jawaban hook, keunikan, angka paling besar | Dusun Pogog: jatuh sendiri, 10 kilo |
+| dompet dan/atau tips | harga **dengan waktunya**; cek buka, tunai, sepakati harga | |
+| penutup | "kamu tim …, …, atau …?" + simpan + video berikutnya | |
+
+Lebih dari 8 titik: 8–9 tempat punya adegan sendiri, sisanya digabung 2–3 per adegan (`pindah()` di `karanganyar_durian/buat_storyboard.py`); di peta pembuka gelembung foto diberi nama kecamatan + jumlah titik.
+Setiap klaim dicocokkan dulu ke ulasan/berita; harga lebih tua dari 12 bulan tidak diucapkan tanpa tahunnya; ulasan jelek dijadikan tips halus, bukan menjelekkan usahanya.
+
+## Langkah
+1. Salin `contoh/karanganyar_durian/` (banyak titik) atau `contoh/wonogiri_durian/` (sedikit titik) → ganti titik `S1`, nama, warna kecamatan, naskah `scenes_vo.json`.
+2. `alat/ambil_kecamatan.py` → `data/kec.geojson`, gabungannya → `data/kab.json`; cek semua titik ada di kecamatan yang benar. Rute per ruas dari OSRM. Citra: `unduh_citra.sh`.
+3. Foto: lihat semuanya, pilih, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda umum untuk hook: `alat/stiker/` atau AI + `stiker_potong.py`.
+4. Suara draf gratis (`tts.py`), lalu `siapkan3d.py` → susun ulang storyboard dengan waktu kata terukur → `siapkan3d.py`.
+5. Cek: `laju.py` (≤ 1,6 layar/detik, ≤ 45°/detik; yang tertutup foto boleh lebih), tiap kartu ≥ 1,5 detik, lalu gambar diam di **semua** adegan. Yang sering salah: stiker menimpa label/pil, pin tertutup judul, label titik kejutan bocor (`tanpa_label_sampai`).
+6. Render bertahap 2 pekerja: ±2 jam untuk 2 menit 50 detik. Kirim potongan intro lebih dulu kalau gayanya baru.
+7. Sesudah user bilang oke: VO final Citra sekali buat, waktu diukur ulang, render ulang.
