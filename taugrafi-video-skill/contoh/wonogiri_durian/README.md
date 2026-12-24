@@ -1,5 +1,7 @@
 # Contoh: 7 Titik Durian Wonogiri (Jelajah Popup, satu kabupaten luas, titik sedikit)
 
+VO final: Citra (`citra_cerita_teman`), 2.477 huruf, sekali buat. Ucapan khusus: `ucapan.json` ("Orchard" → "Orced", "creamy" → "krimi", "Black Thorn" → "Blek Torn"). `kata.json` = waktu kata suara final. Kalau urutan adegan berubah sesudah draf, `vo/_draf_durasi.json` bisa basi dan membuat satu baris terlalu cepat (tempo x1,18): cek kolom tempo, lalu susun ulang dari `vo/<n>_s*.wav` tanpa memanggil Cartesia lagi.
+
 Turunan `klaten_18_lapak`. Naskah, fakta, caption: `taugrafi-skill/contoh/21-daftar-durian-wonogiri.md`. Status: draf suara gTTS, menunggu persetujuan user.
 
 Yang beda dari Klaten:
