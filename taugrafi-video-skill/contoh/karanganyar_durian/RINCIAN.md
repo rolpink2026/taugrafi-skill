@@ -278,7 +278,7 @@ Waktu dalam detik video; angka dalam kurung = detik sejak adegan mulai. Layar 10
 |---|---|---|
 | 39,24 (2,58) | pin jatuh | 2 · BAROKAH |
 | 39,36 (2,7) | judul | "BAROKAH DURIAN" |
-| 39,44 (2,78) | kartu info | durasi 2,08; y 940; cap_y -34; cepat 1; nomor 2; warna ungu; nama Barokah Durian; lokasi Mandungan, Jungke, Karanganyar; rating 4,7; ulasan 72; baris [{ikon: cek, teks: Bisa makan di tempat}]; foto foto/bardaging.jpg; kredit GOOGLE MAPS |
+| 39,44 (2,78) | kartu info | durasi 2,08; y 940; cap_y -34; cepat 1; nomor 2; warna ungu; nama Barokah Durian; lokasi Mandungan, Jungke, Karanganyar; rating 4,7; ulasan 72; baris [{ikon: cek, teks: Makan di tempat}]; foto foto/bardaging.jpg; kredit GOOGLE MAPS |
 | 40,16 (3,5) | pil | "JUNGKE · KARANGANYAR KOTA" ungu |
 | 41,57 (4,91) | layar | gambar foto/barteras.jpg; durasi 2,76; penanda 2 · BAROKAH; kredit Foto: Google Maps · Barokah Durian, 2024; utuh True; latar peta |
 | 43,19 (6,53) | stiker | "KAYAK JEMURAN!"; durasi 1,44; fs 88; x 540; y 1165; warna pink; rot -0,04 |

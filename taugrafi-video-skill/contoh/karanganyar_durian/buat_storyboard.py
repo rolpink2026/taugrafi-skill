@@ -104,7 +104,7 @@ s('imam').update(judul='RUMAH DURIAN MBAH IMAM', judul_pemicu=round(a1 - .3, 2),
 b1, b2, b3 = tk('barokah', 'barokah', 3.0), tk('barokah', 'digantung', 4.6), tk('barokah', 'jemuran.', 6.8); T = l('barokah')
 s('barokah').update(judul='BAROKAH DURIAN', judul_pemicu=round(b1 - .3, 2), pil=[pil('JUNGKE · KARANGANYAR KOTA', 'ungu', round(b1 + .5, 2))], peta=peta(S1['barokah'], 15, G(LB['barokah'], TB('barokah') - .3)),
   popup=[layar('barteras', b2 + .05, T - b2 - .6, LB['barokah'], GM('Barokah Durian, 2024'), utuh=True, latar='peta'), stiker('KAYAK JEMURAN!', b3 - .45, T - b3 + .2, x=540, y=1165, fs=50, warna='pink', rot=-.04)],
-  info=[kartu('barokah', TB('barokah') - .1, b2, 'Barokah Durian', 'Mandungan, Jungke, Karanganyar', 4.7, 72, 'bardaging', [('cek', 'Bisa makan di tempat')], cepat=1.0)])
+  info=[kartu('barokah', TB('barokah') - .1, b2, 'Barokah Durian', 'Mandungan, Jungke, Karanganyar', 4.7, 72, 'bardaging', [('cek', 'Makan di tempat')], cepat=1.0)])
 # ================ 3-4. Duri Durian, Gemblong 357
 c1, c2, c3, c4, c5, c6 = tk('kota', 'duri', 1.6), tk('kota', 'dipilah', 4.6), tk('kota', 'kalau', 7.4), tk('kota', 'gemblong', 9.2), tk('kota', 'singkong', 11.4), tk('kota', 'selai', 12.0); T = l('kota')
 s('kota').update(judul='KARANGANYAR KOTA', judul_pemicu=.3, pil=[pil('JANTIHARJO · KARANGANYAR', 'ungu', .9), pil('POPONGAN · KARANGANYAR', 'ungu', round(c4 + .3, 2))], peta=peta(S1['duri'], 14, G(LB['duri'], .9), G(LB['gemblong'], c4 - .5)),

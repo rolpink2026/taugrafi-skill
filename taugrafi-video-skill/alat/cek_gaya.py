@@ -49,6 +49,14 @@ for a, f in kartu:
         if '24 jam' in t: cek(any('24 jam' in v for v in (x['jam'] or {}).values()), f"{f['nama']}: 24 jam tidak ada di fakta")
     if x.get('perkiraan'): cek(any('perkiraan' in b['teks'].lower() for b in f.get('baris') or []), f"{f['nama']}: titiknya perkiraan, harus ditulis di kartu")
 for x in FK or []: cek(x.get('sumber'), f"fakta {x['nama']} tanpa sumber")
+# 5b. tulisan kecil di kartu tidak boleh terpotong jadi "…" (ruangnya dihitung sama dengan mesin: hamparan.js info())
+HF = next((f for f in (os.path.join(P, 'fonts/Poppins-SemiBold.ttf'),) if os.path.exists(f)), None); cek(HF, 'fonts/Poppins-SemiBold.ttf tidak ada di proyek: panjang tulisan kartu tidak bisa diukur', awas=True)
+if HF:
+    from PIL import ImageFont
+    UK = ImageFont.truetype(HF, 230)
+    for a, f in kartu:
+        ruang = ((f.get('lebar') or 960) - 30 - (286 if f.get('foto') else 104 if f.get('nomor') is not None else 44) - 14) / 2 - 66
+        for b in f.get('baris') or []: cek(UK.getlength(b['teks']) / 10 <= ruang, f"{f['nama']}: tulisan \"{b['teks']}\" terpotong di kartu ({UK.getlength(b['teks']) / 10:.0f} px, ruangnya {ruang:.0f} px)")
 # 6. harga wajib punya waktu
 HG, TH = r'Rp\s?\d|\bRIBU\b|RIBUAN|\bRB\b', r'20[12]\d|musim (ini|lalu)'
 def bersih(v): return {k: bersih(x) for k, x in v.items() if k not in ('kredit', 'catatan', 'gambar', 'foto')} if isinstance(v, dict) else [bersih(x) for x in v] if isinstance(v, list) else v
