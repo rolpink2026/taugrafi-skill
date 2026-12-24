@@ -128,7 +128,7 @@ async function mulai() {
     const peta01 = transisi(t, i => iPeta[i] ? 1 : 0);
     return {
       malam: lv[0], malamDalam: lv[1], neonDalam: lv[2], neonLuar: lv[3], radar, peta01,
-      awan: (G.awan3d ?? true) ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6) * (G.debu ?? 0.18), redup: G.redup ?? 1, tiraiK: 1, sungaiA: 1, sorot: 1,
+      awan: (G.awan3d ?? true) ? 1 : 0, debu: transisi(t, i => iPeta[i] ? 0.25 : 0.6) * (G.debu ?? 0.18), redup: G.redup ?? 1, tiraiK: G.tirai ?? 1, sungaiA: 1, sorot: 1,
       wilayahT: wt, sungaiT: sungaiT ?? 1e9,
     };
   }

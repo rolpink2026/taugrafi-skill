@@ -81,6 +81,8 @@ Bagian video saja: `--dari 26.5 --sampai 30.5` (tanpa audio). Kirim lembar konta
 | `terang` | 1.18 | terang citra (peta tajam: 1,4) |
 | `rona_wilayah` | 1 | rona kuning di dalam wilayah; membuat citra asli tampak kusam, peta tajam pakai 0,12 |
 | `riak_lebar` | 0.0085 | tebal gelombang pin (× R); peta tajam 0,0005 |
+| `kamera_min` | 0.05 | tinggi kamera paling rendah (× R). Kabupaten luas: 0,012 supaya kamera bisa turun sampai ±0,4 km |
+| `tirai` | 1 | tebal tirai cahaya di garis batas; 0,05 bila ada titik yang mepet batas |
 | `kilat_transisi` | 1 | kilat putih + cahaya oranye tiap ganti adegan (0 = mati, 0,3 = tipis) |
 | `jalan_putih_alfa` | 1 | kepekatan garis jalan putih (perlu `"jalan_putih": true` di `peta`) |
 | `hud` | true | panel koordinat + ketinggian + kompas |
@@ -215,7 +217,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 | `jenis` | Hasil | Kunci penting |
 |---|---|---|
 | `belah` | foto selayar penuh diiris lalu terbelah, peta/terjunan terlihat di baliknya (pembuka) | `gambar`, `iris` (detik sampai diiris), `sudut`, `fokus`, `serpihan` (3 warna; bawaan kuning-hijau durian) |
-| `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `kredit` (tulisan sumber / FOTO SUASANA), `utuh: true` untuk foto mendatar yang tidak boleh terpotong |
+| `layar` | foto selayar penuh membesar dari pin, lalu masuk ke pin lagi | `gambar`, `penanda`, `durasi`, `fokus`, `geser` (pan), `kredit` (tulisan sumber / FOTO SUASANA), `utuh: true` untuk foto mendatar yang tidak boleh terpotong; tambah `latar: "peta"` supaya di belakangnya peta tajam, bukan foto yang diblur |
 | `gelembung` | foto bundar bernomor menempel di pin (peta ikhtisar) | `gambar`, `penanda`, `nomor`, `dx`, `dy`, `r`, `nama` (label di bawah foto) |
 | `duel` | dua kartu foto bertabrakan, ledakan VS; yang disebut membesar | `judul`, `kiri`/`kanan`: `gambar`, `judul`, `sub`, `pemicu`, `sampai` (kosong = sampai kartu satunya disebut), `durasi`, `y` |
 | `lotre` | mesin slot durian senang/sedih | `hasil` (3 kata; `ANYEP` = sedih, lainnya senang), `henti` (kata, atau detik dari awal popup), `judul`, `sub` |
@@ -223,7 +225,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 | `cek` | daftar tips tercentang satu per satu | `judul`, `gambar`, `tinggi_foto`, `durasi`, `y`, `isi[]`: `teks`, `pemicu` |
 | `kilat` | papan daftar cepat: baris tempat menancap satu per satu + penghitung (3/8), untuk lapak yang tidak dapat adegan sendiri | `judul`, `durasi`, `y`, `tinggi_baris`, `isi[]`: `nama`, `lokasi`, `warna`, `rating`, `ulasan`, `jam`, `gambar` (tanpa foto = ikon durian, atau pin bila popupnya diberi `"ikon": "pin"`), `pemicu` |
 | `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
-| `hujan` | durian berjatuhan dan memantul | `durasi`, `n` |
+| `hujan` | durian berjatuhan dan memantul | `durasi`, `n`, `belakang: true` (jatuh di balik judul, pil, dan kartu) |
 
 - Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).
 - `fokus: [x, y]` (0..1) menentukan bagian foto yang tampak di layar tegak. Judul ada di y≈400: jangan sampai menutupi wajah; tunda `judul_pemicu` atau pakai `judul_y` per adegan.

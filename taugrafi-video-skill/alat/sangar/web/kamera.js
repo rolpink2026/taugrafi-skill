@@ -120,7 +120,7 @@ export class Kamera {
     const ty = p.hy ?? this.peta.h(x, z);
     const f = new THREE.Vector3(Math.sin(tilt) * Math.sin(bear), -Math.cos(tilt), -Math.sin(tilt) * Math.cos(bear));
     const pos = new THREE.Vector3(x, ty, z).addScaledVector(f, -p.d); pos.y += jy;
-    const g = this.peta.h(pos.x, pos.z) + Math.max(0.06, 0.05 * this.R); if (pos.y < g) pos.y = g;
+    const g = this.peta.h(pos.x, pos.z) + Math.max(0.06, (this.D.gaya?.kamera_min ?? 0.05) * this.R); if (pos.y < g) pos.y = g;
     cam.position.copy(pos); cam.rotation.set(-(Math.PI / 2 - tilt), -bear, roll, 'YXZ');
     cam.near = clamp(p.d * 0.01, 0.008, 0.3); cam.far = Math.max(300, p.d * 60);
     cam.fov = fov; cam.setViewOffset(1080, 1920, 0, -p.off * 1920, 1080, 1920);

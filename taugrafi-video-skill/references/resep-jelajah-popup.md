@@ -109,5 +109,9 @@ Candimulyo (contoh lama) belum memakai ini; jangan meniru peta dan kameranya, ti
 
 `siapkan3d.py` memberi peringatan untuk popup, warna, penanda, atau berkas gambar yang salah tulis: baca keluarannya sebelum render.
 
+**Kabupaten luas dengan titik sedikit** (3–7 titik, jarak puluhan km): ikuti `contoh/wonogiri_durian/`. Jawaban hook ditunda sampai titik terakhir, titik terakhir diberi beberapa adegan, kamera naik dulu sebelum terbang jauh.
+**Tiap stiker tampil minimal 1,2 detik** dan tidak menutup wajah, pil, atau subtitle; ukur dengan render gambar diam tepat di detiknya. Tanda `*` pada harga dilarang kalau tidak ada keterangannya: tulis chip "Harga Jan 2026".
+**Titik dari pencarian sendiri** (tanpa daftar user): desa penghasil tanpa lapak bernama ditulis sebagai desa, dan jumlahnya disebut "titik", bukan "semua lapak".
+
 Contoh lengkap: `contoh/candimulyo_durian/` (`buat_storyboard.py` menghitung waktu dari ucapan yang sudah diukur `siapkan3d.py`; jalankan
 storyboard → siapkan3d → storyboard → siapkan3d). Rincian kunci tiap popup: tabel popup di `mesin-3d.md`. Pola naskah: `taugrafi-skill/references/struktur-daftar.md`.

@@ -74,11 +74,12 @@ export class Popup {
     let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
     if (gl > 0) { g.save(); g.globalAlpha = gl; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.restore(); }   // peta digelapkan, judul & pil tetap terang
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'belah') this.belah(g, t, p);
+    for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
   }
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
     const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
-  atas(g, t, F) { for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  atas(g, t, F) { for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   belah(g, t, p) {
@@ -119,7 +120,7 @@ export class Popup {
     const gx = lerp(q.x, W / 2, kin * (1 - kout)), gy = lerp(q.y, H / 2, kin * (1 - kout)), zoom = (p.zoom ?? 1.04) + 0.12 * clamp(lt / d), fk = p.fokus || [0.5, 0.5], gs = p.geser || 0;
     g.save(); g.beginPath(); g.arc(gx, gy, Math.max(1, r), 0, 7); g.clip(); if (p.utuh) {
       const b = (this.kabur ||= {})[p.gambar] ||= (() => { const c = document.createElement('canvas'); c.width = 27; c.height = 48; penuh(c.getContext('2d'), img, 0, 0, 27, 48); return c; })();
-      g.imageSmoothingQuality = 'high'; g.drawImage(b, -60, -60, W + 120, H + 120); g.fillStyle = 'rgba(6,10,16,0.38)'; g.fillRect(0, 0, W, H);
+      if (p.latar !== 'peta') { g.imageSmoothingQuality = 'high'; g.drawImage(b, -60, -60, W + 120, H + 120); g.fillStyle = 'rgba(6,10,16,0.38)'; g.fillRect(0, 0, W, H); }   // latar 'peta': peta tajam tetap terlihat di belakang foto
       const fw = 1010, fh = Math.min(860, fw * img.height / img.width), m = Math.min(1.06, spring(lt - 0.12, 2.0, 0.5)), py = p.y_foto ?? 860;
       g.save(); g.translate(W / 2, py); g.rotate((p.rot ?? -0.02) + 0.012 * Math.sin(lt * 1.3)); g.scale(m, m); g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 50; g.shadowOffsetY = 22; rr(g, -fw / 2, -fh / 2, fw, fh, 30); g.fillStyle = '#fff'; g.fill(); g.shadowColor = 'transparent';
       rr(g, -fw / 2 + 14, -fh / 2 + 14, fw - 28, fh - 28, 20); g.clip(); penuh(g, img, -fw / 2 + 14, -fh / 2 + 14, fw - 28, fh - 28, 1.02 + 0.09 * clamp(lt / d), fk); g.restore();
@@ -129,7 +130,7 @@ export class Popup {
     const v2 = g.createLinearGradient(0, 0, 0, H * 0.32); v2.addColorStop(0, 'rgba(0,0,0,0.5)'); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(0, 0, W, H);
     const kc = prog(lt, 0.45, 0.8, E.inOutSine); if (kc > 0 && kc < 1) { const x = -300 + kc * (W + 600), gr = g.createLinearGradient(x - 160, 0, x + 160, 60); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,244,200,0.30)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
     g.restore();
-    if (r < 1500) { g.save(); g.lineWidth = 14; g.strokeStyle = '#ffffff'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 24; g.beginPath(); g.arc(gx, gy, Math.max(1, r), 0, 7); g.stroke(); g.lineWidth = 6; g.strokeStyle = warna(p.warna || 'emas'); g.beginPath(); g.arc(gx, gy, Math.max(1, r + 10), 0, 7); g.stroke(); g.restore(); }
+    if (r < 1500 && p.latar !== 'peta') { g.save(); g.lineWidth = 14; g.strokeStyle = '#ffffff'; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 24; g.beginPath(); g.arc(gx, gy, Math.max(1, r), 0, 7); g.stroke(); g.lineWidth = 6; g.strokeStyle = warna(p.warna || 'emas'); g.beginPath(); g.arc(gx, gy, Math.max(1, r + 10), 0, 7); g.stroke(); g.restore(); }
     if (p.kredit) { const al = clamp((lt - 0.5) / 0.3) * clamp((d - dout - lt) / 0.2); if (al > 0) { g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30; rr(g, W - w - 36, 300, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, W - w / 2 - 36, 319); g.restore(); } }
   }
 
