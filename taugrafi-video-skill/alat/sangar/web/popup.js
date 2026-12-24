@@ -91,14 +91,14 @@ export class Popup {
   belah(g, t, p) {
     const ti = p.iris ?? 0.8, lt = t - p.t, img = p.poster && lt >= 0 && lt <= ti + 1.0 ? this.kanvasPoster(p, t) : this.img[p.gambar]; if (!img || lt < 0 || lt > ti + 1.0) return; const buka = p.masuk === 'lingkaran' && lt < 0.45; if (buka) { g.save(); g.beginPath(); g.arc(W / 2, H / 2, 1120 * E.inOutCubic(lt / 0.45), 0, 7); g.clip(); }
     const a = (p.sudut ?? -28) * Math.PI / 180, out = E.inCubic(clamp((lt - ti - 0.1) / 0.75)), cx = W / 2, cy = H * (p.tengah ?? 0.46);
-    const nx = -Math.sin(a), ny = Math.cos(a), zoom = (p.zoom ?? 1.08) + 0.10 * lt + 0.05 * Math.exp(-Math.max(0, lt - ti) * 9) * (lt > ti ? 1 : 0);
+    const nx = -Math.sin(a), ny = Math.cos(a), zoom = (p.poster ? 1.0 + 0.015 * lt : (p.zoom ?? 1.08) + 0.10 * lt) + 0.05 * Math.exp(-Math.max(0, lt - ti) * 9) * (lt > ti ? 1 : 0);
     const getar = lt > ti - 0.04 && lt < ti + 0.28 ? 14 * (1 - (lt - ti) / 0.28) * Math.sin(lt * 95) : 0;
     for (const s of [-1, 1]) {
       const off = s * (7 * clamp((lt - ti) / 0.08) + out * 1500);
       g.save(); g.translate(cx + nx * off + getar, cy + ny * off); g.rotate(a + s * out * 0.22); g.beginPath(); g.rect(-3000, s > 0 ? 0 : -3000, 6000, 3000); g.clip();
       g.rotate(-a); g.translate(-cx, -cy); penuh(g, img, 0, 0, W, H, zoom, p.fokus);
       const v = g.createLinearGradient(0, H * 0.62, 0, H); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.62)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
-      const v2 = g.createLinearGradient(0, 0, 0, H * 0.32); v2.addColorStop(0, 'rgba(0,0,0,0.45)'); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(0, 0, W, H);
+      const v2 = g.createLinearGradient(0, 0, 0, H * 0.32); v2.addColorStop(0, p.poster ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.45)'); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(0, 0, W, H);
       g.restore();
       if (lt > ti) {   // tepi irisan: daging kuning
         g.save(); g.translate(cx + nx * off + getar, cy + ny * off); g.rotate(a + s * out * 0.22); const e = g.createLinearGradient(0, 0, 0, s * 34); const ti1 = p.serpihan ? warna(p.serpihan[0]) : null; e.addColorStop(0, ti1 ? '#ffffff' : '#fff6c8'); e.addColorStop(0.35, ti1 || '#ffd23f'); e.addColorStop(1, ti1 ? rgba(ti1, 0) : 'rgba(240,160,20,0)');

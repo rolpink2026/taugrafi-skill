@@ -73,9 +73,9 @@ s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=1.25, label_wilayah
 # ---------------- hook: mi ayam bakso / durian, terbelah saat "Tapi"
 tb, td, th = tk('hook', 'tapi', 2.7), tk('hook', 'dusun', 3.5), tk('hook', 'hampir', 4.9); MEND = round(T0[NO['hook']] + tb + 1.15, 2)
 s('hook').update(judul='DUSUN DURIAN?!', judul_pemicu=round(td + .35, 2), pil=[], peta=peta(PG, 15),
-  popup=[dict(jenis='belah', gambar='foto/bakso_stiker.png', pemicu=0.0, masuk='lingkaran', iris=round(tb - .08, 2), sudut=-14, tengah=.56, zoom=1.0,
-              poster=dict(sinar_warna=['#ffcf4a', '#f2651f', '#8f1410', 'rgba(120,14,8,0.42)'], y=960, teks_y=-470, baris=[dict(teks='MI AYAM', warna='krem', fs=225, tunda=round(tk('hook', 'mi', 1.4) - .12, 2)), dict(teks='BAKSO!', warna='oranye', fs=285, tunda=round(tk('hook', 'bakso', 1.96) - .1, 2))],
-                          gambar_isi=[dict(gambar='foto/bakso_stiker.png', x=0, y=265, lebar=1010, rot=0.0, tunda=.05)], uap=[0, -90, 120])),
+  popup=[dict(jenis='belah', gambar='foto/bakso_stiker.png', pemicu=0.0, masuk='lingkaran', iris=round(tb - .08, 2), sudut=-14, tengah=.55, zoom=1.0,
+              poster=dict(sinar_warna=['#ffcf4a', '#f2651f', '#8f1410', 'rgba(120,14,8,0.42)'], y=960, teks_y=-590, baris=[dict(teks='MI AYAM', warna='krem', fs=225, tunda=round(tk('hook', 'mi', 1.4) - .12, 2)), dict(teks='BAKSO!', warna='oranye', fs=285, tunda=round(tk('hook', 'bakso', 1.96) - .1, 2))],
+                          gambar_isi=[dict(gambar='foto/bakso_stiker.png', x=0, y=95, lebar=920, rot=0.0, tunda=.05)], uap=[0, -210, 110])),
          stiker('HAMPIR SEMUA|NANAM DURIAN!', th - .1, l('hook') - th - .1, x=540, y=1090, fs='50|56', warna='krem|oranye', rot=-.04), dict(jenis='hujan', pemicu=round(th - .2, 2), durasi=1.9, n=20, belakang=True)])
 # ---------------- rute dari Solo
 tso = tk('rute', 'solo', 5.4); RS = (round(max(tso + .35, 5.3), 2), l('rute') + 2.1); DULU, NAIK = .87, .10; ts = tk('rute', 'sukoharjo', 7.0)

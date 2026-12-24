@@ -15443,7 +15443,7 @@
      "masuk": "lingkaran",
      "iris": 2.58,
      "sudut": -14,
-     "tengah": 0.56,
+     "tengah": 0.55,
      "zoom": 1.0,
      "poster": {
       "sinar_warna": [
@@ -15453,7 +15453,7 @@
        "rgba(120,14,8,0.42)"
       ],
       "y": 960,
-      "teks_y": -470,
+      "teks_y": -590,
       "baris": [
        {
         "teks": "MI AYAM",
@@ -15472,16 +15472,16 @@
        {
         "gambar": "foto/bakso_stiker.png",
         "x": 0,
-        "y": 265,
-        "lebar": 1010,
+        "y": 95,
+        "lebar": 920,
         "rot": 0.0,
         "tunda": 0.05
        }
       ],
       "uap": [
        0,
-       -90,
-       120
+       -210,
+       110
       ]
      }
     },
