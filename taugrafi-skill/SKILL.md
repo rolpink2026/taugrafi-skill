@@ -80,6 +80,7 @@ Yang perlu dicari untuk **daerah (B)**:
 
 ### 3. Tulis naskah (standar Tau Grafi)
 - **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): buka dengan "Aku sudah petakan N titik …", baru hook yang jawabannya ditunda sampai titik terakhir; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
+- **Lebih dari 8 tempat**: jelaskan 7–8 yang paling menarik saja, sisanya satu papan daftar ("Sebelas titik lainnya aku taruh di daftar ini … Screenshot dulu") tepat sebelum titik terakhir. Target ±2 menit, maksimal 2 menit 13 detik, ±270 kata (kata user: versi 18 tempat "kepanjangan"). Contoh: `contoh/22-dosir-durian-karanganyar.md` bagian "Versi pendek".
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
 - **Gaya bicara bawaan "Cerita Teman"** (sejak 21-12-2026, pasangan suara Citra sonic-3.6): kalimat 5–14 kata, 2–4 tanya-jawab sendiri, kalimat pertama berakhir ?/!, angka ditulis huruf & dibulatkan (maks 1 per kalimat), seru 1–3 kali, partikel tanpa koma, tanpa "halo guys". Rincian di `references/gaya-bahasa.md`.
 - Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`

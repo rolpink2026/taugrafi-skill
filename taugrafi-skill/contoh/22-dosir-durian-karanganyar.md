@@ -47,6 +47,71 @@ URL foto yang kutandai "dites hidup" memang merespons, tetapi gambarnya belum ku
 [jawaban] Jadi biar nggak zonk gimana? Kata pengulas musim ini, di sini boleh cicip dulu! Di lapak mana pun, sepakati harga dulu, baru dibuka di tempat. Biar yang bikin kaget rasanya, bukan totalnya.
 [penutup] Kamu tim mager, tim hemat, atau tim cicip dulu? Tulis di komentar, dan simpan videonya, biar nggak modal ketuk-ketuk lagi.
 
+## Versi pendek ±2 menit (draf 1, 268 kata, 7 tempat + papan daftar 11 titik)
+
+Diminta user karena versi 18 tempat terasa kepanjangan. Nomor di sini = nomor pin di video pendek (beda dari nomor versi panjang).
+
+[ikhtisar] Aku sudah petakan delapan belas titik durian di Karanganyar. Ada kebunnya, ada lapaknya, dan ada yang malah jual gemblong isi durian!
+[hook] Suka ngetuk durian, padahal nggak paham bunyinya? Sama! Biar nggak zonk, jawabannya di titik terakhir.
+[rute] Dari Solo, kamu tinggal ke timur lewat Jaten. Sambil jalan, aku jodohkan lapaknya sama tipe kamu.
+[imam] Buat yang mager, ini yang paling dekat, Rumah Durian Mbah Imam di kompleks perumahan. Katanya kamu disuguhi teh, kalau beruntung dapat kopi.
+[barokah] Kalau nggak mau naik gunung, di Karanganyar kota ada Barokah Durian. Duriannya digantung di teras, persis kayak jemuran.
+[gemblong] Kalau takut durinya, ada Gemblong Duren tiga lima tujuh, singkong isi selai durian.
+[parno] Yang mau hemat, belok ke Jumantono, ada Duren Pak Parno atau Mbak Tari. Musim lalu, ada yang seratus ribu dapat tiga. Kalau busuk, kata pembelinya, harganya dipotong.
+[ndeso] Naik ke Mojogedang, ada kebun Ndeso Buah. Katanya, pemiliknya kekeh nggak mau jual yang belum layak. Kalau ditolak, jangan baper ya.
+[tamansari] Masuk Kerjo, ini buat yang suka cek bintang. Omah Durian Tamansari masih bulat lima, dari delapan puluhan ulasan. Duriannya dibelah di atas tunggul kayu.
+[daftar] Sebelas titik lainnya aku taruh di daftar ini, lengkap sama bintangnya. Screenshot dulu, biar nggak bolak-balik nonton.
+[narto] Ini titik terakhirnya, Durian Pak Narto. Di sini ada dahan yang rendah, sampai duriannya bisa dipegang sambil berdiri. Dipegang ya, bukan dipetik.
+[jawaban] Jadi biar nggak zonk gimana? Kata pengulas musim ini, di sini boleh cicip dulu! Di lapak mana pun, sepakati harga dulu, baru dibuka di tempat. Biar yang bikin kaget rasanya, bukan totalnya.
+[penutup] Kamu tim mager, tim hemat, atau tim cicip dulu? Tulis di komentar, dan simpan videonya, biar nggak modal ketuk-ketuk lagi.
+
+Deskripsi versi pendek:
+
+```
+JUDUL
+18 Titik Durian di Karanganyar, Biar Nggak Zonk!
+
+DESKRIPSI
+Suka ngetuk durian padahal nggak paham bunyinya? Sama 😅 Ini 18 titik durian Karanganyar yang sudah aku petakan 👇
+Nomornya sama dengan nomor pin di video.
+
+⭐ YANG AKU BAHAS
+📍 1. Rumah Durian Mbah Imam, Ngringo, Jaten · 4,7
+📍 2. Barokah Durian, Jungke, Karanganyar kota · 4,7
+📍 3. Gemblong Duren 357, Popongan · 4,6 (jajanan singkong isi selai durian)
+📍 4. Duren Pak Parno / Mbak Tari, Ngunut, Jumantono · 4,4 · 08.00–20.00
+📍 5. Ndeso Buah Durian Plantation, Sewurejo, Mojogedang · 4,5 · 06.00–18.00
+📍 6. Omah Durian Tamansari, Kerjo · 5,0
+📍 18. Durian Pak Narto, Gempolan, Kerjo · 4,8
+
+📋 SISANYA
+📍 7. Duri Durian, Jantiharjo · 4,3 · 07.00–21.00
+📍 8. Pondok Durian Pak Loso, Jumantono · 4,1 · 08.00–18.00
+📍 9. Durian Sampleng, Jumantono · 4,6
+📍 10. Sayogya86 (Mbak Tri), Jumantono · 4,4 · 07.30–22.00
+📍 11. Durian Mbak Tarni, Jumantono · 4,8 · 07.00–21.00
+📍 12. Javenir Rumah Durian, Karangpandan · 4,2 · 07.00–19.00 (cek dulu bukanya ya)
+📍 13. Kebun Durian Sentul, Mojogedang · 4,8 · 09.00–17.00
+📍 14. Pengepul Durian Mas Yanto, Kerjo · 4,3
+📍 15. Gudang Durian Mas Andri, Gempolan · 4,1 · 07.00–20.00
+📍 16. Wisata Durian Kesongo, Gempolan · 4,9 · 09.00–23.00
+📍 17. Darsono Durian, Gempolan · 4,4 · 07.00–21.00
+
+✅ BIAR NGGAK ZONK
+• cicip dulu kalau boleh
+• sepakati harga sebelum dibuka
+• buka di tempat, jangan di rumah
+
+Rating & jam: Google Maps, 24 Desember 2026, bisa berubah. Aturan cicip dan tukar tiap lapak bisa beda.
+
+Kamu tim MAGER, tim HEMAT, atau tim CICIP DULU? 👇
+Punya langganan lain di Karanganyar? Tulis juga ya!
+
+Foto: ulasan Google Maps. Gambar durian di pembuka: ilustrasi AI. Batas wilayah: BPS/OCHA.
+
+#duriankaranganyar #karanganyar #durian #jumantono #kerjo #gempolan #kulinerkaranganyar #solorayakuliner #lewatsiniajah
+```
+
 ## Caption
 Kamu suka ngetuk-ngetuk durian padahal nggak paham bunyinya? Sama 😅 Ini 18 titik durian Karanganyar yang sudah aku petakan 👇
 
