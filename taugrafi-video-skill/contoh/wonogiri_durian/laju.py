@@ -8,7 +8,7 @@ def P(t):
     a,b=K[i],K[i+1]; u=E[b['ease']](min(1,max(0,(t-a['t'])/max(1e-3,b['t']-a['t'])))); l=lambda n:a[n]+(b[n]-a[n])*u
     return l('lon'),l('lat'),math.exp(math.log(a['jarak_km'])*(1-u)+math.log(b['jarak_km'])*u),l('arah')
 v=[]; h=.1; t=2.0
-while t<174:
+while t<171:
     a,b=P(t),P(t+h); s=math.hypot((b[0]-a[0])*110.3,(b[1]-a[1])*110.6)/h/(.73*(a[2]+b[2])/2); z=abs(math.log(b[2]/a[2]))/h; r=abs(b[3]-a[3])/h; v.append((t,s,z,r,b[2])); t+=h
 for a in d['adegan']:
     w=[x for x in v if a['t0']<=x[0]<a['t1']]

@@ -82,6 +82,9 @@ Bagian video saja: `--dari 26.5 --sampai 30.5` (tanpa audio). Kirim lembar konta
 | `rona_wilayah` | 1 | rona kuning di dalam wilayah; membuat citra asli tampak kusam, peta tajam pakai 0,12 |
 | `riak_lebar` | 0.0085 | tebal gelombang pin (× R); peta tajam 0,0005 |
 | `kamera_min` | 0.05 | tinggi kamera paling rendah (× R). Kabupaten luas: 0,012 supaya kamera bisa turun sampai ±0,4 km |
+| `huruf` | - | `"komik"`: judul adegan dan stiker memakai huruf kartun 3D (Lilita One: isi bergradasi, sisi gelap, garis luar putih). **Wajib untuk video baru**: stiker bintang ledakan ditolak user ("kuno lawas"). Warna: krem, oranye, biru, hijau, merah, ungu, tosca, pink. Stiker boleh beberapa baris: `"PALING|UNIK!"`, `"krem|merah"`, fs `"80|80"`; `panah: [dx, dy, dx2, dy2]` menunjuk ke `penanda` |
+| `tirai_jauh` | false | tirai batas hanya tampak saat kamera tinggi, jadi tidak menutupi titik yang mepet batas |
+| `kabut_rapat` | 0.0042 | 0,0018 untuk bidikan ≥ 60 km supaya warnanya tidak pucat |
 | `tirai` | 1 | tebal tirai cahaya di garis batas; 0,05 bila ada titik yang mepet batas |
 | `kilat_transisi` | 1 | kilat putih + cahaya oranye tiap ganti adegan (0 = mati, 0,3 = tipis) |
 | `jalan_putih_alfa` | 1 | kepekatan garis jalan putih (perlu `"jalan_putih": true` di `peta`) |
@@ -127,6 +130,18 @@ Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
 - Garis rute digambar bersamaan (mulai dan lama yang sama, dua-duanya `inOutSine`), jadi ujungnya selalu di tengah layar.
 - Pindah jauh: menjauh dulu, baru bergeser. Lompatan tanpa jalur hanya boleh saat tertutup foto selayar.
 - Ukur, jangan dikira-kira: geseran puncak ≤ 1,6 layar/detik, putaran ≤ 35°/detik (`laju.py` di contoh yang sama).
+
+## Area menyala (`peta.area`): kecamatan berwarna di dalam kabupaten
+User menolak draf yang wilayahnya tidak menyala. Video daftar tempat **wajib** punya dua lapis: kabupaten (garis batas digambar, tirai naik, isi keemasan, luar meredup)
+dan **tiap kecamatan yang punya titik** menyala dengan warnanya sendiri.
+```json
+"area": {"berkas": "data/kec.geojson", "isi": [{"nama": "Ngadirojo", "warna": "oranye", "asal": [111.0099, -7.7705],
+         "nyala": [{"adegan": 0, "pemicu": 4.7, "durasi": 3}, {"adegan": 4, "pemicu": 9.4, "durasi": 26}]}]}
+```
+- Warna menyebar dari `asal` (pin pertama), lalu mengendap; garis tepinya tajam di zoom berapa pun (`area_peta.py` menyimpan jarak ke batas, bukan gambar). Dekat permukaan warnanya menipis otomatis.
+- Nyalakan saat pinnya jatuh di intro, saat kamera **berangkat** ke sana, dan semuanya lagi di penutup. Warna pin, kartu, dan pil = warna kecamatannya. Maks 8 area.
+- Dengan `area`, topeng kabupaten berlaku di semua citra (tanpa `area`, mesin hanya mewarnai bagian yang tertutup citra dekat). Pakai `rona_wilayah` ±0,6, `redup` ±1.
+- Batas kecamatan: `alat/ambil_kecamatan.py` (BPS/HDX), atau `diorama/batas.py` (BIG) bila servernya hidup.
 
 ## Skala otomatis (kabupaten ↔ kota)
 Semua ukuran efek dihitung dari **jari-jari wilayah R** (0,85 × jarak terjauh batas ke pusat): gumpalan 0,16R,
@@ -225,6 +240,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 | `cek` | daftar tips tercentang satu per satu | `judul`, `gambar`, `tinggi_foto`, `durasi`, `y`, `isi[]`: `teks`, `pemicu` |
 | `kilat` | papan daftar cepat: baris tempat menancap satu per satu + penghitung (3/8), untuk lapak yang tidak dapat adegan sendiri | `judul`, `durasi`, `y`, `tinggi_baris`, `isi[]`: `nama`, `lokasi`, `warna`, `rating`, `ulasan`, `jam`, `gambar` (tanpa foto = ikon durian, atau pin bila popupnya diberi `"ikon": "pin"`), `pemicu` |
 | `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
+| `poster` | judul pembuka raksasa huruf kartun 3D dengan sinar memancar, lalu mengecil ke atas dan peta mengambil alih | `lencana`, `baris[]`: `teks`, `warna`, `fs`; `gambar_isi[]`: `gambar` (PNG bergaris putih), `x`, `y`, `lebar`; `kecil` (detik mulai mengecil), `y`, `y_kecil`, `skala_kecil`. Beri `pemicu` -1,25 supaya frame pertama sudah jadi sampul |
 | `hujan` | durian berjatuhan dan memantul | `durasi`, `n`, `belakang: true` (jatuh di balik judul, pil, dan kartu) |
 
 - Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).

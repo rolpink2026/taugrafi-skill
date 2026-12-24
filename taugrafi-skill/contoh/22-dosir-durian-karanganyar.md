@@ -27,7 +27,29 @@ Untuk Kabupaten Karanganyar ada 9 tempat "pakai" di 5 kecamatan.
 
 URL foto yang kutandai "dites hidup" memang merespons, tetapi gambarnya belum kulihat. Periksa isinya sebelum dipakai.
 
-## Tempat
+## Data Google Maps dari user (dibaca 24 Des 2026, nomor telepon tidak disimpan)
+| No | Tempat | Rating | Alamat | Jam (Kamis) | Titik |
+|---|---|---|---|---|---|
+| 1 | DURI DURIAN KARANGANYAR | 4,3 (56) | 9XHJ+F5H, Tunggul Kalang, Jantiharjo, Kec. Karanganyar | 07.00–21.00 | -7.6213234, 110.980499 |
+| 2 | Ndeso Buah Durian Plantation | 4,5 (130) | Bulurejo, Sewurejo, Kec. Mojogedang | 06.00–18.00 | -7.5812205, 111.0082931 |
+| 3 | Barokah Durian | 4,7 (72) | Mandungan, Jungke, Kec. Karanganyar | tidak tercantum | -7.5997245, 110.9458554 |
+| 4 | Pondok Durian Pak Loso Jumantono | 4,1 (421) | Kebak, Kec. Jumantono | 08.00–18.00 | -7.6729383, 110.9917111 |
+| 5 | Darsono Durian | 4,4 (163) | C3PM+9PW, Unnamed Road, Gempolan, Kec. Kerjo | 07.00–21.00 | -7.5640166, 111.08433 |
+| 6 | Wisata Durian Kesongo | 4,9 (64) | Kesongo, Gempolan, Kec. Kerjo | 09.00–23.00 | -7.5525625, 111.0735625 |
+| 7 | Rumah Durian Mbah Imam | 4,7 (218) | Gunungsari, Ngringo, Kec. Jaten | Buka 24 jam | -7.5495671, 110.8742725 |
+| 8 | OMAH DURIAN TAMANSARI | 5,0 (81) | sidomulyo, Tamansari, Kec. Kerjo | Buka 24 jam | -7.5631105, 111.0538477 |
+| 9 | Gudang Durian Mas Andri | 4,1 (491) | Karanggandu, RT.03/RW.02, Karanggandu, Gempolan, Kec. Kerjo | 07.00–20.00 | -7.554733, 111.0718553 |
+| 10 | Kebun Durian Sentul | 4,8 (52) | Gragalan, dukuh, Sentul, Bulurejo, Sewurejo, Kec. Mojogedang | 09.00–17.00 | -7.5920472, 111.0347441 |
+| 11 | Durian Pak Narto | 4,8 (38) | C3HQ+45W, Gempolan, Kec. Kerjo | Buka 24 jam | -7.5721344, 111.0879618 |
+| 12 | Durian sampleng | 4,6 (71) | 82P4+J3P, Podang Wetan, Genengan, Kec. Jumantono | Buka 24 jam | -7.6634042, 111.0051919 |
+| 13 | Durian mb tarni | 4,8 (63) | Ngemplak, Genengan, Kec. Jumantono | 07.00–21.00 | -7.6595431, 111.0160491 |
+| 14 | DUREN Pak Parno Jumantono / mbak Tari | 4,4 (294) | Ngunut, Kec. Jumantono | 08.00–20.00 | -7.6537162, 110.9888562 |
+| 15 | Pengepul Durian MAS YANTO | 4,3 (87) | Karang Nongko, Karangrejo, Kec. Kerjo | Buka 24 jam | -7.5378735, 111.0702834 |
+| 16 | Javenir Rumah Durian | 4,2 (248) | 93M8+RH9, Jl. Raya Solo - Tawangmangu, Plesungan, Salam, Kec. Karangpandan | 07.00–19.00 | -7.6154728, 111.0664966 |
+| 17 | Sayogya86 Durian | 4,4 (78) | Pakis, Genengan, Kec. Jumantono | 07.30–22.00 | -7.6588607, 111.0136557 |
+| 18 | Gemblong Duren 357 | 4,6 (248) | Gayamdompo, Jl. Raya Solo - Tawangmangu No.km 20, RW.no 357, Karan, Popongan, Kec. Karanganyar | tidak tercantum | -7.6142301, 110.9978681 |
+
+## Tempat (riset media, sebelum data user masuk)
 ### Rumah Durian Bang Madit (pakai)
 - Letak: Karanguluh (ditulis juga Karang Wuluh/Karangwuluh) RT 06/RW 09 · Gempolan · Kerjo · -7.57194, 111.08861 · Titik dusun 'Karangwuluh' dari GeoNames; Nominatim memastikan titiknya di Desa Gempolan. Bukan titik rumahnya. Perkiraan meleset 300-500 m.
 - Ciri: Durian Sultan alias susu ketan: 'Ada rasa susunya, ada ketannya, terus legit'

@@ -1,6 +1,6 @@
 // Peta 3D: proyeksi, relief dari DEM, citra satelit, langit, awan, debu cahaya.
 import * as THREE from 'three';
-import { hexRGB, hash, rng } from './util.js';
+import { hexRGB, hash, rng, warna } from './util.js';
 
 const KM_EQ = 40075.016686;
 export const merc = (lon, lat) => {
@@ -51,6 +51,11 @@ export class Peta {
     for (const e of this.D.peta.rinci || []) {
       const s = 1 / Math.pow(2, e.z), x = X => (X * s - this.Xc) * this.K, z = Y => (Y * s - this.Yc) * this.K, T = await tex(e.img); T.anisotropy = 8;
       this.rinci.push({ tex: T, box: new THREE.Vector4(x(e.x0), z(e.y0), x(e.x1), z(e.y1)), tepi: this.D.gaya?.rinci_tepi ?? 0.09 });
+    }
+    this.area = null;     // area menyala (opsional): tekstur jarak ke batas kabupaten + tiap area
+    if (this.D.peta.area) {
+      const e = this.D.peta.area, T = []; for (const f of e.img) { const q = new THREE.Texture(await createImageBitmap(await get(f), { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' })); q.flipY = false; q.generateMipmaps = false; q.minFilter = q.magFilter = THREE.LinearFilter; q.needsUpdate = true; T.push(q); }
+      const a = this.xz(...e.sudut[0]), b = this.xz(...e.sudut[1]); this.area = { e, T, box: new THREE.Vector4(a[0], a[1], b[0], b[1]), rmaks: Math.hypot(b[0] - a[0], b[1] - a[1]) };
     }
     this.near = this.L.find(l => l.key === 'dekat'); this.far = this.L.find(l => l.key === 'jauh');
     this.osm = null;
@@ -148,9 +153,10 @@ export class Peta {
                     uNeonTex: { value: isNear && neon ? neon.lebar : null }, uNeonDet: { value: isNear && neon ? neon.rinci : null },
                     uDetBox: { value: this.detBox || new THREE.Vector4() }, uNeonOn: { value: isNear && neon ? 1 : 0 },
                     uEdge: { value: isNear && this.far ? 0.035 : 0 } },
-        vertexShader: VS, fragmentShader: this.rinci.length || L.jalan ? fsTambah(this.rinci.length, !!L.jalan) : FS, transparent: isNear && !!this.far, depthWrite: true,
+        vertexShader: VS, fragmentShader: this.rinci.length || L.jalan || this.area ? fsTambah(this.rinci.length, !!L.jalan, this.area ? this.area.e : null) : FS, transparent: isNear && !!this.far, depthWrite: true,
       });
       if (L.jalan) Object.assign(m.uniforms, { uJln: { value: L.jalan }, uJlnM: { value: L.e.jalan_m || 96 }, uJlnA: { value: G.jalan_putih_alfa ?? 1 } });
+      if (this.area) { this.area.T.forEach((q, i) => { m.uniforms['uAr' + i] = { value: q }; }); Object.assign(m.uniforms, this.area.u ||= { uArB: { value: this.area.box }, uArS: { value: Math.max(0.35, this.R / 32) }, uArK: { value: this.area.e.isi.map(() => new THREE.Vector4()) }, uArC: { value: this.area.e.isi.map(a => lin(warna(a.warna))) }, uArP: { value: this.area.e.isi.map(a => new THREE.Vector2(...this.xz(...a.asal))) } }); }
       this.rinci.forEach((r, i) => { m.uniforms['uRc' + i] = { value: r.tex }; m.uniforms['uRb' + i] = { value: r.box }; m.uniforms['uRt' + i] = { value: r.tepi }; });
       const mesh = new THREE.Mesh(g, m); mesh.renderOrder = isNear ? 1 : 0; mesh.frustumCulled = false;
       scene.add(mesh); this.meshes.push(mesh);
@@ -279,6 +285,13 @@ export class Peta {
   }
 
   tick(t, cam, opt) {
+    if (this.area) {      // gelombang warna dari pin ke seluruh area, lalu mengendap; dekat permukaan warnanya menipis supaya peta tetap jelas
+      const smo = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); }, dk = 0.10 + 0.90 * smo(1.6, 4.8, cam.position.y - this.h(cam.position.x, cam.position.z)); this.area.dk = dk;
+      this.area.e.isi.forEach((a, i) => {
+        let k = 0, t0 = 0; for (const n of a.nyala) { const v = smo(n.t, n.t + 0.25, t) * (1 - smo(n.t1 - 0.5, n.t1, t)) * n.kuat; if (v > k) { k = v; t0 = n.t; } }
+        const lt = t - t0, u = Math.max(0, Math.min(1, lt / 1.2)), r = (1 - Math.pow(1 - u, 3)) * this.area.rmaks * 0.55; this.area.u.uArK.value[i].set(k * a.kuat * dk * (0.66 + 0.34 * Math.exp(-Math.max(0, lt - 1.1) * 1.3)), Math.max(0.01, r), k * dk * (1 - smo(0.8, 1.2, lt)), k * (0.35 + 0.65 * dk));
+      });
+    }
     const U = this.uni;
     U.uTime.value = t;
     this.sky.position.copy(cam.position); this.sky.scale.setScalar(Math.min(1, cam.far * 0.8 / 2500));
@@ -385,7 +398,7 @@ void main(){
 }`;
 
 // shader peta + n petak citra rinci (di dalam kotak uRb warna diganti citra zoom tinggi, tepinya memudar) + garis jalan putih
-function fsTambah(n, jalan) {
+function fsTambah(n, jalan, area) {
   let u = '', c = '';
   for (let i = 0; i < n; i++) {
     u += `uniform sampler2D uRc${i}; uniform vec4 uRb${i}; uniform float uRt${i};\n`;
@@ -402,5 +415,19 @@ function fsTambah(n, jalan) {
   }
   const a = '  vec3 c = texture2D(map, vUv).rgb;\n';
   if (!FS.includes(a)) throw new Error('shader peta berubah: jangkar citra rinci tidak ketemu');
-  return u + FS.replace(a, a + c);
+  let S = FS.replace(a, a + c);
+  if (area) {      // sd > 0 = di dalam (km). Kabupaten di saluran pertama, lalu tiap area
+    const J = area.jangkau.toFixed(2), N = area.isi.length, sal = i => `s${i / 3 | 0}.${'rgb'[i % 3]}`;
+    u += area.img.map((_, i) => `uniform sampler2D uAr${i};\n`).join('') + `uniform vec4 uArB; uniform float uArS; uniform vec4 uArK[${N}]; uniform vec3 uArC[${N}]; uniform vec2 uArP[${N}];\n`;
+    const m0 = '  float m = uMaskOn > 0.5 ? texture2D(uMask, vUv).r : 0.0;\n', b0 = '  for(int i=0;i<6;i++){\n    vec4 b = uBlob[i];'; if (!S.includes(m0) || !S.includes(b0)) throw new Error('shader peta berubah: jangkar area tidak ketemu');
+    S = S.replace(m0, `  vec2 aq = (vW.xz - uArB.xy)/(uArB.zw - uArB.xy); vec2 au = vec2(aq.x, 1.0-aq.y); float apx = max(1e-4, 0.5*(length(dFdx(vW.xz)) + length(dFdy(vW.xz))));
+${area.img.map((_, i) => `  vec3 s${i} = texture2D(uAr${i}, clamp(au, 0.0, 1.0)).rgb;`).join('\n')}
+  float m = smoothstep(-0.03 - apx, 0.03 + apx, (${sal(0)} - 0.5)*2.0*${J}) * step(0.0, min(min(aq.x, 1.0-aq.x), min(aq.y, 1.0-aq.y)));\n`);
+    S = S.replace(b0, area.isi.map((_, i) => `  { vec4 k = uArK[${i}]; if (k.x + k.w > 0.002) { float sd = (${sal(i + 1)} - 0.5)*2.0*${J}, ins = smoothstep(-apx, apx, sd), d0 = length(vW.xz - uArP[${i}]), bk = 1.0 - smoothstep(k.y - 1.6*uArS, k.y, d0);
+    vec3 C = uArC[${i}]; float mu = exp(-pow((d0 - k.y)/(0.55*uArS), 2.0))*k.z, lm = dot(c, vec3(0.299,0.587,0.114)), sp = exp(-pow((fract((vW.x*0.7 - vW.z)*0.030/uArS - uTime*0.17) - 0.5)*10.0, 2.0));
+    c = mix(c, c*0.42 + C*(0.17 + 0.85*lm), ins*bk*k.x*0.66);
+    c += C*ins*(exp(-max(sd, 0.0)/(0.60*uArS))*0.55*bk*k.x + mu*0.95 + sp*0.13*bk*k.x) + C*(1.0-ins)*exp(min(sd, 0.0)/(0.38*uArS))*0.34*bk*k.x;
+    c = mix(c, mix(C, vec3(1.0), 0.55)*1.15, (1.0 - smoothstep(1.3*apx, 2.6*apx, abs(sd)))*bk*k.w); } }\n`).join('') + b0);
+  }
+  return u + S;
 }

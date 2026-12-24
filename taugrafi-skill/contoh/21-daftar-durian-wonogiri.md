@@ -7,10 +7,10 @@ Permintaan user: "versi Durian di Wonogiri dan Karanganyar, ada berapa dan kamu 
 - Titiknya sedikit (7), jadi titik terakhir diberi **tiga adegan** (asal-usul, cara jual, rekor), bukan daftar kilat.
 - Desa yang tidak punya lapak bernama disebut sebagai **desa**, bukan toko.
 
-## Naskah VO (draf 2, 7 titik)
+## Naskah VO (draf 3: intro peta di detik 0)
+[Intro] Aku sudah petakan tujuh titik durian di Wonogiri. Ada kebunnya, ada lapaknya, dan yang paling unik ada di paling ujung!
 [Hook] Wonogiri itu ibu kotanya mi ayam bakso. Tapi ada satu dusun di sana, yang hampir semua warganya malah nanam durian!
-[Ikhtisar] Dusunnya di mana? Sabar, nanti kita sampai ke sana. Aku sudah petakan tujuh titik durian di Wonogiri, dan dusun itu ada di paling ujung.
-[Rute] Dari Solo, kamu ke selatan dulu lewat Sukoharjo, terus masuk Wonogiri dari sisi utara.
+[Rute] Dusunnya di mana? Sabar, kita mulai dari yang paling dekat dulu. Dari Solo, kamu ke selatan lewat Sukoharjo, terus masuk Wonogiri dari sisi utara.
 [Orchard] Titik pertama ada di Wonoharjo, namanya Kebun Durian Orchard. Dari satelit saja, barisan pohonnya kelihatan rapi. Isinya Musang King, Black Thorn, sampai Bawor, dan bukanya dari jam sepuluh pagi sampai jam empat sore.
 [Ida Puguh] Masih satu desa, ada Kebun Durian Ida Puguh. Ulasannya baru delapan, tapi semuanya bintang lima. Katanya sih manis, legit, dan creamy.
 [Nung] Terus geser ke Ngadirojo, ada Nung Durian di Desa Kasihan. Sebulan terakhir banyak yang mampir, dan ceritanya hampir sama. Harganya murah, duriannya enak, dan penjualnya jujur.

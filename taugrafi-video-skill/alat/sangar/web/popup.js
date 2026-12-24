@@ -9,7 +9,9 @@
 //  kilat     papan daftar cepat: baris tempat menancap satu per satu (nama, bintang, jam), dikelompokkan warna
 //  stiker    ledakan komik berisi teks pendek
 //  hujan     durian berjatuhan dan memantul
+//  poster    judul pembuka raksasa huruf kartun 3D (komik.js), lalu mengecil dan peta mengambil alih
 import { FotoHidup } from './fotohidup.js';
+import { muatKomik, stikerKomik, poster } from './komik.js';
 import { E, clamp, prog, spring, warna, hash, lerp } from './util.js';
 
 const W = 1080, H = 1920;
@@ -61,12 +63,13 @@ export function durian(wajah = '') {   // sprite durian (gambar vektor), wajah: 
 export class Popup {
   constructor(D, base) { this.D = D; this.base = base; this.img = {}; this.dalam = {}; this.L = []; }
   async load() {
+    this.komik = this.D.gaya?.huruf === 'komik' || this.D.adegan.some(a => (a.popup || []).some(p => p.jenis === 'poster')); if (this.komik) await muatKomik();
     const muat = async f => { if (!f || this.img[f]) return; try { this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob()); } catch (e) { console.log('[sangar] foto popup gagal ' + f); }
       if (this.D.gaya?.foto_hidup) { const r = await fetch(this.base + f.replace(/\.\w+$/, '.dalam.png')); if (r.ok) { this.dalam[f] = await createImageBitmap(await r.blob()); this.hidup ||= new FotoHidup(); } } };
     for (const a of this.D.adegan) for (const p of a.popup || []) {
-      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) await muat(q.gambar);
+      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) await muat(q.gambar); for (const q of p.gambar_isi || []) await muat(q.gambar);
     }
-    this.awal = this.L.some(p => p.jenis === 'belah' && p.t < 0.6);   // video dibuka foto: jangan mulai dari hitam
+    this.awal = this.L.some(p => (p.jenis === 'belah' || p.jenis === 'poster') && p.t < 0.6);   // video dibuka foto: jangan mulai dari hitam
   }
   bernama(nama, t) { return this.L.some(p => p.jenis === 'gelembung' && p.nama && p.penanda === nama && t >= p.t && t < p.t + (p.durasi ?? (p.a.t1 - p.t))); }   // nama sudah tertulis di bawah fotonya
   pin(F, nama) { const P = nama && F.pins.find(q => q.nama === nama); if (!P || !P.head) return null; const q = F.proj(P.head); return q.on ? q : null; }
@@ -79,11 +82,11 @@ export class Popup {
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
     const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
-  atas(g, t, F) { for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   belah(g, t, p) {
-    const img = this.img[p.gambar], ti = p.iris ?? 0.8, lt = t - p.t; if (!img || lt < 0 || lt > ti + 1.0) return;
+    const img = this.img[p.gambar], ti = p.iris ?? 0.8, lt = t - p.t; if (!img || lt < 0 || lt > ti + 1.0) return; const buka = p.masuk === 'lingkaran' && lt < 0.45; if (buka) { g.save(); g.beginPath(); g.arc(W / 2, H / 2, 1120 * E.inOutCubic(lt / 0.45), 0, 7); g.clip(); }
     const a = (p.sudut ?? -28) * Math.PI / 180, out = E.inCubic(clamp((lt - ti - 0.1) / 0.75)), cx = W / 2, cy = H * (p.tengah ?? 0.46);
     const nx = -Math.sin(a), ny = Math.cos(a), zoom = (p.zoom ?? 1.08) + 0.10 * lt + 0.05 * Math.exp(-Math.max(0, lt - ti) * 9) * (lt > ti ? 1 : 0);
     const getar = lt > ti - 0.04 && lt < ti + 0.28 ? 14 * (1 - (lt - ti) / 0.28) * Math.sin(lt * 95) : 0;
@@ -110,6 +113,7 @@ export class Popup {
       g.save(); g.globalAlpha = clamp(1.25 - u * 1.5); g.translate(x, y); g.rotate(u * 9 * (hash(i * 7) - 0.5) + i); g.fillStyle = p.serpihan ? warna(p.serpihan[i % p.serpihan.length]) : i % 3 ? (i % 2 ? '#ffd23f' : '#fff1a8') : '#8a9a2c'; const z = 9 + 15 * hash(i * 9.3);
       g.beginPath(); g.moveTo(-z * 0.5, z * 0.5); g.lineTo(0, -z); g.lineTo(z * 0.5, z * 0.5); g.closePath(); g.fill(); g.restore();
     }
+    if (buka) g.restore();
   }
 
   // ------------------------------------------------------------ foto selayar dari/ke pin
@@ -265,6 +269,7 @@ export class Popup {
 
   // ------------------------------------------------------------ stiker komik
   stiker(g, t, p, F) {
+    if (this.D.gaya?.huruf === 'komik') return stikerKomik(g, t, p, this.pin(F, p.penanda));
     const d = p.durasi ?? 1.6, lt = t - p.t; if (lt < 0 || lt > d + 0.25) return; const s = Math.min(1.35, spring(lt, 3.0, 0.34)) * (1 - E.inCubic(clamp((lt - d) / 0.25))); if (s <= 0.01) return;
     const q = this.pin(F, p.penanda), x = (q ? q.x : 0) + (p.x ?? (q ? 0 : 760)), y = (q ? q.y : 0) + (p.y ?? (q ? -170 : 640));
     g.save(); g.translate(x, y); g.rotate((p.rot ?? -0.13) + 0.03 * Math.sin(t * 7)); g.scale(s, s); g.font = `${p.fs ?? 74}px "TG Tebal"`; const w = g.measureText(p.teks).width, r = Math.max(118, w * 0.66);
@@ -294,6 +299,7 @@ export class Popup {
       else if (p.jenis === 'kipas') { p.isi.forEach((q, i) => { a(p.t + i * 0.12, 'kibas', 0.6); a(q.t, 'whoosh', 0.6); if (q.cap) a(q.t + 0.72, 'hantam', 0.7); }); }
       else if (p.jenis === 'cek') { a(p.t, 'kibas', 0.8); for (const q of p.isi) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'ding', 0.7); } }
       else if (p.jenis === 'kilat') { a(p.t, 'whoosh', 0.8); for (const q of p.isi) { a(q.t, 'kibas', 0.6); a(q.t + 0.2, 'dug', 0.6); a(q.t + 0.3, 'ding', 0.4); } }
+      else if (p.jenis === 'poster') { a(Math.max(0.02, p.t), 'hantam', 0.9); a(p.t + (p.kecil ?? 1.6), 'whoosh', 1); }
       else if (p.jenis === 'stiker') { a(p.t, 'pop', 1); a(p.t + 0.03, 'dug', 0.5); }
       else if (p.jenis === 'hujan') { for (let i = 0; i < Math.min(9, p.n ?? 22); i++) a(p.t + 0.75 + hash(i * 3.3 + 1) * (d ?? 2.6) * 0.72, 'dug', 0.35); }
     } return L;

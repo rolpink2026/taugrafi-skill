@@ -110,6 +110,8 @@ Candimulyo (contoh lama) belum memakai ini; jangan meniru peta dan kameranya, ti
 `siapkan3d.py` memberi peringatan untuk popup, warna, penanda, atau berkas gambar yang salah tulis: baca keluarannya sebelum render.
 
 **Kabupaten luas dengan titik sedikit** (3–7 titik, jarak puluhan km): ikuti `contoh/wonogiri_durian/`. Jawaban hook ditunda sampai titik terakhir, titik terakhir diberi beberapa adegan, kamera naik dulu sebelum terbang jauh.
+**Pembuka wajib (pilihan user, 24 Des 2026)**: detik 0 = bagian "aku sudah petakan N titik…" dengan `poster` ("7 TITIK / DURIAN / DI WONOGIRI!"), kabupaten menyala, pin jatuh per jenis sesuai ucapannya, tiap kecamatan ikut menyala, dan stiker berpanah ke titik yang paling menarik. Baru sesudah itu hook. Bagiannya **dipindah**, bukan diulang.
+**Huruf**: `"huruf": "komik"`. Stiker bintang ledakan jangan dipakai lagi. **Data Google Maps kiriman user** (rating, ulasan, jam) harus tampil di kartu `info` tiap tempat.
 **Tiap stiker tampil minimal 1,2 detik** dan tidak menutup wajah, pil, atau subtitle; ukur dengan render gambar diam tepat di detiknya. Tanda `*` pada harga dilarang kalau tidak ada keterangannya: tulis chip "Harga Jan 2026".
 **Titik dari pencarian sendiri** (tanpa daftar user): desa penghasil tanpa lapak bernama ditulis sebagai desa, dan jumlahnya disebut "titik", bukan "semua lapak".
 

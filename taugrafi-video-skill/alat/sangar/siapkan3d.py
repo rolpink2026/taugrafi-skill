@@ -360,13 +360,13 @@ if cfg3.get("bangunan"):
     bangunan = bangunan_osm(near, fk, cfg3)
 
 # ------------------------------------------------------------------ salah tulis yang biasanya lolos tanpa pesan
-POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul")
+POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul", "poster")
 WARNA = ("oranye", "hijau", "biru", "merah", "kuning", "ungu", "tosca", "pink", "emas", "putih")
 def periksa(x, letak):
     if isinstance(x, list): [periksa(v, letak) for v in x]
     if not isinstance(x, dict): return
     w = x.get("warna")
-    if isinstance(w, str) and w not in WARNA and not re.fullmatch("#[0-9a-fA-F]{6}", w): print(f"[peringatan] {letak}: warna '{w}' tidak dikenal (jadi hitam); pakai #rrggbb atau {', '.join(WARNA)}")
+    if isinstance(w, str) and not all(v in WARNA or v == "krem" for v in w.split("|")) and not re.fullmatch("#[0-9a-fA-F]{6}", w): print(f"[peringatan] {letak}: warna '{w}' tidak dikenal (jadi hitam); pakai #rrggbb atau {', '.join(WARNA)}")
     for k in ("gambar", "foto"):
         if isinstance(x.get(k), str) and not os.path.exists(P(x[k])): print(f"[peringatan] {letak}: gambar {x[k]} tidak ada")
     [periksa(v, letak) for v in x.values()]
@@ -426,6 +426,11 @@ for r in pk.get("rute", []):
     if r.get("adegan") is not None:
         s = SC[int(r["adegan"])]; r["t"] = waktu(s, r.get("pemicu"))
     rute.append(r)
+area = None     # area menyala di dalam wilayah (opsional): area_peta.py
+if pk.get("area"):
+    import area_peta
+    area = area_peta.buat(P, pk["area"], wil)
+    for a in area["isi"]: a["nyala"] = [dict(t=(t0 := waktu(SC[int(n["adegan"])], n.get("pemicu"))), t1=round(t0 + n.get("durasi", 4), 3), kuat=n.get("kuat", 1)) for n in a["nyala"]]
 model = []     # ikon landmark 3D: [{jenis, lonlat, skala, adegan, pemicu, hilang_adegan, hilang_pemicu}]
 for m in pk.get("model", []):
     m = dict(m)
@@ -439,7 +444,7 @@ if len(SB.get("kredit", "")) > 109:   # satu baris 19 px: lewat ~109 huruf ujung
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
-           peta=dict(dekat=near, jauh=far if far is not near else None, **({"bumi": {**json.load(open(P("bumi.json"))), **pk["bumi"]}} if BUMI else {}), **({"rinci": rinci} if rinci else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
+           peta=dict(dekat=near, jauh=far if far is not near else None, **({"bumi": {**json.load(open(P("bumi.json"))), **pk["bumi"]}} if BUMI else {}), **({"rinci": rinci} if rinci else {}), **({"area": area} if area else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
                      penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)

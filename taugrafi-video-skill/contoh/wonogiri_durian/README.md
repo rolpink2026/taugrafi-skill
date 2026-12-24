@@ -3,6 +3,9 @@
 Turunan `klaten_18_lapak`. Naskah, fakta, caption: `taugrafi-skill/contoh/21-daftar-durian-wonogiri.md`. Status: draf suara gTTS, menunggu persetujuan user.
 
 Yang beda dari Klaten:
+- **Pembuka**: `poster` + peta menyala di detik 0, lalu hook dibuka lingkaran (`belah` + `"masuk": "lingkaran"`).
+- **Area menyala**: `data/kec.geojson` (26 kecamatan, BPS/HDX), empat yang dipakai; ketujuh titik terbukti ada di kecamatan yang benar.
+- **Citra**: jauh z12 (kamera sampai 150 km), dekat z14 seluas kabupaten, z16 Slogohimo-Puhpelem jadi petak rinci.
 - **Titik jawaban ditunda**: hook menyebut "satu dusun", peta 7 titik menunjuk ujungnya ("DUSUNNYA DI SINI!"), dusunnya baru didatangi terakhir dan diberi 3 adegan. Peta diputar menghadap timur (`arah` 84) supaya deretan titik barat-timur jadi tegak lurus di layar tegak.
 - **Pembuka dua foto jadi satu** (mi ayam bakso di atas, durian di bawah, sambungan miring 14°) lalu `belah` dengan `sudut` -14 tepat di kata "Tapi"; `iris` dan `mendarat_t` dihitung dari waktu katanya. Bunyi `menukik` di `sfx3d.json` digeser ke waktu terjun.
 - **Kebun dilihat dari satelit**: kamera turun ke 0,8 km, `miring` 14, pin disembunyikan (`pin_sembunyi_dekat`). Selalu cek dulu titiknya di citra: kebun yang rapi langsung kelihatan, jadi sekaligus bukti lokasi.

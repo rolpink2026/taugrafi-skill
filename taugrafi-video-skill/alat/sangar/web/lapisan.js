@@ -205,7 +205,7 @@ export class Lapisan {
       this.tirai.material.uniforms.uA.value = rise * (0.85 - 0.25 * settle);
       this.tirai.material.uniforms.uP.value = p; this.tirai.material.uniforms.uT.value = t;
       U.uDim.value = 0.62 * prog(t, t0 + 0.3, 1.2, E.inOutSine) * S.redup;
-      U.uTintAmt.value = 0.10 * (this.G.rona_wilayah ?? 1) * prog(t, t0 + 0.3, 1.2) * (1 + 1.6 * Math.exp(-Math.max(0, t - t0 - 1.5) * 1.2));
+      U.uTintAmt.value = 0.10 * (this.G.rona_wilayah ?? 1) * (this.peta.area ? this.peta.area.dk ?? 1 : 1) * prog(t, t0 + 0.3, 1.2) * (1 + 1.6 * Math.exp(-Math.max(0, t - t0 - 1.5) * 1.2));
     }
     if (this.arus) { this.arus.material.opacity = clamp(S.neonDalam ?? 0) * 0.95; this.arus.material.dashOffset = -t * 0.084 * this.R; this.arus.visible = this.arus.material.opacity > 0.01; }
     // sungai: digambar lalu mengalir

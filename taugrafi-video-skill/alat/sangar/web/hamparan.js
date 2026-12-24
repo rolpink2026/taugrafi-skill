@@ -2,6 +2,7 @@
 // gunung, kota), HUD peta (koordinat, kompas), transisi kilat, ajakan follow + kursor, kredit.
 import { E, clamp, prog, spring, warna, hash, pulse, lerp } from './util.js';
 import { Popup } from './popup.js';
+import { KOMIK, huruf, FONT } from './komik.js';
 
 const W = 1080, H = 1920;
 const EMAS = ['#fff1a8', '#ffd23f', '#f2a100'];
@@ -226,7 +227,7 @@ export class Hamparan {
   }
 
   hud(t, F) {   // koordinat + ketinggian + kompas: saat menukik dan di adegan peta
-    const a = F.adegan, A = F.hudA; if (A <= 0.01) return;
+    const a = F.adegan, A = F.hudA; if (A <= 0.01 || this.popup.L.some(p => p.jenis === 'poster' && t < p.t + (p.durasi ?? 6))) return;
     const g = this.g, c = F.cam;
     const [lon, lat] = this.peta.lonlat(c.target[0], c.target[1]);
     const alt = Math.max(0, c.alt);
@@ -350,9 +351,16 @@ export class Hamparan {
     if (a.tutup) return a.tutup;
     const A = this.D.adegan; return a === A[A.length - 1] ? Math.min(a.t1, this.D.T - (this.G.cta_durasi || 3.0) + 0.25) : a.t1;
   }
+  judulKomik(t, a, tj, out) {      // judul adegan huruf kartun 3D: tiap huruf memantul masuk, digambar tiga lapis supaya sisinya menyatu
+    const g = this.g, K = KOMIK[a.judul_warna || this.G.judul_komik || 'oranye'] || KOMIK.oranye, y = a.judul_y || (this.G.judul_y_peta ?? 400); let fs = this.G.judul_ukuran_komik || 92; const H = [...a.judul];
+    g.save(); g.textBaseline = 'middle'; g.textAlign = 'left'; let W0 = 0, w; do { g.font = `${fs}px ${FONT}`; w = H.map(c => g.measureText(c).width + fs * 0.045); W0 = w.reduce((p, q) => p + q, 0); if (W0 > 940) fs -= 2; } while (W0 > 940 && fs > 40);
+    for (let l = 0; l < 3; l++) { let x = 540 - W0 / 2; H.forEach((ch, i) => { const lt = t - tj - i * 0.028, p = clamp(lt / 0.36), xc = x + w[i] / 2; x += w[i]; if (ch === ' ' || lt <= 0) return;
+      const s = Math.max(0.01, E.outBack(p, 2.4)) * (1 - 0.5 * out), up = -(1 - E.outCubic(p)) * 60 - out * 70; g.save(); g.globalAlpha = clamp(lt / 0.08) * (1 - out); g.translate(xc, y + up + 3 * Math.sin((t - tj) * 1.8 + i * 0.35) + (hash(i * 3.7) - 0.5) * 4); g.rotate((hash(i * 5.3 + 1) - 0.5) * 0.06 + (1 - p) * (hash(i * 7) - 0.5)); g.scale(s, s); huruf(g, ch, fs, K, l); g.restore(); }); }
+    g.restore();
+  }
   judul(t, a) {
     const tj = a.judul_t; if (!a.judul || tj == null || t < tj) return;
-    const out = prog(t, (a.judul_sampai != null ? a.t0 + a.judul_sampai : this.akhir(a)) - 0.3, 0.28, E.inCubic); if (out >= 1) return;      // judul_sampai (detik adegan): judul & pil selesai saat kamera berangkat
+    const out = prog(t, (a.judul_sampai != null ? a.t0 + a.judul_sampai : this.akhir(a)) - 0.3, 0.28, E.inCubic); if (out >= 1) return; if (this.G.huruf === 'komik') return this.judulKomik(t, a, tj, out);      // judul_sampai (detik adegan): judul & pil selesai saat kamera berangkat
     const og = this.og, oc = this.oc, size = this.G.judul_ukuran || 84, y = a.judul_y || (a.kartu ? 1000 : (this.G.judul_y_peta ?? 400));
     og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, 300);
     const klasik = this.G.judul_gaya === 'klasik';      // bawaan: modern (Poppins ExtraBold, outline putih); 'klasik' = Playfair emas
