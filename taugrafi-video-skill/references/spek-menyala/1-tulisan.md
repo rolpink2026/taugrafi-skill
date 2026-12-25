@@ -69,6 +69,7 @@ Berkas relatif dari `alat/`; `proyek:` = berkas di folder proyek Wonogiri (`cont
 | Miring dan goyang | miring bawaan -0,06 rad (bisa diganti lewat rot), goyang +/-0,018 rad dengan sin(4,5 t) | `sangar/web/komik.js` baris 49 |
 | Beberapa baris dan warna | teks, warna, dan ukuran dipisah tanda "/"; jarak baris 0,98 x ukuran; ukuran bawaan 84 px, warna bawaan oranye | `sangar/web/komik.js` baris 45-46, 50 |
 | Batas layar | lebar maks 1000 px (lebih besar diperkecil); st = 0,58 x lebar - 14; x dijepit antara st + 14 dan 1066 - st; bila st > 526 x dipaksa 540 | `sangar/web/komik.js` baris 46-47 |
+| Dua stiker berurutan di tempat yang sama | stiker pertama harus berakhir **minimal 0,2 detik sebelum** yang kedua muncul, karena saat berakhir ia masih mengecil sebentar. Kalau bertumpuk, `cek_gaya.py` (5c) menolak. Kesalahan nyata di Karanganyar: "KAMU TIPE MANA?" menimpa "BUAT YANG MAGER!" ±0,2 detik karena stiker akhir adegan diteruskan ke adegan berikutnya | `cek_gaya.py` 5c |
 | Stiker menempel pin | bila ada penanda, x dan y dihitung dari titik pin di layar (bawaan 0, -170); tanpa penanda bawaan 760, 640 | `sangar/web/komik.js` baris 46 |
 | Garis aksi saat muncul | 12 garis putih memancar lonjong (y x 0,62), dari 0,42 ke 0,80 x lebar teks, lama 0,45 dtk, tebal 13 menipis ke 2 px, memudar ke 0 | `sangar/web/komik.js` baris 31-32, 49 |
 | Panah: lapisan | 3 lapis: putih 40 px (turun 3), warna sisi 28 px (turun 4), warna isi tengah 15 px (turun 0); ujung bulat; warna ikut baris terakhir stiker | `sangar/web/komik.js` baris 38, 48 |

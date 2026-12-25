@@ -70,6 +70,11 @@ if HF:
     for a, f in kartu:
         ruang = ((f.get('lebar') or 960) - 30 - (286 if f.get('foto') else 104 if f.get('nomor') is not None else 44) - 14) / 2 - 66
         for b in f.get('baris') or []: cek(UK.getlength(b['teks']) / 10 <= ruang, f"{f['nama']}: tulisan \"{b['teks']}\" terpotong di kartu ({UK.getlength(b['teks']) / 10:.0f} px, ruangnya {ruang:.0f} px)")
+# 5c. dua stiker di tempat yang sama tidak boleh bertumpuk (stiker lama masih mengecil ±0,2 detik saat yang baru melompat masuk)
+SK = sorted(((p['t'], p['t'] + p['durasi'], p['teks'], p.get('x', 540), p.get('y', 0)) for a in S for p in popup(a, 'stiker')), key=lambda q: q[0])
+for i, x in enumerate(SK):
+    for y in SK[i + 1:]:
+        if abs(x[3] - y[3]) < 250 and abs(x[4] - y[4]) < 130: cek(y[0] >= x[1], f'stiker "{x[2]}" dan "{y[2]}" bertumpuk {x[1] - y[0]:.2f} detik di {y[0]:.1f}: akhiri yang pertama 0,2 detik sebelum yang kedua')
 # 6. harga wajib punya waktu
 HG, TH = r'Rp\s?\d|\bRIBU\b|RIBUAN|\bRB\b', r'20[12]\d|musim (ini|lalu)'
 def bersih(v): return {k: bersih(x) for k, x in v.items() if k not in ('kredit', 'catatan', 'gambar', 'foto')} if isinstance(v, dict) else [bersih(x) for x in v] if isinstance(v, list) else v

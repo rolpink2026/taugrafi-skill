@@ -98,7 +98,7 @@ s('hook').update(judul='BIAR NGGAK ZONK?', judul_pemicu=round(h5 + .85, 2), pil=
 # ================ rute Solo -> Jaten
 r1, r2, r3 = tk('rute', 'timur', 2.0), tk('rute', 'jaten.', 2.8), tk('rute', 'jodohkan', 4.4); RS = (3.1, l('rute') + 2.2)
 RUTE.append(dict(titik=A, warna='#fff06a', terang=4.0, lebar=10, naik=.06, kepala_naik=.06, adegan=NO['rute'], pemicu=RS[0], durasi=round(RS[1] - RS[0], 2)))
-s('rute').update(judul='MULAI DARI SOLO', judul_pemicu=.35, pil=[pil('KE TIMUR LEWAT JATEN', 'biru', round(r2 - .2, 2))], peta=peta((110.86, -7.56), 12, G('SOLO', 1.0)), popup=[stiker('KAMU|TIPE MANA?', r3 - .1, l('rute') - r3 + .4, x=540, y=760, fs='52|66', warna='krem|merah', rot=-.05)])
+s('rute').update(judul='MULAI DARI SOLO', judul_pemicu=.35, pil=[pil('KE TIMUR LEWAT JATEN', 'biru', round(r2 - .2, 2))], peta=peta((110.86, -7.56), 12, G('SOLO', 1.0)), popup=[stiker('KAMU|TIPE MANA?', r3 - .1, l('rute') - r3 + .1, x=540, y=760, fs='52|66', warna='krem|merah', rot=-.05)])
 # ================ 1. Mbah Imam
 a1, a2, a3, a4 = tk('imam', 'rumah', 3.0), tk('imam', 'katanya', 5.4), tk('imam', 'teh,', 6.6), tk('imam', 'kopi.', 8.2); T = l('imam')
 s('imam').update(judul='RUMAH DURIAN MBAH IMAM', judul_pemicu=round(a1 - .3, 2), pil=[pil('NGRINGO · KEC. JATEN', 'biru', round(a1 + .4, 2))], peta=peta(S1['imam'], 15, G(LB['imam'], 1.5)),
