@@ -16087,8 +16087,8 @@
     {
      "jenis": "stiker",
      "teks": "DARI TUGU MUDA|2 KILO AJA",
-     "pemicu": 0.35,
-     "durasi": 2.45,
+     "pemicu": 0.3,
+     "durasi": 1.76,
      "fs": "70|102",
      "x": 540,
      "y": 500,
@@ -18693,7 +18693,7 @@
    "kartu": null,
    "radar": false,
    "judul": "DURIAN KHOLIL",
-   "judul_pemicu": 0.42,
+   "judul_pemicu": 1.55,
    "pil": [
     {
      "teks": "BUBAKAN, MIJEN · TITIK PERKIRAAN",

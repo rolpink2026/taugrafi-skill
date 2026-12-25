@@ -41,6 +41,7 @@ Tiap popup `layar` wajib menulis `"objek"`: `daging`, `buah`, `pohon berbuah`, `
 **Ditolak**: buram, silau, kelamaan, stiker bintang ledakan ("kuno lawas"), judul tak terbaca (pink pucat), mi/bakso yang tidak menggugah, tebak-tebakan yang bocor, tulisan bertumpuk, "Aku sudah petakan" berulang, menahan info, toko es durian di daftar penjual durian.
 - Benda utama harus **langsung dikenali**: durian harus berduri. Lihat di ukuran penuh sebelum render.
 - Benda 3D besar (popup `poster`/`belah`): video lapak yang disetujui baru punya 2–3, dua video terakhir yang dipuji user punya 12–15. Usahakan **≥ 4**: poster, hook, dan ≥ 2 tempat. Tempat yang fotonya lemah selalu dapat benda.
+- Tulisan muncul **bergantian**: stiker pembuka adegan (y 500) harus sudah hilang sebelum judul muncul (y 400). Dicek `cek_gaya.py`, tetapi tetap lihat lembar kontak: kasusnya cuma 0,6–1 detik.
 - Tidak ada yang menimpa tulisan: tanda air pakai `--proyek`; kartu TIM di penutup tidak boleh kena subtitle atau kredit foto; papan sudah turun sebelum kalimat berikutnya mulai.
 
 ## 4. Urutan kerja (jangan dilompati)

@@ -134,6 +134,14 @@ if not G.get('foto_lama'):      # hanya untuk video sebelum 25-12-2026; jangan d
     tb = [q['gambar'] for a in S for q in popup(a, 'layar') if q.get('objek') not in OB]; cek(not tb, f"foto selayar belum ditulis \"objek\" ({' / '.join(OB)}): {', '.join(tb)}. Lihat fotonya; kalau tidak bisa diisi, jangan dipakai")
     nl = sum(q.get('objek') == 'lapak' for a in S for q in popup(a, 'layar')); cek(nl <= 2, f'foto depan lapak {nl} kali, maksimal 2: pilih foto yang duriannya jelas')
     nb = sum(len(popup(a, 'poster', 'belah')) for a in S); cek(nb >= 4, f'benda 3D besar hanya {nb} momen, sebaiknya 4 atau lebih (cari di alat/cari_stiker.py)', awas=True)
+# 7c. stiker tidak menimpa judul adegan (kejadian 25-12-2026: draf Semarang; semua video yang disetujui bersih)
+for a in S:
+    if not a.get('judul') or a.get('judul_t') is None: continue
+    jy = a.get('judul_y') or 400
+    for q in popup(a, 'stiker'):
+        if q.get('penanda'): continue
+        n = len(q['teks'].split('|')); h = sum(([float(x) for x in str(q['fs']).split('|')] * n)[:n]) * .95; tt = min(a['t1'], D['T'] - 3, q['t'] + q['durasi']) - max(a['judul_t'], q['t'])
+        if q['y'] - h / 2 < jy + 42 and q['y'] + h / 2 > jy - 55: cek(tt <= .12, f"adegan {a['i']}: stiker \"{q['teks']}\" menimpa judul \"{a['judul']}\" {tt:.1f} detik: selesaikan stikernya sebelum judul muncul, atau taruh di y 560")
 # 8. penutup
 z = S[-1]; cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
 if ada('selesai.sh'): cek('tanda_air' in open(os.path.join(P, 'selesai.sh'), encoding='utf-8').read(), 'tanda air belum dipasang di selesai.sh')
