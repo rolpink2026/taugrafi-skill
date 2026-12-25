@@ -1,6 +1,6 @@
 # Contoh: Raja Durian Indonesia (Jawa Timur) + kalender panen 7 kabupaten
 
-Varian **data/kalender** dari gaya Jelajah Menyala, untuk satu provinsi. Asal topik: reel taugrafi.id 24-12-2026 (yang dibaca cuma caption dan angkanya); naskah, gambar, dan sudutnya buatan sendiri. Status: draf 2 terkirim 25 Des 2026 (suara gTTS, 132,6 detik, 3.979 frame, −14,0 LUFS, puncak −1,6 dBFS). Menunggu persetujuan user; final memakai suara Siti dan **pembuka diganti** (bukan "Aku sudah petakan" lagi). Draf 1 ditarik karena tahun "3 dari 10" tidak tertulis, musim lato-lato salah, dan Madura tidak ikut garis batas.
+Varian **data/kalender** dari gaya Jelajah Menyala, untuk satu provinsi. Asal topik: reel taugrafi.id 24-12-2026 (yang dibaca cuma caption dan angkanya); naskah, gambar, dan sudutnya buatan sendiri. Status: **FINAL suara Siti** terkirim 25 Des 2026 (134,9 detik, 4.047 frame, −14,1 LUFS, puncak −1,8 dBFS). Draf 1 ditarik karena tahun "3 dari 10" tidak tertulis, musim lato-lato salah, dan Madura tidak ikut garis batas.
 
 - **Angka di layar wajib bersumber.** `fakta.json` → `tempat[].layar` = {tulisan di layar: tautan}. Dengan `3d.jenis_isi: "kalender"`, `cek_gaya.py` menolak tulisan berangka atau berbulan yang tidak ada di situ, dan harga tanpa tahun.
 - **Jangan pakai hitung mundur juara kalau peringkat lengkapnya tidak ada.** Urutan kabupaten 2024/2025 tidak ketemu, jadi susunannya menurut **kalender panen**: lebih berguna dan tidak bisa dibantah.

@@ -26,8 +26,8 @@ Peringkat Jember/Pacitan 2024; "hutan durian terluas se-Asia Tenggara"; durian m
 | Festival batal karena "gagal panen" | panennya anjlok; yang batal KenDuren 2026, kontes duriannya tetap ada |
 | Durian merah "harus" pesan dulu | "mending pesan dulu" |
 
-## Naskah VO (draf 2)
-[ikhtisar] Aku sudah petakan kerajaan durian terbesar di Indonesia! Provinsinya bukan di Sumatra, bukan di Kalimantan, tapi Jawa Timur.
+## Naskah VO (final)
+[ikhtisar] Raja durian Indonesia ada di mana, hayo? Di Sumatra? Bukan. Di Kalimantan? Bukan juga. Jawa Timur!
 [hook] Dua ribu dua empat, hampir tiga dari sepuluh durian Indonesia lahir di sini! Dua ribu dua lima panennya turun, tapi mahkotanya belum lepas.
 [tanya] Terus, bulan ini berburunya ke mana? Nah, panennya gantian, jadi ini kalendernya.
 [nganjuk] November sampai Februari, mulai dari Nganjuk. Di Sawahan, ada desa yang namanya memang Desa Duren! Di Ngetos ada durian Waginem, kata petaninya mirip musang king. Yang unggulan pun, di bawah seratus lima puluh ribu sebuah.
