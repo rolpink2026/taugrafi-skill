@@ -2,7 +2,7 @@
 
 > **Bukan patokan** (masih draf, belum dinilai user). Untuk video baru, contohnya `wonogiri_durian/` dan `karanganyar_durian/`.
 
-Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **DRAF 2, suara gratis** (26 Des 2026).
+Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **DRAF 2, suara gratis** terkirim 26 Des 2026 (151,5 detik, 4.544 frame, −13,9 LUFS, puncak −1,5 dBFS), menunggu penilaian user.
 
 **Kenapa ada draf 2.** Draf 1 memakai 6 foto selayar, benda 3D di tengah video, dan kameranya melompat 9 km karena papan daftar ditaruh di tengah. Kata user: "foto2 di card tempat penjual duriannya kok jadi gak pernah dipakai ya? Yang Wonogiri itu paling bagus, dia lengkap", dan rutenya terputus. Draf 2 mengikuti Wonogiri:
 
