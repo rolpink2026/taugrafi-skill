@@ -44,45 +44,48 @@ def _blok(a):
     """satu blok satu kelas: gambar garis 1 px di ukuran 2x -> jarak Euclid -> ukuran asli (0..255)"""
     from PIL import Image, ImageDraw
     from scipy.ndimage import distance_transform_edt, gaussian_filter
-    Q, bw, bh, pad, mpp = a; M = Image.new("L", (bw, bh), 255); d = ImageDraw.Draw(M)
+    Q, bw, bh, pad, mpp, jarak = a; M = Image.new("L", (bw, bh), 255); d = ImageDraw.Draw(M)
     for q in Q: d.line([tuple(p) for p in q], fill=0, width=1)
     D = gaussian_filter(distance_transform_edt(np.asarray(M)).astype(np.float32), 0.8)
     D = D.reshape(bh // 2, 2, bw // 2, 2).mean((1, 3))[pad:-pad, pad:-pad] * mpp / 2
-    return np.clip(np.round(D / JARAK * 255), 0, 255).astype(np.uint8)
+    return np.clip(np.round(D / jarak * 255), 0, 255).astype(np.uint8)
 
-def raster(L, X0, Y0, X1, Y1, w, h, mpp, blok=1280):
+def raster(L, X0, Y0, X1, Y1, w, h, mpp, blok=1280, jarak=JARAK):
     """jarak (meter) ke jalan terdekat per kelas; dihitung di ukuran 2x per blok supaya tepinya halus"""
-    out = np.full((h, w, 3), 255, np.uint8); pad = int(JARAK / mpp) + 4; S = np.array([w / (X1 - X0), h / (Y1 - Y0)]) * 2; J = []
+    out = np.full((h, w, 3), 255, np.uint8); pad = int(jarak / mpp) + 4; S = np.array([w / (X1 - X0), h / (Y1 - Y0)]) * 2; J = []
     for k in range(3):
         P = [(a - (X0, Y0)) * S for a in L[k]]; B = [(p.min(0), p.max(0)) for p in P]
         for by in range(0, h, blok):
             for bx in range(0, w, blok):
                 x0, y0 = (bx - pad) * 2, (by - pad) * 2; bw, bh = (min(blok, w - bx) + 2 * pad) * 2, (min(blok, h - by) + 2 * pad) * 2
                 Q = [(p - (x0, y0)).astype(np.float32) for p, (a, b) in zip(P, B) if b[0] >= x0 and a[0] <= x0 + bw and b[1] >= y0 and a[1] <= y0 + bh]
-                if Q: J.append((k, bx, by, (Q, bw, bh, pad, mpp)))
+                if Q: J.append((k, bx, by, (Q, bw, bh, pad, mpp, jarak)))
     with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
         for (k, bx, by, _), D in zip(J, ex.map(_blok, [j[3] for j in J])): out[by:by + D.shape[0], bx:bx + D.shape[1], k] = D
     return out
 
-def buat(P, near, far, rinci, lintang):
+def buat(P, near, far, rinci, lintang, luas=None):
+    """luas (opsional, "peta": {"jalan_luas": {"dekat": 9, "jauh": 8, "jarak": 1600}}): untuk satu provinsi atau lebih. Petak vektor zoom rendah (tol, nasional, provinsi)
+    dan jarak yang lebih panjang supaya garisnya tetap terlihat dari ratusan km. Tanpa ini: perilaku lama, petak zoom 14 (satu kabupaten)."""
+    zd, zj, jr = (luas["dekat"], luas["jauh"], float(luas.get("jarak", 1600))) if luas else (14, 12, JARAK); tambah = [zd, zj] if luas else []
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
     cache = P("osm_tiles")
     for e, nama in ((near, "jalan_dekat.png"), (far, "jalan_jauh.png")):
         if e is None: continue
-        tanda = json.dumps([e["z"], e["x0"], e["y0"], e["w"], e["h"], JARAK, [] if e is near else [[r["z"], r["x0"], r["y0"], r["w"], r["h"]] for r in rinci]])
+        tanda = json.dumps([e["z"], e["x0"], e["y0"], e["w"], e["h"], jr, [] if e is near else [[r["z"], r["x0"], r["y0"], r["w"], r["h"]] for r in rinci], *tambah])
         if os.path.exists(P(nama)) and os.path.exists(P(nama + ".tanda")) and open(P(nama + ".tanda")).read() == tanda:      # petanya sama: pakai lagi
-            e["jalan"] = nama; e["jalan_m"] = JARAK; continue
+            e["jalan"] = nama; e["jalan_m"] = jr; continue
         n = 2 ** e["z"]; X0, Y0, X1, Y1 = e["x0"] / n, e["y0"] / n, e["x1"] / n, e["y1"] / n
         mpp = 40075016.686 * math.cos(math.radians(lintang)) * (X1 - X0) / e["w"]
-        if e is near: G = raster(petak(14, X0, Y0, X1, Y1, cache), X0, Y0, X1, Y1, e["w"], e["h"], mpp)
+        if e is near: G = raster(petak(zd, X0, Y0, X1, Y1, cache), X0, Y0, X1, Y1, e["w"], e["h"], mpp, jarak=jr)
         else:
-            G = raster(petak(12, X0, Y0, X1, Y1, cache), X0, Y0, X1, Y1, e["w"], e["h"], mpp)
+            G = raster(petak(zj, X0, Y0, X1, Y1, cache), X0, Y0, X1, Y1, e["w"], e["h"], mpp, jarak=jr)
             for r in [r for r in rinci if r["z"] >= 16]:      # di petak rinci: data lengkap sampai gang
                 m = 2 ** r["z"]; q = [max(0, int((r["x0"] / m - X0) / (X1 - X0) * e["w"])), max(0, int((r["y0"] / m - Y0) / (Y1 - Y0) * e["h"])),
                                       min(e["w"], int((r["x1"] / m - X0) / (X1 - X0) * e["w"])), min(e["h"], int((r["y1"] / m - Y0) / (Y1 - Y0) * e["h"]))]
                 if q[2] - q[0] < 8 or q[3] - q[1] < 8: continue
                 bx = [X0 + (X1 - X0) * q[0] / e["w"], Y0 + (Y1 - Y0) * q[1] / e["h"], X0 + (X1 - X0) * q[2] / e["w"], Y0 + (Y1 - Y0) * q[3] / e["h"]]
                 G[q[1]:q[3], q[0]:q[2]] = raster(petak(14, *bx, cache), *bx, q[2] - q[0], q[3] - q[1], mpp)
-        Image.fromarray(G).save(P(nama), compress_level=3); e["jalan"] = nama; e["jalan_m"] = JARAK; open(P(nama + ".tanda"), "w").write(tanda)
+        Image.fromarray(G).save(P(nama), compress_level=3); e["jalan"] = nama; e["jalan_m"] = jr; open(P(nama + ".tanda"), "w").write(tanda)
         print(f"jalan putih {nama}: {e['w']}x{e['h']}, {mpp:.1f} m/px, tertutup jalan besar {np.mean(G[..., 0] < 20) * 100:.1f}%, sedang {np.mean(G[..., 1] < 20) * 100:.1f}%, kecil {np.mean(G[..., 2] < 20) * 100:.1f}%")

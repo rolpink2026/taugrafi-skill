@@ -1,0 +1,61 @@
+{
+ "sinar_warna": [
+  "#e9b8ff",
+  "#8a35c8",
+  "#34105e",
+  "rgba(34,6,70,0.45)"
+ ],
+ "pusat_sinar": 1150,
+ "lencana": "DATA BPS 2025",
+ "lencana_y": 258,
+ "baris": [
+  {
+   "teks": "RAJA",
+   "warna": "oranye",
+   "fs": 290,
+   "y": 425
+  },
+  {
+   "teks": "DURIAN",
+   "warna": "krem",
+   "fs": 255,
+   "y": 665
+  },
+  {
+   "teks": "INDONESIA",
+   "warna": "merah",
+   "fs": 170,
+   "y": 860
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/raja_stiker.png",
+   "x": 540,
+   "y": 1290,
+   "lebar": 470,
+   "rot": -0.02
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "BUKAN SUMATRA!",
+   "warna": "biru",
+   "fs": 62,
+   "x": 235,
+   "y": 1080,
+   "rot": -0.12,
+   "lebar": 410
+  },
+  {
+   "teks": "TERUS MANA?",
+   "warna": "kuning",
+   "fs": 125,
+   "x": 540,
+   "y": 1635,
+   "rot": -0.03,
+   "lebar": 900
+  }
+ ]
+}

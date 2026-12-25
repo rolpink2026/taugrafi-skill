@@ -181,7 +181,7 @@ for e in rinci:
 if rinci: print("citra rinci:", ", ".join(f"{e['img'].split('/')[-1]} z{e['z']}" for e in rinci))
 if pk.get("jalan_putih"):      # garis jalan putih transparan (opsional), lihat jalan_putih.py
     import jalan_putih
-    jalan_putih.buat(P, near, far if far is not near else None, rinci, float(np.mean([math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * near[k] / 2 ** near["z"])))) for k in ("y0", "y1")])))
+    jalan_putih.buat(P, near, far if far is not near else None, rinci, float(np.mean([math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * near[k] / 2 ** near["z"])))) for k in ("y0", "y1")])), pk.get("jalan_luas"))
 
 # ------------------------------------------------------------------ wilayah (cincin terluar terbesar, disederhanakan)
 def rings_of(g):

@@ -413,3 +413,9 @@ Mengulang hanya sambungannya: tambah `--pakai-cuplikan`. Hasil sudah dikompres u
 - Kalimat intro harus selesai sebelum transisi (jendela ±6 detik → VO maks ±4,8 detik).
 - Pin berdempetan di ikhtisar: beri `nama` pada `gelembung` (namanya tampil di bawah foto, label kecil pinnya disembunyikan) dan `"label": false` di `gumpalan` (label besarnya mati).
 - Posisi pin di layar: `node render3d.mjs <proyek> --posisi "NAMA PIN" --detik 29.2`.
+
+## Tambahan opsional 25-12-2026 (tanpa kunci ini, video lama sama persis)
+- `peta.jalan_luas: {"dekat": 8, "jauh": 7, "jarak": 1800}`: garis jalan putih untuk satu provinsi atau lebih. `dekat`/`jauh` = zoom petak jalan, `jarak` = jangkauan garis dalam meter.
+- `peta.area.jangkau: 32` (km, bawaan 4): jangkauan cahaya area menyala; isi ±0,16 × jari-jari wilayah untuk skala provinsi.
+- Popup `kilat`, tiap baris: `kanan` (tulisan besar merah) dan `kanan_kecil`, pengganti bintang, mis. harga dan tahunnya.
+- Popup `poster` dengan `sinar: false`, `kecil: 99`, `baris: []`: benda berlatar transparan di atas peta, bisa `ketuk: [detik, …]`.

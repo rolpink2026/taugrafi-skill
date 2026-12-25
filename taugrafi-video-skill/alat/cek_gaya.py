@@ -8,6 +8,7 @@ D, SB, VO = J('proyek3d.json'), J('storyboard.json'), J('scenes_vo.json'); G, PT
 def cek(b, t, awas=False):
     if b: N['ok'] += 1
     else: (AWAS if awas else SALAH).append(t)
+KAL = G.get('jenis_isi') == 'kalender'      # varian data/kalender (bukan daftar lapak): angka dibuktikan lewat fakta.json tempat[].layar = {tulisan di layar: sumber}
 AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json')))['gaya']['jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
 for k, v in AC.items():
@@ -17,9 +18,9 @@ kota = {k for k in PT['penanda'] if not re.match(r'\d+ · ', k)}; TT = [k for k 
 # 2. pembuka
 a0 = S[0]; ps = popup(a0, 'poster'); cek(ps, 'adegan 0 tidak punya poster pembuka')
 if ps:
-    p = ps[0]; m = re.match(r'(\d+) TITIK', p['baris'][0]['teks']); cek(p['t'] <= -.7, 'poster belum terisi di frame pertama (pemicu harus -1,25)'); cek(m and int(m[1]) == n, f"poster menulis \"{p['baris'][0]['teks']}\", padahal pin tempat ada {n}"); cek(p.get('lencana'), 'poster tanpa lencana'); cek(len(p['baris']) == 3, 'poster harus 3 baris')
+    p = ps[0]; m = re.match(r'(\d+) TITIK', p['baris'][0]['teks']); cek(p['t'] <= -.7, 'poster belum terisi di frame pertama (pemicu harus -1,25)'); cek(KAL or m and int(m[1]) == n, f"poster menulis \"{p['baris'][0]['teks']}\", padahal pin tempat ada {n}"); cek(p.get('lencana'), 'poster tanpa lencana'); cek(len(p['baris']) == 3, 'poster harus 3 baris')
 cek(VO[0][1].startswith('Aku sudah petakan'), 'kalimat pertama harus dibuka "Aku sudah petakan …"'); cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
-jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
+jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
 # 3. hook
 hk = [q for a in S[1:3] for q in popup(a, 'belah')]; cek(hk and hk[0].get('poster') and hk[0].get('masuk') == 'lingkaran', 'hook harus belah + poster hidup, masuk lingkaran')
 # 3b. pembuka cepat (permintaan user 24-12-2026: "pemirsa saya suka efek langsung pas pin nancap"). Contoh lama yang sudah final: "3d": {"waktu_lama": true}
@@ -54,7 +55,12 @@ for a, f in kartu:
         elif re.search(r'\d\d\.\d\d', t): cek(any(re.search(r'\d\d\.\d\d', t)[0] in v for v in (x['jam'] or {}).values()), f"{f['nama']}: jam \"{t}\" tidak ada di fakta")
         if '24 jam' in t: cek(any('24 jam' in v for v in (x['jam'] or {}).values()), f"{f['nama']}: 24 jam tidak ada di fakta")
     if x.get('perkiraan'): cek(any('perkiraan' in b['teks'].lower() for b in f.get('baris') or []), f"{f['nama']}: titiknya perkiraan, harus ditulis di kartu")
-for q in papan:      # papan daftar (versi pendek): nomor = nomor pin, angka dan jam = fakta
+if KAL and FK:
+    LY = {k: v for x in FK for k, v in x['layar'].items()}; cek(all(LY.values()), 'fakta.json: ada tulisan layar tanpa sumber')
+    TL = [b['teks'] for _, f in kartu for b in f.get('baris') or []] + [t for q in papan for t in (q['nama'], q.get('kanan'), q.get('kanan_kecil')) if t] + [q['teks'] for a in S for q in a.get('pil') or []] + [p['teks'].replace('|', ' ') for a in S for p in popup(a, 'stiker')]
+    for t in TL: cek(not re.search(r'\d|Jan|Feb|Mar|Apr|Jun|Nov|Des|PANEN', t) or t in LY, f'tulisan layar "{t}" belum ada sumbernya di fakta.json')
+    for q in papan: cek(re.search(r'20[12]\d', q.get('kanan_kecil') or ''), f"papan {q['nama']}: harga tanpa tahun")
+for q in [] if KAL else papan:      # papan daftar (versi pendek): nomor = nomor pin, angka dan jam = fakta
     m = re.match(r'(\d+) · ', q['nama']); pin = next((PT['penanda'][k]['lonlat'] for k in TT if m and k.startswith(m[0])), None); cek(pin, f"papan daftar: \"{q['nama']}\" tidak punya nomor pin yang cocok")
     if not (FK and pin): continue
     d = lambda x: math.hypot((x['koordinat'][1] - pin[0]) * 110.3, (x['koordinat'][0] - pin[1]) * 110.6) * 1000 if x.get('koordinat') else 9e9; x = min(FK, key=d); J_ = (x['jam'] or {}).values()
@@ -103,7 +109,7 @@ for a in S:
     for q in popup(a, 'layar'):
         if ada(q['gambar']) and not q.get('utuh'): w, h = Image.open(os.path.join(P, q['gambar'])).size; cek(min(w, h * 9 / 16) >= 600, f"{q['gambar']} terlalu kecil untuk selayar ({min(w, h * 9 / 16):.0f} px, min 600)")
 # 8. penutup
-z = S[-1]; cek(popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
+z = S[-1]; cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
 if ada('selesai.sh'): cek('tanda_air' in open(os.path.join(P, 'selesai.sh')).read(), 'tanda air belum dipasang di selesai.sh')
 if ds:
     for x in FK or []:
