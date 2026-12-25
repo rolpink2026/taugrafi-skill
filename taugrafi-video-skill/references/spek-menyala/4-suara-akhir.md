@@ -32,7 +32,7 @@ Berkas relatif dari `alat/`; `proyek:` = berkas di folder proyek Wonogiri (`cont
 | Hal | Nilai | Sumber |
 |---|---|---|
 | Siti (cewek dewasa; ceria, narator iklan) | `TTS_PROFIL=siti_ceria`, voice_id b441c4fd-4910-4c55-ae56-f0291057e2cc, speed 1,25, emosi per adegan di `emosi.json` (bawaan happy). Dipakai di Karanganyar versi pendek, permintaan user 24-12-2026 "suara female selain citra" | `suara_profil.json` |
-| Galang (cowok) | `TTS_PROFIL=galang_dokumenter`, speed 1,12. Dipakai di Karanganyar versi panjang | `suara_profil.json` |
+| Galang (cowok) | `TTS_PROFIL=galang_dokumenter`, speed 1,12. Dipakai di Karanganyar versi panjang dan Malang. Sejak 25-12-2026 final hanya Siti atau Citra, kecuali user meminta Galang | `suara_profil.json` |
 | Suara Indonesia di Cartesia (dicek 24-12-2026) | cewek: Citra, Siti, Safira, Ratna, Risa, Intan, Anisa; cowok: Galang saja. Selain Citra dan Siti, suara ceweknya bernada layanan pelanggan | daftar suara Cartesia |
 | Siti lebih pelan dari Citra dan Galang | pada speed 1,12 cuma 1,9-2,2 kata/detik dan jeda komanya 0,34-0,40 dtk. **Jangan rekam ulang**: rapatkan dengan `rakit.py` (jeda dalam kalimat > 0,20 dtk jadi 0,15; jeda antarkalimat ? 0,36, . dan ! 0,28; tempo per adegan 1,05-1,12 di `tempo.json`). Hasil 2,2-2,7 kata/detik | `contoh/karanganyar_durian/pendek/rakit.py` |
 | Waktu kata bisa salah diam-diam | whisper pernah menaruh satu kalimat penuh di detik 0 (baris Pak Narto, terjadi pada Galang dan Siti). Sesudah suara final, jalankan `ukur_kalimat.py`: mengukur per kalimat dan menampilkan kata yang beda > 0,3 dtk; `--pakai <adegan,…>` memasang hasilnya. Sesudah itu siapkan3d.py dulu, baru ulang.sh dua kali | `contoh/karanganyar_durian/pendek/ukur_kalimat.py` |
