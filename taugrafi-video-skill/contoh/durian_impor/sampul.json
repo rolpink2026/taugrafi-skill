@@ -1,0 +1,4 @@
+{"sinar_warna":["#d8f7b0","#2f9e44","#0b3d1c","rgba(4,40,16,0.45)"],"pusat_sinar":1180,"lencana":"6 JENIS + BELINYA DI MANA","lencana_y":230,
+"baris":[{"teks":"DURIAN","warna":"krem","fs":262,"y":400},{"teks":"IMPOR","warna":"oranye","fs":300,"y":640},{"teks":"WORTH IT?","warna":"merah","fs":190,"y":855}],
+"gambar":[{"gambar":"foto/boling_stiker.png","x":215,"y":1240,"lebar":400,"rot":-0.08},{"gambar":"foto/bantal_stiker.png","x":850,"y":1235,"lebar":420,"rot":0.07},{"gambar":"foto/bintang_stiker.png","x":540,"y":1330,"lebar":600,"rot":-0.02}],"bulat":[],
+"stiker":[{"teks":"500 RIBU/KG?!","warna":"kuning","fs":120,"x":540,"y":1660,"rot":-0.03,"lebar":900}]}

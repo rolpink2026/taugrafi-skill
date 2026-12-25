@@ -66,7 +66,7 @@ if KAL and FK:
     LY = {k: v for x in FK for k, v in x['layar'].items()}; cek(all(LY.values()), 'fakta.json: ada tulisan layar tanpa sumber')
     TL = [b['teks'] for _, f in kartu for b in f.get('baris') or []] + [t for q in papan for t in (q['nama'], q.get('kanan'), q.get('kanan_kecil')) if t] + [q['teks'] for a in S for q in a.get('pil') or []] + [p['teks'].replace('|', ' ') for a in S for p in popup(a, 'stiker')]
     for t in TL: cek(not re.search(r'\d|Jan|Feb|Mar|Apr|Jun|Nov|Des|PANEN', t) or t in LY, f'tulisan layar "{t}" belum ada sumbernya di fakta.json')
-    for q in papan: cek(re.search(r'20[12]\d', q.get('kanan_kecil') or ''), f"papan {q['nama']}: harga tanpa tahun")
+    for q in papan: cek('Rp' not in (q.get('kanan') or '') or re.search(r'20[12]\d', q.get('kanan_kecil') or ''), f"papan {q['nama']}: harga tanpa tahun")
 for q in [] if KAL else papan:      # papan daftar (versi pendek): nomor = nomor pin, angka dan jam = fakta
     m = re.match(r'(\d+) · ', q['nama']); pin = next((PT['penanda'][k]['lonlat'] for k in TT if m and k.startswith(m[0])), None); cek(pin, f"papan daftar: \"{q['nama']}\" tidak punya nomor pin yang cocok")
     if not (FK and pin): continue

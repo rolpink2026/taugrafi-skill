@@ -1,0 +1,93 @@
+{
+ "dibaca": "25 Desember 2026",
+ "tempat": [
+  {
+   "nama": "monthong",
+   "koordinat": [
+    12.61,
+    102.12
+   ],
+   "rating": null,
+   "ulasan": null,
+   "jam": {},
+   "sumber": "contoh/25-data-durian-impor.md",
+   "layar": {
+    "Beku ±Rp190 rb/450 g · 2026": "https://biggo.id/s/durian%20thailand%20frozen"
+   }
+  },
+  {
+   "nama": "musangking",
+   "koordinat": [
+    5.55,
+    102.07
+   ],
+   "rating": null,
+   "ulasan": null,
+   "jam": {},
+   "sumber": "contoh/25-data-durian-impor.md",
+   "layar": {
+    "Rp250–500 ribu/kg · 2026": "Musang King impor segar utuh, kisaran penjual dan media akhir 2025-2026: https://warnadurian.id/durian/import/ + https://cicipdurian.id/musang-king",
+    "MALAYSIA 40 RIBUAN/KG": "https://food.detik.com/info-kuliner/d-8292737/harga-durian-musang-king-anjlok-kini-cuma-rp-40-ribu-sekilo (akhir Des 2025, sekitar RM10 = Rp41.000 per kg)",
+    "HARGA DI SANA, AKHIR DES 2025": "https://food.detik.com/info-kuliner/d-8292737/harga-durian-musang-king-anjlok-kini-cuma-rp-40-ribu-sekilo (akhir Des 2025, sekitar RM10 = Rp41.000 per kg)",
+    "DI SINI BISA 500 RIBU/KG!": "https://warnadurian.id/durian/import/",
+    "MUSANG KING IMPOR · 2026": "https://warnadurian.id/durian/import/"
+   }
+  },
+  {
+   "nama": "blackthorn",
+   "koordinat": [
+    5.223,
+    100.494
+   ],
+   "rating": null,
+   "ulasan": null,
+   "jam": {},
+   "sumber": "contoh/25-data-durian-impor.md",
+   "layar": {
+    "Rp270–490 ribu/kg · 2026": "https://warnadurian.id/durian/import/"
+   }
+  },
+  {
+   "nama": "tekka",
+   "koordinat": [
+    2.82,
+    101.5
+   ],
+   "rating": null,
+   "ulasan": null,
+   "jam": {},
+   "sumber": "contoh/25-data-durian-impor.md",
+   "layar": {
+    "6 DURIAN IMPOR LAYAK DICOBA": "jumlah varietas di video ini"
+   }
+  },
+  {
+   "nama": "masmuar",
+   "koordinat": [
+    2.06,
+    102.6
+   ],
+   "rating": null,
+   "ulasan": null,
+   "jam": {},
+   "sumber": "contoh/25-data-durian-impor.md",
+   "layar": {
+    "Rp190–350 ribu/kg · 2026": "https://cicipdurian.id/masmuar"
+   }
+  },
+  {
+   "nama": "udangmerah",
+   "koordinat": [
+    5.35,
+    100.235
+   ],
+   "rating": null,
+   "ulasan": null,
+   "jam": {},
+   "sumber": "contoh/25-data-durian-impor.md",
+   "layar": {
+    "Rp350–480 ribu/kg · 2026": "https://warnadurian.id/durian/import/"
+   }
+  }
+ ]
+}
