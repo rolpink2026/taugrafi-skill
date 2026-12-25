@@ -1,0 +1,60 @@
+{
+ "sinar_warna": [
+  "#a8f0ff",
+  "#1fa8e8",
+  "#0a4a94",
+  "rgba(4,40,90,0.42)"
+ ],
+ "pusat_sinar": 1150,
+ "lencana": "BUKAN ES DURIAN!",
+ "lencana_y": 262,
+ "baris": [
+  {
+   "teks": "14 TITIK",
+   "warna": "oranye",
+   "fs": 250,
+   "y": 420
+  },
+  {
+   "teks": "DURIAN",
+   "warna": "krem",
+   "fs": 262,
+   "y": 645
+  },
+  {
+   "teks": "DI MALANG!",
+   "warna": "merah",
+   "fs": 165,
+   "y": 845
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/renang_stiker.png",
+   "x": 540,
+   "y": 1235,
+   "lebar": 780,
+   "rot": -0.03
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "BYUR!",
+   "warna": "biru",
+   "fs": 105,
+   "x": 905,
+   "y": 1000,
+   "rot": 0.12
+  },
+  {
+   "teks": "KOK ADA KOLAMNYA?!",
+   "warna": "kuning",
+   "fs": 112,
+   "x": 540,
+   "y": 1615,
+   "rot": -0.03,
+   "lebar": 1000
+  }
+ ]
+}

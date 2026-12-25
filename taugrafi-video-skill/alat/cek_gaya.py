@@ -34,7 +34,7 @@ AR = PT.get('area'); cek(AR, 'peta.area (kecamatan menyala) tidak ada')
 if AR:
     KG = {f['properties']['nama']: shape(f['geometry']) for f in J(SB['peta']['area']['berkas'])['features']}; IS = {x['nama']: x for x in AR['isi']}
     for k in TT:
-        o, l = PT['penanda'][k]['lonlat']; di = next((q for q, g in KG.items() if g.contains(Point(o, l))), None); cek(di in IS, f'{k} ada di kecamatan {di}, tetapi kecamatan itu tidak menyala')
+        o, l = PT['penanda'][k]['lonlat']; di = next((q for q in IS if q in KG and KG[q].contains(Point(o, l))), None) or next((q for q, g in KG.items() if g.contains(Point(o, l))), None); cek(di in IS, f'{k} ada di kecamatan {di}, tetapi kecamatan itu tidak menyala')
         if di in IS: cek(IS[di]['warna'] == PT['penanda'][k]['warna'], f"{k}: warna pin {PT['penanda'][k]['warna']} beda dengan warna kecamatan {di} ({IS[di]['warna']})")
     for x in AR['isi']: cek(any(y['t'] < a0['t1'] for y in x['nyala']), f"{x['nama']} tidak menyala di pembuka"); cek(any(y['t1'] >= S[-1]['t1'] - .1 for y in x['nyala']), f"{x['nama']} tidak menyala di penutup"); cek(len(x['nyala']) >= 3, f"{x['nama']} tidak menyala saat kamera ke sana")
 # 5. angka kartu harus sama dengan fakta.json
@@ -60,7 +60,8 @@ for q in papan:      # papan daftar (versi pendek): nomor = nomor pin, angka dan
     d = lambda x: math.hypot((x['koordinat'][1] - pin[0]) * 110.3, (x['koordinat'][0] - pin[1]) * 110.6) * 1000 if x.get('koordinat') else 9e9; x = min(FK, key=d); J_ = (x['jam'] or {}).values()
     cek(d(x) < 60 and q.get('rating') == x['rating'] and q.get('ulasan') == x['ulasan'], f"papan daftar {q['nama']}: {q.get('rating')}/{q.get('ulasan')}, fakta {x['rating']}/{x['ulasan']}"); t = q.get('jam') or ''
     cek(not t or any(t == v.replace('-', '–') for v in J_) or '24 jam' in t and any('24 jam' in v for v in J_), f"papan daftar {q['nama']}: jam \"{t}\" tidak ada di fakta")
-if papan: b = max(p['t'] + p['durasi'] - max(q['t'] for q in p['isi']) for a in S for p in popup(a, 'kilat')); cek(b >= 3, f'papan daftar lengkap cuma {b:.1f} detik (minimal 3, supaya sempat di-screenshot)')
+for a in S if papan else []:      # tiap papan (boleh lebih dari satu) harus sempat dibaca setelah lengkap
+    for p in popup(a, 'kilat'): b = p['t'] + p['durasi'] - max(q['t'] for q in p['isi']); cek(b >= 3, f"papan daftar \"{p.get('judul')}\" lengkap cuma {b:.1f} detik (minimal 3, supaya sempat di-screenshot)")
 for x in FK or []: cek(x.get('sumber'), f"fakta {x['nama']} tanpa sumber")
 # 5b. tulisan kecil di kartu tidak boleh terpotong jadi "…" (ruangnya dihitung sama dengan mesin: hamparan.js info())
 HF = next((f for f in (os.path.join(P, 'fonts/Poppins-SemiBold.ttf'),) if os.path.exists(f)), None); cek(HF, 'fonts/Poppins-SemiBold.ttf tidak ada di proyek: panjang tulisan kartu tidak bisa diukur', awas=True)

@@ -188,3 +188,11 @@ Berkas relatif dari `alat/`; `proyek:` = berkas di folder proyek Wonogiri (`cont
 |---|---|---|
 | Lapisan 3D dari bawah ke atas | Dua rombongan. (1) Padat dulu: langit (-1), peta jauh (0), pin (8), bulatan putih pin (9). (2) Lalu tembus pandang: peta dekat (1), pendar garis dan awan (5), garis batas dan rute (6), kilatan batas, tirai, sinar pin, pendar pin (7), kepala garis batas (8), kepala rute dan debu (9). Pin tetap terlihat karena menulis kedalaman; tirai, sinar, dan pendar yang ada di depan pin menambah cahaya di atas pin | `sangar/web/lapisan.js` baris 34, 51-53, 76, 79, 119, 173 |
 | Urutan olah gambar 3D | gambar 3D, blur gerak, tilt-shift (0), kartu 3D, bloom, keluaran warna, warna akhir + vinyet; sesudah itu baru teks dan gambar 2D di atasnya | `sangar/web/main.js` baris 57-65, 164, 178 |
+
+## Wilayah lebih luas dari contoh (dicatat dari Malang, 25-12-2026)
+| Hal | Nilai | Sumber |
+|---|---|---|
+| Ukuran relatif | pin, riak, dan batas kamera dikali jari-jari wilayah R = 0,85 × titik batas terjauh dari pusat. Karanganyar R 24,8 km, Malang R 48,7 km | `sangar/web/peta.js` baris 18-24 |
+| Cara menyamakan | kalikan `pin_min` 0,005, `riak_skala` 0,018, `riak_lebar` 0,0005, `kamera_min` 0,012, `pin_sembunyi_dekat` 0,035, dan `gumpal` 0,022 dengan 24,8 / R, lalu daftarkan namanya di `3d.peningkatan` | `contoh/malang_durian/buat_storyboard.py` |
+| Area menyala | maksimal 8. Gabungkan kecamatan bertetangga jadi satu poligon bernama sendiri | `sangar/area_peta.py`, `contoh/malang_durian/data/gabung.py` |
+| Turun atau naik jauh | geser posisi hanya saat kamera tinggi: turun = selesai di 55% waktu, naik = mulai di 45% | `naik_turun` di contoh Malang |

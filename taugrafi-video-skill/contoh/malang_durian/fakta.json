@@ -1,0 +1,347 @@
+{
+ "dibaca": "25 Desember 2026",
+ "tempat": [
+  {
+   "nama": "Happy Durian - Durian Coffee and Eatery",
+   "jenis": "Restoran",
+   "rating": 4.4,
+   "ulasan": 3339,
+   "alamat": "Jl. Cerme No.1, Karangduren, Kendalpayak, Kec. Pakisaji, Kabupaten Malang, Jawa Timur 65162",
+   "jam": {
+    "Jumat": "13.00–21.00",
+    "Sabtu": "10.00–21.00",
+    "Minggu": "10.00–21.00",
+    "Senin": "10.00–21.00",
+    "Selasa": "10.00–21.00",
+    "Rabu": "10.00–21.00",
+    "Kamis": "10.00–21.00"
+   },
+   "koordinat": [
+    -8.0649472,
+    112.617872
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Perkebunan Durian Montong",
+   "jenis": "Perkebunan Pohon",
+   "rating": 4.1,
+   "ulasan": 69,
+   "alamat": "Jl. Raya Mendalanwangi",
+   "jam": null,
+   "koordinat": [
+    -8.0322372,
+    112.5980046
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Van Durian Malang",
+   "jenis": "Grosir Buah",
+   "rating": 4.9,
+   "ulasan": 42,
+   "alamat": "Jl. Villa Bukit Sengkaling Aj No.9",
+   "jam": null,
+   "koordinat": [
+    -7.9258003,
+    112.5841073
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Kamulyan Durian",
+   "jenis": "Toko",
+   "rating": 4.5,
+   "ulasan": 294,
+   "alamat": "depan pak Dhe kopi, Jl. Saxophone, Tunggulwulung, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+   "jam": {
+    "Jumat": "10.00–21.00",
+    "Sabtu": "10.00–21.00",
+    "Minggu": "10.00–21.00",
+    "Senin": "10.00–21.00",
+    "Selasa": "10.00–21.00",
+    "Rabu": "10.00–21.00",
+    "Kamis": "10.00–21.00"
+   },
+   "koordinat": [
+    -7.929685,
+    112.6087736
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "OG Durian",
+   "jenis": "Tujuan Wisata",
+   "rating": 4.6,
+   "ulasan": 84,
+   "alamat": "Jl. Masjid Nurul Huda",
+   "jam": null,
+   "koordinat": [
+    -8.1306309,
+    112.663318
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Kebun Bibit Buah Durian(ꦏꦼꦧꦸꦤ꧀ꦧꦶꦧꦶꦠ꧀ꦢꦸꦫꦺꦤ꧀)",
+   "jenis": "Kebun Buah",
+   "rating": 4.7,
+   "ulasan": 71,
+   "alamat": "WHX5+9M3, Jl. Blau Sel.",
+   "jam": null,
+   "koordinat": [
+    -8.051606,
+    112.5591769
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "KAMULYAN DURIAN 2",
+   "jenis": "Restoran",
+   "rating": 4.6,
+   "ulasan": 100,
+   "alamat": "Jl. Pulau Mas No.18, Kepuh Utara, Kepuharjo, Kec. Karang Ploso, Kabupaten Malang, Jawa Timur 65152",
+   "jam": {
+    "Jumat": "10.00–21.00",
+    "Sabtu": "10.00–21.00",
+    "Minggu": "10.00–21.00",
+    "Senin": "10.00–21.00",
+    "Selasa": "10.00–21.00",
+    "Rabu": "10.00–21.00",
+    "Kamis": "10.00–21.00"
+   },
+   "koordinat": [
+    -7.9060532,
+    112.6211587
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Rumah Durian Simon",
+   "jenis": "Toko Buah dan Sayuran",
+   "rating": 4.1,
+   "ulasan": 224,
+   "alamat": "59H8+WP9, Jalan Raya",
+   "jam": null,
+   "koordinat": [
+    -7.8202028,
+    112.3668595
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Durian Mas Bur",
+   "jenis": "Toko Buah dan Sayur",
+   "rating": 5.0,
+   "ulasan": 90,
+   "alamat": "Jl. Kertosentono No.65, Ketawanggede, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145",
+   "jam": null,
+   "koordinat": [
+    -7.9484897,
+    112.6097939
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Rumah Durian Bunda Finn's",
+   "jenis": "Grosir buah",
+   "rating": 5.0,
+   "ulasan": 25,
+   "alamat": "Jl. Raya Sumbersekar No.20, RT.05/RW.02",
+   "jam": null,
+   "koordinat": [
+    -7.9214542,
+    112.5688912
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Happy Durian - Balaikota",
+   "jenis": "Pengolahan Buah dan Sayuran",
+   "rating": 4.8,
+   "ulasan": 298,
+   "alamat": "Jl. Gajahmada No.10, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+   "jam": {
+    "Jumat": "13.00–20.00",
+    "Sabtu": "10.00–20.00",
+    "Minggu": "10.00–20.00",
+    "Senin": "10.00–20.00",
+    "Selasa": "10.00–20.00",
+    "Rabu": "10.00–20.00",
+    "Kamis": "10.00–20.00"
+   },
+   "koordinat": [
+    -7.9793368,
+    112.6357558
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Durian.Harummlg",
+   "jenis": "Toko",
+   "rating": 5.0,
+   "ulasan": 52,
+   "alamat": "Perum D'Rich Garden Blok RG2 No A24",
+   "jam": null,
+   "koordinat": [
+    -8.0071699,
+    112.6691735
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Duren Druju Pak Mukhlas",
+   "jenis": "Toko Buah dan Sayuran",
+   "rating": 4.7,
+   "ulasan": 68,
+   "alamat": "58G7+R8F, Dusun Druju",
+   "jam": null,
+   "koordinat": [
+    -7.8230062,
+    112.3132331
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Durian Roll Premium",
+   "jenis": "Toko makanan beku",
+   "rating": 5.0,
+   "ulasan": 80,
+   "alamat": "Jl. Sekargadung No.16B",
+   "jam": null,
+   "koordinat": [
+    -7.9112607,
+    112.6558062
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Rumah Durian Cak Ran",
+   "jenis": "Kafe",
+   "rating": 4.3,
+   "ulasan": 106,
+   "alamat": "689Q+264, Jl. Raya Kasembon",
+   "jam": null,
+   "koordinat": [
+    -7.7824768,
+    112.3380733
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Es Teller Durian 354",
+   "jenis": "Restoran",
+   "rating": 4.7,
+   "ulasan": 756,
+   "alamat": "Jl. Diponegoro No.48, Banjartengah, Sumbersekar, Kec. Dau, Kabupaten Malang, Jawa Timur 65151",
+   "jam": {
+    "Jumat": "11.00–16.00",
+    "Sabtu": "11.00–16.00",
+    "Minggu": "Tutup",
+    "Senin": "Tutup",
+    "Selasa": "11.00–16.00",
+    "Rabu": "11.00–16.00",
+    "Kamis": "11.00–16.00"
+   },
+   "koordinat": [
+    -7.9144274,
+    112.5625213
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Rumah Durian Mas Arya",
+   "jenis": "Pertanian",
+   "rating": 4.5,
+   "ulasan": 56,
+   "alamat": "2QP8+XR9",
+   "jam": null,
+   "koordinat": [
+    -7.9624301,
+    112.7671175
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Sam Sigit Duren",
+   "jenis": "Toko Buah Kering",
+   "rating": 2.5,
+   "ulasan": 97,
+   "alamat": "2JPR+3R3, Jl. Bedadung",
+   "jam": null,
+   "koordinat": [
+    -7.964865,
+    112.6420374
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Istana Buah Durian",
+   "jenis": "Kafe",
+   "rating": 4.4,
+   "ulasan": 61,
+   "alamat": "4CH6+X5Q",
+   "jam": null,
+   "koordinat": [
+    -7.8700448,
+    112.4104909
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Gusdurian Malang Sulfat",
+   "jenis": "Toko grosir buah dan sayur",
+   "rating": 3.9,
+   "ulasan": 199,
+   "alamat": "Jl. Sulfat No.Kav 4 Ruko No 90A",
+   "jam": null,
+   "koordinat": [
+    -7.9607154,
+    112.6508413
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  },
+  {
+   "nama": "Es Teler Durian (ETD) Mondoroko",
+   "jenis": "Toko Es Krim",
+   "rating": 4.4,
+   "ulasan": 653,
+   "alamat": "Jl. Raya Mondoroko No.43, Mondoroko, Banjararum, Kec. Singosari, Kabupaten Malang, Jawa Timur 65153",
+   "jam": {
+    "Jumat": "09.00–17.00",
+    "Sabtu": "09.00–17.00",
+    "Minggu": "09.00–17.00",
+    "Senin": "09.00–17.00",
+    "Selasa": "09.00–17.00",
+    "Rabu": "09.00–17.00",
+    "Kamis": "09.00–17.00"
+   },
+   "koordinat": [
+    -7.90604,
+    112.660127
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "25 Desember 2026"
+  }
+ ]
+}
