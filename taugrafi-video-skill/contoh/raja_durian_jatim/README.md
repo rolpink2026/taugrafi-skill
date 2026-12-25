@@ -15,3 +15,5 @@ Varian **data/kalender** dari gaya Jelajah Menyala, untuk satu provinsi. Asal to
 - **Pulau terpisah dalam satu batas**: mesin cuma menerima satu cincin, jadi Madura disambung koridor tipis di Suramadu (`data/batas.py`).
 - **Papan kalender diurutkan menurut bulan mulai panen**, bukan nomor pin.
 - **Benda hook ≤ 4 detik**: kalau kalimatnya lebih panjang, mulai bendanya sesudah tahun disebut (`pemicu 0.68`, `iris` dihitung dari pemicu).
+- **Pembuka tebak-tebakan**: kamera mulai 4.700 km di atas Indonesia, lima pin "?" jatuh sebelum detik 2, "DI SUMATRA? BUKAN!", "DI KALIMANTAN? BUKAN JUGA!", lalu terbang ke Jawa Timur dan baru di situ batas + tujuh pinnya menyala. Butuh citra z8 yang tinggi (lintang 14 sampai -21), `pin_maks` 230, `kabut_rapat` 0,00007.
+- **Suara final Siti** (`TTS_PROFIL=siti_ceria`, `emosi_siti.json`): direkam sekali, lalu jeda dan tempo dirapatkan dengan `rakit.py` + `tempo.json` (148 → 135 detik) tanpa rekam ulang.
