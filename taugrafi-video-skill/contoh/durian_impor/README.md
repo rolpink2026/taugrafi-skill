@@ -1,6 +1,6 @@
 # Contoh: 6 durian impor + belinya di mana (Asia Tenggara)
 
-Varian data gaya Jelajah Menyala untuk **lintas negara**. Naskah disetujui user 25-12-2026. Status: draf 1 (suara gTTS, 105 detik) sedang dirender.
+Varian data gaya Jelajah Menyala untuk **lintas negara**. Naskah disetujui user 25-12-2026. Status: draf 1 terkirim 25 Des 2026 (suara gTTS, 104,9 detik, −14,1 LUFS). Untuk final: durian Musang King diganti yang berduri (gambar pertama terlalu mulus, mirip melon).
 
 - **Pembuka baru** (bukan "Aku sudah petakan"): kontras harga, "Musang King di Malaysia pernah cuma empat puluh ribuan sekilo. Di sini, bisa setengah juta!". Pin asal jatuh saat Malaysia disebut, pin kota penjual jatuh saat "di sini". Ajakannya "Ikutin yuk!", tidak ada info yang ditahan.
 - **Satu benda per varietas** yang menjelaskan cirinya: bantal emas, pola bintang + kaca pembesar, bola boling, ratu + bambu, tupai, udang. Semuanya di koleksi `alat/stiker/`.
