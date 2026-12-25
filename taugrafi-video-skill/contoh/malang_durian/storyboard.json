@@ -11467,7 +11467,8 @@
    "riak_lebar",
    "kamera_min",
    "pin_sembunyi_dekat"
-  ]
+  ],
+  "pembuka_lama": true
  },
  "adegan": [
   {

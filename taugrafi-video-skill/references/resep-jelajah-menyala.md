@@ -31,7 +31,7 @@ Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating 
 2. **Peta menyala**: garis batas kabupaten digambar, isinya keemasan, luarnya meredup. Pin jatuh per jenis sesuai ucapan, dan **tiap kecamatan menyala dengan warnanya sendiri** (warna pin, kartu, pil = warna kecamatan).
    Menyala lagi saat kamera berangkat ke sana, dan semuanya di penutup.
 3. **Stiker berpanah** ke titik yang paling bikin penasaran ("PALING UNIK!", "KOK GEMBLONG?").
-4. **Hook** dibuka lingkaran: satu benda besar yang menggugah atau lucu, bergaris putih di atas sinar warna (mangkok bakso, durian diketuk), hurufnya muncul pas katanya diucapkan, lalu **layar terbelah** ke peta. Jawabannya ditunda sampai titik terakhir. **Gambar bendanya maksimal 4 detik** (`iris` ≤ 4): 8 detik ditolak user ("kelamaan"). Caranya pendekkan kalimatnya, bukan cepatkan suaranya.
+4. **Hook** dibuka lingkaran: satu benda besar yang menggugah atau lucu, bergaris putih di atas sinar warna (mangkok bakso, durian diketuk), hurufnya muncul pas katanya diucapkan, lalu **layar terbelah** ke peta. Jawabannya **jangan ditahan** ("jawabannya di titik terakhir" dilarang sejak 25-12-2026, lihat Susunan naskah). **Gambar bendanya maksimal 4 detik** (`iris` ≤ 4): 8 detik ditolak user ("kelamaan"). Caranya pendekkan kalimatnya, bukan cepatkan suaranya.
 5. **Huruf kartun 3D di mana-mana** (`"huruf": "komik"`). Stiker bintang ledakan dilarang ("jelek banget kuno lawas").
 6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`).
 7. Rute kuning mengikuti jalan asli, kamera makin tinggi kalau makin jauh, tidak ada gambar buram.
@@ -49,20 +49,27 @@ Ditambah `peta.area` (batas kecamatan), `peta.rinci` (maks **12** petak), `peta.
 Data Google Maps tiap tempat (nama, rating, jumlah ulasan, jam, alamat, koordinat, beberapa ulasan) + foto/video dalam zip. Tanpa itu: riset sendiri, titik yang tidak pasti ditulis "Titik perkiraan".
 Nomor telepon tidak pernah dipakai; yang tercetak di spanduk ditutup (`siapfoto.py`). Foto pengulas perlu izin sebelum diunggah: ingatkan user.
 
+## Pembuka dan ajakan (permintaan user 25-12-2026)
+> "jangan titik terakhir gitu ajakan biar stay-nya, malah dikira nyuruh, dikira pelit info, cukup ikutin yuk atau apalah … tiap intro juga yang dinamis aja jangan kok sudah aku petakan, sudah aku petakan, pakai kalimat creative yang jadi beda video bisa beda intro."
+- **Tidak ada dua video dengan pembuka sejenis berurutan.** `cek_gaya.py` menolak "Aku sudah petakan" dan tiga kata pertama yang sama dengan contoh lama.
+- **Jangan menahan info**: tanpa "jawabannya di titik terakhir", "tonton sampai habis", "jangan di-skip". Ajakannya santai, dan jawaban hook langsung dikasih di adegan berikutnya.
+- Yang tetap: poster besar di detik 0, pin pertama paling lambat detik 2, benda hook ≤ 4 detik.
+- Video sebelum tanggal ini memakai `"pembuka_lama": true` di blok `"3d"` supaya pemeriksa tidak menolaknya.
+
 ## Susunan naskah (±400–430 kata, ±2 menit 50 detik)
 | Adegan | Isi | Contoh Wonogiri |
 |---|---|---|
-| ikhtisar (6–8 dtk) | "Aku sudah petakan N titik … Ada …-nya, ada …-nya, dan yang paling …" | "…dan yang paling unik ada di paling ujung!" |
-| hook (±7 dtk: benda ≤ 4 dtk + peta ±3 dtk) | satu kebiasaan lucu/kontras sekali ucap, lalu "jawabannya di titik terakhir" (±15 kata) | Karanganyar: "Suka ngetuk durian, padahal nggak paham bunyinya? Sama! Biar nggak zonk, jawabannya di titik terakhir." |
+| ikhtisar (6–8 dtk) | **kalimat baru tiap video**, bukan "Aku sudah petakan …"; pin dan nama daerah tetap ikut disebut | pilih jenis yang belum dipakai dari bank pembuka di `taugrafi-skill/references/gaya-bahasa.md` |
+| hook (±7 dtk: benda ≤ 4 dtk + peta ±3 dtk) | satu kebiasaan lucu/kontras sekali ucap, lalu ajakan santai ("ikutin yuk", "gas, kita keliling"), ±15 kata | "Suka ngetuk durian, padahal nggak paham bunyinya? Sama! Ikutin yuk, kita tanya penjualnya." |
 | rute | dari kota terdekat, sebutkan jalannya | Solo → Sukoharjo → sisi utara |
 | tempat, dari yang terdekat | satu ciri khas per tempat dari ulasan/berita, bukan pujian umum | "kalau mentah, difoto saja, bisa diganti" |
-| titik terakhir (1–3 adegan) | jawaban hook, keunikan, angka paling besar | Dusun Pogog: jatuh sendiri, 10 kilo |
+| titik terakhir (1–3 adegan) | yang paling unik atau angka paling besar, tanpa dijanjikan dulu di awal | Dusun Pogog: jatuh sendiri, 10 kilo |
 | dompet dan/atau tips | harga **dengan waktunya**; cek buka, tunai, sepakati harga | |
 | penutup | "kamu tim …, …, atau …?" + simpan + video berikutnya | |
 
 **Lebih dari 8 titik = versi pendek ±2 menit (maksimal 2 menit 13 detik)**, permintaan user 24-12-2026 ("kepanjangan … nunjukin 7–8 saja, selebihnya di list aja"; sedang dicoba di Karanganyar). Contoh jadi: `contoh/karanganyar_durian/pendek/` (18 titik, 268 kata, 13 adegan, 122 detik).
-- **7–8 tempat dijelaskan**. Pilih yang: dipakai tiga kartu TIM di penutup, dijanjikan di pembuka ("gemblong"), punya cerita lucu/unik dari ulasan, fotonya bagus, dan tersebar di beberapa kecamatan. Titik terakhir tetap jawaban hook.
-- **Sisanya di papan daftar** (popup `kilat`, judul adegan "SCREENSHOT INI!") tepat **sebelum titik terakhir**, supaya penonton bertahan sampai jawaban. Baris menancap tiap 0,28 detik, papan lengkap ditahan minimal 3 detik. 11 baris muat: `"tinggi_baris": 76, "y": 968`.
+- **7–8 tempat dijelaskan**. Pilih yang: dipakai tiga kartu TIM di penutup, dijanjikan di pembuka ("gemblong"), punya cerita lucu/unik dari ulasan, fotonya bagus, dan tersebar di beberapa kecamatan.
+- **Sisanya di papan daftar** (popup `kilat`, judul adegan "SCREENSHOT INI!") tepat **sebelum titik terakhir**. Baris menancap tiap 0,28 detik, papan lengkap ditahan minimal 3 detik. 11 baris muat: `"tinggi_baris": 76, "y": 968`.
 - **Boleh dua papan** (permintaan user 25-12-2026: "tiap list max berapa gitu jadi tampil 2x gak masalah, dipetakan berdasarkan apa gitu"). Bagi menurut hal yang **berguna buat penonton**, mis. "TINGGAL MAMPIR" (pinggir jalan besar) dan "CHAT DULU YA" (perumahan, kebun, dusun), masing-masing ±3–6 baris, satu adegan satu papan, `tinggi_baris` 104–112. Contoh: `contoh/malang_durian/`.
 - **Penjual durian = yang jual buahnya** (permintaan user 25-12-2026: "bukan toko es durian tapi memang penjual durian"). Keluarkan toko es teler, olahan beku, penjual bibit, dan yang kategori Maps-nya kafe tanpa bukti jual buah, walaupun ada di data kiriman; beri tahu user apa saja yang keluar dan kenapa. Rating di bawah 3 juga jangan direkomendasikan.
 - **Varian data/kalender satu provinsi** (`3d.jenis_isi: "kalender"`): bukan daftar lapak, tetapi 6–7 kabupaten dengan satu benda 3D lucu di atas petanya, kartu musim + harga (dengan tahun), dan papan kalender untuk di-screenshot. Contoh dan setelan skala provinsi: `contoh/raja_durian_jatim/README.md`. Tiap tulisan berangka wajib punya tautan di `fakta.json`.

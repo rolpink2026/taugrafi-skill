@@ -26281,7 +26281,8 @@
   "kamera_min": 0.012,
   "foto_hidup": true,
   "subtitle_rapi": true,
-  "pin_sembunyi_dekat": 0.035
+  "pin_sembunyi_dekat": 0.035,
+  "pembuka_lama": true
  },
  "adegan": [
   {

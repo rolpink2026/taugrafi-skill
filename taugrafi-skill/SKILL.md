@@ -79,7 +79,7 @@ Yang perlu dicari untuk **daerah (B)**:
 - waktu terbaik dan cara menikmatinya
 
 ### 3. Tulis naskah (standar Tau Grafi)
-- **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): buka dengan "Aku sudah petakan N titik …", baru hook yang jawabannya ditunda sampai titik terakhir; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
+- **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): **pembukanya beda tiap video** (jangan "Aku sudah petakan …" lagi) dan **jangan menahan info** (jangan "jawabannya di titik terakhir"; cukup "ikutin yuk"), permintaan user 25-12-2026, bank pembuka di `references/gaya-bahasa.md`; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
 - **Cek silang sebelum kirim draf data** (pelajaran 25-12-2026, draf 1 Raja Durian Jatim). Baca ulang naskah, layar, dan deskripsi terhadap sumbernya, cari yang "benar secara huruf tapi menyesatkan":
   - persentase atau peringkat **selalu dengan tahunnya**, dan tahun di layar sama dengan yang sedang diucapkan;
   - bandingkan yang sejenis: provinsi dengan provinsi ("bukan **di** Sumatra"), bukan provinsi dengan pulau;

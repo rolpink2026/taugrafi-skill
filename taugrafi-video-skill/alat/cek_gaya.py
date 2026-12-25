@@ -2,7 +2,7 @@
 """Pemeriksa gaya 11 "Jelajah Menyala": menolak video yang melenceng dari contoh Wonogiri atau angkanya tidak cocok dengan fakta.
   python3 cek_gaya.py <folder_proyek> [--deskripsi berkas.txt]     Wajib lolos (0 SALAH) sebelum render penuh.
 Butuh: proyek3d.json, storyboard.json, scenes_vo.json, fakta.json (dari fakta_maps.py; tambahan riset sendiri wajib punya "sumber")."""
-import json, math, os, re, sys
+import glob, json, math, os, re, sys
 P = sys.argv[1]; J = lambda f: json.load(open(os.path.join(P, f), encoding='utf-8')); ada = lambda f: os.path.exists(os.path.join(P, f))
 D, SB, VO = J('proyek3d.json'), J('storyboard.json'), J('scenes_vo.json'); G, PT, S = D['gaya'], D['peta'], D['adegan']; N = {'ok': 0}; SALAH, AWAS = [], []
 def cek(b, t, awas=False):
@@ -19,7 +19,14 @@ kota = {k for k in PT['penanda'] if not re.match(r'\d+ · ', k)}; TT = [k for k 
 a0 = S[0]; ps = popup(a0, 'poster'); cek(ps, 'adegan 0 tidak punya poster pembuka')
 if ps:
     p = ps[0]; m = re.match(r'(\d+) TITIK', p['baris'][0]['teks']); cek(p['t'] <= -.7, 'poster belum terisi di frame pertama (pemicu harus -1,25)'); cek(KAL or m and int(m[1]) == n, f"poster menulis \"{p['baris'][0]['teks']}\", padahal pin tempat ada {n}"); cek(p.get('lencana'), 'poster tanpa lencana'); cek(len(p['baris']) == 3, 'poster harus 3 baris')
-cek(VO[0][1].startswith('Aku sudah petakan'), 'kalimat pertama harus dibuka "Aku sudah petakan …"'); cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
+# pembuka harus beda tiap video, dan tidak menahan info ("pembuka_lama": true di blok 3d hanya untuk video sebelum 25-12-2026)
+if not G.get('pembuka_lama'):
+    kunci = lambda t: ' '.join(re.sub(r'[^a-z0-9 ]', '', t.lower()).split()[:3]); buka = VO[0][1]
+    cek(not re.match(r'(aku|kita) (sudah|udah) (aku )?petakan', buka, re.I), 'pembuka "Aku sudah petakan …" sudah dipakai berkali-kali: buat kalimat lain (bank pembuka di gaya-bahasa.md)')
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/*/scenes_vo.json')):
+        t = json.load(open(f)); t = str((t if isinstance(t, list) else list(t.items()))[0][1]); cek(t == buka or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f.split(os.sep)[-2]}: "{t[:60]}"')
+    for k, t in VO[:3]: m = re.search(r'titik terakhir|(di|sampai) (paling )?(akhir|ujung) video|tonton (sampai|terus|dulu)|jangan (di-?)?skip|sampai (habis|selesai)', t, re.I); cek(not m, f'adegan {k} menahan info ("{m and m[0]}"): user minta ajakan biasa, mis. "ikutin yuk", dan jawabannya jangan ditunda')
+cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
 jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
 # 3. hook
 hk = [q for a in S[1:3] for q in popup(a, 'belah')]; cek(hk and hk[0].get('poster') and hk[0].get('masuk') == 'lingkaran', 'hook harus belah + poster hidup, masuk lingkaran')

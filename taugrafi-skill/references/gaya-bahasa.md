@@ -92,7 +92,26 @@ Selalu pakai "cuma", "sekitar", "ribuan", "jutaan", karena angkanya estimasi.
 - "Kalau berburu … ke …, kamu lebih suka yang … atau yang …?"
 - "Pernah lihat langsung … atau …-nya di …?"
 
+## Bank pembuka (sejak 25-12-2026: beda video, beda pembuka)
+Pilih jenis yang **tidak** dipakai di 3 video terakhir, lalu tulis kalimat baru. Contoh di bawah cuma pola, jangan disalin. Semua angka tetap harus bersumber.
+
+| Jenis | Pola |
+|---|---|
+| Ngaku dulu | "Jujur, dulu aku kira semua durian rasanya sama." |
+| Tebak-tebakan | "Coba tebak, durian mana yang artinya bantal emas?" |
+| Bunyi / aksi | "Tok, tok, tok! Kedengeran beda, nggak?" |
+| Obrolan | "Mas, yang manis yang mana?" "Semua manis, Mbak!" Halah. |
+| Kontras | "Yang satu lima ribu, yang satu lima ratus ribu. Bedanya apa?" |
+| Situasi | "Sampai rumah, dibuka, eh anyep." |
+| Mitos | "Katanya makin besar makin enak. Masa?" |
+| Jalan-jalan | "Koper siap? Kita keliling tiga negara, cuma buat durian." |
+| Dompet | "Bawa seratus ribu, dapat apa?" |
+| Kabar terbaru | "Per hari ini, pedagang durian di sini sudah nggak boleh jualan." |
+
+**Ajakan**: "ikutin yuk", "yuk, mulai dari yang paling …", "gas, kita keliling", "sini, aku tunjukin". Satu kali saja, lalu langsung kasih isinya.
+
 ## Larangan
+- "Aku sudah petakan …" sebagai pembuka, dan ajakan yang menahan info: "jawabannya di titik terakhir", "tonton sampai habis", "jangan di-skip" (kata user: "malah dikira nyuruh, dikira pelit info").
 - Tidak ada promosi produk, link keranjang, atau "kalau nggak mampu nggak usah diklik".
 - Jangan menyebut angka tanpa satuan.
 - Jangan membuka dengan salam panjang ("Halo guys, balik lagi …"). Langsung masuk ke hook.
