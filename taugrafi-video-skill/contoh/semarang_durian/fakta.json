@@ -17,21 +17,6 @@
    "keterangan_jam": "11.00–23.00"
   },
   {
-   "nama": "Gubug Duren Mas Yanto",
-   "rating": 4.9,
-   "ulasan": 125,
-   "alamat": "Jl. Citarum Sel. I No.123, Bugangan",
-   "jam": {
-    "Senin–Minggu": "Buka 24 jam"
-   },
-   "koordinat": [
-    -6.9732393,
-    110.4386201
-   ],
-   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
-   "keterangan_jam": "Buka 24 jam (status di Maps); Jumat paling ramai 23.00 (85%)"
-  },
-  {
    "nama": "Kampung Durian Pak RT",
    "rating": 4.9,
    "ulasan": 425,
@@ -61,6 +46,92 @@
    ],
    "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
    "keterangan_jam": "10.00–21.00"
+  },
+  {
+   "nama": "Raja Durian Pak Sarkoni",
+   "rating": 4.4,
+   "ulasan": 1619,
+   "alamat": "Jl. Muntal, Ngijo",
+   "jam": {
+    "Senin–Minggu": "07.00–18.00"
+   },
+   "koordinat": [
+    -7.074631,
+    110.386992
+   ],
+   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
+   "keterangan_jam": "07.00–18.00"
+  },
+  {
+   "nama": "Surga Durian",
+   "rating": 4.8,
+   "ulasan": 87,
+   "alamat": "Puntan, Ngijo",
+   "jam": {
+    "Senin–Minggu": "Buka 24 jam"
+   },
+   "koordinat": [
+    -7.0768575,
+    110.3788871
+   ],
+   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
+   "keterangan_jam": "Buka 24 jam"
+  },
+  {
+   "nama": "Durian Pak Muhibin",
+   "rating": 4.5,
+   "ulasan": 339,
+   "alamat": "Gg. Anyelir, Pakintelan",
+   "jam": {
+    "Senin–Minggu": "07.30–21.30"
+   },
+   "koordinat": [
+    -7.0951046,
+    110.3944974
+   ],
+   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
+   "keterangan_jam": "07.30–21.30"
+  },
+  {
+   "nama": "Kebun Durian Gardenida",
+   "rating": 4.9,
+   "ulasan": 134,
+   "alamat": "Jl. Durian VA, Plalangan",
+   "jam": {},
+   "koordinat": [
+    -7.0919682,
+    110.3671568
+   ],
+   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
+   "keterangan_jam": "tidak tercantum"
+  },
+  {
+   "nama": "Lapak Durian Kholil",
+   "rating": null,
+   "ulasan": 0,
+   "alamat": "Kuncen, Bubakan, Mijen (titik perkiraan: pusat dusun)",
+   "jam": {},
+   "koordinat": [
+    -7.0927786,
+    110.3255573
+   ],
+   "sumber": "https://www.tvonenews.com/lifestyle/trend/24376-tidak-hanya-legit-begini-rasa-juara-durian ; Nominatim (Dusun Kuncen)",
+   "keterangan_jam": "tidak ketemu"
+  },
+  {
+   "nama": "Gubug Duren Mas Yanto",
+   "rating": 4.9,
+   "ulasan": 125,
+   "alamat": "Jl. Citarum Sel. I No.123, Bugangan",
+   "jam": {
+    "Senin–Minggu": "Buka 24 jam"
+   },
+   "koordinat": [
+    -6.9732393,
+    110.4386201
+   ],
+   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
+   "keterangan_jam": "Buka 24 jam (status di Maps); Jumat paling ramai 23.00 (85%)"
   },
   {
    "nama": "Rumah Durian Mas Fajar",
@@ -113,77 +184,6 @@
    ],
    "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
    "keterangan_jam": "tutup 00.00"
-  },
-  {
-   "nama": "Raja Durian Pak Sarkoni",
-   "rating": 4.4,
-   "ulasan": 1619,
-   "alamat": "Jl. Muntal, Ngijo",
-   "jam": {
-    "Senin–Minggu": "07.00–18.00"
-   },
-   "koordinat": [
-    -7.074631,
-    110.386992
-   ],
-   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
-   "keterangan_jam": "07.00–18.00"
-  },
-  {
-   "nama": "Surga Durian",
-   "rating": 4.8,
-   "ulasan": 87,
-   "alamat": "Puntan, Ngijo",
-   "jam": {
-    "Senin–Minggu": "Buka 24 jam"
-   },
-   "koordinat": [
-    -7.0768575,
-    110.3788871
-   ],
-   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
-   "keterangan_jam": "Buka 24 jam"
-  },
-  {
-   "nama": "Kebun Durian Gardenida",
-   "rating": 4.9,
-   "ulasan": 134,
-   "alamat": "Jl. Durian VA, Plalangan",
-   "jam": {},
-   "koordinat": [
-    -7.0919682,
-    110.3671568
-   ],
-   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
-   "keterangan_jam": "tidak tercantum"
-  },
-  {
-   "nama": "Lapak Durian Kholil",
-   "rating": null,
-   "ulasan": 0,
-   "alamat": "Kuncen, Bubakan, Mijen (titik perkiraan: pusat dusun)",
-   "jam": {},
-   "koordinat": [
-    -7.0927786,
-    110.3255573
-   ],
-   "sumber": "https://www.tvonenews.com/lifestyle/trend/24376-tidak-hanya-legit-begini-rasa-juara-durian ; Nominatim (Dusun Kuncen)",
-   "keterangan_jam": "tidak ketemu"
-  },
-  {
-   "nama": "Durian Pak Muhibin",
-   "rating": 4.5,
-   "ulasan": 339,
-   "alamat": "Gg. Anyelir, Pakintelan",
-   "jam": {
-    "Senin–Minggu": "07.30–21.30"
-   },
-   "koordinat": [
-    -7.0951046,
-    110.3944974
-   ],
-   "sumber": "Google Maps (kiriman user, dibaca 25 Desember 2026)",
-   "keterangan_jam": "07.30–21.30"
   },
   {
    "nama": "Pasar Durian Gunungpati",

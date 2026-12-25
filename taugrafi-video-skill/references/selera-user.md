@@ -4,7 +4,17 @@ Rangkuman semua koreksi user sampai 25-12-2026. Tujuannya satu: hasil sesi mana 
 Contoh sasaran (lembar kontak): `references/target/raja_durian_jatim.jpg` dan `references/target/durian_impor.jpg`. Buka dua-duanya dulu, lalu bandingkan lembar kontakmu dengan itu sebelum mengirim.
 Dua contoh itu tidak memakai foto lapak. Untuk video lapak, patokannya angka di bagian 1 (diukur dari Wonogiri, Karanganyar, Malang); contoh storyboard dengan `objek` terisi ada di `contoh/malang_durian/`.
 
-## 1. Peta adalah pemeran utama, foto cuma bumbu
+## 0. Patokan tertinggi: video WONOGIRI (kata user 26-12-2026: "Yang Wonogiri itu paling bagus, dia lengkap")
+Contoh lengkapnya `contoh/wonogiri_durian/` (baca `storyboard.json` dan `buat_storyboard.py`-nya). Tiga hal yang membuatnya bagus, dan pernah hilang di Malang, Semarang draf 1, dan Madiun draf 1:
+
+1. **Foto asli di setiap tempat, dipasang di atas peta.** Pola tiap tempat: rute tiba → **polaroid** miring (judul + kredit) → **kartu berfoto** (bintang, jam) → foto selayar atau **foto lebar** (`utuh=True, latar='peta'`). Wonogiri: 14 momen foto untuk 7 tempat, 7 dari 7 kartu berfoto. Sumber: foto **dan video** kiriman user (ambil bingkainya dengan ffmpeg; 360 px cukup untuk polaroid), lalu foto artikel media dengan kredit.
+2. **Garis rute menyambung dari tempat pertama sampai terakhir.** Tidak ada lompatan kamera di tengah perjalanan. Urutkan tempatnya mengikuti jalan; **papan daftar ditaruh sesudah rute selesai**, bukan di tengah.
+3. **Benda 3D cuma di pembuka** (Wonogiri: mangkuk mi ayam bakso). Di tempat jualan jangan ada benda 3D: penonton mau lihat tempat aslinya.
+
+Kalau user belum mengirim data suatu daerah, **minta datanya dulu** (Google Maps, foto, video). Jangan menambal dengan benda 3D.
+Semuanya dicek `cek_gaya.py`; dari semua video, hanya Wonogiri yang bersih total.
+
+## 1. Peta pemeran utama, foto menempel di peta
 Pemicu aturan ini: video dari sesi lain (25-12-2026) sekitar separuhnya foto lapak selayar, sampai 10 detik berturut-turut, dan kata user hasilnya "lebih jelek".
 
 | Ukuran | Video yang disetujui user | Batas |
@@ -15,8 +25,8 @@ Pemicu aturan ini: video dari sesi lain (25-12-2026) sekitar separuhnya foto lap
 | Foto selayar per tempat | 0–2 | **≤ 2** |
 | Kartu bintang di atas foto selayar | tidak pernah | **dilarang**: kartu selalu di atas peta |
 
-Targetnya 2–4 detik per foto; 5,5 itu batas keras. Tidak ada batas bawah porsi foto, asal tiap foto yang dibuang diganti isi peta (kartu, stiker, benda 3D, kamera mengitari pin). Saat revisi, kurang benda 3D cukup diusulkan ke user, jangan ditambah sendiri. Polaroid dan kartu juga muncul bergantian.
-Semuanya dicek `cek_gaya.py`. Ritme satu tempat (±8–12 detik): kamera terbang → pin + daerah menyala → foto terbaik 2–4 detik **atau** benda 3D → kembali ke peta + kartu + stiker → berangkat lagi.
+Targetnya 2–4 detik per foto; 5,5 itu batas keras. Tidak ada batas bawah porsi foto, asal tiap tempat tetap punya polaroid atau foto lebar di atas peta (ini tidak dihitung foto selayar). Polaroid dan kartu juga muncul bergantian.
+Semuanya dicek `cek_gaya.py`. Ritme satu tempat (±8–12 detik): kamera terbang → pin + daerah menyala → polaroid 1,5–2,5 detik → kartu berfoto → foto selayar/lebar 2–3 detik → berangkat lagi lewat garis rute.
 
 ### Foto yang boleh selayar
 Lihat **semua** foto dulu: `python3 alat/nilai_foto.py <folder>` membuat lembar bernomor + ukurannya. Yang dipilih harus lolos semua:
@@ -24,7 +34,7 @@ Lihat **semua** foto dulu: `python3 alat/nilai_foto.py <folder>` membuat lembar 
 - terang, tajam, warnanya hidup; lebar potongan tegak ≥ 600 px;
 - objeknya di tengah, tidak tertutup judul (y 300–500), pil (y 1260–1340), dan subtitle (y 1480–1640).
 
-**Tolak**: rangka atap, kursi/meja kosong, dinding, kabel, kulkas/freezer, pintu ruko, lantai, ember, papan nama saja, foto gelap atau goyang, foto yang duriannya cuma kecil di pojok. Kalau itu yang ada: **jangan pakai fotonya**, ganti benda 3D dari koleksi (`alat/cari_stiker.py`) di atas peta. Lebih baik tanpa foto daripada foto jelek.
+**Tolak**: rangka atap, kursi/meja kosong, dinding, kabel, kulkas/freezer, pintu ruko, lantai, ember, papan nama saja, foto gelap atau goyang, foto yang duriannya cuma kecil di pojok. Kalau itu yang ada: cari di **video** kiriman user, lalu di artikel media. Kalau tetap tidak ada, pindahkan tempat itu ke papan daftar.
 Tiap popup `layar` wajib menulis `"objek"`: `daging`, `buah`, `pohon berbuah`, `orang + durian`, `keunikan` (hal yang sedang diceritakan, mis. kolam renang, jalan di kebun), atau `lapak` (depan lapak yang terang, dengan durian atau papan namanya jelas; **maksimal 2 per video**). Tidak bisa mengisi = fotonya tidak lolos.
 
 ## 2. Cerita dulu, data belakangan
@@ -40,7 +50,7 @@ Tiap popup `layar` wajib menulis `"objek"`: `daging`, `buah`, `pohon berbuah`, `
 **Suka** (kata user): pin menancap beruntun di detik awal, daerah menyala beda warna, foto bergerak 3D, huruf kartun tebal, durian yang menggiurkan, benda lucu, "jelas dan detail", video ±1,5–2 menit.
 **Ditolak**: buram, silau, kelamaan, stiker bintang ledakan ("kuno lawas"), judul tak terbaca (pink pucat), mi/bakso yang tidak menggugah, tebak-tebakan yang bocor, tulisan bertumpuk, "Aku sudah petakan" berulang, menahan info, toko es durian di daftar penjual durian.
 - Benda utama harus **langsung dikenali**: durian harus berduri. Lihat di ukuran penuh sebelum render.
-- Benda 3D besar (popup `poster`/`belah`): video lapak yang disetujui baru punya 2–3, dua video terakhir yang dipuji user punya 12–15. Usahakan **≥ 4**: poster, hook, dan ≥ 2 tempat. Tempat yang fotonya lemah selalu dapat benda.
+- Benda 3D besar (popup `poster`/`belah`) **hanya di poster dan hook**. Pengecualian: video data/kalender tanpa tempat jualan (Raja Durian Jatim, Durian Impor).
 - Tulisan muncul **bergantian**: stiker pembuka adegan (y 500) harus sudah hilang sebelum judul muncul (y 400). Dicek `cek_gaya.py`, tetapi tetap lihat lembar kontak: kasusnya cuma 0,6–1 detik.
 - Tidak ada yang menimpa tulisan: tanda air pakai `--proyek`; kartu TIM di penutup tidak boleh kena subtitle atau kredit foto; papan sudah turun sebelum kalimat berikutnya mulai.
 

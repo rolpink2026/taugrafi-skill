@@ -133,7 +133,12 @@ if not G.get('foto_lama'):      # hanya untuk video sebelum 25-12-2026; jangan d
     OB = ('daging', 'buah', 'pohon berbuah', 'orang + durian', 'keunikan', 'lapak')
     tb = [q['gambar'] for a in S for q in popup(a, 'layar') if q.get('objek') not in OB]; cek(not tb, f"foto selayar belum ditulis \"objek\" ({' / '.join(OB)}): {', '.join(tb)}. Lihat fotonya; kalau tidak bisa diisi, jangan dipakai")
     nl = sum(q.get('objek') == 'lapak' for a in S for q in popup(a, 'layar')); cek(nl <= 2, f'foto depan lapak {nl} kali, maksimal 2: pilih foto yang duriannya jelas')
-    nb = sum(len(popup(a, 'poster', 'belah')) for a in S); cek(nb >= 4, f'benda 3D besar hanya {nb} momen, sebaiknya 4 atau lebih (cari di alat/cari_stiker.py)', awas=True)
+    if not KAL:      # patokan user 26-12-2026: Wonogiri. Foto asli di tiap tempat, benda 3D hanya di pembuka, garis rute menyambung
+        for a in S[2:]: cek(not popup(a, 'poster', 'belah'), f"adegan {a['i']}: benda 3D di tengah video. Benda hanya di pembuka/hook; di tempat jualan pakai foto aslinya")
+        for a, f in kartu: cek(popup(a, 'layar') or any(isinstance(q, dict) for q in a.get('foto') or []), f"{f['nama']}: tidak ada foto selain di kartu (perlu polaroid atau foto lebar)"); cek(f.get('foto'), f"kartu {f['nama']} tanpa foto", awas=True)
+if not G.get('foto_lama'):
+    RU = sorted((r for r in PT.get('rute') or [] if r.get('titik')), key=lambda r: r.get('t', 0)); lompat = [(math.hypot((b['titik'][0][0] - a['titik'][-1][0]) * 110.3, (b['titik'][0][1] - a['titik'][-1][1]) * 110.6), b.get('t', 0)) for a, b in zip(RU, RU[1:])]
+    for km, t in lompat: cek(km <= 3, f'garis rute terputus {km:.0f} km di detik {t:.0f}: sambungkan (urutkan tempatnya, papan daftar sesudah rute selesai)', awas=KAL)
 # 7c. stiker tidak menimpa judul adegan (kejadian 25-12-2026: draf Semarang; semua video yang disetujui bersih)
 for a in S:
     if not a.get('judul') or a.get('judul_t') is None: continue

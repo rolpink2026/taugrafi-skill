@@ -44,10 +44,11 @@ Kalau hampir semua foto kelamaan, lihat dulu fungsi pembuat foto di skrip itu (`
 | Masalah | Perbaikan |
 |---|---|
 | Foto terlalu banyak | Per tempat sisakan satu foto terbaik 2–4 detik. Sisa kalimatnya di atas peta: kamera mengitari pin, kartu bintang, stiker kata. |
-| Fotonya jelek semua | Buang. `python3 alat/cari_stiker.py <kata>` → benda 3D di popup `belah`, atau stiker di atas peta. |
+| Fotonya jelek semua | Ambil bingkai dari video kiriman user, atau foto artikel media dengan kredit. Tetap tidak ada: tempat itu pindah ke papan daftar. Jangan diganti benda 3D. |
+| Rute terputus | Urutkan tempat mengikuti jalan, sambungkan semua ruas, pindahkan papan daftar ke sesudah tempat terakhir. |
 | Kartu di atas foto | Pindahkan kartu ke sesudah foto, tampil ≥ 1,5 detik. Kalau sisa adegannya tidak cukup, taruh kartu **sebelum** foto: mulai saat pin mendarat, selesai 0,1 detik sebelum foto. |
 | Stiker menutup pin sesudah foto dibuang | Pin dan labelnya kira-kira di y 620–900 bagian tengah. Stiker di y 540–580 (satu baris kecil), atau y 1060–1120 kalau tidak ada kartu. |
-| Peta kosong setelah foto dibuang | Tambah `kamera3d`: dekat pin lalu mengitar 15–25°, tidak diam. Daerah sawah atau hutan yang gelap: tambah satu benda 3D di atas peta. Batas laju ada di `resep-jelajah-menyala.md`. |
+| Peta kosong setelah foto dibuang | Tambah `kamera3d`: dekat pin lalu mengitar 15–25°, tidak diam. Daerah sawah atau hutan yang gelap: tambah polaroid. Batas laju ada di `resep-jelajah-menyala.md`. |
 | Tulisan bertumpuk | Geser stiker ke y ≤ 1165; judul y 300–500, pil y 1260–1340, subtitle y 1480–1640 dikosongkan. Kartu TIM di penutup selesai di atas y 1440. |
 | Cerita hambar | Cari satu cerita terkuat (`taugrafi-skill/references/daftar-daerah-durian.md`, lalu berita), jadikan satu adegan sendiri atau hook. Cek sumbernya. |
 | Janji pembuka tidak ditepati | Ubah pembukanya, bukan menambah penjelasan di belakang. |
