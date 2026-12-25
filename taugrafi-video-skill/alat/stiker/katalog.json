@@ -15,7 +15,8 @@
    ],
    "asal": "AI (Canva)",
    "dipakai": [
-    "durian impor"
+    "durian impor",
+    "durian semarang"
    ]
   },
   "durian_beku_es": {
@@ -31,7 +32,8 @@
    ],
    "asal": "gabungan benda 3D sendiri",
    "dipakai": [
-    "durian impor"
+    "durian impor",
+    "durian madiun"
    ]
   },
   "durian_bintang_kaca_pembesar": {
@@ -669,6 +671,56 @@
    "asal": "benda 3D sendiri (Blender)",
    "dipakai": [
     "durian impor"
+   ]
+  },
+  "pohon_penangkal_petir": {
+   "isi": "pohon durian dengan penangkal petir disambar kilat",
+   "cocok": [
+    "petir",
+    "pohon tua",
+    "kilat",
+    "badai",
+    "unik",
+    "induk",
+    "raksasa",
+    "hujan"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "durian semarang"
+   ]
+  },
+  "durian_kusam_medali": {
+   "isi": "durian berkulit kusam abu-abu dengan medali centang",
+   "cocok": [
+    "kusam",
+    "kawuk",
+    "sertifikat",
+    "resmi",
+    "juara",
+    "medali",
+    "lolos",
+    "asli"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "durian madiun"
+   ]
+  },
+  "lori_tebu_durian": {
+   "isi": "gerbong lori tebu merah penuh durian di atas rel",
+   "cocok": [
+    "lori",
+    "rel",
+    "kereta",
+    "tebu",
+    "pabrik gula",
+    "angkut",
+    "pagotan"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "durian madiun"
    ]
   }
  }

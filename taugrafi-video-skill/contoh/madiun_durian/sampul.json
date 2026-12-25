@@ -1,0 +1,67 @@
+{
+ "sinar_warna": [
+  "#fff3c4",
+  "#e8b84a",
+  "#8a5a14",
+  "rgba(70,40,4,0.42)"
+ ],
+ "pusat_sinar": 1230,
+ "lencana": "BARU DAPAT SERTIFIKAT!",
+ "lencana_y": 262,
+ "baris": [
+  {
+   "teks": "7 TITIK",
+   "warna": "oranye",
+   "fs": 250,
+   "y": 420
+  },
+  {
+   "teks": "DURIAN",
+   "warna": "krem",
+   "fs": 262,
+   "y": 645
+  },
+  {
+   "teks": "DI MADIUN!",
+   "warna": "merah",
+   "fs": 165,
+   "y": 845
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/kawuk_stiker.png",
+   "x": 540,
+   "y": 1290,
+   "lebar": 700,
+   "rot": -0.03
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "KULIT KUSAM...",
+   "warna": "krem",
+   "fs": 64,
+   "x": 300,
+   "y": 1010,
+   "rot": -0.07
+  },
+  {
+   "teks": "KOK DAPAT",
+   "warna": "krem",
+   "fs": 78,
+   "x": 540,
+   "y": 1590,
+   "rot": -0.03
+  },
+  {
+   "teks": "SERTIFIKAT?!",
+   "warna": "kuning",
+   "fs": 118,
+   "x": 540,
+   "y": 1705,
+   "rot": -0.03
+  }
+ ]
+}

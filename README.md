@@ -36,7 +36,8 @@ taugrafi-video-skill/
 ├── references/  produksi-video (alur + spesifikasi animasi), visual-lsa (komponen + prompt AI), format-masukan,
 │                mesin-3d (mesin three.js)
 ├── contoh/      ciamis_drini (rute, render_lsa.py), durian_tg (daerah, storyboard.json), jogja_sumbu (3D kota + sejarah), jogja_tahun_baru (3D, dramatis),
-│                wonogiri/karanganyar/malang_durian (daftar lapak), raja_durian_jatim (data + kalender satu provinsi), durian_impor (lintas negara)
+│                wonogiri/karanganyar/malang_durian (daftar lapak), semarang_durian (8 lapak + dua papan), madiun_durian (tanpa data Maps, tanpa foto),
+│                raja_durian_jatim (data + kalender satu provinsi), durian_impor (lintas negara)
 └── alat/        render_base.py, render_daerah.py, tiles.py, tts.py, sfx.py, mix.py, chroma.py, commons.py,
                  render_all.sh, fonts.sh, routes.py
                  stiker/ + cari_stiker.py (50 gambar benda siap pakai, lihat stiker/KATALOG.jpg), cek_gaya.py, tanda_air.py,
