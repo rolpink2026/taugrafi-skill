@@ -125,7 +125,9 @@ for x, y in RT: cek(y - x <= 6, f'foto selayar berturut-turut {y - x:.1f} detik 
 pf = 100 * sum(y - x for x, y in RT) / D['T']; cek(pf <= 20.5, f'foto selayar {pf:.0f}% durasi, maksimal 20%: peta yang jadi pemeran utama')
 for a, f in kartu:
     for x, y, g, i in LY: tt = min(y, f['t'] + (f.get('durasi') or 4.6)) - max(x, f['t']); cek(tt <= .3, f"kartu {f['nama']} muncul di atas foto {g} ({tt:.1f} detik): kartu selalu di atas peta")
-if not G.get('pembuka_lama'):
+    for q in a.get('foto') or []:
+        if isinstance(q, dict) and q.get('t') is not None: tt = min(q['t'] + (q.get('durasi') or 3.2) + .45, f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .7, f"kartu {f['nama']} menimpa polaroid {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
+if not G.get('foto_lama'):      # hanya untuk video sebelum 25-12-2026; jangan dipasang saat revisi
     OB = ('daging', 'buah', 'pohon berbuah', 'orang + durian', 'keunikan', 'lapak')
     tb = [q['gambar'] for a in S for q in popup(a, 'layar') if q.get('objek') not in OB]; cek(not tb, f"foto selayar belum ditulis \"objek\" ({' / '.join(OB)}): {', '.join(tb)}. Lihat fotonya; kalau tidak bisa diisi, jangan dipakai")
     nl = sum(q.get('objek') == 'lapak' for a in S for q in popup(a, 'layar')); cek(nl <= 2, f'foto depan lapak {nl} kali, maksimal 2: pilih foto yang duriannya jelas')

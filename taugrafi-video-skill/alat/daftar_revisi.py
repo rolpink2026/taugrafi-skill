@@ -22,8 +22,14 @@ for x, y, q, a in F:
     if y - x > 5.5: M.append((x, f"foto {q['gambar']} tampil {y - x:.1f} detik", 'pendekkan jadi 2-4 detik'))
     for u, v, n in I:
         if min(y, v) - max(x, u) > .3: M.append((max(x, u), f"kartu {n} muncul di atas foto {q['gambar']}", 'munculkan kartunya sesudah foto selesai, di atas peta'))
+for a in D['adegan']:
+    for q in a.get('foto') or []:
+        for f in a.get('info') or []:
+            if isinstance(q, dict) and q.get('t') is not None:
+                tt = min(q['t'] + (q.get('durasi') or 3.2) + .45, f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t'])
+                if tt > .7: M.append((max(q['t'], f['t']), f"kartu {f['nama']} menimpa polaroid {q['gambar']} {tt:.1f} detik", 'munculkan bergantian'))
 for x, y, n in R:
-    if y - x > 6: M.append((x, f'{n} foto berturut-turut {y - x:.1f} detik tanpa peta', 'sisakan satu foto terbaik, kembali ke peta, atau ganti benda 3D'))
+    if y - x > 6 and n > 1: M.append((x, f'{n} foto berturut-turut {y - x:.1f} detik tanpa peta', 'sisakan satu foto terbaik, kembali ke peta, atau ganti benda 3D'))
 pf = 100 * sum(y - x for x, y, _ in R) / T; nb = [(q['t'], q) for a in D['adegan'] for q in pop(a, 'poster', 'belah')]
 if F:
     c = min(8, len(F)); W, H = 230, 409; L = Image.new('RGB', (c * W, -(-len(F) // c) * (H + 34)), '#15181d'); g = ImageDraw.Draw(L)

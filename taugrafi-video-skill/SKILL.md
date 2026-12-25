@@ -1,9 +1,11 @@
 ---
 name: taugrafi-video-skill
-description: Mengubah naskah + storyboard video rute/daerah menjadi MP4 9:16 (Reels/TikTok/Shorts) dengan peta satelit, garis rute motor/mobil, kartu foto, judul, pil, subtitle berwarna, voice-over, efek suara. Empat mesin - video rute gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, presenter AI), video keunikan daerah gaya Tau Grafi (kabupaten disorot, gumpalan kecamatan, kartu foto, judul diketik), dan mesin 3D "sangar" three.js (relief 3D, peta neon OpenStreetMap, kamera drone, kartu 3D, subtitle karaoke, efek cahaya). Pakai saat user minta "buat videonya", "render MP4", "jadikan video", menyebut taugrafi-video-skill, atau "pakai taugrafi skill semua". Masukan dari taugrafi-skill atau naskah/storyboard buatan user sendiri.
+description: Mengubah naskah + storyboard video rute/daerah menjadi MP4 9:16 (Reels/TikTok/Shorts) dengan peta satelit, garis rute motor/mobil, kartu foto, judul, pil, subtitle berwarna, voice-over, efek suara. Empat mesin - video rute gaya Lewat Sini Ajah (peta rute bercahaya, polaroid, rambu, presenter AI), video keunikan daerah gaya Tau Grafi (kabupaten disorot, gumpalan kecamatan, kartu foto, judul diketik), dan mesin 3D "sangar" three.js (relief 3D, peta neon OpenStreetMap, kamera drone, kartu 3D, subtitle karaoke, efek cahaya). Pakai saat user minta "buat videonya", "render MP4", "jadikan video", menyebut taugrafi-video-skill, atau "pakai taugrafi skill semua". Juga untuk merevisi atau memperbaiki video yang sudah jadi. Masukan dari taugrafi-skill atau naskah/storyboard buatan user sendiri.
 ---
 
 # taugrafi-video-skill: Naskah + Storyboard → MP4
+
+> **Folder ini di `.claude/skills/synced/` atau `.claude/plugins/`** (disimpan lewat akun Claude)? Isinya versi ringkas dan bisa ditimpa kapan saja. Jalankan sekali `python alat/perbarui.py --pasang ~/taugrafi`, lalu baca dan pakai semuanya dari `~/taugrafi/taugrafi-video-skill/`. Pertama kali: pasang alatnya menurut `PASANG.md` bagian 2.
 
 Skill ini hanya **membuat video**. Naskah dan storyboard datang dari:
 - **`taugrafi-skill`** (kalau terpasang): riset fakta + naskah gaya Tau Grafi + storyboard, atau

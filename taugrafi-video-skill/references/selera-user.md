@@ -15,6 +15,7 @@ Pemicu aturan ini: video dari sesi lain (25-12-2026) sekitar separuhnya foto lap
 | Foto selayar per tempat | 0–2 | **≤ 2** |
 | Kartu bintang di atas foto selayar | tidak pernah | **dilarang**: kartu selalu di atas peta |
 
+Targetnya 2–4 detik per foto; 5,5 itu batas keras. Tidak ada batas bawah porsi foto, asal tiap foto yang dibuang diganti isi peta (kartu, stiker, benda 3D, kamera mengitari pin). Saat revisi, kurang benda 3D cukup diusulkan ke user, jangan ditambah sendiri. Polaroid dan kartu juga muncul bergantian.
 Semuanya dicek `cek_gaya.py`. Ritme satu tempat (±8–12 detik): kamera terbang → pin + daerah menyala → foto terbaik 2–4 detik **atau** benda 3D → kembali ke peta + kartu + stiker → berangkat lagi.
 
 ### Foto yang boleh selayar

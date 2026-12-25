@@ -6,7 +6,7 @@ description: Riset fakta + naskah + storyboard untuk video pendek 9:16 (Reels/Ti
 # taugrafi-skill: Riset, Naskah, dan Storyboard
 
 ## Kalau diminta membuat, merevisi, atau memperbarui VIDEO
-Bagian video (`taugrafi-video-skill`: mesin 3D, stiker, panduan revisi) terlalu besar untuk disimpan di akun Claude, jadi diambil dari GitHub. `SINI` = folder berkas ini.
+Bagian video ada di `taugrafi-video-skill` (mesin 3D, stiker, panduan revisi). Supaya lengkap dan versi terbaru, alatnya dijalankan dari salinan GitHub. `SINI` = folder berkas ini.
 1. Cari yang sudah terpasang: di samping `SINI`, di `~/.claude/skills/`, atau di `~/taugrafi/`.
    - Ada → perbarui: `python SINI/alat/perbarui.py --ke <folder yang berisi taugrafi-video-skill>`. Proyek video dan `node_modules` tidak disentuh, versi lama dicadangkan.
    - Belum ada → `python SINI/alat/perbarui.py --pasang ~/taugrafi`, lalu ikuti `~/taugrafi/taugrafi-video-skill/PASANG.md` bagian 2 sampai `cek_pasang.py` menulis SIAP DIPAKAI.

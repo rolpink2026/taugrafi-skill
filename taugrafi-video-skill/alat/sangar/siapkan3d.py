@@ -15,7 +15,10 @@ import numpy as np
 from PIL import Image
 sys.setrecursionlimit(20000)
 
-PROJ = os.environ.get("PROJECT", os.getcwd())
+PROJ = os.environ.get("PROJECT") or os.getcwd()
+if not os.environ.get("PROJECT") and not os.path.exists("scenes_vo.json"):   # dipanggil dari luar folder proyek: pakai folder storyboard-nya
+    for _a in sys.argv[1:]:
+        if _a.endswith(".json") and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(_a)), "scenes_vo.json")): PROJ = os.path.dirname(os.path.abspath(_a))
 SBF = sys.argv[1]; SB = json.load(open(SBF))
 # gaya acuan skill (gaya_acuan.json): "acuan" true = bawaan (nye_jogja), nama gaya, atau false; kunci storyboard menang
 _AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gaya_acuan.json")))
@@ -228,7 +231,7 @@ def osm_neon(ext, z=12):
         print("[info] OpenFreeMap tidak bisa diakses, lapisan neon OSM dilewati:", e); return None
     k = 2 ** (z - ext["z"]); X0, Y0, X1, Y1 = ext["x0"] * k, ext["y0"] * k, ext["x1"] * k, ext["y1"] * k
     KEL = {"motorway": "tol", "trunk": "utama", "primary": "utama", "secondary": "kedua", "tertiary": "ketiga", "minor": "kecil", "rail": "rel"}
-    out = dict(jalan={v: [] for v in set(KEL.values())}, sungai=[], air=[], puncak=[], tempat=[])
+    out = dict(jalan={v: [] for v in dict.fromkeys(KEL.values())}, sungai=[], air=[], puncak=[], tempat=[])
     def ll(x, y, gx, gy, ext_):
         X = (x + gx / ext_) / 2 ** z; Y = (y + gy / ext_) / 2 ** z
         lon = X * 360 - 180; lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * Y))))

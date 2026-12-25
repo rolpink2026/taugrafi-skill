@@ -8,6 +8,7 @@ import glob, hashlib, json, os, re, shutil, sys
 A = sys.argv[1:]; P = [x for i, x in enumerate(A) if not x.startswith('--') and (i == 0 or A[i - 1] != '--bagian')]; BG = A[A.index('--bagian') + 1] if '--bagian' in A else 'bagian1'
 if len(P) != 2: sys.exit(__doc__)
 L, B = P; baca = lambda p: json.load(open(os.path.join(p, 'proyek3d.json'), encoding='utf-8')); O, N = baca(L), baca(B); LOKAL = {'popup', 'info', 'pil', 'judul', 'judul_t', 'judul_y', 'judul_sampai', 'sub', 'kata', 'vo', 'wav', 'foto', 'kartu'}
+for D in (O, N): [D['gaya'].pop(k, None) for k in ('pembuka_lama', 'foto_lama', 'waktu_lama', 'peningkatan', 'jenis_isi')]      # hanya dibaca cek_gaya.py, gambarnya tidak berubah
 def semua(a): sys.exit(f'RENDER ULANG SEMUA: {a}')
 if os.path.realpath(L) == os.path.realpath(B): sys.exit('Proyek lama dan baru sama. Revisi dikerjakan di salinan (daftar_revisi.py --salin).')
 beda = [k for k in sorted(set(O) | set(N)) if k not in ('adegan', 'kata_kunci') and O.get(k) != N.get(k)]
@@ -18,7 +19,9 @@ if not K: sys.exit(f'Tidak ada potongan lama di {os.path.join(L, BG)}. Cari fold
 mesin = [f for f in glob.glob(W + '/*') + [os.path.join(os.path.dirname(W), 'render3d.mjs')] if os.path.getmtime(f) > min(map(os.path.getmtime, K))]
 if mesin and '--mesin-sama' not in A: semua('berkas mesin lebih baru dari potongan lama (' + ', '.join(map(os.path.basename, mesin[:4])) + '). Kalau yakin isinya tidak berubah (mis. hanya diunduh ulang), ulangi dengan --mesin-sama lalu bandingkan satu potongan')
 def sidik(p, f):
-    f = os.path.join(p, f); return hashlib.sha1(open(f, 'rb').read()).hexdigest() if os.path.isfile(f) else None
+    f = os.path.join(p, f)
+    if not os.path.isfile(f): return None
+    return hashlib.sha1(json.dumps(json.load(open(f, encoding='utf-8')), sort_keys=True).encode() if f.lower().endswith(('.json', '.geojson')) else open(f, 'rb').read()).hexdigest()      # JSON: urutan kunci tidak dihitung
 def berkas(x):
     if isinstance(x, dict): return set().union(*map(berkas, x.values())) if x else set()
     if isinstance(x, list): return set().union(*map(berkas, x)) if x else set()

@@ -253,7 +253,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).
 - `fokus: [x, y]` (0..1) menentukan bagian foto yang tampak di layar tegak. Judul ada di y≈400: jangan sampai menutupi wajah; tunda `judul_pemicu` atau pakai `judul_y` per adegan.
 - `durasi` bawaan tetap (duel 5, kipas 8, cek 6, kilat 12, info 4,6 detik), tidak mengikuti panjang adegan: tulis sendiri.
-- `layar` 2–2,8 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
+- `layar` 2–4 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
 - `kilat`: maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.

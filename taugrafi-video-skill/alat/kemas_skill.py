@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Buat taugrafi-skill.skill: SATU berkas yang tinggal diklik "simpan" di aplikasi Claude. Dipakai kalau user minta "skill yang tinggal klik".
+"""Buat DUA berkas yang tinggal diklik "simpan" di aplikasi Claude: taugrafi-skill.skill dan taugrafi-video-skill.skill. Kirim dua-duanya kalau user minta "skill yang tinggal klik".
   python3 kemas_skill.py <folder_keluaran>
-Isinya hanya taugrafi-skill. Bagian videonya diambil dan diperbarui dari GitHub oleh taugrafi-skill/alat/perbarui.py, jadi push dulu sebelum mengirim."""
+Akun Claude membatasi 30 MB (belum dikompres); skill user yang terbukti tersimpan berisi 187 berkas. Karena itu di versi klik taugrafi-video-skill, panduan bergambar dan sebagian
+besar contoh tidak ikut. Lengkapnya diambil dari GitHub oleh perbarui.py --pasang, jadi push dulu sebelum mengirim."""
 import os, re, sys, zipfile
 if len(sys.argv) != 2: sys.exit(__doc__)
-s = 'taugrafi-skill'; A = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', s)); K = sys.argv[1]; os.makedirs(K, exist_ok=True); F = []
-for r, d, f in os.walk(A): d[:] = sorted(x for x in d if x != '__pycache__'); F += [os.path.relpath(os.path.join(r, n), A).replace(os.sep, '/') for n in sorted(f) if not n.endswith('.pyc')]
-m = re.match(r'---\n(.*?)\n---', open(os.path.join(A, 'SKILL.md'), encoding='utf-8').read(), re.S)[1]; n = len(re.search(r'^description: *(.+)$', m, re.M)[1]); mb = sum(os.path.getsize(os.path.join(A, x)) for x in F) / 1e6
-if n > 1024 or mb > 28 or len(F) > 187 or 'alat/perbarui.py' not in F: sys.exit(f'tidak memenuhi syarat akun Claude: deskripsi {n} huruf, {mb:.1f} MB, {len(F)} berkas')
-o = os.path.join(K, s + '.skill')
-with zipfile.ZipFile(o, 'w', zipfile.ZIP_DEFLATED) as z: [z.write(os.path.join(A, x), f'{s}/{x}') for x in F]
-print(f'{o}: {len(F)} berkas, {mb:.1f} MB, deskripsi {n} huruf')
+AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); K = sys.argv[1]; os.makedirs(K, exist_ok=True); BATAS_MB, BATAS_BERKAS = 28, 187
+CONTOH = {'malang_durian': {'README.md', 'buat_storyboard.py', 'storyboard.json', 'scenes_vo.json', 'fakta.json', 'sampul.json'}, 'wonogiri_durian': {'selesai.sh', 'laju.py'}, 'raja_durian_jatim': {'scenes_vo.json'}, 'durian_impor': {'scenes_vo.json'}}
+def ikut(s, r): b = r.split('/'); return s == 'taugrafi-skill' or b[0] != 'panduan' and (b[0] != 'contoh' or len(b) == 3 and b[2] in CONTOH.get(b[1], ()))
+for s in ('taugrafi-skill', 'taugrafi-video-skill'):
+    A = os.path.join(AKAR, s); F = []
+    for r, d, f in os.walk(A): d[:] = sorted(x for x in d if x not in ('node_modules', '__pycache__', '.git')); F += [os.path.relpath(os.path.join(r, n), A).replace(os.sep, '/') for n in sorted(f) if not n.endswith('.pyc')]
+    F = [x for x in F if ikut(s, x)]; m = re.match(r'---\n(.*?)\n---', open(os.path.join(A, 'SKILL.md'), encoding='utf-8').read(), re.S)[1]; n = len(re.search(r'^description: *(.+)$', m, re.M)[1]); mb = sum(os.path.getsize(os.path.join(A, x)) for x in F) / 1e6
+    if n > 1024 or mb > BATAS_MB or len(F) > BATAS_BERKAS or 'alat/perbarui.py' not in F: sys.exit(f'{s}: tidak memenuhi syarat akun Claude (deskripsi {n} huruf, {mb:.1f} MB, {len(F)} berkas)')
+    o = os.path.join(K, s + '.skill')
+    with zipfile.ZipFile(o, 'w', zipfile.ZIP_DEFLATED) as z: [z.write(os.path.join(A, x), f'{s}/{x}') for x in F]
+    print(f'{o}: {len(F)} berkas, {mb:.1f} MB, deskripsi {n} huruf')
