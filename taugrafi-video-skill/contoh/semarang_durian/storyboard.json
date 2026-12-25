@@ -21580,14 +21580,27 @@
        "rgba(8,10,50,0.42)"
       ],
       "y": 960,
-      "teks_y": -640,
-      "baris": [],
+      "teks_y": -620,
+      "baris": [
+       {
+        "teks": "DISAMBAR",
+        "warna": "krem",
+        "fs": 178,
+        "tunda": 0.64
+       },
+       {
+        "teks": "PETIR!",
+        "warna": "kuning",
+        "fs": 290,
+        "tunda": 1.25
+       }
+      ],
       "gambar_isi": [
        {
         "gambar": "foto/petir_stiker.png",
         "x": 0,
-        "y": 150,
-        "lebar": 700,
+        "y": 305,
+        "lebar": 520,
         "rot": 0.0,
         "tunda": 0.05,
         "ketuk": [
@@ -21595,30 +21608,13 @@
          2.38
         ]
        }
+      ],
+      "uap": [
+       0,
+       150,
+       150
       ]
      }
-    },
-    {
-     "jenis": "stiker",
-     "teks": "JEDERRR!",
-     "pemicu": 2.35,
-     "durasi": 1.54,
-     "fs": "147",
-     "x": 540,
-     "y": 300,
-     "warna": "kuning",
-     "rot": -0.06
-    },
-    {
-     "jenis": "stiker",
-     "teks": "SEPARUHNYA|TERBAKAR!",
-     "pemicu": 3.99,
-     "durasi": 1.37,
-     "fs": "88|130",
-     "x": 540,
-     "y": 290,
-     "warna": "krem|merah",
-     "rot": -0.03
     },
     {
      "jenis": "stiker",
@@ -21630,6 +21626,13 @@
      "y": 1745,
      "warna": "krem",
      "rot": 0.0
+    },
+    {
+     "jenis": "hujan",
+     "pemicu": 10.94,
+     "durasi": 1.9,
+     "n": 20,
+     "belakang": true
     },
     {
      "jenis": "stiker",
@@ -21814,17 +21817,6 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/pemrak.jpg",
-     "pemicu": 5.07,
-     "judul": "RAKNYA PENUH",
-     "kredit": "GOOGLE MAPS · PASAR DURIAN",
-     "y": 790,
-     "durasi": 2.31,
-     "sisi": 1
-    }
-   ],
    "popup": [
     {
      "jenis": "layar",
@@ -21853,11 +21845,11 @@
    ],
    "info": [
     {
-     "pemicu": 3.27,
-     "durasi": 1.75,
+     "pemicu": 3.47,
+     "durasi": 4.01,
      "y": 940,
      "cap_y": -34,
-     "cepat": 2.2,
+     "cepat": 1.6,
      "nomor": 1,
      "warna": "ungu",
      "nama": "Pasar Durian Official",
@@ -21874,7 +21866,7 @@
        "teks": "Boleh icip"
       }
      ],
-     "foto": "foto/pemdaging.jpg",
+     "foto": "foto/pemrak.jpg",
      "kredit": "GOOGLE MAPS"
     }
    ],
@@ -22688,24 +22680,13 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/grerak.jpg",
-     "pemicu": 2.38,
-     "judul": "ADEM, PAKAI AC",
-     "kredit": "GOOGLE MAPS · GREBEK DUREN",
-     "y": 790,
-     "durasi": 1.65,
-     "sisi": 1
-    }
-   ],
    "popup": [
     {
      "jenis": "layar",
      "gambar": "foto/gredaging.jpg",
      "objek": "daging",
-     "pemicu": 5.88,
-     "durasi": 2.76,
+     "pemicu": 2.38,
+     "durasi": 2.35,
      "penanda": "3 · GREBEK DUREN",
      "kredit": "Foto: Google Maps · Grebek Duren",
      "fokus": [
@@ -22715,23 +22696,34 @@
     },
     {
      "jenis": "stiker",
+     "teks": "ADEM, ADA AC!",
+     "pemicu": 4.88,
+     "durasi": 2.67,
+     "fs": "91",
+     "x": 540,
+     "y": 548,
+     "warna": "biru",
+     "rot": 0.04
+    },
+    {
+     "jenis": "stiker",
      "teks": "KALAU LAGI|BERUNTUNG!",
      "pemicu": 7.7,
      "durasi": 0.89,
-     "fs": "80|108",
+     "fs": "56|80",
      "x": 540,
-     "y": 600,
+     "y": 545,
      "warna": "krem|kuning",
      "rot": -0.05
     }
    ],
    "info": [
     {
-     "pemicu": 4.28,
-     "durasi": 1.57,
+     "pemicu": 4.83,
+     "durasi": 3.91,
      "y": 940,
      "cap_y": -34,
-     "cepat": 2.4,
+     "cepat": 1.6,
      "nomor": 3,
      "warna": "biru",
      "nama": "Grebek Duren",
@@ -22748,7 +22740,7 @@
        "teks": "Ruangan ber-AC"
       }
      ],
-     "foto": "foto/gredaging.jpg",
+     "foto": "foto/grerak.jpg",
      "kredit": "GOOGLE MAPS"
     }
    ],
@@ -23082,9 +23074,9 @@
      "teks": "1.600+ ULASAN!",
      "pemicu": 7.54,
      "durasi": 1.39,
-     "fs": "105",
+     "fs": "91",
      "x": 540,
-     "y": 600,
+     "y": 548,
      "warna": "merah",
      "rot": -0.04
     },
@@ -23536,11 +23528,11 @@
    "foto": [
     {
      "gambar": "foto/surmotor.jpg",
-     "pemicu": 2.82,
+     "pemicu": 2.92,
      "judul": "SEKERANJANG PENUH",
      "kredit": "GOOGLE MAPS · SURGA DURIAN",
      "y": 790,
-     "durasi": 1.81,
+     "durasi": 2.21,
      "sisi": 1
     }
    ],
@@ -23557,37 +23549,31 @@
      "rot": -0.04
     },
     {
-     "jenis": "layar",
-     "gambar": "foto/surtumpuk.jpg",
-     "objek": "buah",
-     "pemicu": 6.41,
-     "durasi": 3.25,
-     "penanda": "5 · SURGA DURIAN",
-     "kredit": "Foto: Google Maps · Surga Durian",
-     "fokus": [
-      0.5,
-      0.6
-     ]
+     "jenis": "hujan",
+     "pemicu": 1.94,
+     "durasi": 2.0,
+     "n": 24,
+     "belakang": true
     },
     {
      "jenis": "stiker",
      "teks": "MANIS? ATAU|MANIS PAHIT?",
-     "pemicu": 6.96,
-     "durasi": 2.65,
-     "fs": "80|102",
+     "pemicu": 6.56,
+     "durasi": 3.2,
+     "fs": "56|80",
      "x": 540,
-     "y": 600,
+     "y": 545,
      "warna": "krem|oranye",
      "rot": 0.04
     }
    ],
    "info": [
     {
-     "pemicu": 4.73,
-     "durasi": 1.63,
+     "pemicu": 5.28,
+     "durasi": 4.53,
      "y": 940,
      "cap_y": -34,
-     "cepat": 2.3,
+     "cepat": 1.6,
      "nomor": 5,
      "warna": "emas",
      "nama": "Surga Durian",
@@ -23796,24 +23782,13 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/muhkuning.jpg",
-     "pemicu": 1.35,
-     "judul": "KUNINGNYA BEGINI",
-     "kredit": "GOOGLE MAPS · PAK MUHIBIN",
-     "y": 790,
-     "durasi": 2.81,
-     "sisi": -1
-    }
-   ],
    "popup": [
     {
      "jenis": "layar",
      "gambar": "foto/muhtumpuk.jpg",
      "objek": "buah",
-     "pemicu": 6.61,
-     "durasi": 1.85,
+     "pemicu": 1.35,
+     "durasi": 2.5,
      "penanda": "6 · PAK MUHIBIN",
      "kredit": "Foto: Google Maps · Durian Pak Muhibin",
      "utuh": true,
@@ -23821,23 +23796,34 @@
     },
     {
      "jenis": "stiker",
-     "teks": "\"LAGI KOSONG\"",
-     "pemicu": 7.31,
-     "durasi": 1.15,
-     "fs": "98",
+     "teks": "JUJUR!",
+     "pemicu": 2.52,
+     "durasi": 1.13,
+     "fs": "108",
      "x": 540,
      "y": 1175,
-     "warna": "merah",
+     "warna": "hijau",
      "rot": -0.03
+    },
+    {
+     "jenis": "stiker",
+     "teks": "\"LAGI KOSONG\"",
+     "pemicu": 7.16,
+     "durasi": 1.35,
+     "fs": "91",
+     "x": 540,
+     "y": 548,
+     "warna": "merah",
+     "rot": -0.04
     }
    ],
    "info": [
     {
-     "pemicu": 4.31,
-     "durasi": 2.25,
+     "pemicu": 4.0,
+     "durasi": 4.56,
      "y": 940,
      "cap_y": -34,
-     "cepat": 2.0,
+     "cepat": 1.6,
      "nomor": 6,
      "warna": "emas",
      "nama": "Durian Pak Muhibin",
@@ -23854,7 +23840,7 @@
        "teks": "Telepon dulu"
       }
      ],
-     "foto": "foto/muhbuka.jpg",
+     "foto": "foto/muhkuning.jpg",
      "kredit": "GOOGLE MAPS"
     }
    ],

@@ -4,7 +4,9 @@ Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-s
 
 **Kenapa ada draf 2.** Draf 1 memakai 6 foto selayar, benda 3D di tengah video, dan kameranya melompat 9 km karena papan daftar ditaruh di tengah. Kata user: "foto2 di card tempat penjual duriannya kok jadi gak pernah dipakai ya? Yang Wonogiri itu paling bagus, dia lengkap", dan rutenya terputus. Draf 2 mengikuti Wonogiri:
 
-- **Tiap tempat**: rute tiba → polaroid → kartu berfoto → foto selayar atau foto lebar. Bingkai **video** kiriman user (360 px) cukup tajam untuk polaroid: rak penuh, motor berkeranjang durian.
+- **Isi tiap tempat berbeda-beda** seperti Wonogiri: ada yang kartu lalu foto penuh, ada yang durian runtuh → polaroid → kartu lama, ada yang foto lebar → kartu lama. Percobaan pertama memakai pola yang sama di semua tempat dengan kartu 1,6 detik; itu diganti sebelum dirender.
+- **Pembuka**: pohon durian Canva disambar petir, huruf besar muncul pas katanya, ada uap, lalu layar terbelah. Durian runtuh 3 kali (hook, Raja Durian, Surga Durian).
+- Bingkai **video** kiriman user (360 px) cukup tajam untuk polaroid: rak penuh, motor berkeranjang durian.
 - **Foto lebar jangan dari bingkai video** (buram); pakai foto asli ≥ 1.200 px.
 - **Satu garis rute** Tugu Muda → Bubakan, 8 ruas tanpa lompatan. Urutan: `ke()` berantai. Dua papan daftar ditaruh sesudah tempat terakhir.
 - **Benda 3D cuma di poster dan hook**, lalu dibuktikan foto asli: polaroid tiang penangkal petirnya (Year of the Durian, 2021).

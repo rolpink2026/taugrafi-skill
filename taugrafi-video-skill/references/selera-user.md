@@ -14,6 +14,26 @@ Contoh lengkapnya `contoh/wonogiri_durian/` (baca `storyboard.json` dan `buat_st
 Kalau user belum mengirim data suatu daerah, **minta datanya dulu** (Google Maps, foto, video). Jangan menambal dengan benda 3D.
 Semuanya dicek `cek_gaya.py`; dari semua video, hanya Wonogiri yang bersih total.
 
+### Isi tiap tempat JANGAN sama terus (pengamatan user: "kadang full screen foto dua kali, kadang sekali, kadang foto card kecil, kadang lebar")
+Itu yang membuat Wonogiri tidak membosankan. Urutan aslinya, dalam detik:
+
+| Tempat | Isi berurutan |
+|---|---|
+| Hook | mangkuk mi ayam bakso berasap, huruf besar → lalu **durian runtuh** |
+| Orchard | foto penuh 1,9 → foto penuh 2,4 → kartu 2,3 |
+| Bu Ida | foto penuh 2,8 → kartu 3,2 → foto penuh 2,5 |
+| Pak Nung | foto penuh 2,6 → kartu **4,8** |
+| Mr Bolo | foto penuh 2,6 → kartu **6,0** |
+| Gibran | foto penuh 1,9 → kartu 2,5 |
+| Dim Dim | polaroid 2,6 → foto lebar 3,7 → kartu 2,9 |
+| Pogog | polaroid 4,1 → kartu 4,5 → **durian runtuh** |
+| Durian jatuh | polaroid 2,7 → **durian runtuh** → foto lebar 3,7 |
+
+- Paling banyak dua tempat berturut-turut boleh berisi sama. Tempat singkat cukup dua hal; jangan memaksa tiga hal dalam 9 detik.
+- Kartu tampil 2,5–6 detik supaya bintang dan jamnya sempat dibaca. Kartu 1,6 detik itu kilat, bukan informasi.
+- **Durian runtuh** (`hujan`, `belakang=True`, ± 2 detik) 2–3 kali per video, pada kata yang cocok: "ikutin", "surga", "ribuan ulasan", "jatuh dari pohon". Kata user: "bikin manis".
+- **Pembuka = gambar buatan yang hidup** (`belah` + `poster`): benda khas daerah dari Canva di tengah, sinar berputar, huruf besar muncul pas katanya diucapkan, `uap` meliuk, lalu layar terbelah ke peta. Semarang: pohon durian disambar petir.
+
 ## 1. Peta pemeran utama, foto menempel di peta
 Pemicu aturan ini: video dari sesi lain (25-12-2026) sekitar separuhnya foto lapak selayar, sampai 10 detik berturut-turut, dan kata user hasilnya "lebih jelek".
 
