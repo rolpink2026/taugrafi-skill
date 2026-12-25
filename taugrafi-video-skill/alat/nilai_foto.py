@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bantu memilih foto selayar: lembar bernomor + ukuran, terang, tajam. Tetap HARUS dilihat sendiri; angka cuma menyaring yang jelas gagal.
   python3 nilai_foto.py <folder foto> [lembar.jpg]
-Lalu pilih menurut references/selera-user.md bagian 1: dalam 1 detik harus kelihatan duriannya."""
+Pilih yang dalam 1 detik kelihatan duriannya atau suasana lapaknya."""
 import glob, os, sys
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass

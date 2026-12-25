@@ -29,7 +29,7 @@ for a in D['adegan']:
                 tt = min(q['t'] + (q.get('durasi') or 3.2) + .45, f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t'])
                 if tt > .7: M.append((max(q['t'], f['t']), f"kartu {f['nama']} menimpa polaroid {q['gambar']} {tt:.1f} detik", 'munculkan bergantian'))
 for x, y, n in R:
-    if y - x > 6 and n > 1: M.append((x, f'{n} foto berturut-turut {y - x:.1f} detik tanpa peta', 'sisakan satu foto terbaik, kembali ke peta, atau ganti benda 3D'))
+    if y - x > 6 and n > 1: M.append((x, f'{n} foto berturut-turut {y - x:.1f} detik tanpa peta', 'sisakan satu foto terbaik, kembali ke peta'))
 pf = 100 * sum(y - x for x, y, _ in R) / T; nb = [(q['t'], q) for a in D['adegan'] for q in pop(a, 'poster', 'belah')]
 if F:
     c = min(8, len(F)); W, H = 230, 409; L = Image.new('RGB', (c * W, -(-len(F) // c) * (H + 34)), '#15181d'); g = ImageDraw.Draw(L)
@@ -39,7 +39,7 @@ if F:
         else: M.append((x, f"{q['gambar']} tidak ada di folder", 'cari fotonya atau ganti'))
     L.save(os.path.join(P, 'REVISI_foto.jpg'), quality=86)
 k = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cek_gaya.py'), P], capture_output=True, text=True, encoding='utf-8', errors='replace', env=dict(os.environ, PYTHONUTF8='1')); G = [x for x in k.stdout.splitlines() if x.startswith(('SALAH', 'AWAS'))]
-O = [f"# Daftar revisi: {D.get('judul_video') or os.path.basename(os.path.abspath(P))}", '', f'Panjang {T:.1f} detik, {len(D["adegan"])} adegan. Foto selayar **{pf:.0f}%** (batas 20%), benda 3D besar {len(nb)} momen, foto berturut-turut terpanjang {max([y - x for x, y, _ in R] or [0]):.1f} detik (batas 6).', '',
+O = [f"# Daftar revisi: {D.get('judul_video') or os.path.basename(os.path.abspath(P))}", '', f'Panjang {T:.1f} detik, {len(D["adegan"])} adegan. Foto selayar **{pf:.0f}%**, benda 3D besar {len(nb)} momen, foto berturut-turut terpanjang {max([y - x for x, y, _ in R] or [0]):.1f} detik.', '',
      '## Catatan user (tulis persis kata-katanya, satu baris satu catatan)', '', '| No | Kata user | Detik | Golongan (A gambar / B kalimat / C peta) | Perbaikan | Selesai |', '|---|---|---|---|---|---|', '| 1 |  |  |  |  |  |', '',
      '## Ditemukan alat', '', '| Detik | Masalah | Usul perbaikan | Selesai |', '|---|---|---|---|'] + [f'| {jam(t)} | {a} | {b} |  |' for t, a, b in sorted(M, key=lambda m: m[0])] + ([] if M else ['| - | tidak ada masalah foto |  |  |'])
 O += ['', '## Foto yang dipakai (nilai satu-satu dari REVISI_foto.jpg)', '', '| No | Detik | Foto | Lama | Objek | Pertahankan / ganti / buang |', '|---|---|---|---|---|---|'] + [f"| {i + 1} | {jam(x)} | {q['gambar']} | {y - x:.1f} dtk | {q.get('objek') or '?'} |  |" for i, (x, y, q, a) in enumerate(F)]

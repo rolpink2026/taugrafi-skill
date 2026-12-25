@@ -1,5 +1,7 @@
 # Contoh: 14 Titik Durian Malang (Jelajah Menyala, ±2 menit, dua papan daftar)
 
+> **Bukan patokan** (sudah terkirim, tetapi rutenya terputus 25 km karena dua papan daftar di tengah). Untuk video baru, contohnya `wonogiri_durian/` dan `karanganyar_durian/`.
+
 Turunan `karanganyar_durian/pendek`. Naskah, saringan 21 titik, dan sumber: `taugrafi-skill/contoh/23-daftar-durian-malang.md`. Status: **FINAL suara Galang** terkirim 25 Des 2026 (124,7 detik, 3.740 frame, −13,9 LUFS, puncak −1,6 dBFS, tanda air; dikirim ulang sebagai `durian_malang_final_PAKAI_INI.mp4` karena tanda air lama menimpa papan daftar). Suara dipilih user: selain Siti dan Citra. Kalimat hook dipercepat `atempo` 1,08 supaya benda hook tampil ≤ 4 detik. Draf 1 (gTTS, 121,9 detik): stiker menutup pil harga, sudah dinaikkan ke y 1165.
 
 - **Penjual durian saja** (permintaan user): 6 dijelaskan + 8 di papan. Toko es, olahan, bibit, rating 2,5, dan "kafe" tanpa bukti jual buah dikeluarkan.

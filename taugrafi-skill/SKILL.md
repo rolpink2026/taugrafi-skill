@@ -87,9 +87,8 @@ Yang perlu dicari untuk **daerah (B)**:
 - waktu terbaik dan cara menikmatinya
 
 ### 3. Tulis naskah (standar Tau Grafi)
-- **Satu cerita terkuat dulu, data Maps belakangan** (pelajaran 25-12-2026: video Semarang dari sesi lain tidak memakai pohon durian Kholil yang berumur lebih dari 100 tahun dan dipasangi penangkal petir). Sebelum menulis, cari minimal tiga calon cerita di luar Google Maps (berita, sejarah, rekor, pohon tua, nama aneh), cek `references/daftar-daerah-durian.md`, pilih satu sebagai tulang punggung. Kalau yang terkuat tidak dipakai, tulis alasannya ke user.
-- **Janji pembuka ditepati utuh**: jangan membuka dengan "buka 24 jam" kalau nanti menyuruh "kabari dulu".
-- Selera user lengkap: `taugrafi-video-skill/references/selera-user.md` (kalau skill videonya terpasang).
+- **Satu cerita terkuat dulu, data Maps belakangan.** Cari calon cerita di luar Google Maps (berita, sejarah, rekor, nama aneh; `references/daftar-daerah-durian.md`), pilih satu jadi benang merah, dan tepati apa yang disebut di pembuka.
+- **Patokan narasi daftar tempat: Wonogiri (`contoh/21`) dan Karanganyar (`contoh/22`)**, dua-duanya dipuji user (27-12-2026). Wonogiri mencari satu dusun; Karanganyar menjodohkan lapak dengan tipe orang. Tiap tempat satu hal yang cuma ada di sana, kalimat 8–9 kata dan saling menyambung. Selera user: `taugrafi-video-skill/references/selera-user.md`.
 - **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): **pembukanya beda tiap video** (jangan "Aku sudah petakan …" lagi) dan **jangan menahan info** (jangan "jawabannya di titik terakhir"; cukup "ikutin yuk"), permintaan user 25-12-2026, bank pembuka di `references/gaya-bahasa.md`; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
 - **Cek silang sebelum kirim draf data** (pelajaran 25-12-2026, draf 1 Raja Durian Jatim). Baca ulang naskah, layar, dan deskripsi terhadap sumbernya, cari yang "benar secara huruf tapi menyesatkan":
   - persentase atau peringkat **selalu dengan tahunnya**, dan tahun di layar sama dengan yang sedang diucapkan;
@@ -99,7 +98,7 @@ Yang perlu dicari untuk **daerah (B)**:
   - "sudah dilarang di sana": sebut siapa yang dilarang, di mana, dan sejak kapan;
   - tautan sumber harus benar-benar memuat angka yang diklaim, jadi buka lagi halamannya;
   - peta provinsi: pulau besarnya ikut (Madura termasuk Jawa Timur).
-- **Gambar jangan membocorkan jawaban** (kata user 25-12-2026: "tebak-tebakan kok petanya sudah di atas Jawa Timur sih"). Kalau naskahnya bertanya, peta dan tulisan layar mulai dari cakupan yang masih netral (seluruh Indonesia, pin "?"), dan jawabannya baru menyala **pas katanya diucapkan**. Contoh: `taugrafi-video-skill/contoh/raja_durian_jatim/` (Sumatra "BUKAN!", Kalimantan "BUKAN JUGA!", lalu kamera terbang ke Jawa Timur).
+- **Topik data atau jenis** (musim, harga, varietas, satu provinsi) = gaya 12 "Jelajah Fakta": `taugrafi-video-skill/references/resep-jelajah-fakta.md`. Gambarnya jangan membocorkan jawaban sebelum diucapkan.
 - **Info penting untuk penonton wajib disertakan** (permintaan user 25-12-2026: "jika ada info apa dan penting untuk penonton ya sertakan"). Sebelum menulis naskah, daftar semua info yang ada di data kiriman, lalu pilih tempatnya:
   - **Di video**: rating + jumlah ulasan, jam buka (termasuk hari yang beda, mis. Jumat), tutup hari apa, kisaran harga + tahunnya, garansi/icip, **waktu terbaik datang** (dari ulasan: "datang dekat jam buka, sorenya tinggal sedikit"), musim.
   - **Di deskripsi**: nomor telepon usaha yang memang terpampang di Google Maps, wajib untuk tempat yang di video ditulis "chat dulu", jamnya kosong, atau musiman; plus parkir, cara bayar, toilet. Ingatkan user mengecek nomornya masih aktif. Nomor tidak ditulis di gambar video atau disimpan di repo (bisa ganti, video tidak bisa diedit).

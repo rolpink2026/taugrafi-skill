@@ -13,8 +13,10 @@
 | 8 | **Kang Duren** | lucu: maskot durian bicara, suara laki-laki heboh | Durian Pekalongan | diorama, `contoh/pekalongan_durian/` |
 | 9 | **Bu Duren** | lucu: ibu-ibu pasar, dialog dua suara | Durian Pekalongan versi Ibu | diorama, `contoh/pekalongan_durian/ibu_pasar/` |
 | 10 | **Bumi 3D** | daftar tempat lintas kota/provinsi, tampilan paling realistis: turun dari angkasa ke kota 3D asli, benda raksasa mendarat, foto bergerak 3D | 14 Toko Durian Premium se-Jawa | 3D, `bumi_3d` + `references/resep-bumi-3d.md` |
+| 12 | **Jelajah Fakta** | topik data atau jenis: musim, harga, varietas; satu benda 3D lucu per daerah, papan kalender, pembuka tebak-tebakan | Raja Durian Jawa Timur, 6 Durian Impor | 3D, `"jenis_isi": "kalender"` + `references/resep-jelajah-fakta.md` |
 
 Nomor tidak pernah digeser: nomor 1 = yang dulu utama, nomor 11 = yang utama sekarang.
 Gaya 8 dan 9 dipakai hanya kalau user menyebut namanya (penilaian user 22-12-2026: "jelek semua").
 Mesin lama di luar daftar: Rute 2D "Lewat Sini Ajah" (`contoh/ciamis_drini/`) dan Daerah 2D (`contoh/durian_tg/`).
+**Teknik baru yang bagus = gaya baru**, jangan dicampurkan ke gaya yang sudah disukai (user, 27-12-2026).
 Gaya baru: tambahkan di sini, di `panduan/index.html`, dan di `SKILL.md`.

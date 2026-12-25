@@ -6,7 +6,7 @@ Aturan tetap:
 - Proyek asli dan video lama **tidak ditimpa**. Kerjakan di salinan `<proyek>_v2`.
 - Yang tidak dikeluhkan user **tidak diubah**, termasuk pembuka yang sudah ia suka.
 - **Rekaman suara tidak dibuat ulang** kalau kalimatnya sama. Kalimat yang berubah: draf pakai suara gratis. Cartesia hanya sesudah user bilang oke.
-- Baca `selera-user.md` dulu. Lihat videonya sendiri sebelum memberi pendapat.
+- Baca `selera-user.md` dulu. Patokannya Wonogiri dan Karanganyar. Lihat videonya sendiri sebelum memberi pendapat.
 
 > Perintah di sini untuk **Git Bash** (alat Bash di Claude Code). Di PowerShell awalan `NAMA=isi` tidak jalan: tulis `$env:PROJECT="…"; python alat\tts.py; Remove-Item Env:PROJECT`. Jalankan berkas `.sh` lewat Git Bash.
 
@@ -16,7 +16,7 @@ Folder proyek berisi `storyboard.json`, `scenes_vo.json`, `proyek3d.json`. Kalau
 python3 alat/daftar_revisi.py <proyek> --salin <proyek>_v2                  # salin + ukur + tulis REVISI.md dan REVISI_foto.jpg
 python3 alat/lembar.py video_lama.mp4 <proyek>_v2/lembar_lama.jpg            # lihat seluruh video sekaligus
 ```
-Semua perintah di panduan ini dijalankan dari folder `taugrafi-video-skill`. Buka `lembar_lama.jpg` dan `REVISI_foto.jpg`, bandingkan dengan `references/target/`.
+Semua perintah di panduan ini dijalankan dari folder `taugrafi-video-skill`. Buka `lembar_lama.jpg` dan `REVISI_foto.jpg`.
 Kalau isi MP4 beda dengan `REVISI.md`, proyeknya sudah diubah sesudah diekspor. Yang diperbaiki `proyek3d.json`-nya; beri tahu user bedanya, dan render ulang semua.
 `cek_gaya.py` di hasilnya bisa mengeluhkan aturan yang lebih baru dari videonya. Yang menyangkut pembuka: betulkan hanya kalau user memang minta, atau pasang `"pembuka_lama": true` di blok `"3d"`.
 
@@ -79,4 +79,4 @@ python3 alat/lembar.py video_baru.mp4 lembar_baru.jpg
 python3 alat/lembar.py --banding video_lama.mp4 video_baru.mp4 banding.jpg     # baris atas lama, bawah baru
 ```
 Yang dikirim ke user: video baru (ringan + penuh), dan tabel pendek **catatan kamu → yang saya ubah**. Kalau ada catatan yang tidak bisa dipenuhi, sebut di situ juga. Thumbnail dan deskripsi hanya dibuat ulang kalau isinya ikut berubah.
-Catatan baru yang berlaku untuk semua video (bukan cuma yang ini): usulkan ke user untuk disimpan. Di repo ini: `selera-user.md`. Di PC user: `references/selera-lokal.md` (buat kalau belum ada), karena `selera-user.md` ditimpa saat skill diperbarui. Stiker buatan sendiri di PC dicatat di `alat/stiker/katalog_lokal.json`.
+Catatan user berlaku untuk video ini saja. Hanya kalau user bilang untuk semua video, simpan. Di repo ini: `selera-user.md`. Di PC user: `references/selera-lokal.md` (buat kalau belum ada), karena `selera-user.md` ditimpa saat skill diperbarui. Stiker buatan sendiri di PC dicatat di `alat/stiker/katalog_lokal.json`.
