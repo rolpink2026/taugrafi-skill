@@ -1,0 +1,675 @@
+{
+ "_catatan": "Cari di sini dulu sebelum membuat gambar baru: python3 alat/cari_stiker.py <kata>. Yang bernama ibu_*/maskot_* punya pasangan _b untuk gerak dua bingkai. Gambar AI hanya untuk benda umum, bukan lapak, orang, atau buah milik tempat tertentu.",
+ "gambar": {
+  "durian_bantal_emas": {
+   "isi": "durian tidur nyenyak di bantal emas",
+   "cocok": [
+    "monthong",
+    "montong",
+    "bantal",
+    "empuk",
+    "santai",
+    "pemula",
+    "manis",
+    "nyaman"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_beku_es": {
+   "isi": "durian di dalam balok es",
+   "cocok": [
+    "beku",
+    "frozen",
+    "kulkas",
+    "dingin",
+    "impor",
+    "awet",
+    "freezer"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_bintang_kaca_pembesar": {
+   "isi": "pantat durian berpola bintang dan kaca pembesar",
+   "cocok": [
+    "musang king",
+    "cek asli",
+    "palsu",
+    "teliti",
+    "detektif",
+    "bintang",
+    "ciri"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_boling": {
+   "isi": "durian bulat menabrak pin boling",
+   "cocok": [
+    "black thorn",
+    "duri hitam",
+    "bulat",
+    "juara",
+    "menang",
+    "keras",
+    "hantam"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_ikat": {
+   "isi": "durian diikat tali di dahan",
+   "cocok": [
+    "ikat",
+    "jatuh",
+    "tunggu",
+    "matang pohon",
+    "petik",
+    "kebun"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "malang"
+   ]
+  },
+  "durian_ketuk": {
+   "isi": "tangan mengetuk durian",
+   "cocok": [
+    "ketuk",
+    "pilih",
+    "cek",
+    "matang",
+    "bunyi",
+    "tok tok"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "wonogiri",
+    "karanganyar"
+   ]
+  },
+  "durian_latolato": {
+   "isi": "dua durian jadi mainan lato-lato",
+   "cocok": [
+    "lato-lato",
+    "kecil",
+    "mini",
+    "mainan",
+    "lumajang",
+    "murah"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "durian_merah": {
+   "isi": "durian terbelah berdaging merah",
+   "cocok": [
+    "merah",
+    "banyuwangi",
+    "daging merah",
+    "langka",
+    "unik"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "durian_peci": {
+   "isi": "durian lucu berpeci sambil menunjuk",
+   "cocok": [
+    "kasmin",
+    "pasuruan",
+    "bapak",
+    "kenalan",
+    "petani",
+    "menunjuk",
+    "peci"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "durian_raja": {
+   "isi": "durian bermahkota di singgasana",
+   "cocok": [
+    "raja",
+    "juara",
+    "nomor satu",
+    "terbesar",
+    "mewah",
+    "mahkota",
+    "premium"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "durian_ratu_bambu": {
+   "isi": "durian bertiara di samping bambu",
+   "cocok": [
+    "tekka",
+    "musang queen",
+    "ratu",
+    "bambu",
+    "cantik",
+    "perempuan"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_renang": {
+   "isi": "durian berkacamata renang di pelampung",
+   "cocok": [
+    "renang",
+    "kolam",
+    "pantai",
+    "liburan",
+    "basah",
+    "mantai",
+    "wisata"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "malang",
+    "raja durian jatim"
+   ]
+  },
+  "durian_tupai": {
+   "isi": "tupai dan durian",
+   "cocok": [
+    "tupai",
+    "masmuar",
+    "hewan",
+    "kebun",
+    "curi",
+    "makan",
+    "lucu"
+   ],
+   "asal": "benda 3D sendiri + ikon Fluent Emoji 3D (Microsoft, MIT)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_udang": {
+   "isi": "durian merah dan udang",
+   "cocok": [
+    "udang merah",
+    "red prawn",
+    "merah",
+    "penang",
+    "seafood"
+   ],
+   "asal": "benda 3D sendiri + ikon Fluent Emoji 3D (Microsoft, MIT)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "durian_utuh_belah": {
+   "isi": "durian utuh dan setengah belah",
+   "cocok": [
+    "durian",
+    "belah",
+    "isi",
+    "kuning",
+    "umum",
+    "pembuka"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "wonogiri",
+    "karanganyar"
+   ]
+  },
+  "gerbang_desa_duren": {
+   "isi": "gerbang bambu bertulis DESA DUREN",
+   "cocok": [
+    "desa",
+    "gerbang",
+    "masuk",
+    "kampung durian",
+    "nganjuk"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "gerbang_papan_kosong": {
+   "isi": "gerbang bambu, papannya kosong (tulis nama desa lain dengan PIL)",
+   "cocok": [
+    "desa",
+    "gerbang",
+    "masuk",
+    "kampung",
+    "selamat datang"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": []
+  },
+  "mi_ayam_bakso": {
+   "isi": "mangkok mi ayam bakso",
+   "cocok": [
+    "mi ayam",
+    "bakso",
+    "makan",
+    "lapar",
+    "kuliner",
+    "wonogiri"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "wonogiri"
+   ]
+  },
+  "bunga": {
+   "isi": "keranjang bunga",
+   "cocok": [
+    "bunga",
+    "ramah",
+    "cantik",
+    "taman"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "durian": {
+   "isi": "durian utuh dan setengah belah, tanpa garis",
+   "cocok": [
+    "durian",
+    "belah",
+    "umum"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "durian_bagus": {
+   "isi": "durian belah berdaging tebal",
+   "cocok": [
+    "bagus",
+    "tebal",
+    "enak",
+    "isi",
+    "kuning"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "durian_hambar": {
+   "isi": "durian belah isinya kopong",
+   "cocok": [
+    "hambar",
+    "anyep",
+    "kopong",
+    "zonk",
+    "jelek",
+    "ketipu"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "durian_satu": {
+   "isi": "satu durian utuh",
+   "cocok": [
+    "durian",
+    "satu",
+    "umum",
+    "kalender"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "gunung": {
+   "isi": "gunung berapi berasap",
+   "cocok": [
+    "gunung",
+    "lereng",
+    "semeru",
+    "lawu",
+    "sejuk"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "gunungan": {
+   "isi": "gunungan durian di tandu",
+   "cocok": [
+    "gunungan",
+    "festival",
+    "kenduri",
+    "melimpah",
+    "panen raya"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "gunungan_diarak": {
+   "isi": "warga mengarak gunungan durian",
+   "cocok": [
+    "arak",
+    "festival",
+    "warga",
+    "ramai",
+    "tradisi"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "gunungan_ludes": {
+   "isi": "rangka gunungan yang duriannya habis",
+   "cocok": [
+    "habis",
+    "batal",
+    "ludes",
+    "kosong",
+    "gagal"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "ibu_biasa_a": {
+   "isi": "ibu durian menyapa",
+   "cocok": [
+    "ibu",
+    "halo",
+    "sapa",
+    "penjual"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "ibu_juara_a": {
+   "isi": "ibu durian berkacamata hitam dan kipas",
+   "cocok": [
+    "ibu",
+    "gaya",
+    "mantap",
+    "jempol"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "ibu_kacamata_a": {
+   "isi": "ibu durian membaca catatan",
+   "cocok": [
+    "ibu",
+    "catatan",
+    "daftar",
+    "harga",
+    "teliti",
+    "baca"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "ibu_kaget_a": {
+   "isi": "ibu durian kaget",
+   "cocok": [
+    "ibu",
+    "kaget",
+    "mahal",
+    "heran"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "ibu_ngakak_a": {
+   "isi": "ibu durian tertawa",
+   "cocok": [
+    "ibu",
+    "ngakak",
+    "ketawa",
+    "lucu"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "ibu_ngomel_a": {
+   "isi": "ibu durian mengomel sambil menunjuk ke atas",
+   "cocok": [
+    "ibu",
+    "marah",
+    "dilarang",
+    "awas",
+    "jangan",
+    "tolak"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "kain_batik": {
+   "isi": "kain batik dijemur",
+   "cocok": [
+    "batik",
+    "pekalongan",
+    "kain",
+    "budaya"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "kethek": {
+   "isi": "monyet makan durian di dahan",
+   "cocok": [
+    "monyet",
+    "kethek",
+    "hewan",
+    "kebun",
+    "makan"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "maskot_biasa_a": {
+   "isi": "maskot durian menunjuk",
+   "cocok": [
+    "menunjuk",
+    "kenalan",
+    "info",
+    "lihat"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "maskot_juara_a": {
+   "isi": "maskot durian bermahkota, medali, jempol",
+   "cocok": [
+    "juara",
+    "mantap",
+    "keren",
+    "musang king",
+    "premium"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "maskot_kaget_a": {
+   "isi": "maskot durian panik memegang pipi",
+   "cocok": [
+    "kaget",
+    "panik",
+    "mahal",
+    "waduh",
+    "awas"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "maskot_ngakak_a": {
+   "isi": "maskot durian tertawa terpingkal",
+   "cocok": [
+    "ngakak",
+    "ketawa",
+    "lucu"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "motor_keranjang": {
+   "isi": "motor bebek membawa keranjang durian",
+   "cocok": [
+    "motor",
+    "keliling",
+    "berburu",
+    "jalan",
+    "penjual keliling"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "paket": {
+   "isi": "durian kupas dalam wadah",
+   "cocok": [
+    "kupas",
+    "durpas",
+    "kotak",
+    "paket",
+    "beku",
+    "oleh-oleh"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "durian impor"
+   ]
+  },
+  "piala": {
+   "isi": "piala berisi durian",
+   "cocok": [
+    "piala",
+    "juara",
+    "lomba",
+    "kontes",
+    "menang"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "pikap_durian": {
+   "isi": "mobil pikap penuh durian",
+   "cocok": [
+    "pikap",
+    "borong",
+    "panen raya",
+    "kiriman",
+    "pasokan",
+    "ton"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "pohon": {
+   "isi": "pohon durian berbuah",
+   "cocok": [
+    "pohon",
+    "kebun",
+    "panen",
+    "petik"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "pohon_kecele": {
+   "isi": "pohon durian kecil di pinggir jalan",
+   "cocok": [
+    "kecele",
+    "muda",
+    "taman kota",
+    "belum berbuah"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "rebahan": {
+   "isi": "orang rebahan di bawah pohon durian",
+   "cocok": [
+    "rebahan",
+    "santai",
+    "nunggu",
+    "malas",
+    "musim panjang"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "raja durian jatim"
+   ]
+  },
+  "rumah": {
+   "isi": "rumah joglo berjualan durian",
+   "cocok": [
+    "rumah",
+    "lapak",
+    "desa",
+    "jualan"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "rumah_kecil": {
+   "isi": "rumah kecil",
+   "cocok": [
+    "rumah",
+    "desa",
+    "kampung"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "warga": {
+   "isi": "warga mengangkat durian",
+   "cocok": [
+    "warga",
+    "ramai",
+    "senang",
+    "panen",
+    "bersama"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": []
+  },
+  "warung": {
+   "isi": "warung durian atap rumbia",
+   "cocok": [
+    "warung",
+    "lapak",
+    "penjual",
+    "beli",
+    "toko"
+   ],
+   "asal": "benda 3D sendiri (Blender)",
+   "dipakai": [
+    "durian impor"
+   ]
+  }
+ }
+}

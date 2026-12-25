@@ -132,7 +132,7 @@ Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
 - Ukur, jangan dikira-kira: geseran puncak ≤ 1,6 layar/detik, putaran ≤ 35°/detik (`laju.py` di contoh yang sama).
 
 ## Template stiker dan sampul (disukai user, 24 Des 2026)
-- `alat/stiker/`: `durian_ketuk.png` (tangan mengetuk durian), `durian_utuh_belah.png`, `mi_ayam_bakso.png`. Salin ke `foto/` proyek, pakai di `poster`, `belah` + `poster`, atau sampul. Ilustrasi AI: tulis di kredit, dan jangan dipakai seolah-olah buah milik lapak tertentu.
+- **Koleksi gambar benda** (`alat/stiker/` + `alat/diorama/benda/`, 50 gambar; lihat `alat/stiker/KATALOG.jpg`). **Cari dulu, baru buat** (permintaan user 25-12-2026: "klo kepepetnya gak ada baru buat"): `python3 alat/cari_stiker.py kaget mahal`, lalu `--salin <nama> <proyek>/foto`. Gambar baru wajib disimpan ke koleksi ini dan dicatat di `katalog.json` (`--cek` menolak yang belum tercatat), jadi tiap video menambah kekayaan skill. Pakai di popup `poster`, `belah` + `poster`, atau `stiker_gambar`.
 - Gambar baru: buat dengan AI (latar putih polos, benda utuh di tengah), hapus latarnya, ekspor PNG transparan, lalu `python3 alat/stiker_potong.py`.
 - Stiker bisa tersentak saat diketuk: `gambar_isi[].ketuk: [detik, …]` (ikut berbunyi).
 - **Sampul/thumbnail**: `node alat/sangar/sampul.mjs sampul.json keluar.png` (1080x1920, huruf kartun yang sama; judul otomatis muat). Contoh: `contoh/wonogiri_durian/sampul.json`, `contoh/karanganyar_durian/sampul.json`. Isi penting di y 250–1670 supaya tidak terpotong di halaman profil.

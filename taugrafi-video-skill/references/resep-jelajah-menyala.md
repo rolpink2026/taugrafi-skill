@@ -82,7 +82,7 @@ Setiap klaim dicocokkan dulu ke ulasan/berita; harga lebih tua dari 12 bulan tid
 ## Langkah
 1. Salin `contoh/karanganyar_durian/` (banyak titik) atau `contoh/wonogiri_durian/` (sedikit titik) → ganti titik `S1`, nama, warna kecamatan, naskah `scenes_vo.json`.
 2. `alat/ambil_kecamatan.py` → `data/kec.geojson`, gabungannya → `data/kab.json`; cek semua titik ada di kecamatan yang benar. Rute per ruas dari OSRM. Citra: `unduh_citra.sh`.
-3. Foto: lihat semuanya, pilih, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda umum untuk hook: `alat/stiker/` atau AI + `stiker_potong.py`.
+3. Foto: lihat semuanya, pilih, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda: **cari di koleksi dulu** (`alat/cari_stiker.py`), kalau tidak ada baru AI + `stiker_potong.py`.
 4. Suara final hanya **Siti atau Citra** (aturan user 25-12-2026). Suara draf gratis (`tts.py`), lalu `siapkan3d.py` → susun ulang storyboard dengan waktu kata terukur → `siapkan3d.py`.
 5. Cek: `laju.py` (≤ 1,6 layar/detik, ≤ 45°/detik; yang tertutup foto boleh lebih), tiap kartu ≥ 1,5 detik, lalu gambar diam di **semua** adegan. Yang sering salah: stiker menimpa label/pil, pin tertutup judul, label titik kejutan bocor (`tanpa_label_sampai`).
 6. **`cek_gaya.py` sampai 0 SALAH**, lalu render bertahap **3 pekerja** (`render_bertahap.sh . utama1.mp4 11 3`; ±3,6 GB per pekerja sejak salinan tekstur dibuang, 24-12-2026; di mesin 16 GB jangan 4). Kirim potongan intro lebih dulu kalau gayanya baru.
