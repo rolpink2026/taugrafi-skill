@@ -11,15 +11,16 @@ perjalanan, tempat wisata, atau keunikan daerah di Indonesia.
 Pasang salah satu atau dua-duanya (salin foldernya ke `~/.claude/skills/` atau `.claude/skills/`
 di proyek). Memasang di PC, termasuk Windows: `taugrafi-video-skill/PASANG.md`.
 
-## Cara minta
-- Naskah saja: *"Bikin naskah rute Jogja ke Pangandaran naik motor pakai taugrafi-skill"*
-- Dua tahap: *"Buatkan rute Jogja ke Pangandaran naik motor pakai taugrafi-skill, lalu lanjut bikin
-  videonya dengan taugrafi-video-skill"*
-- Santai: *"Buat rute Jogja ke Pangandaran, narasi dan video pakai taugrafi skill semua"*
-- Video dari naskah sendiri: *"Jadikan naskah ini video pakai taugrafi-video-skill"*
+## Cara pakai di sesi baru (Claude Code web/aplikasi)
+Pilih repo `rolpink2026/taugrafi-skill` waktu membuka sesi. Kedua skill langsung terbaca, karena `.claude/skills/` berisi pintasan ke dua folder ini. Lalu cukup tulis:
 
-Alurnya: `taugrafi-skill` (riset → naskah → storyboard) → serah-terima
-(`taugrafi-video-skill/references/format-masukan.md`) → `taugrafi-video-skill` (render MP4).
+> Pakai taugrafi-skill lalu taugrafi-video-skill. Buatkan video durian di Kota Semarang, gaya utama Jelajah Menyala. Drafnya pakai suara gratis dulu.
+
+- Naskah saja: `/taugrafi-skill naskah durian Kota Semarang`
+- Video dari naskah sendiri: `/taugrafi-video-skill jadikan naskah ini video: …`
+- Final sesudah draf disetujui: *"Oke, finalkan pakai suara Siti"* (atau Citra)
+- Gaya tidak disebut = otomatis **Jelajah Menyala** (gaya utama).
+- Ide daerah berikutnya: *"Lihat daftar daerah durian di skill, mana yang musimnya pas sekarang?"*
 
 ## Isi
 ```
