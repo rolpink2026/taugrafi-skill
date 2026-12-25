@@ -80,6 +80,11 @@ Yang perlu dicari untuk **daerah (B)**:
 
 ### 3. Tulis naskah (standar Tau Grafi)
 - **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): buka dengan "Aku sudah petakan N titik …", baru hook yang jawabannya ditunda sampai titik terakhir; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
+- **Info penting untuk penonton wajib disertakan** (permintaan user 25-12-2026: "jika ada info apa dan penting untuk penonton ya sertakan"). Sebelum menulis naskah, daftar semua info yang ada di data kiriman, lalu pilih tempatnya:
+  - **Di video**: rating + jumlah ulasan, jam buka (termasuk hari yang beda, mis. Jumat), tutup hari apa, kisaran harga + tahunnya, garansi/icip, **waktu terbaik datang** (dari ulasan: "datang dekat jam buka, sorenya tinggal sedikit"), musim.
+  - **Di deskripsi**: nomor telepon usaha yang memang terpampang di Google Maps, wajib untuk tempat yang di video ditulis "chat dulu", jamnya kosong, atau musiman; plus parkir, cara bayar, toilet. Ingatkan user mengecek nomornya masih aktif. Nomor tidak ditulis di gambar video atau disimpan di repo (bisa ganti, video tidak bisa diedit).
+  - **Jam ramai** hanya kalau datanya lebih dari satu hari biasa. Data satu hari, apalagi hari libur, menyesatkan: tulis di laporan ke user, jangan di video.
+  - Info yang sengaja tidak dipakai disebutkan ke user beserta alasannya.
 - **"Penjual X" berarti yang menjual X-nya**: untuk durian, keluarkan toko es, olahan, bibit, dan kafe tanpa bukti jual buah, lalu laporkan yang dikeluarkan (permintaan user 25-12-2026). Contoh saringan 21 → 14 titik: `contoh/23-daftar-durian-malang.md`.
 - **Lebih dari 8 tempat**: jelaskan 7–8 yang paling menarik saja, sisanya satu atau dua papan daftar ("Sebelas titik lainnya aku taruh di daftar ini … Screenshot dulu") tepat sebelum titik terakhir. Target ±2 menit, maksimal 2 menit 13 detik, ±270 kata (kata user: versi 18 tempat "kepanjangan"). Contoh: `contoh/22-dosir-durian-karanganyar.md` bagian "Versi pendek".
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
