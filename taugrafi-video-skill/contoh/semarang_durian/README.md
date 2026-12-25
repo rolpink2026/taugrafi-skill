@@ -13,3 +13,4 @@ Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-s
 - Tempat tanpa foto (Mas Yanto) dipindah ke papan daftar, digantikan tempat yang fotonya ada (Pak Muhibin).
 - Syarat dari cek silang tetap: tahun catatan ditulis, umur pohon "diperkirakan", tidak dibilang masih berdiri.
 - Wilayah kecil, pin dibesarkan × 24,8/14,8. Nomor telepon di spanduk dipotong.
+- **Klaim yang dibetulkan**: "Pak Muhibin jujurnya kebangetan" dibuang. Pujian itu dari satu ulasan setahun lalu, sedangkan dua ulasan Desember 2026 mengeluh harganya tidak terbuka. Sekarang: "tahun lalu ... jawabnya kosong" + "harganya ditanya di depan ya". Siapa penanam pohon Kholil juga beda antar sumber (neneknya di IDN Times, kakeknya di Year of the Durian), jadi ditulis "dua generasi di atas Pak Kholil".
