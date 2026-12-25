@@ -37,6 +37,8 @@ def jadwal(berkas):
             h = max(272 if f.get('foto') else 0, 132 + (78 if f.get('rating') is not None else 0) + -(-len(f.get('baris') or []) // 2) * 62); y = f.get('y', 1000); kotak(f['t'], f['t'] + f.get('durasi', 4.6), 30, y - 34, 1050, y + h)
         for r in q.get('popup') or []:
             t0, t1, y, j = r['t'], r['t'] + r.get('durasi', 5), r.get('y'), r['jenis']
+            if r.get('kredit') and j in ('layar', 'cek', 'kilat'): ky = r.get('kredit_y') or 300; kl = len(r['kredit']) * 11.5 + 30; kotak(t0, t1, 540 - kl / 2 if r.get('kredit_y') else 1044 - kl, ky - 6, 540 + kl / 2 if r.get('kredit_y') else 1050, ky + 42)      # kredit foto
+            if r.get('catatan'): kl = len(r['catatan']) * 13.2 + 40; ky = (y or 850) + 492; kotak(t0, t1, 540 - kl / 2, ky - 26, 540 + kl / 2, ky + 26)
             if j == 'kilat': h = 122 + len(r['isi']) * r.get('tinggi_baris', 88); y = (y or 940) - h / 2; kotak(t0, t1, 48, y, 1032, y + h)
             elif j == 'cek': h = 164 + r.get('tinggi_foto', 330) + len(r['isi']) * 122; y = (y or 830) - h / 2; kotak(t0, t1, 100, y, 980, y + h)
             elif j in ('kipas', 'duel', 'lotre'): kotak(t0, t1, 150, (y or 850) - 430, 930, (y or 850) + 430)
