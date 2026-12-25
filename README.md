@@ -18,6 +18,8 @@ Pilih repo `rolpink2026/taugrafi-skill` waktu membuka sesi. Kedua skill langsung
 
 - Naskah saja: `/taugrafi-skill naskah durian Kota Semarang`
 - Video dari naskah sendiri: `/taugrafi-video-skill jadikan naskah ini video: …`
+- Revisi video yang sudah jadi: *"Revisi video durian Semarang pakai panduan revisi di skill: fotonya kebanyakan, …"*
+- Perbarui skill di PC: *"Perbarui taugrafi skill dari GitHub"*
 - Final sesudah draf disetujui: *"Oke, finalkan pakai suara Siti"* (atau Citra)
 - Gaya tidak disebut = otomatis **Jelajah Menyala** (gaya utama).
 - Ide daerah berikutnya: *"Lihat daftar daerah durian di skill, mana yang musimnya pas sekarang?"*

@@ -1,9 +1,17 @@
 ---
 name: taugrafi-skill
-description: Riset fakta + naskah + storyboard untuk video pendek 9:16 (Reels/TikTok/Shorts) yang menarasikan rute perjalanan, tempat wisata, atau keunikan daerah di Indonesia, dengan standar narasi Tau Grafi (angka konkret, lewat mana, aman nggak, habis berapa) dan tim pencari fakta (Google SERP/AI Overview, cadangan Bing/WebSearch, jarak motor/mobil dihitung sendiri). Pakai saat user minta "narasikan tempat X", "naskah/storyboard rute A ke B", "video rute/touring", "video keunikan daerah", atau menyebut taugrafi-skill / Tau Grafi / Lewat Sini Ajah. Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai taugrafi skill semua"), kerjakan skill ini dulu lalu lanjut ke taugrafi-video-skill.
+description: Riset fakta + naskah + storyboard untuk video pendek 9:16 (Reels/TikTok/Shorts) yang menarasikan rute perjalanan, tempat wisata, atau keunikan daerah di Indonesia, dengan standar narasi Tau Grafi (angka konkret, lewat mana, aman nggak, habis berapa) dan tim pencari fakta (Google SERP/AI Overview, cadangan Bing/WebSearch, jarak motor/mobil dihitung sendiri). Pakai saat user minta "narasikan tempat X", "naskah/storyboard rute A ke B", "video rute/touring", "video keunikan daerah", atau menyebut taugrafi-skill / Tau Grafi / Lewat Sini Ajah. Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai taugrafi skill semua"), kerjakan skill ini dulu lalu lanjut ke taugrafi-video-skill. Pakai juga saat user minta "revisi/perbaiki video durian (daerah, rute) yang sudah jadi" atau "perbarui taugrafi skill": bagian videonya dipasang dan diperbarui dari skill ini.
 ---
 
 # taugrafi-skill: Riset, Naskah, dan Storyboard
+
+## Kalau diminta membuat, merevisi, atau memperbarui VIDEO
+Bagian video (`taugrafi-video-skill`: mesin 3D, stiker, panduan revisi) terlalu besar untuk disimpan di akun Claude, jadi diambil dari GitHub. `SINI` = folder berkas ini.
+1. Cari yang sudah terpasang: di samping `SINI`, di `~/.claude/skills/`, atau di `~/taugrafi/`.
+   - Ada → perbarui: `python SINI/alat/perbarui.py --ke <folder yang berisi taugrafi-video-skill>`. Proyek video dan `node_modules` tidak disentuh, versi lama dicadangkan.
+   - Belum ada → `python SINI/alat/perbarui.py --pasang ~/taugrafi`, lalu ikuti `~/taugrafi/taugrafi-video-skill/PASANG.md` bagian 2 sampai `cek_pasang.py` menulis SIAP DIPAKAI.
+2. Baca `SKILL.md` di folder `taugrafi-video-skill` itu, lalu `references/selera-user.md`. Untuk revisi: `references/revisi.md`, jangan mulai dari nol.
+3. Jalankan alatnya dari folder itu. Jangan memasang apa pun di `.claude/skills/synced/` atau `.claude/plugins/`: isinya bisa ditimpa kapan saja.
 
 Skill ini menghasilkan **riset fakta, naskah VO, storyboard, dan caption**. Pembuatan MP4 ada di
 skill terpisah, **`taugrafi-video-skill`** (lihat langkah 6). Keduanya bisa dipasang sendiri-sendiri.

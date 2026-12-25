@@ -86,9 +86,27 @@ Kalau "tidak ketemu": perbarui driver, lalu coba `setx SANGAR_ANGLE vulkan` (pil
 | Suara gratis Kang Duren dan Bu Duren | lihat bagian atas `alat/vo_lokal.py` | Model 4,7 GB, RAM sekitar 8 GB. |
 | Membuat benda miniatur baru (Peta Diorama) | `pip install bpy` di venv terpisah | 42 gambar benda jadi sudah ikut. |
 
-## 5. Coba
+## 5. Memperbarui skill
+
+Jangan menimpa foldernya dengan tangan: `node_modules` dan proyek video di dalamnya bisa hilang. Pakai:
+
+```
+python alat/perbarui.py --lihat     # lihat dulu apa yang berubah
+python alat/perbarui.py             # ambil versi terbaru dari GitHub
+```
+
+Yang ditimpa dicadangkan dulu ke folder `taugrafi-cadangan-…` di samping folder skill. Skill versi lama belum punya `perbarui.py`; jalankan dari salinan baru:
+
+```
+git clone --depth 1 https://github.com/rolpink2026/taugrafi-skill taugrafi-baru
+python taugrafi-baru/taugrafi-video-skill/alat/perbarui.py --dari taugrafi-baru --ke "FOLDER YANG BERISI taugrafi-video-skill"
+```
+
+## 6. Coba
 
 > Buat naskah 5 tempat sarapan di Solo pakai taugrafi-skill.
+
+> Revisi video yang tadi: fotonya kebanyakan, ganti jadi lebih banyak peta. *(memakai `references/revisi.md`)*
 
 > Buat video 12 tempat bakso di Boyolali. *(otomatis memakai gaya 11, Jelajah Menyala, lengkap dengan thumbnail dan deskripsi)*
 

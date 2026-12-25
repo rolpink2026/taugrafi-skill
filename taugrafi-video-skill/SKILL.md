@@ -19,6 +19,10 @@ User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (11
 ## ⭐ Baca dulu, setiap kali: `references/selera-user.md`
 Rangkuman semua koreksi user: peta pemeran utama, foto cuma bumbu (≤ 20% durasi, ≤ 6 detik berturut-turut), foto seperti apa yang ditolak, urutan kerja, dan cara bicara. Lalu **buka gambar** `references/target/raja_durian_jatim.jpg` dan `references/target/durian_impor.jpg`: hasilmu harus sekelas itu. Sesi yang melewati langkah ini pernah menghasilkan video yang ditolak user.
 
+## Revisi video yang sudah ada → `references/revisi.md`
+User minta memperbaiki video yang sudah jadi (buatan sesi mana pun): **jangan mulai dari nol**, ikuti panduan itu. Mulainya `python3 alat/daftar_revisi.py <proyek> --salin <proyek>_v2`.
+Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbarui.py` (proyek dan node_modules tidak disentuh, versi lama dicadangkan).
+
 ## Pilih mesin
 | Jenis video | Mesin | Contoh jadi |
 |---|---|---|
