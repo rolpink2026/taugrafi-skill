@@ -1,6 +1,6 @@
 # Contoh: 14 Titik Durian Malang (Jelajah Menyala, ±2 menit, dua papan daftar)
 
-Turunan `karanganyar_durian/pendek`. Naskah, saringan 21 titik, dan sumber: `taugrafi-skill/contoh/23-daftar-durian-malang.md`. Status: draf 1 (suara gTTS, 121,9 detik) 25 Des 2026, menunggu penilaian user.
+Turunan `karanganyar_durian/pendek`. Naskah, saringan 21 titik, dan sumber: `taugrafi-skill/contoh/23-daftar-durian-malang.md`. Status: draf 1 terkirim 25 Des 2026 (suara gTTS, 121,9 detik, −14,0 LUFS, tanda air), menunggu penilaian user. Sesudah draf: stiker "TIKET BELASAN RIBU" dan "BENERAN ADA!" dinaikkan ke y 1165 karena menutup pil harga; ikut di render final.
 
 - **Penjual durian saja** (permintaan user): 6 dijelaskan + 8 di papan. Toko es, olahan, bibit, rating 2,5, dan "kafe" tanpa bukti jual buah dikeluarkan.
 - **Dua papan daftar yang berguna, bukan asal dibagi**: "TINGGAL MAMPIR" (3, pinggir jalan besar menurut OpenStreetMap) dan "CHAT DULU YA" (5, perumahan, kebun, dusun). Tiap papan ditahan ≥ 3 detik setelah lengkap. Tinggi baris 112 (3 baris) dan 104 (5 baris).

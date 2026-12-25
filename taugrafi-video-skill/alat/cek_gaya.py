@@ -76,6 +76,13 @@ SK = sorted(((p['t'], p['t'] + p['durasi'], p['teks'], p.get('x', 540), p.get('y
 for i, x in enumerate(SK):
     for y in SK[i + 1:]:
         if abs(x[3] - y[3]) < 250 and abs(x[4] - y[4]) < 130: cek(y[0] >= x[1], f'stiker "{x[2]}" dan "{y[2]}" bertumpuk {x[1] - y[0]:.2f} detik di {y[0]:.1f}: akhiri yang pertama 0,2 detik sebelum yang kedua')
+# 5d. stiker tidak boleh menutup pil (pil di tengah, y ±1300): di situ biasanya ada nama tempat atau tahun harganya
+for a in S:
+    for p in popup(a, 'stiker'):
+        if p.get('penanda') or not 1185 <= p.get('y', 0) <= 1450 or abs(p.get('x', 540) - 540) > 420: continue
+        for i, q in enumerate(a.get('pil') or []):
+            habis = a['pil'][i + 1]['t'] if i + 1 < len(a['pil']) else a['t0'] + q['sampai'] if q.get('sampai') is not None else a['t1']; tumpuk = min(habis, p['t'] + p['durasi']) - max(q['t'], p['t'])
+            cek(tumpuk < .15, f'stiker "{p["teks"]}" menutup pil "{q["teks"]}" {tumpuk:.1f} detik: pindahkan stikernya ke y 1165 atau lebih atas')
 # 6. harga wajib punya waktu
 HG, TH = r'Rp\s?\d|\bRIBU\b|RIBUAN|\bRB\b', r'20[12]\d|musim (ini|lalu)'
 def bersih(v): return {k: bersih(x) for k, x in v.items() if k not in ('kredit', 'catatan', 'gambar', 'foto')} if isinstance(v, dict) else [bersih(x) for x in v] if isinstance(v, list) else v
