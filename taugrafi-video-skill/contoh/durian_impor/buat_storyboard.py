@@ -80,8 +80,8 @@ s('buka').update(judul=None, radar=False, wilayah_pemicu=.75, label_wilayah_pemi
     stiker('MALAYSIA|40 RIBUAN/KG', w1 - .35, w2 - w1 - .1, x=540, y=800, fs='48|60', warna='krem|hijau', rot=-.05), stiker('DI SINI BISA|500 RIBU/KG!', w3 - .3, w4 - w3 - .1, x=540, y=1010, fs='48|66', warna='krem|merah', rot=.05), stiker('EMANG|SEENAK ITU?', w4 - .1, T - w4 - .15, x=540, y=900, fs='62|70', warna='krem|kuning', rot=-.04)])
 # ================ 1. ajakan
 c1, c2, c3 = tk('ajak', 'ini', 1.0), tk('ajak', 'layak', 2.2), tk('ajak', 'belinya', 3.6); T = l('ajak'); MEND = round(tt('ajak', T) - .1, 2)
-s('ajak').update(judul=None, pil=[], peta=peta(ASAL, 6), popup=[dict(jenis='belah', gambar=foto('bintang_stiker.png'), pemicu=0.0, masuk='lingkaran', iris=round(min(3.7, T - 1.35), 2), sudut=-14, tengah=.52, zoom=1.0, serpihan=['emas', 'krem'], poster=dict(sinar_warna=['#e4ffb8', '#58a52c', '#123f12', 'rgba(8,50,8,0.42)'], y=960, teks_y=-640, baris=[], gambar_isi=[dict(gambar=foto('bintang_stiker.png'), x=0, y=60, lebar=860, rot=-.02, tunda=.05)])),
-    stiker('IKUTIN YUK!', .1, c1 + .3, x=540, y=330, fs=78, warna='kuning', rot=-.05), stiker('6 DURIAN IMPOR|LAYAK DICOBA', c1 + .55, min(3.7, T - 1.35) - c1 - .7, x=540, y=320, fs='58|66', warna='krem|oranye', rot=.03)])
+s('ajak').update(judul=None, pil=[], peta=peta(ASAL, 6), popup=[dict(jenis='belah', gambar=foto('bintang_stiker.png'), pemicu=0.0, masuk='lingkaran', iris=round(min(3.7, T - 1.75), 2), sudut=-14, tengah=.52, zoom=1.0, serpihan=['emas', 'krem'], poster=dict(sinar_warna=['#e4ffb8', '#58a52c', '#123f12', 'rgba(8,50,8,0.42)'], y=960, teks_y=-640, baris=[], gambar_isi=[dict(gambar=foto('bintang_stiker.png'), x=0, y=60, lebar=860, rot=-.02, tunda=.05)])),
+    stiker('IKUTIN YUK!', .1, c1 + .3, x=540, y=330, fs=78, warna='kuning', rot=-.05), stiker('6 DURIAN IMPOR|LAYAK DICOBA', c1 + .55, min(3.7, T - 1.75) - c1 - .7, x=540, y=320, fs='58|66', warna='krem|oranye', rot=.03)])
 # ================ enam varietas
 def var(k, judul, benda_, kart, stk, pl, xb=540, lb=640, yb=790, ket=()):
     T = l(k); t0 = max(TB(k) if k != 'monthong' else .9, .5); a = AS[k]
@@ -97,7 +97,7 @@ var('blackthorn', 'BLACK THORN', 'boling', kartu2('blackthorn', v2 + .1, 'Black 
 v1, v2 = tk('tekka', 'nama', 2.0), tk('tekka', 'pahitnya', 3.8)
 var('tekka', 'TEKKA', 'ratu', kartu2('tekka', v1 + .1, 'Tekka · D160', 'Asal: Selangor, Malaysia', [('pohon', 'Pahit, creamy'), ('keranjang', 'Ada di Duree, PIK')]), [stiker('MUSANG|QUEEN!', v1 - .05, v2 - v1 - .1, x=800, y=600, fs='42|58', warna='krem|pink', rot=.07), stiker('LEBIH|PAHIT!', v2 - .05, l('tekka') - v2 - .5, x=800, y=600, fs='42|60', warna='krem|merah', rot=-.06)], [('SELANGOR, MALAYSIA', 'pink', .9)], xb=470, lb=590, ket=(v1,))
 v1, v2, v3 = tk('masmuar', 'konon', 4.0), tk('masmuar', 'tupai!', 5.0), tk('masmuar', 'rantingnya', 5.8)
-var('masmuar', 'MASMUAR', 'tupai', kartu2('masmuar', v3 - .1, 'Masmuar / IOI · D168', 'Asal: Muar, Johor, Malaysia', [('pohon', 'Manis, pahit tipis'), ('uang', 'Rp190–350 ribu/kg · 2026')]), [stiker('RAMAH|DOMPET', 1.6, v1 - 1.95, x=800, y=590, fs='46|54', warna='krem|hijau', rot=.06), stiker('GARA-GARA|TUPAI!', v2 - .5, v3 - v2 + .3, x=800, y=590, fs='38|58', warna='krem|oranye', rot=-.05)], [('MUAR, JOHOR', 'hijau', .9)], xb=480, ket=(v2, v3))
+var('masmuar', 'MASMUAR', 'tupai', kartu2('masmuar', v3 - .1, 'Masmuar / IOI · D168', 'Asal: Muar, Johor, Malaysia', [('pohon', 'Manis, pahit tipis'), ('uang', 'Rp190–350 ribu/kg · 2026')]), [stiker('RAMAH|DOMPET', min(1.6, v1 - 1.55), max(1.2, v1 - 1.95), x=800, y=590, fs='46|54', warna='krem|hijau', rot=.06), stiker('GARA-GARA|TUPAI!', v2 - .5, v3 - v2 + .3, x=800, y=590, fs='38|58', warna='krem|oranye', rot=-.05)], [('MUAR, JOHOR', 'hijau', .9)], xb=480, ket=(v2, v3))
 v1, v2 = tk('udangmerah', 'dagingnya', 2.8), tk('udangmerah', 'di', 5.0)
 var('udangmerah', 'UDANG MERAH', 'udang', kartu2('udangmerah', v1 - .1, 'Udang Merah · D175', 'Asal: Pulau Penang, Malaysia', [('pohon', 'Lembut banget'), ('uang', 'Rp350–480 ribu/kg · 2026')]), [stiker('KEMERAHAN!', v1 - .05, v2 - v1 - .15, x=540, y=570, fs=60, warna='merah', rot=-.04), stiker('MASIH JARANG', v2, l('udangmerah') - v2 - .55, x=540, y=570, fs=54, warna='kuning', rot=.04)], [('PULAU PENANG', 'merah', .9)], ket=(v1,))
 # ================ awas ketuker
@@ -123,7 +123,7 @@ s('penutup').update(judul='KAMU TIM MANA?', judul_y=300, judul_pemicu=.2, pil=[]
 # ================ kamera
 ASD = 2250
 kunci(0, NUSA, 4900, 6, -8); kunci(tt('buka', 2.0), NUSA, 4650, 8, -3, 'inOutSine'); kunci(ujung('buka', -.05), NUSA, 4400, 12, 4, 'inOutSine'); kunci(tt('ajak', .45), NUSA, 4390, 12, 4.2, 'lin')
-t_ = tt('ajak', min(3.7, l('ajak') - 1.35)); kunci(tt('ajak', .47), ASAL, 5200, 6, -30, 'lin'); kunci(t_ + .1, ASAL, 4200, 8, -20); kunci(t_ + 1.2, ASAL, ASD, 18, -4, 'inOutCubic'); kini = S1['monthong']
+t_ = tt('ajak', min(3.7, l('ajak') - 1.75)); kunci(tt('ajak', .47), ASAL, 5200, 6, -30, 'lin'); kunci(t_ + .1, ASAL, 4200, 8, -20); kunci(t_ + 1.2, ASAL, ASD, 18, -4, 'inOutCubic'); kini = S1['monthong']
 naik_turun = None
 def turun_ke(p, q, t0, t1, d0, d1, m0, m1, a1, off0, off1):
     a0 = ARAH['v']; n = round((t1 - t0) / .12)
@@ -147,7 +147,7 @@ for a in S:
         assert q.get('durasi', 1) > .3, (VO[S.index(a)][0], q.get('teks') or q.get('nama') or q.get('gambar_isi') or q.get('gambar'), q.get('durasi'))
 # ================ daerah menyala
 def nyala(a, t0, t1, kuat=1): return dict(adegan=NO[a], pemicu=round(t0, 2), durasi=round(t1 - t0, 2), kuat=kuat)
-SBL = dict(zip(URUT, ['ajak'] + URUT)); awalA = min(3.7, l('ajak') - 1.35)
+SBL = dict(zip(URUT, ['ajak'] + URUT)); awalA = min(3.7, l('ajak') - 1.75)
 IA = [dict(nama=AS[k], warna=NM[k][1], asal=S1[k], nyala=[nyala('buka', JP[k], l('buka') + .4), nyala('ajak', awalA + .1, l('ajak') + (0 if k == 'monthong' else -.2))] + ([nyala('monthong', -.05, l(k) - .2)] if k == 'monthong' else [nyala(SBL[k], l(SBL[k]) - .9, ujung(k, -.2) - T0[NO[SBL[k]]])]) + [nyala('penutup', .3 + .1 * i, l('penutup') + 3)]) for i, k in enumerate(URUT)]
 IA += [dict(nama='Jawa', warna='biru', asal=TOKO['BANDUNG'], nyala=[nyala('buka', w2 - .2, l('buka') + .4), nyala('awas', .8, l('awas')), nyala('jawa', .05, l('jawa') - .2), nyala('penutup', 1.2, l('penutup') + 3)]), dict(nama='Sumatra', warna='tosca', asal=TOKO['PALEMBANG'], nyala=[nyala('buka', w2 - .3, l('buka') + .4), nyala('awas', .8, l('awas')), nyala('luarjawa', .05, l('luarjawa') - .2), nyala('penutup', 1.2, l('penutup') + 3)])]
 SB = dict(judul_video='Durian impor: worth it nggak?', kredit='Citra: Esri · Peta: Natural Earth, © OpenStreetMap · Harga: situs penjual & media · Gambar: 3D & AI', label_wilayah='',
