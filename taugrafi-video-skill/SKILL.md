@@ -16,6 +16,9 @@ Kalau user minta video tapi **belum ada naskah**:
 
 User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (11 gaya bernama; **gaya utama: Jelajah Menyala**).
 
+## ⭐ Baca dulu, setiap kali: `references/selera-user.md`
+Rangkuman semua koreksi user: peta pemeran utama, foto cuma bumbu (≤ 20% durasi, ≤ 6 detik berturut-turut), foto seperti apa yang ditolak, urutan kerja, dan cara bicara. Lalu **buka gambar** `references/target/raja_durian_jatim.jpg` dan `references/target/durian_impor.jpg`: hasilmu harus sekelas itu. Sesi yang melewati langkah ini pernah menghasilkan video yang ditolak user.
+
 ## Pilih mesin
 | Jenis video | Mesin | Contoh jadi |
 |---|---|---|

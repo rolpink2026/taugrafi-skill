@@ -33,7 +33,7 @@ Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating 
 3. **Stiker berpanah** ke titik yang paling bikin penasaran ("PALING UNIK!", "KOK GEMBLONG?").
 4. **Hook** dibuka lingkaran: satu benda besar yang menggugah atau lucu, bergaris putih di atas sinar warna (mangkok bakso, durian diketuk), hurufnya muncul pas katanya diucapkan, lalu **layar terbelah** ke peta. Jawabannya **jangan ditahan** ("jawabannya di titik terakhir" dilarang sejak 25-12-2026, lihat Susunan naskah). **Gambar bendanya maksimal 4 detik** (`iris` ≤ 4): 8 detik ditolak user ("kelamaan"). Caranya pendekkan kalimatnya, bukan cepatkan suaranya.
 5. **Huruf kartun 3D di mana-mana** (`"huruf": "komik"`). Stiker bintang ledakan dilarang ("jelek banget kuno lawas").
-6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`).
+6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`), **tapi hanya bumbu**: ≤ 20% durasi, ≤ 6 detik berturut-turut, ≤ 2 per tempat, dan kartu bintang selalu di atas **peta**, bukan di atas foto (`selera-user.md` bagian 1).
 7. Rute kuning mengikuti jalan asli, kamera makin tinggi kalau makin jauh, tidak ada gambar buram.
 8. Penutup: tiga kartu "KAMU TIM MANA?", lalu peta lengkap yang **sama letaknya** dengan pembuka, ditahan ±3 detik supaya bisa di-screenshot.
 9. **Tanda air tipis `@lewatsiniajah` yang berpindah tiap 7 detik** (`alat/tanda_air.py`, dipasang saat encode akhir; permintaan user 24-12-2026). **Selalu pakai `--proyek proyek3d.json`**: tempatnya dipilih yang tidak menimpa kartu, papan daftar, stiker, pil, dan judul. Tanpa itu tanda airnya pernah menimpa papan yang mau di-screenshot. Cek jadwalnya dengan `--laporan`.
@@ -82,7 +82,7 @@ Setiap klaim dicocokkan dulu ke ulasan/berita; harga lebih tua dari 12 bulan tid
 ## Langkah
 1. Salin `contoh/karanganyar_durian/` (banyak titik) atau `contoh/wonogiri_durian/` (sedikit titik) → ganti titik `S1`, nama, warna kecamatan, naskah `scenes_vo.json`.
 2. `alat/ambil_kecamatan.py` → `data/kec.geojson`, gabungannya → `data/kab.json`; cek semua titik ada di kecamatan yang benar. Rute per ruas dari OSRM. Citra: `unduh_citra.sh`.
-3. Foto: lihat semuanya, pilih, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda: **cari di koleksi dulu** (`alat/cari_stiker.py`), kalau tidak ada baru AI + `stiker_potong.py`.
+3. Foto: `python3 alat/nilai_foto.py <folder>` → **lihat lembarnya** → pilih yang duriannya jelas, tulis `"objek"` di tiap popup `layar`, potong (`siapfoto.py`), lalu `kedalaman.py` untuk foto selayar. Gambar benda: **cari di koleksi dulu** (`alat/cari_stiker.py`), kalau tidak ada baru AI + `stiker_potong.py`.
 4. Suara final hanya **Siti atau Citra** (aturan user 25-12-2026). Suara draf gratis (`tts.py`), lalu `siapkan3d.py` → susun ulang storyboard dengan waktu kata terukur → `siapkan3d.py`.
 5. Cek: `laju.py` (≤ 1,6 layar/detik, ≤ 45°/detik; yang tertutup foto boleh lebih), tiap kartu ≥ 1,5 detik, lalu gambar diam di **semua** adegan. Yang sering salah: stiker menimpa label/pil, pin tertutup judul, label titik kejutan bocor (`tanpa_label_sampai`).
 6. **`cek_gaya.py` sampai 0 SALAH**, lalu render bertahap **3 pekerja** (`render_bertahap.sh . utama1.mp4 11 3`; ±3,6 GB per pekerja sejak salinan tekstur dibuang, 24-12-2026; di mesin 16 GB jangan 4). Kirim potongan intro lebih dulu kalau gayanya baru.

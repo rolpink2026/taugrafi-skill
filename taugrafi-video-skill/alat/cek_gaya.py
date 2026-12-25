@@ -115,6 +115,21 @@ from PIL import Image
 for a in S:
     for q in popup(a, 'layar'):
         if ada(q['gambar']) and not q.get('utuh'): w, h = Image.open(os.path.join(P, q['gambar'])).size; cek(min(w, h * 9 / 16) >= 600, f"{q['gambar']} terlalu kecil untuk selayar ({min(w, h * 9 / 16):.0f} px, min 600)")
+# 7b. peta pemeran utama, foto cuma bumbu (ukuran diambil dari video yang disetujui user: 11-20% durasi, rentetan 4,2-5,8 detik; references/selera-user.md)
+LY = sorted((q['t'], q['t'] + q.get('durasi', 4), q['gambar'], a['i']) for a in S for q in popup(a, 'layar')); RT = []
+for x, y, g, i in LY:
+    cek(y - x <= 5.5, f'foto {g} tampil {y - x:.1f} detik, maksimal 5,5')
+    if RT and x <= RT[-1][1] + .6: RT[-1][1] = max(RT[-1][1], y)
+    else: RT.append([x, y])
+for x, y in RT: cek(y - x <= 6, f'foto selayar berturut-turut {y - x:.1f} detik (detik {x:.0f}-{y:.0f}), maksimal 6: kembali ke peta atau ganti benda 3D')
+pf = 100 * sum(y - x for x, y in RT) / D['T']; cek(pf <= 20.5, f'foto selayar {pf:.0f}% durasi, maksimal 20%: peta yang jadi pemeran utama')
+for a, f in kartu:
+    for x, y, g, i in LY: tt = min(y, f['t'] + (f.get('durasi') or 4.6)) - max(x, f['t']); cek(tt <= .3, f"kartu {f['nama']} muncul di atas foto {g} ({tt:.1f} detik): kartu selalu di atas peta")
+if not G.get('pembuka_lama'):
+    OB = ('daging', 'buah', 'pohon berbuah', 'orang + durian', 'keunikan', 'lapak')
+    tb = [q['gambar'] for a in S for q in popup(a, 'layar') if q.get('objek') not in OB]; cek(not tb, f"foto selayar belum ditulis \"objek\" ({' / '.join(OB)}): {', '.join(tb)}. Lihat fotonya; kalau tidak bisa diisi, jangan dipakai")
+    nl = sum(q.get('objek') == 'lapak' for a in S for q in popup(a, 'layar')); cek(nl <= 2, f'foto depan lapak {nl} kali, maksimal 2: pilih foto yang duriannya jelas')
+    nb = sum(len(popup(a, 'poster', 'belah')) for a in S); cek(nb >= 4, f'benda 3D besar hanya {nb} momen, sebaiknya 4 atau lebih (cari di alat/cari_stiker.py)', awas=True)
 # 8. penutup
 z = S[-1]; cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
 if ada('selesai.sh'): cek('tanda_air' in open(os.path.join(P, 'selesai.sh')).read(), 'tanda air belum dipasang di selesai.sh')

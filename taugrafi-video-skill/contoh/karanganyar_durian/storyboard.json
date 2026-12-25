@@ -27171,6 +27171,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/imamrak.jpg",
+     "objek": "buah",
      "pemicu": 2.07,
      "durasi": 3.06,
      "penanda": "1 · MBAH IMAM",
@@ -27572,6 +27573,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/barteras.jpg",
+     "objek": "lapak",
      "pemicu": 4.83,
      "durasi": 2.87,
      "penanda": "2 · BAROKAH",
@@ -28015,6 +28017,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/durigudang.jpg",
+     "objek": "orang + durian",
      "pemicu": 1.66,
      "durasi": 2.58,
      "penanda": "3 · DURI DURIAN",
@@ -28641,6 +28644,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/parnodaging.jpg",
+     "objek": "daging",
      "pemicu": 2.34,
      "durasi": 2.85,
      "penanda": "5 · PAK PARNO",
@@ -28653,6 +28657,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/parnotumpuk.jpg",
+     "objek": "buah",
      "pemicu": 5.14,
      "durasi": 2.77,
      "penanda": "5 · PAK PARNO",
@@ -29049,6 +29054,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/samdaging.jpg",
+     "objek": "daging",
      "pemicu": 5.45,
      "durasi": 1.66,
      "penanda": "7 · SAMPLENG",
@@ -29782,6 +29788,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/tarnikotak.jpg",
+     "objek": "daging",
      "pemicu": 2.55,
      "durasi": 2.61,
      "penanda": "9 · MBAK TARNI",
@@ -30042,6 +30049,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/javpapan.jpg",
+     "objek": "lapak",
      "pemicu": 2.63,
      "durasi": 1.82,
      "penanda": "10 · JAVENIR",
@@ -30739,6 +30747,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/ndesodahan.jpg",
+     "objek": "pohon berbuah",
      "pemicu": 1.48,
      "durasi": 4.46,
      "penanda": "12 · NDESO BUAH",
@@ -31062,6 +31071,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/tamtunggul.jpg",
+     "objek": "buah",
      "pemicu": 8.11,
      "durasi": 3.12,
      "penanda": "13 · OMAH TAMANSARI",
@@ -31421,6 +31431,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/yantotumpuk.jpg",
+     "objek": "buah",
      "pemicu": 1.76,
      "durasi": 5.36,
      "penanda": "14 · MAS YANTO",
@@ -31664,6 +31675,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/andrimalam.jpg",
+     "objek": "orang + durian",
      "pemicu": 7.91,
      "durasi": 2.83,
      "penanda": "15 · MAS ANDRI",
@@ -32373,6 +32385,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/nartobesar.jpg",
+     "objek": "buah",
      "pemicu": 8.16,
      "durasi": 2.03,
      "penanda": "18 · PAK NARTO",

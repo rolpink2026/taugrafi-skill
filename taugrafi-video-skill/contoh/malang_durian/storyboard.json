@@ -11991,6 +11991,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/balkeranjang.jpg",
+     "objek": "buah",
      "pemicu": 3.71,
      "durasi": 2.02,
      "penanda": "1 · HAPPY BALAIKOTA",
@@ -12857,6 +12858,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/kamrak.jpg",
+     "objek": "buah",
      "pemicu": 4.51,
      "durasi": 4.14,
      "penanda": "3 · KAMULYAN",
@@ -13167,6 +13169,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/kam2depan.jpg",
+     "objek": "lapak",
      "pemicu": 1.11,
      "durasi": 1.9,
      "penanda": "4 · KAMULYAN 2",
@@ -13179,6 +13182,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/kam2daging.jpg",
+     "objek": "daging",
      "pemicu": 4.8,
      "durasi": 1.17,
      "penanda": "4 · KAMULYAN 2",
@@ -14357,6 +14361,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/hapkolam.jpg",
+     "objek": "keunikan",
      "pemicu": 3.4,
      "durasi": 4.17,
      "penanda": "14 · HAPPY PAKISAJI",

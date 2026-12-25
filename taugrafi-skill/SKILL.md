@@ -79,6 +79,9 @@ Yang perlu dicari untuk **daerah (B)**:
 - waktu terbaik dan cara menikmatinya
 
 ### 3. Tulis naskah (standar Tau Grafi)
+- **Satu cerita terkuat dulu, data Maps belakangan** (pelajaran 25-12-2026: video Semarang dari sesi lain tidak memakai pohon durian Kholil yang berumur lebih dari 100 tahun dan dipasangi penangkal petir). Sebelum menulis, cari minimal tiga calon cerita di luar Google Maps (berita, sejarah, rekor, pohon tua, nama aneh), cek `references/daftar-daerah-durian.md`, pilih satu sebagai tulang punggung. Kalau yang terkuat tidak dipakai, tulis alasannya ke user.
+- **Janji pembuka ditepati utuh**: jangan membuka dengan "buka 24 jam" kalau nanti menyuruh "kabari dulu".
+- Selera user lengkap: `taugrafi-video-skill/references/selera-user.md` (kalau skill videonya terpasang).
 - **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): **pembukanya beda tiap video** (jangan "Aku sudah petakan …" lagi) dan **jangan menahan info** (jangan "jawabannya di titik terakhir"; cukup "ikutin yuk"), permintaan user 25-12-2026, bank pembuka di `references/gaya-bahasa.md`; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
 - **Cek silang sebelum kirim draf data** (pelajaran 25-12-2026, draf 1 Raja Durian Jatim). Baca ulang naskah, layar, dan deskripsi terhadap sumbernya, cari yang "benar secara huruf tapi menyesatkan":
   - persentase atau peringkat **selalu dengan tahunnya**, dan tahun di layar sama dengan yang sedang diucapkan;

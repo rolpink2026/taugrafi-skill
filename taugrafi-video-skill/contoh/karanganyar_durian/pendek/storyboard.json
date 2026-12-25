@@ -20378,6 +20378,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/imamrak.jpg",
+     "objek": "buah",
      "pemicu": 2.27,
      "durasi": 2.88,
      "penanda": "1 · MBAH IMAM",
@@ -20779,6 +20780,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/barteras.jpg",
+     "objek": "lapak",
      "pemicu": 4.87,
      "durasi": 2.69,
      "penanda": "2 · BAROKAH",
@@ -21551,6 +21553,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/parnodaging.jpg",
+     "objek": "daging",
      "pemicu": 2.3,
      "durasi": 3.11,
      "penanda": "4 · PAK PARNO",
@@ -21563,6 +21566,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/parnotumpuk.jpg",
+     "objek": "buah",
      "pemicu": 5.36,
      "durasi": 2.77,
      "penanda": "4 · PAK PARNO",
@@ -21914,6 +21918,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/ndesodahan.jpg",
+     "objek": "pohon berbuah",
      "pemicu": 3.71,
      "durasi": 2.57,
      "penanda": "5 · NDESO BUAH",
@@ -22447,6 +22452,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/tamtunggul.jpg",
+     "objek": "buah",
      "pemicu": 7.55,
      "durasi": 3.18,
      "penanda": "6 · OMAH TAMANSARI",
@@ -23308,6 +23314,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/nartobesar.jpg",
+     "objek": "buah",
      "pemicu": 7.7,
      "durasi": 2.31,
      "penanda": "18 · PAK NARTO",

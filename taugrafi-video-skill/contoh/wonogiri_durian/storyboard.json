@@ -16112,6 +16112,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/orchpohon.jpg",
+     "objek": "pohon berbuah",
      "pemicu": 7.72,
      "durasi": 1.91,
      "penanda": "1 · ORCHARD",
@@ -16124,6 +16125,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/orchdaging.jpg",
+     "objek": "daging",
      "pemicu": 9.48,
      "durasi": 2.4,
      "penanda": "1 · ORCHARD",
@@ -16534,6 +16536,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/idakebun.jpg",
+     "objek": "keunikan",
      "pemicu": 1.0,
      "durasi": 2.77,
      "penanda": "2 · IDA PUGUH",
@@ -16546,6 +16549,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/idadaging.jpg",
+     "objek": "daging",
      "pemicu": 6.84,
      "durasi": 2.5,
      "penanda": "2 · IDA PUGUH",
@@ -16805,6 +16809,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/nungdaging.jpg",
+     "objek": "daging",
      "pemicu": 3.97,
      "durasi": 2.64,
      "penanda": "3 · NUNG DURIAN",
@@ -17327,6 +17332,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/bololapak.jpg",
+     "objek": "lapak",
      "pemicu": 2.35,
      "durasi": 2.58,
      "penanda": "4 · BOLO DUREN",
@@ -17734,6 +17740,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/gibranpohon.jpg",
+     "objek": "pohon berbuah",
      "pemicu": 5.1,
      "durasi": 1.92,
      "penanda": "5 · GIBRAN DURIAN",
@@ -18371,6 +18378,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/dimlebar.jpg",
+     "objek": "buah",
      "pemicu": 4.63,
      "durasi": 3.67,
      "penanda": "6 · DIM DIM DURIAN",
@@ -19139,6 +19147,7 @@
     {
      "jenis": "layar",
      "gambar": "foto/pogogikat.jpg",
+     "objek": "orang + durian",
      "pemicu": 6.89,
      "durasi": 3.66,
      "penanda": "7 · DUSUN POGOG",
