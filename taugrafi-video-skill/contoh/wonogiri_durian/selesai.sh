@@ -8,4 +8,4 @@ for s in S:
     if s['j']=='menukik' and s['t']<.1: s['t']=round(M-1.5,2)      # desing terjun ikut waktu terjunnya, bukan saat foto masih tampil
 json.dump(S,open('sfx3d.json','w')); print('efek',len(S))
 P
-python3 $S/audio3d.py . | tail -1; ffmpeg -v error -y -i utama1.mp4 -i audio3d.wav -map 0:v -map 1:a -vf "$(python3 $S/../tanda_air.py --saring)" -c:v libx264 -preset medium -crf 20 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart $K; ./periksa.sh $K; echo SEMUA_TAMAT
+python3 $S/audio3d.py . | tail -1; ffmpeg -v error -y -i utama1.mp4 -i audio3d.wav -map 0:v -map 1:a -vf "$(python3 $S/../tanda_air.py --saring --proyek proyek3d.json)" -c:v libx264 -preset medium -crf 20 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart $K; ./periksa.sh $K; echo SEMUA_TAMAT

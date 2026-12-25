@@ -265,7 +265,7 @@ export class Popup {
       if (q.rating != null && ub > 0) { const m = 0.5 + 0.5 * E.outBack(ub); g.save(); g.translate(xr + 20, bh / 2 - (q.jam ? 15 : 0)); g.scale(m, m); g.beginPath(); for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + j * Math.PI / 5, rad = j % 2 ? 8.5 : 19; g[j ? 'lineTo' : 'moveTo'](Math.cos(a) * rad, Math.sin(a) * rad); } g.closePath(); g.fillStyle = '#f7b733'; g.fill(); g.restore();
         g.fillStyle = '#161616'; g.font = '34px "TG Tebal"'; const rt = q.rating.toFixed(1).replace('.', ','); g.fillText(rt, xr + 48, bh / 2 - (q.jam ? 14 : -2)); const rw = g.measureText(rt).width; if (q.ulasan != null) { g.fillStyle = '#6b6457'; g.font = '23px "TG Semi"'; g.fillText(`(${q.ulasan} ulasan)`, xr + 58 + rw, bh / 2 - (q.jam ? 13 : -2)); } }
       if (q.jam) { g.fillStyle = '#3f3a30'; g.font = '24px "TG Semi"'; g.fillText(q.jam, xr + 4, bh / 2 + 21); }
-      if (q.kanan) { g.fillStyle = '#c0261c'; pas(g, q.kanan, kanan - 30, 33); g.fillText(q.kanan, xr + 4, bh / 2 - (q.kanan_kecil ? 14 : -2)); if (q.kanan_kecil) { g.fillStyle = '#6b6457'; g.font = '23px "TG Semi"'; g.fillText(q.kanan_kecil, xr + 4, bh / 2 + 20); } }      // kanan (opsional): tulisan bebas pengganti bintang, mis. harga + tahunnya
+      if (q.kanan) { g.fillStyle = '#c0261c'; pas(g, q.kanan, kanan - 30, 33); g.fillText(q.kanan, xr + 4, bh / 2 - (q.kanan_kecil ? 14 : -2)); if (q.kanan_kecil) { g.fillStyle = '#4a443a'; pas(g, q.kanan_kecil, kanan - 24, 27, '"TG Semi"'); g.fillText(q.kanan_kecil, xr + 4, bh / 2 + 21); } }      // kanan (opsional): tulisan bebas pengganti bintang, mis. harga + tahunnya
       g.restore();
     });
     g.restore();

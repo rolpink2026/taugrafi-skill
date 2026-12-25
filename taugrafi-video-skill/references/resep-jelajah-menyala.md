@@ -36,7 +36,7 @@ Yang tidak ada di data = tidak ditulis. Jam kosong → "Tanya jam dulu". Rating 
 6. **Kartu tiap tempat** berisi data Google Maps: bintang, jumlah ulasan, jam, foto asli. Foto selayar bergerak 3D (`kedalaman.py`).
 7. Rute kuning mengikuti jalan asli, kamera makin tinggi kalau makin jauh, tidak ada gambar buram.
 8. Penutup: tiga kartu "KAMU TIM MANA?", lalu peta lengkap yang **sama letaknya** dengan pembuka, ditahan ±3 detik supaya bisa di-screenshot.
-9. **Tanda air tipis `@lewatsiniajah` yang berpindah tiap 7 detik** (`alat/tanda_air.py`, dipasang di `selesai.sh`; permintaan user 24-12-2026).
+9. **Tanda air tipis `@lewatsiniajah` yang berpindah tiap 7 detik** (`alat/tanda_air.py`, dipasang saat encode akhir; permintaan user 24-12-2026). **Selalu pakai `--proyek proyek3d.json`**: tempatnya dipilih yang tidak menimpa kartu, papan daftar, stiker, pil, dan judul. Tanpa itu tanda airnya pernah menimpa papan yang mau di-screenshot. Cek jadwalnya dengan `--laporan`.
 10. Kirim sekalian **thumbnail** (`alat/sangar/sampul.mjs`) dan **deskripsi**.
 
 ## Blok `"3d"`

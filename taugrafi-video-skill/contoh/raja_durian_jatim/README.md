@@ -1,6 +1,6 @@
 # Contoh: Raja Durian Indonesia (Jawa Timur) + kalender panen 7 kabupaten
 
-Varian **data/kalender** dari gaya Jelajah Menyala, untuk satu provinsi. Asal topik: reel taugrafi.id 24-12-2026 (yang dibaca cuma caption dan angkanya); naskah, gambar, dan sudutnya buatan sendiri. Status: draf 1 (suara gTTS, ±127 detik) 25 Des 2026.
+Varian **data/kalender** dari gaya Jelajah Menyala, untuk satu provinsi. Asal topik: reel taugrafi.id 24-12-2026 (yang dibaca cuma caption dan angkanya); naskah, gambar, dan sudutnya buatan sendiri. Status: draf 2 (suara gTTS, ±133 detik) 25 Des 2026. Draf 1 ditarik karena tahun "3 dari 10" tidak tertulis, musim lato-lato salah, dan Madura tidak ikut garis batas.
 
 - **Angka di layar wajib bersumber.** `fakta.json` → `tempat[].layar` = {tulisan di layar: tautan}. Dengan `3d.jenis_isi: "kalender"`, `cek_gaya.py` menolak tulisan berangka atau berbulan yang tidak ada di situ, dan harga tanpa tahun.
 - **Jangan pakai hitung mundur juara kalau peringkat lengkapnya tidak ada.** Urutan kabupaten 2024/2025 tidak ketemu, jadi susunannya menurut **kalender panen**: lebih berguna dan tidak bisa dibantah.
@@ -12,3 +12,6 @@ Varian **data/kalender** dari gaya Jelajah Menyala, untuk satu provinsi. Asal to
   - citra: z9 (jauh), z11 (provinsi), z13 per kabupaten di `rinci`.
   - kamera: provinsi 930 km, kabupaten 108 km (`F = 108/1.7` mengalikan semua jarak contoh lapak), miring 36.
 - **Papan kalender**: baris `kilat` memakai `kanan` (harga, besar merah) dan `kanan_kecil` (satuan + tahun) sebagai pengganti bintang.
+- **Pulau terpisah dalam satu batas**: mesin cuma menerima satu cincin, jadi Madura disambung koridor tipis di Suramadu (`data/batas.py`).
+- **Papan kalender diurutkan menurut bulan mulai panen**, bukan nomor pin.
+- **Benda hook ≤ 4 detik**: kalau kalimatnya lebih panjang, mulai bendanya sesudah tahun disebut (`pemicu 0.68`, `iris` dihitung dari pemicu).

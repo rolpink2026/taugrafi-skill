@@ -6,8 +6,8 @@
   "rgba(34,6,70,0.45)"
  ],
  "pusat_sinar": 1150,
- "lencana": "DATA BPS 2025",
- "lencana_y": 258,
+ "lencana": "PRODUKSI TERBANYAK · BPS 2025",
+ "lencana_y": 222,
  "baris": [
   {
    "teks": "RAJA",
@@ -40,16 +40,16 @@
  "bulat": [],
  "stiker": [
   {
-   "teks": "BUKAN SUMATRA!",
+   "teks": "BUKAN DI SUMATRA!",
    "warna": "biru",
    "fs": 62,
-   "x": 235,
+   "x": 250,
    "y": 1080,
    "rot": -0.12,
-   "lebar": 410
+   "lebar": 440
   },
   {
-   "teks": "TERUS MANA?",
+   "teks": "TERUS DI MANA?",
    "warna": "kuning",
    "fs": 125,
    "x": 540,

@@ -80,6 +80,14 @@ Yang perlu dicari untuk **daerah (B)**:
 
 ### 3. Tulis naskah (standar Tau Grafi)
 - **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): buka dengan "Aku sudah petakan N titik …", baru hook yang jawabannya ditunda sampai titik terakhir; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
+- **Cek silang sebelum kirim draf data** (pelajaran 25-12-2026, draf 1 Raja Durian Jatim). Baca ulang naskah, layar, dan deskripsi terhadap sumbernya, cari yang "benar secara huruf tapi menyesatkan":
+  - persentase atau peringkat **selalu dengan tahunnya**, dan tahun di layar sama dengan yang sedang diucapkan;
+  - bandingkan yang sejenis: provinsi dengan provinsi ("bukan **di** Sumatra"), bukan provinsi dengan pulau;
+  - musim dan harga di satu baris harus milik durian yang **sama** (lato-lato Okt–Des jangan dipasangkan dengan panen raya Mar–Apr);
+  - harga satu lapak jangan ditulis seolah harga umum, dan **satuannya selalu ditulis** (per buah / per kilo);
+  - "sudah dilarang di sana": sebut siapa yang dilarang, di mana, dan sejak kapan;
+  - tautan sumber harus benar-benar memuat angka yang diklaim, jadi buka lagi halamannya;
+  - peta provinsi: pulau besarnya ikut (Madura termasuk Jawa Timur).
 - **Info penting untuk penonton wajib disertakan** (permintaan user 25-12-2026: "jika ada info apa dan penting untuk penonton ya sertakan"). Sebelum menulis naskah, daftar semua info yang ada di data kiriman, lalu pilih tempatnya:
   - **Di video**: rating + jumlah ulasan, jam buka (termasuk hari yang beda, mis. Jumat), tutup hari apa, kisaran harga + tahunnya, garansi/icip, **waktu terbaik datang** (dari ulasan: "datang dekat jam buka, sorenya tinggal sedikit"), musim.
   - **Di deskripsi**: nomor telepon usaha yang memang terpampang di Google Maps, wajib untuk tempat yang di video ditulis "chat dulu", jamnya kosong, atau musiman; plus parkir, cara bayar, toilet. Ingatkan user mengecek nomornya masih aktif. Nomor tidak ditulis di gambar video atau disimpan di repo (bisa ganti, video tidak bisa diedit).

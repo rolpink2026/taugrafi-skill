@@ -15,9 +15,11 @@
   "turun",
   "mahkotanya",
   "kalendernya",
+  "November",
   "Desember",
   "Februari",
   "Nganjuk",
+  "unggulan",
   "Desa",
   "Duren",
   "Waginem",
@@ -39,10 +41,10 @@
   "Wonosalam",
   "Jombang",
   "batal",
-  "gagal",
+  "anjlok",
   "menolak",
   "Salut",
-  "Semeru",
+  "Lemongan",
   "Lumajang",
   "lato-lato",
   "enam",
@@ -60,7 +62,7 @@
   "pesan",
   "Watulimo",
   "Trenggalek",
-  "September",
+  "mundur",
   "Prigi",
   "mantai",
   "Screenshot",
@@ -105,25 +107,25 @@
       {
        "adegan": 0,
        "pemicu": 1.46,
-       "durasi": 5.97,
+       "durasi": 6.58,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.24,
-       "durasi": 10.14,
+       "pemicu": 5.04,
+       "durasi": 9.89,
        "kuat": 1
       },
       {
        "adegan": 2,
-       "pemicu": 4.95,
-       "durasi": 14.41,
+       "pemicu": 4.8,
+       "durasi": 15.11,
        "kuat": 1
       },
       {
        "adegan": 10,
-       "pemicu": 0.3,
-       "durasi": 19.28,
+       "pemicu": 0.5,
+       "durasi": 19.57,
        "kuat": 1
       }
      ]
@@ -139,25 +141,25 @@
       {
        "adegan": 0,
        "pemicu": 2.28,
-       "durasi": 5.15,
+       "durasi": 5.76,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.32,
-       "durasi": 9.46,
+       "pemicu": 5.12,
+       "durasi": 9.21,
        "kuat": 1
       },
       {
        "adegan": 3,
-       "pemicu": 12.81,
-       "durasi": 16.11,
+       "pemicu": 13.51,
+       "durasi": 16.2,
        "kuat": 1
       },
       {
        "adegan": 10,
-       "pemicu": 0.5,
-       "durasi": 19.08,
+       "pemicu": 0.7,
+       "durasi": 19.37,
        "kuat": 1
       }
      ]
@@ -173,25 +175,25 @@
       {
        "adegan": 0,
        "pemicu": 1.68,
-       "durasi": 5.75,
+       "durasi": 6.36,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.4,
-       "durasi": 9.38,
+       "pemicu": 5.2,
+       "durasi": 9.13,
        "kuat": 1
       },
       {
        "adegan": 4,
-       "pemicu": 14.51,
-       "durasi": 13.31,
+       "pemicu": 14.6,
+       "durasi": 13.58,
        "kuat": 1
       },
       {
        "adegan": 10,
-       "pemicu": 0.7,
-       "durasi": 18.88,
+       "pemicu": 0.9,
+       "durasi": 19.17,
        "kuat": 1
       }
      ]
@@ -207,25 +209,25 @@
       {
        "adegan": 0,
        "pemicu": 2.58,
-       "durasi": 4.85,
+       "durasi": 5.46,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.48,
-       "durasi": 9.3,
+       "pemicu": 5.28,
+       "durasi": 9.05,
        "kuat": 1
       },
       {
        "adegan": 5,
-       "pemicu": 11.71,
-       "durasi": 6.83,
+       "pemicu": 11.98,
+       "durasi": 9.35,
        "kuat": 1
       },
       {
        "adegan": 10,
-       "pemicu": 0.9,
-       "durasi": 18.68,
+       "pemicu": 0.3,
+       "durasi": 19.77,
        "kuat": 1
       }
      ]
@@ -241,25 +243,25 @@
       {
        "adegan": 0,
        "pemicu": 1.98,
-       "durasi": 5.45,
+       "durasi": 6.06,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.56,
-       "durasi": 9.22,
+       "pemicu": 5.36,
+       "durasi": 8.97,
        "kuat": 1
       },
       {
        "adegan": 6,
-       "pemicu": 5.23,
-       "durasi": 13.35,
+       "pemicu": 7.75,
+       "durasi": 13.97,
        "kuat": 1
       },
       {
        "adegan": 10,
        "pemicu": 1.1,
-       "durasi": 18.48,
+       "durasi": 18.97,
        "kuat": 1
       }
      ]
@@ -275,25 +277,25 @@
       {
        "adegan": 0,
        "pemicu": 2.88,
-       "durasi": 4.55,
+       "durasi": 5.16,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.64,
-       "durasi": 9.14,
+       "pemicu": 5.44,
+       "durasi": 8.89,
        "kuat": 1
       },
       {
        "adegan": 7,
-       "pemicu": 11.75,
-       "durasi": 13.49,
+       "pemicu": 12.37,
+       "durasi": 13.32,
        "kuat": 1
       },
       {
        "adegan": 10,
-       "pemicu": 1.3,
-       "durasi": 18.28,
+       "pemicu": 1.5,
+       "durasi": 18.57,
        "kuat": 1
       }
      ]
@@ -309,25 +311,25 @@
       {
        "adegan": 0,
        "pemicu": 1.2,
-       "durasi": 6.23,
+       "durasi": 6.84,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.72,
-       "durasi": 9.06,
+       "pemicu": 5.52,
+       "durasi": 8.81,
        "kuat": 1
       },
       {
        "adegan": 8,
-       "pemicu": 11.89,
-       "durasi": 12.76,
+       "pemicu": 11.72,
+       "durasi": 12.87,
        "kuat": 1
       },
       {
        "adegan": 10,
-       "pemicu": 1.5,
-       "durasi": 18.08,
+       "pemicu": 1.3,
+       "durasi": 18.77,
        "kuat": 1
       }
      ]
@@ -347,7 +349,7 @@
      -8.2612
     ],
     "warna": "pink",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    },
    "1 · NGANJUK": {
@@ -356,7 +358,7 @@
      -7.7296
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    },
    "3 · JOMBANG": {
@@ -365,7 +367,7 @@
      -7.7089
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    },
    "5 · MALANG": {
@@ -374,7 +376,7 @@
      -8.2129
     ],
     "warna": "biru",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    },
    "2 · PASURUAN": {
@@ -383,7 +385,7 @@
      -7.7982
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    },
    "4 · LUMAJANG": {
@@ -392,7 +394,7 @@
      -7.9878
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    },
    "6 · BANYUWANGI": {
@@ -401,7 +403,7 @@
      -8.2372
     ],
     "warna": "merah",
-    "tanpa_label_sampai": 16.45,
+    "tanpa_label_sampai": 17.77,
     "gumpal": 0.009
    }
   },
@@ -2419,7 +2421,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 3,
-    "pemicu": 12.508,
+    "pemicu": 13.214,
     "durasi": 2.028
    },
    {
@@ -4435,7 +4437,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 4,
-    "pemicu": 14.212,
+    "pemicu": 14.297,
     "durasi": 2.0
    },
    {
@@ -6451,7 +6453,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 5,
-    "pemicu": 11.412,
+    "pemicu": 11.681,
     "durasi": 2.0
    },
    {
@@ -8467,7 +8469,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 6,
-    "pemicu": 4.926,
+    "pemicu": 7.447,
     "durasi": 2.0
    },
    {
@@ -10483,7 +10485,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 7,
-    "pemicu": 11.452,
+    "pemicu": 12.07,
     "durasi": 2.136
    },
    {
@@ -12499,7 +12501,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 8,
-    "pemicu": 11.588,
+    "pemicu": 11.415,
     "durasi": 2.52
    }
   ],
@@ -12511,7 +12513,7 @@
    112.78,
    -7.86
   ],
-  "mendarat_t": 12.82,
+  "mendarat_t": 14.23,
   "terjun_dari": 1.5,
   "pembuka_jauh": 0.12,
   "pin_min": 0.0145,
@@ -12552,7 +12554,7 @@
  },
  "adegan": [
   {
-   "vo": "Aku sudah petakan kerajaan durian terbesar di Indonesia! Bukan Sumatra, bukan Kalimantan, tapi Jawa Timur.",
+   "vo": "Aku sudah petakan kerajaan durian terbesar di Indonesia! Provinsinya bukan di Sumatra, bukan di Kalimantan, tapi Jawa Timur.",
    "wav": "vo/0_ikhtisar.wav",
    "kartu": null,
    "radar": false,
@@ -12606,12 +12608,12 @@
     {
      "jenis": "poster",
      "pemicu": -1.25,
-     "durasi": 4.48,
+     "durasi": 5.16,
      "kecil": 1.7,
      "y": 640,
      "y_kecil": 318,
      "skala_kecil": 0.47,
-     "lencana": "DATA BPS 2025",
+     "lencana": "PRODUKSI TERBANYAK · BPS 2025",
      "sinar_warna": [
       "#e9b8ff",
       "#8a35c8",
@@ -12647,9 +12649,9 @@
     },
     {
      "jenis": "stiker",
-     "teks": "SUMATRA?|BUKAN!",
-     "pemicu": 3.43,
-     "durasi": 0.97,
+     "teks": "DI SUMATRA?|BUKAN!",
+     "pemicu": 4.11,
+     "durasi": 1.07,
      "fs": "88|133",
      "x": 540,
      "y": 420,
@@ -12658,10 +12660,10 @@
     },
     {
      "jenis": "stiker",
-     "teks": "KALIMANTAN?|BUKAN!",
-     "pemicu": 4.6,
-     "durasi": 1.28,
-     "fs": "80|133",
+     "teks": "DI KALIMANTAN?|BUKAN!",
+     "pemicu": 5.38,
+     "durasi": 1.12,
+     "fs": "74|133",
      "x": 540,
      "y": 420,
      "warna": "krem|merah",
@@ -12670,8 +12672,8 @@
     {
      "jenis": "stiker",
      "teks": "JAWA|TIMUR!",
-     "pemicu": 6.13,
-     "durasi": 1.15,
+     "pemicu": 6.75,
+     "durasi": 1.14,
      "fs": "182|206",
      "x": 540,
      "y": 430,
@@ -12694,17 +12696,17 @@
      "pemicu": 1.6,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 990,
+     "jarak_km": 1060,
      "miring": 16,
      "arah": -5,
      "off": 0.0,
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.375,
+     "pemicu": 7.988,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 930,
+     "jarak_km": 1000,
      "miring": 16,
      "arah": 3,
      "off": 0.0,
@@ -12713,17 +12715,17 @@
    ]
   },
   {
-   "vo": "Hampir tiga dari sepuluh durian Indonesia, lahirnya di sini! Dua ribu dua lima panennya turun, tapi mahkotanya belum lepas.",
+   "vo": "Dua ribu dua empat, hampir tiga dari sepuluh durian Indonesia lahir di sini! Dua ribu dua lima panennya turun, tapi mahkotanya belum lepas.",
    "wav": "vo/1_hook.wav",
    "kartu": null,
    "radar": false,
    "judul": "RAJANYA JAWA TIMUR",
-   "judul_pemicu": 4.69,
+   "judul_pemicu": 5.49,
    "pil": [
     {
-     "teks": "SUMBER: BPS LEWAT KATADATA & KUMPARAN",
+     "teks": "SUMBER: BPS LEWAT GOODSTATS & DETIKJATIM",
      "warna": "biru",
-     "pemicu": 4.94
+     "pemicu": 5.74
     }
    ],
    "peta": {
@@ -12736,9 +12738,9 @@
     {
      "jenis": "belah",
      "gambar": "foto/raja_stiker.png",
-     "pemicu": 0.0,
+     "pemicu": 0.68,
      "masuk": "lingkaran",
-     "iris": 3.84,
+     "iris": 3.96,
      "sudut": -14,
      "tengah": 0.52,
      "zoom": 1.0,
@@ -12770,10 +12772,10 @@
     },
     {
      "jenis": "stiker",
-     "teks": "HAMPIR|3 DARI 10!",
-     "pemicu": 0.19,
-     "durasi": 3.35,
-     "fs": "98|161",
+     "teks": "2024: HAMPIR|3 DARI 10!",
+     "pemicu": 0.95,
+     "durasi": 3.49,
+     "fs": "102|161",
      "x": 540,
      "y": 300,
      "warna": "krem|kuning",
@@ -12781,20 +12783,20 @@
     },
     {
      "jenis": "stiker",
-     "teks": "2024: 580 RIBU TON",
-     "pemicu": 4.44,
-     "durasi": 0.89,
-     "fs": "88",
+     "teks": "580 RIBU TON!",
+     "pemicu": 3.09,
+     "durasi": 1.35,
+     "fs": "130",
      "x": 540,
-     "y": 760,
-     "warna": "kuning",
-     "rot": -0.03
+     "y": 1300,
+     "warna": "merah",
+     "rot": 0.04
     },
     {
      "jenis": "stiker",
      "teks": "2025: 425 RIBU TON",
-     "pemicu": 5.58,
-     "durasi": 2.75,
+     "pemicu": 5.49,
+     "durasi": 3.54,
      "fs": "88",
      "x": 540,
      "y": 760,
@@ -12804,8 +12806,8 @@
     {
      "jenis": "stiker",
      "teks": "TETAP NOMOR 1!",
-     "pemicu": 6.64,
-     "durasi": 1.69,
+     "pemicu": 7.38,
+     "durasi": 1.65,
      "fs": "108",
      "x": 540,
      "y": 960,
@@ -12818,7 +12820,7 @@
      "pemicu": 0.45,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 930,
+     "jarak_km": 1000,
      "miring": 16,
      "arah": 3.2,
      "off": 0.0,
@@ -12835,7 +12837,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.895,
+     "pemicu": 4.692,
      "lon": 112.78,
      "lat": -7.86,
      "jarak_km": 2300,
@@ -12845,7 +12847,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 4.895,
+     "pemicu": 5.692,
      "lon": 112.78,
      "lat": -7.86,
      "jarak_km": 1010,
@@ -12853,6 +12855,16 @@
      "arah": -3,
      "off": 0.0,
      "ease": "inOutCubic"
+    },
+    {
+     "pemicu": 9.228,
+     "lon": 112.78,
+     "lat": -7.86,
+     "jarak_km": 980,
+     "miring": 22,
+     "arah": 5,
+     "off": 0.0,
+     "ease": "inOutSine"
     }
    ]
   },
@@ -12867,7 +12879,7 @@
     {
      "teks": "PANENNYA GANTIAN TIAP DAERAH",
      "warna": "hijau",
-     "pemicu": 2.14
+     "pemicu": 2.1
     }
    ],
    "peta": {
@@ -12880,7 +12892,7 @@
     {
      "jenis": "poster",
      "pemicu": 0.25,
-     "durasi": 5.1,
+     "durasi": 4.95,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -12904,150 +12916,140 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.0,
+     "pemicu": 4.203,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 910,
-     "miring": 22,
-     "arah": 5,
-     "off": 0.0,
-     "ease": "inOutSine"
-    },
-    {
-     "pemicu": 4.349,
-     "lon": 112.78,
-     "lat": -7.86,
-     "jarak_km": 870,
+     "jarak_km": 940,
      "miring": 26,
      "arah": 9,
      "off": 0.0,
      "ease": "inOutSine"
     },
     {
-     "pemicu": 4.349,
+     "pemicu": 4.203,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 870.0,
+     "jarak_km": 940.0,
      "miring": 26,
      "arah": 9,
      "off": 0.0,
      "ease": "lin"
     },
     {
-     "pemicu": 4.468,
+     "pemicu": 4.322,
      "lon": 112.768933,
      "lat": -7.858571,
-     "jarak_km": 862.745,
+     "jarak_km": 931.872,
      "miring": 26.04,
      "arah": 8.93,
      "off": -0.0,
      "ease": "lin"
     },
     {
-     "pemicu": 4.587,
+     "pemicu": 4.44,
      "lon": 112.737632,
      "lat": -7.854528,
-     "jarak_km": 842.055,
+     "jarak_km": 908.706,
      "miring": 26.16,
      "arah": 8.73,
      "off": -0.0,
      "ease": "lin"
     },
     {
-     "pemicu": 4.705,
+     "pemicu": 4.559,
      "lon": 112.688946,
      "lat": -7.848241,
-     "jarak_km": 809.927,
+     "jarak_km": 872.775,
      "miring": 26.34,
      "arah": 8.42,
      "off": -0.001,
      "ease": "lin"
     },
     {
-     "pemicu": 4.824,
+     "pemicu": 4.677,
      "lon": 112.625726,
      "lat": -7.840076,
-     "jarak_km": 768.69,
+     "jarak_km": 826.733,
      "miring": 26.59,
      "arah": 7.99,
      "off": -0.002,
      "ease": "lin"
     },
     {
-     "pemicu": 4.942,
+     "pemicu": 4.796,
      "lon": 112.550821,
      "lat": -7.830402,
-     "jarak_km": 720.789,
+     "jarak_km": 773.368,
      "miring": 26.9,
      "arah": 7.47,
      "off": -0.003,
      "ease": "lin"
     },
     {
-     "pemicu": 5.061,
+     "pemicu": 4.914,
      "lon": 112.467082,
      "lat": -7.819587,
-     "jarak_km": 668.605,
+     "jarak_km": 715.38,
      "miring": 27.26,
      "arah": 6.85,
      "off": -0.004,
      "ease": "lin"
     },
     {
-     "pemicu": 5.179,
+     "pemicu": 5.033,
      "lon": 112.377358,
      "lat": -7.808,
-     "jarak_km": 614.311,
+     "jarak_km": 655.226,
      "miring": 27.67,
      "arah": 6.16,
      "off": -0.005,
      "ease": "lin"
     },
     {
-     "pemicu": 5.298,
+     "pemicu": 5.151,
      "lon": 112.284499,
      "lat": -7.796007,
-     "jarak_km": 559.778,
+     "jarak_km": 595.006,
      "miring": 28.11,
      "arah": 5.41,
      "off": -0.006,
      "ease": "lin"
     },
     {
-     "pemicu": 5.416,
+     "pemicu": 5.27,
      "lon": 112.191355,
      "lat": -7.783978,
-     "jarak_km": 506.531,
+     "jarak_km": 536.415,
      "miring": 28.59,
      "arah": 4.59,
      "off": -0.008,
      "ease": "lin"
     },
     {
-     "pemicu": 5.535,
+     "pemicu": 5.388,
      "lon": 112.100775,
      "lat": -7.77228,
-     "jarak_km": 455.732,
+     "jarak_km": 480.731,
      "miring": 29.1,
      "arah": 3.73,
      "off": -0.009,
      "ease": "lin"
     },
     {
-     "pemicu": 5.653,
+     "pemicu": 5.507,
      "lon": 112.015611,
      "lat": -7.761281,
-     "jarak_km": 408.206,
+     "jarak_km": 428.843,
      "miring": 29.63,
      "arah": 2.83,
      "off": -0.011,
      "ease": "lin"
     },
     {
-     "pemicu": 5.772,
+     "pemicu": 5.625,
      "lon": 111.938712,
      "lat": -7.75135,
-     "jarak_km": 364.476,
+     "jarak_km": 381.296,
      "miring": 30.17,
      "arah": 1.91,
      "off": -0.013,
@@ -13056,17 +13058,17 @@
    ]
   },
   {
-   "vo": "Desember sampai Februari, mulai dari Nganjuk. Di Sawahan, ada desa yang namanya memang Desa Duren! Di Ngetos ada durian Waginem, kata petaninya mirip musang king. Harganya di bawah seratus lima puluh ribu.",
+   "vo": "November sampai Februari, mulai dari Nganjuk. Di Sawahan, ada desa yang namanya memang Desa Duren! Di Ngetos ada durian Waginem, kata petaninya mirip musang king. Yang unggulan pun, di bawah seratus lima puluh ribu sebuah.",
    "wav": "vo/3_nganjuk.wav",
    "kartu": null,
    "radar": false,
    "judul": "NGANJUK",
-   "judul_pemicu": 1.34,
+   "judul_pemicu": 1.14,
    "pil": [
     {
      "teks": "PANEN: NOVEMBER–FEBRUARI",
      "warna": "ungu",
-     "pemicu": 2.54
+     "pemicu": 2.34
     }
    ],
    "peta": {
@@ -13076,15 +13078,16 @@
     "gumpalan": [
      {
       "penanda": "1 · NGANJUK",
-      "pemicu": 1.6
+      "pemicu": 1.6,
+      "label": false
      }
     ]
    },
    "popup": [
     {
      "jenis": "poster",
-     "pemicu": 4.17,
-     "durasi": 2.58,
+     "pemicu": 4.05,
+     "durasi": 2.48,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13102,19 +13105,19 @@
     },
     {
      "jenis": "stiker",
-     "teks": "ADA BENERAN!",
-     "pemicu": 5.02,
-     "durasi": 1.58,
-     "fs": "102",
+     "teks": "NAMA DESANYA|BENERAN!",
+     "pemicu": 4.9,
+     "durasi": 1.48,
+     "fs": "63|98",
      "x": 540,
-     "y": 1140,
-     "warna": "kuning",
+     "y": 1105,
+     "warna": "krem|kuning",
      "rot": -0.04
     },
     {
      "jenis": "poster",
-     "pemicu": 7.0,
-     "durasi": 5.96,
+     "pemicu": 6.78,
+     "durasi": 6.88,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13133,8 +13136,8 @@
     {
      "jenis": "stiker",
      "teks": "MIRIP|MUSANG KING?",
-     "pemicu": 9.52,
-     "durasi": 1.23,
+     "pemicu": 9.22,
+     "durasi": 1.14,
      "fs": "66|74",
      "x": 800,
      "y": 640,
@@ -13144,8 +13147,8 @@
    ],
    "info": [
     {
-     "pemicu": 7.2,
-     "durasi": 5.96,
+     "pemicu": 6.98,
+     "durasi": 6.88,
      "y": 1150,
      "cap_y": -34,
      "cepat": 1.6,
@@ -13156,11 +13159,11 @@
      "baris": [
       {
        "ikon": "kalender",
-       "teks": "Nov–Feb"
+       "teks": "Sampai Feb"
       },
       {
        "ikon": "uang",
-       "teks": "< Rp150 ribu · 2026"
+       "teks": "< Rp150 ribu/buah · 2026"
       }
      ]
     }
@@ -13170,17 +13173,17 @@
      "pemicu": 0.041,
      "lon": 111.872927,
      "lat": -7.742854,
-     "jarak_km": 324.81,
+     "jarak_km": 338.35,
      "miring": 30.72,
      "arah": 0.97,
      "off": -0.014,
      "ease": "lin"
     },
     {
-     "pemicu": 0.16,
+     "pemicu": 0.159,
      "lon": 111.821106,
      "lat": -7.736161,
-     "jarak_km": 289.277,
+     "jarak_km": 300.044,
      "miring": 31.28,
      "arah": 0.03,
      "off": -0.016,
@@ -13190,7 +13193,7 @@
      "pemicu": 0.278,
      "lon": 111.7861,
      "lat": -7.731641,
-     "jarak_km": 257.795,
+     "jarak_km": 266.25,
      "miring": 31.83,
      "arah": -0.91,
      "off": -0.017,
@@ -13200,7 +13203,7 @@
      "pemicu": 0.397,
      "lon": 111.770758,
      "lat": -7.729659,
-     "jarak_km": 230.178,
+     "jarak_km": 236.73,
      "miring": 32.37,
      "arah": -1.83,
      "off": -0.019,
@@ -13210,7 +13213,7 @@
      "pemicu": 0.515,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 206.174,
+     "jarak_km": 211.178,
      "miring": 32.9,
      "arah": -2.73,
      "off": -0.021,
@@ -13220,7 +13223,7 @@
      "pemicu": 0.634,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 185.497,
+     "jarak_km": 189.256,
      "miring": 33.41,
      "arah": -3.59,
      "off": -0.022,
@@ -13230,7 +13233,7 @@
      "pemicu": 0.752,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 167.852,
+     "jarak_km": 170.62,
      "miring": 33.89,
      "arah": -4.41,
      "off": -0.024,
@@ -13240,7 +13243,7 @@
      "pemicu": 0.871,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 152.952,
+     "jarak_km": 154.939,
      "miring": 34.33,
      "arah": -5.16,
      "off": -0.025,
@@ -13250,7 +13253,7 @@
      "pemicu": 0.989,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 140.531,
+     "jarak_km": 141.911,
      "miring": 34.74,
      "arah": -5.85,
      "off": -0.026,
@@ -13260,7 +13263,7 @@
      "pemicu": 1.108,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 130.357,
+     "jarak_km": 131.27,
      "miring": 35.1,
      "arah": -6.47,
      "off": -0.027,
@@ -13270,7 +13273,7 @@
      "pemicu": 1.226,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 122.234,
+     "jarak_km": 122.797,
      "miring": 35.41,
      "arah": -6.99,
      "off": -0.028,
@@ -13280,7 +13283,7 @@
      "pemicu": 1.345,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 116.01,
+     "jarak_km": 116.319,
      "miring": 35.66,
      "arah": -7.42,
      "off": -0.029,
@@ -13290,7 +13293,7 @@
      "pemicu": 1.463,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 111.584,
+     "jarak_km": 111.719,
      "miring": 35.84,
      "arah": -7.73,
      "off": -0.03,
@@ -13300,7 +13303,7 @@
      "pemicu": 1.582,
      "lon": 111.7703,
      "lat": -7.7296,
-     "jarak_km": 108.908,
+     "jarak_km": 108.942,
      "miring": 35.96,
      "arah": -7.93,
      "off": -0.03,
@@ -13317,7 +13320,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.508,
+     "pemicu": 13.214,
      "lon": 111.7703,
      "lat": -7.7296,
      "jarak_km": 108,
@@ -13327,7 +13330,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 12.508,
+     "pemicu": 13.214,
      "lon": 111.7703,
      "lat": -7.7296,
      "jarak_km": 108.0,
@@ -13337,7 +13340,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.628,
+     "pemicu": 13.333,
      "lon": 111.78201,
      "lat": -7.73029,
      "jarak_km": 111.474,
@@ -13347,7 +13350,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.747,
+     "pemicu": 13.452,
      "lon": 111.81323,
      "lat": -7.73212,
      "jarak_km": 117.848,
@@ -13357,7 +13360,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.866,
+     "pemicu": 13.572,
      "lon": 111.86006,
      "lat": -7.73486,
      "jarak_km": 125.92,
@@ -13367,7 +13370,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.986,
+     "pemicu": 13.691,
      "lon": 111.92641,
      "lat": -7.73875,
      "jarak_km": 134.88,
@@ -13377,7 +13380,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.105,
+     "pemicu": 13.81,
      "lon": 112.00446,
      "lat": -7.74332,
      "jarak_km": 143.834,
@@ -13387,7 +13390,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.224,
+     "pemicu": 13.929,
      "lon": 112.09812,
      "lat": -7.74881,
      "jarak_km": 151.797,
@@ -13397,7 +13400,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.343,
+     "pemicu": 14.049,
      "lon": 112.19569,
      "lat": -7.75452,
      "jarak_km": 157.79,
@@ -13407,7 +13410,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.463,
+     "pemicu": 14.168,
      "lon": 112.30497,
      "lat": -7.76093,
      "jarak_km": 161.014,
@@ -13417,7 +13420,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.582,
+     "pemicu": 14.287,
      "lon": 112.41034,
      "lat": -7.7671,
      "jarak_km": 161.014,
@@ -13427,7 +13430,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.701,
+     "pemicu": 14.407,
      "lon": 112.51961,
      "lat": -7.7735,
      "jarak_km": 157.79,
@@ -13439,17 +13442,22 @@
    ]
   },
   {
-   "vo": "Masih bulan yang sama, geser ke jalur Bromo, Pasuruan. Cari Si Kasmin di Kronto atau Pasar Pasrepan, datangnya pagi. Kasmin itu nama orang ya, bukan merek. Jangan cari di Cheng Hoo Pandaan, pedagangnya sudah dilarang di sana.",
+   "vo": "Mulai Desember, geser ke Pasuruan. Cari Si Kasmin di Desa Kronto, atau di Pasar Pasrepan, jalur Bromo. Kasmin itu nama orang ya, bukan merek. Jangan cari durian di Pasar Cheng Hoo Pandaan, pedagang duriannya baru saja dilarang di sana.",
    "wav": "vo/4_pasuruan.wav",
    "kartu": null,
    "radar": false,
    "judul": "PASURUAN",
-   "judul_pemicu": 2.64,
+   "judul_pemicu": 1.36,
    "pil": [
     {
-     "teks": "PANEN: DESEMBER–FEBRUARI",
+     "teks": "PANEN: DESEMBER–APRIL",
      "warna": "oranye",
-     "pemicu": 3.14
+     "pemicu": 1.86
+    },
+    {
+     "teks": "PEDAGANG DILARANG · 24 DES 2026",
+     "warna": "merah",
+     "pemicu": 10.29
     }
    ],
    "peta": {
@@ -13459,15 +13467,16 @@
     "gumpalan": [
      {
       "penanda": "2 · PASURUAN",
-      "pemicu": 0.53
+      "pemicu": 0.53,
+      "label": false
      }
     ]
    },
    "popup": [
     {
      "jenis": "poster",
-     "pemicu": 4.2,
-     "durasi": 6.64,
+     "pemicu": 2.86,
+     "durasi": 6.88,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13486,8 +13495,8 @@
     {
      "jenis": "stiker",
      "teks": "KASMIN =|NAMA ORANG!",
-     "pemicu": 8.17,
-     "durasi": 2.47,
+     "pemicu": 7.19,
+     "durasi": 2.35,
      "fs": "66|70",
      "x": 805,
      "y": 620,
@@ -13496,8 +13505,8 @@
     },
     {
      "jenis": "poster",
-     "pemicu": 11.09,
-     "durasi": 4.02,
+     "pemicu": 9.99,
+     "durasi": 5.21,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13511,17 +13520,17 @@
        "rot": 0.02,
        "tunda": 0.02,
        "ketuk": [
-        2.9
+        4.12
        ]
       }
      ]
     },
     {
      "jenis": "stiker",
-     "teks": "JANGAN DI|CHENG HOO!",
-     "pemicu": 11.59,
-     "durasi": 3.52,
-     "fs": "70|98",
+     "teks": "PASAR CHENG HOO|NGGAK JUAL LAGI!",
+     "pemicu": 10.49,
+     "durasi": 4.71,
+     "fs": "70|88",
      "x": 540,
      "y": 1090,
      "warna": "krem|merah",
@@ -13530,23 +13539,23 @@
    ],
    "info": [
     {
-     "pemicu": 4.9,
-     "durasi": 6.04,
+     "pemicu": 3.56,
+     "durasi": 6.28,
      "y": 1150,
      "cap_y": -34,
      "cepat": 1.6,
      "nomor": 2,
      "warna": "oranye",
-     "nama": "Durian Si Kasmin",
-     "lokasi": "Kronto & Pasar Pasrepan, pagi hari",
+     "nama": "Durian Kronto & Pasrepan",
+     "lokasi": "Pasar Pasrepan: datang pagi",
      "baris": [
       {
        "ikon": "kalender",
-       "teks": "Des–Feb"
+       "teks": "Des–Apr"
       },
       {
        "ikon": "uang",
-       "teks": "Rp25–100 ribu · 2025"
+       "teks": "Rp25–100 ribu/buah · 2025"
       }
      ]
     }
@@ -13563,7 +13572,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.232,
+     "pemicu": 0.231,
      "lon": 112.71084,
      "lat": -7.78471,
      "jarak_km": 143.834,
@@ -13573,7 +13582,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.351,
+     "pemicu": 0.35,
      "lon": 112.7889,
      "lat": -7.78928,
      "jarak_km": 134.88,
@@ -13593,7 +13602,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.59,
+     "pemicu": 0.589,
      "lon": 112.90207,
      "lat": -7.79591,
      "jarak_km": 117.848,
@@ -13603,7 +13612,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.709,
+     "pemicu": 0.708,
      "lon": 112.93329,
      "lat": -7.79774,
      "jarak_km": 111.474,
@@ -13613,7 +13622,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.828,
+     "pemicu": 0.827,
      "lon": 112.9411,
      "lat": -7.7982,
      "jarak_km": 108.0,
@@ -13623,7 +13632,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.213,
+     "pemicu": 14.297,
      "lon": 112.9411,
      "lat": -7.7982,
      "jarak_km": 108,
@@ -13633,7 +13642,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 14.213,
+     "pemicu": 14.297,
      "lon": 112.9411,
      "lat": -7.7982,
      "jarak_km": 108.0,
@@ -13643,7 +13652,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.331,
+     "pemicu": 14.415,
      "lon": 112.9354,
      "lat": -7.79731,
      "jarak_km": 110.974,
@@ -13653,7 +13662,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.448,
+     "pemicu": 14.532,
      "lon": 112.92019,
      "lat": -7.79493,
      "jarak_km": 116.396,
@@ -13663,7 +13672,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.566,
+     "pemicu": 14.65,
      "lon": 112.89738,
      "lat": -7.79135,
      "jarak_km": 123.204,
@@ -13673,7 +13682,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.684,
+     "pemicu": 14.768,
      "lon": 112.86507,
      "lat": -7.78629,
      "jarak_km": 130.688,
@@ -13683,7 +13692,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.801,
+     "pemicu": 14.885,
      "lon": 112.82706,
      "lat": -7.78034,
      "jarak_km": 138.098,
@@ -13693,7 +13702,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.919,
+     "pemicu": 15.003,
      "lon": 112.78144,
      "lat": -7.7732,
      "jarak_km": 144.632,
@@ -13703,7 +13712,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 15.036,
+     "pemicu": 15.121,
      "lon": 112.73393,
      "lat": -7.76575,
      "jarak_km": 149.518,
@@ -13713,7 +13722,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 15.154,
+     "pemicu": 15.238,
      "lon": 112.68071,
      "lat": -7.75742,
      "jarak_km": 152.135,
@@ -13723,7 +13732,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 15.272,
+     "pemicu": 15.356,
      "lon": 112.62939,
      "lat": -7.74938,
      "jarak_km": 152.135,
@@ -13733,7 +13742,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 15.389,
+     "pemicu": 15.473,
      "lon": 112.57617,
      "lat": -7.74105,
      "jarak_km": 149.518,
@@ -13745,17 +13754,17 @@
    ]
   },
   {
-   "vo": "Januari sampai Maret, giliran Wonosalam, Jombang. Festival durian dua ribu dua enam di sini batal, soalnya panennya gagal. Mau diisi durian luar, petaninya menolak. Salut!",
+   "vo": "Januari sampai Maret, perkiraannya giliran Wonosalam, Jombang. Festival durian dua ribu dua enam di sini batal, soalnya panennya anjlok. Mau diisi durian luar, petaninya menolak. Salut!",
    "wav": "vo/5_jombang.wav",
    "kartu": null,
    "radar": false,
    "judul": "WONOSALAM, JOMBANG",
-   "judul_pemicu": 1.84,
+   "judul_pemicu": 2.38,
    "pil": [
     {
      "teks": "PERKIRAAN PANEN: JAN–MAR 2027",
      "warna": "hijau",
-     "pemicu": 2.44
+     "pemicu": 2.98
     }
    ],
    "peta": {
@@ -13765,15 +13774,16 @@
     "gumpalan": [
      {
       "penanda": "3 · JOMBANG",
-      "pemicu": 0.5
+      "pemicu": 0.5,
+      "label": false
      }
     ]
    },
    "popup": [
     {
      "jenis": "poster",
-     "pemicu": 3.68,
-     "durasi": 2.29,
+     "pemicu": 4.08,
+     "durasi": 2.25,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13791,8 +13801,8 @@
     },
     {
      "jenis": "poster",
-     "pemicu": 6.02,
-     "durasi": 2.56,
+     "pemicu": 6.38,
+     "durasi": 2.6,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13810,19 +13820,19 @@
     },
     {
      "jenis": "stiker",
-     "teks": "BATAL!",
-     "pemicu": 6.12,
-     "durasi": 2.31,
-     "fs": "210",
+     "teks": "FESTIVAL 2026|BATAL!",
+     "pemicu": 6.48,
+     "durasi": 2.35,
+     "fs": "98|206",
      "x": 540,
      "y": 760,
-     "warna": "merah",
-     "rot": -0.12
+     "warna": "krem|merah",
+     "rot": -0.08
     },
     {
      "jenis": "poster",
-     "pemicu": 8.78,
-     "durasi": 3.53,
+     "pemicu": 9.18,
+     "durasi": 3.4,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -13836,7 +13846,7 @@
        "rot": 0.02,
        "tunda": 0.02,
        "ketuk": [
-        2.2
+        2.1
        ]
       }
      ]
@@ -13844,7 +13854,7 @@
     {
      "jenis": "stiker",
      "teks": "NGGAK MAU!",
-     "pemicu": 10.63,
+     "pemicu": 10.93,
      "durasi": 0.83,
      "fs": "84",
      "x": 800,
@@ -13855,8 +13865,8 @@
     {
      "jenis": "stiker",
      "teks": "SALUT!",
-     "pemicu": 11.71,
-     "durasi": 0.9,
+     "pemicu": 12.01,
+     "durasi": 0.87,
      "fs": "102",
      "x": 800,
      "y": 620,
@@ -13866,8 +13876,8 @@
    ],
    "info": [
     {
-     "pemicu": 8.88,
-     "durasi": 3.23,
+     "pemicu": 9.28,
+     "durasi": 3.1,
      "y": 1150,
      "cap_y": -34,
      "cepat": 2.0,
@@ -13878,7 +13888,7 @@
      "baris": [
       {
        "ikon": "kalender",
-       "teks": "Jan–Mar"
+       "teks": "Perkiraan Jan–Mar"
       },
       {
        "ikon": "uang",
@@ -13959,7 +13969,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.412,
+     "pemicu": 11.681,
      "lon": 112.3709,
      "lat": -7.7089,
      "jarak_km": 108,
@@ -13969,7 +13979,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.412,
+     "pemicu": 11.681,
      "lon": 112.3709,
      "lat": -7.7089,
      "jarak_km": 108.0,
@@ -13979,7 +13989,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.53,
+     "pemicu": 11.798,
      "lon": 112.37986,
      "lat": -7.71169,
      "jarak_km": 110.974,
@@ -13989,7 +13999,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.648,
+     "pemicu": 11.916,
      "lon": 112.40377,
      "lat": -7.71913,
      "jarak_km": 116.396,
@@ -13999,7 +14009,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.765,
+     "pemicu": 12.034,
      "lon": 112.43962,
      "lat": -7.73028,
      "jarak_km": 123.204,
@@ -14009,7 +14019,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.883,
+     "pemicu": 12.151,
      "lon": 112.49042,
      "lat": -7.74609,
      "jarak_km": 130.688,
@@ -14019,7 +14029,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.001,
+     "pemicu": 12.269,
      "lon": 112.55018,
      "lat": -7.76468,
      "jarak_km": 138.098,
@@ -14029,7 +14039,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.118,
+     "pemicu": 12.386,
      "lon": 112.62189,
      "lat": -7.78699,
      "jarak_km": 144.632,
@@ -14039,7 +14049,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.236,
+     "pemicu": 12.504,
      "lon": 112.69659,
      "lat": -7.81023,
      "jarak_km": 149.518,
@@ -14049,7 +14059,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.354,
+     "pemicu": 12.622,
      "lon": 112.78026,
      "lat": -7.83626,
      "jarak_km": 152.135,
@@ -14059,7 +14069,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.471,
+     "pemicu": 12.739,
      "lon": 112.86093,
      "lat": -7.86137,
      "jarak_km": 152.135,
@@ -14069,7 +14079,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.589,
+     "pemicu": 12.857,
      "lon": 112.9446,
      "lat": -7.8874,
      "jarak_km": 149.518,
@@ -14081,17 +14091,17 @@
    ]
   },
   {
-   "vo": "Di kaki Semeru, Lumajang, ada durian lato-lato. Kecil-kecil, sebuah mulai enam ribu.",
+   "vo": "Di lereng Gunung Lemongan, Lumajang, ada durian lato-lato, musimnya sampai Desember. Kecil-kecil, sebuah mulai enam ribu.",
    "wav": "vo/6_lumajang.wav",
    "kartu": null,
    "radar": false,
    "judul": "LUMAJANG",
-   "judul_pemicu": 0.7,
+   "judul_pemicu": 1.14,
    "pil": [
     {
-     "teks": "PANEN RAYA: MARET–APRIL",
-     "warna": "emas",
-     "pemicu": 1.4
+     "teks": "LATO-LATO: OKTOBER–DESEMBER",
+     "warna": "#a86400",
+     "pemicu": 1.84
     }
    ],
    "peta": {
@@ -14101,15 +14111,16 @@
     "gumpalan": [
      {
       "penanda": "4 · LUMAJANG",
-      "pemicu": 0.6
+      "pemicu": 0.6,
+      "label": false
      }
     ]
    },
    "popup": [
     {
      "jenis": "poster",
-     "pemicu": 1.9,
-     "durasi": 3.93,
+     "pemicu": 2.5,
+     "durasi": 5.85,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -14135,8 +14146,8 @@
     {
      "jenis": "stiker",
      "teks": "TOK|TOK!",
-     "pemicu": 2.5,
-     "durasi": 3.28,
+     "pemicu": 3.1,
+     "durasi": 2.3,
      "fs": "80|102",
      "x": 540,
      "y": 960,
@@ -14146,8 +14157,8 @@
    ],
    "info": [
     {
-     "pemicu": 2.45,
-     "durasi": 3.28,
+     "pemicu": 5.5,
+     "durasi": 2.75,
      "y": 1150,
      "cap_y": -34,
      "cepat": 2.2,
@@ -14158,18 +14169,18 @@
      "baris": [
       {
        "ikon": "kalender",
-       "teks": "Ada sejak Nov"
+       "teks": "Okt–Des"
       },
       {
        "ikon": "uang",
-       "teks": "Rp6–10 ribu · 2026"
+       "teks": "Rp6–10 ribu/buah · 2026"
       }
      ]
     }
    ],
    "kamera3d": [
     {
-     "pemicu": 0.095,
+     "pemicu": 0.094,
      "lon": 113.0193,
      "lat": -7.91064,
      "jarak_km": 144.632,
@@ -14179,7 +14190,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.212,
+     "pemicu": 0.211,
      "lon": 113.09101,
      "lat": -7.93295,
      "jarak_km": 138.098,
@@ -14189,7 +14200,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.33,
+     "pemicu": 0.329,
      "lon": 113.15077,
      "lat": -7.95154,
      "jarak_km": 130.688,
@@ -14209,7 +14220,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.565,
+     "pemicu": 0.564,
      "lon": 113.23742,
      "lat": -7.9785,
      "jarak_km": 116.396,
@@ -14219,7 +14230,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.683,
+     "pemicu": 0.682,
      "lon": 113.26132,
      "lat": -7.98594,
      "jarak_km": 110.974,
@@ -14239,7 +14250,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 4.926,
+     "pemicu": 7.447,
      "lon": 113.2673,
      "lat": -7.9878,
      "jarak_km": 108,
@@ -14249,7 +14260,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 4.926,
+     "pemicu": 7.447,
      "lon": 113.2673,
      "lat": -7.9878,
      "jarak_km": 108.0,
@@ -14259,7 +14270,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.044,
+     "pemicu": 7.564,
      "lon": 113.26214,
      "lat": -7.99005,
      "jarak_km": 110.974,
@@ -14269,7 +14280,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.161,
+     "pemicu": 7.682,
      "lon": 113.24838,
      "lat": -7.99605,
      "jarak_km": 116.396,
@@ -14279,7 +14290,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.279,
+     "pemicu": 7.8,
      "lon": 113.22774,
      "lat": -8.00506,
      "jarak_km": 123.204,
@@ -14289,7 +14300,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.396,
+     "pemicu": 7.917,
      "lon": 113.1985,
      "lat": -8.01781,
      "jarak_km": 130.688,
@@ -14299,7 +14310,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.514,
+     "pemicu": 8.035,
      "lon": 113.1641,
      "lat": -8.03282,
      "jarak_km": 138.098,
@@ -14309,7 +14320,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.632,
+     "pemicu": 8.153,
      "lon": 113.12282,
      "lat": -8.05083,
      "jarak_km": 144.632,
@@ -14319,7 +14330,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.749,
+     "pemicu": 8.27,
      "lon": 113.07982,
      "lat": -8.06959,
      "jarak_km": 149.518,
@@ -14329,7 +14340,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.867,
+     "pemicu": 8.388,
      "lon": 113.03166,
      "lat": -8.0906,
      "jarak_km": 152.135,
@@ -14339,7 +14350,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.985,
+     "pemicu": 8.506,
      "lon": 112.98522,
      "lat": -8.11085,
      "jarak_km": 152.135,
@@ -14349,7 +14360,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 6.102,
+     "pemicu": 8.623,
      "lon": 112.93706,
      "lat": -8.13186,
      "jarak_km": 149.518,
@@ -14361,27 +14372,22 @@
    ]
   },
   {
-   "vo": "Yang musimnya panjang itu Malang, Januari sampai Juni. Dua ribu dua tiga, kabupaten ini juaranya, seratus empat puluh ribu ton! Waktu panen raya, di Kepanjen ada yang mulai lima ribu.",
+   "vo": "Di Malang, musimnya bisa dari Januari sampai Juni. Dua ribu dua tiga, kabupaten ini juaranya Jawa Timur, seratus empat puluh satu ribu ton! Waktu panen raya, di Kepanjen ada yang mulai lima ribu sebuah.",
    "wav": "vo/7_malang.wav",
    "kartu": null,
    "radar": false,
    "judul": "KABUPATEN MALANG",
-   "judul_pemicu": 0.7,
+   "judul_pemicu": 1.0,
    "pil": [
     {
      "teks": "PANEN: JANUARI–JUNI",
      "warna": "biru",
-     "pemicu": 1.5
+     "pemicu": 1.8
     },
     {
      "teks": "NOMOR 1 DI JATIM · DATA 2023",
-     "warna": "emas",
-     "pemicu": 5.78
-    },
-    {
-     "teks": "PANEN RAYA · JUNI 2026",
-     "warna": "biru",
-     "pemicu": 8.84
+     "warna": "#a86400",
+     "pemicu": 5.32
     }
    ],
    "peta": {
@@ -14391,15 +14397,16 @@
     "gumpalan": [
      {
       "penanda": "5 · MALANG",
-      "pemicu": 0.6
+      "pemicu": 0.6,
+      "label": false
      }
     ]
    },
    "popup": [
     {
      "jenis": "poster",
-     "pemicu": 1.7,
-     "durasi": 10.2,
+     "pemicu": 2.0,
+     "durasi": 10.52,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -14413,8 +14420,8 @@
        "rot": -0.03,
        "tunda": 0.02,
        "ketuk": [
-        5.32,
-        9.72
+        5.14,
+        9.7
        ]
       }
      ]
@@ -14422,37 +14429,37 @@
     {
      "jenis": "stiker",
      "teks": "141 RIBU TON!",
-     "pemicu": 6.82,
-     "durasi": 1.82,
-     "fs": "126",
+     "pemicu": 6.94,
+     "durasi": 2.06,
+     "fs": "110",
      "x": 540,
-     "y": 570,
+     "y": 575,
      "warna": "kuning",
      "rot": -0.04
     },
     {
      "jenis": "stiker",
-     "teks": "MULAI 5 RIBU!",
-     "pemicu": 11.22,
-     "durasi": 1.18,
-     "fs": "126",
+     "teks": "KEPANJEN, JUNI 2026|MULAI 5 RIBU!",
+     "pemicu": 11.0,
+     "durasi": 2.02,
+     "fs": "66|119",
      "x": 540,
-     "y": 570,
-     "warna": "merah",
+     "y": 590,
+     "warna": "krem|merah",
      "rot": 0.04
     }
    ],
    "info": [
     {
-     "pemicu": 9.04,
-     "durasi": 3.11,
+     "pemicu": 9.4,
+     "durasi": 3.37,
      "y": 1150,
      "cap_y": -34,
      "cepat": 1.8,
      "nomor": 5,
      "warna": "biru",
      "nama": "Durian lokal Malang",
-     "lokasi": "Ngantang, Kasembon, Dampit, Kepanjen",
+     "lokasi": "Ngantang, Kasembon, lapak Kepanjen",
      "baris": [
       {
        "ikon": "kalender",
@@ -14460,7 +14467,7 @@
       },
       {
        "ikon": "uang",
-       "teks": "mulai Rp5 ribu · 2026"
+       "teks": "mulai Rp5 ribu/buah · 2026"
       }
      ]
     }
@@ -14477,7 +14484,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.212,
+     "pemicu": 0.211,
      "lon": 112.85278,
      "lat": -8.16863,
      "jarak_km": 138.098,
@@ -14507,7 +14514,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.565,
+     "pemicu": 0.564,
      "lon": 112.7685,
      "lat": -8.2054,
      "jarak_km": 116.396,
@@ -14537,7 +14544,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.452,
+     "pemicu": 12.07,
      "lon": 112.7513,
      "lat": -8.2129,
      "jarak_km": 108,
@@ -14547,7 +14554,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.452,
+     "pemicu": 12.07,
      "lon": 112.7513,
      "lat": -8.2129,
      "jarak_km": 108.0,
@@ -14557,7 +14564,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.571,
+     "pemicu": 12.189,
      "lon": 112.766,
      "lat": -8.21314,
      "jarak_km": 112.594,
@@ -14567,7 +14574,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.69,
+     "pemicu": 12.307,
      "lon": 112.80029,
      "lat": -8.21371,
      "jarak_km": 121.181,
@@ -14577,7 +14584,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.808,
+     "pemicu": 12.426,
      "lon": 112.85419,
      "lat": -8.2146,
      "jarak_km": 132.38,
@@ -14587,7 +14594,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.927,
+     "pemicu": 12.545,
      "lon": 112.92768,
      "lat": -8.21582,
      "jarak_km": 145.304,
@@ -14597,7 +14604,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.046,
+     "pemicu": 12.663,
      "lon": 113.01586,
      "lat": -8.21727,
      "jarak_km": 158.878,
@@ -14607,7 +14614,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.164,
+     "pemicu": 12.782,
      "lon": 113.11875,
      "lat": -8.21898,
      "jarak_km": 171.764,
@@ -14617,7 +14624,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.283,
+     "pemicu": 12.901,
      "lon": 113.23633,
      "lat": -8.22092,
      "jarak_km": 182.466,
@@ -14627,7 +14634,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.402,
+     "pemicu": 13.019,
      "lon": 113.35882,
      "lat": -8.22294,
      "jarak_km": 189.575,
@@ -14637,7 +14644,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.52,
+     "pemicu": 13.138,
      "lon": 113.4911,
      "lat": -8.22513,
      "jarak_km": 192.069,
@@ -14647,7 +14654,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.639,
+     "pemicu": 13.257,
      "lon": 113.61848,
      "lat": -8.22724,
      "jarak_km": 189.575,
@@ -14659,22 +14666,17 @@
    ]
   },
   {
-   "vo": "Maret sampai April, ke ujung timur, Banyuwangi. Dagingnya merah! Dulu banyak pohonnya ditebang, soalnya dikira beracun. Sekarang malah terdaftar resmi, dan harus pesan dulu ke petaninya.",
+   "vo": "Maret sampai April, ke ujung timur, Banyuwangi. Ada durian merah! Dulu banyak pohonnya ditebang, soalnya dikira beracun. Sekarang malah terdaftar resmi, jadi mending pesan dulu ke petaninya.",
    "wav": "vo/8_banyuwangi.wav",
    "kartu": null,
    "radar": false,
    "judul": "BANYUWANGI",
-   "judul_pemicu": 1.96,
+   "judul_pemicu": 1.9,
    "pil": [
     {
-     "teks": "PANEN: AKHIR FEBRUARI–APRIL",
+     "teks": "PANEN RAYA: MARET–APRIL",
      "warna": "merah",
-     "pemicu": 2.66
-    },
-    {
-     "teks": "INDIKASI GEOGRAFIS · JULI 2025",
-     "warna": "hijau",
-     "pemicu": 9.2
+     "pemicu": 2.6
     }
    ],
    "peta": {
@@ -14684,15 +14686,16 @@
     "gumpalan": [
      {
       "penanda": "6 · BANYUWANGI",
-      "pemicu": 0.64
+      "pemicu": 0.64,
+      "label": false
      }
     ]
    },
    "popup": [
     {
      "jenis": "poster",
-     "pemicu": 3.58,
-     "durasi": 8.46,
+     "pemicu": 3.5,
+     "durasi": 8.37,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -14714,7 +14717,7 @@
     {
      "jenis": "stiker",
      "teks": "DAGINGNYA|MERAH!",
-     "pemicu": 3.98,
+     "pemicu": 3.9,
      "durasi": 1.32,
      "fs": "66|94",
      "x": 800,
@@ -14725,8 +14728,8 @@
     {
      "jenis": "stiker",
      "teks": "DIKIRA|BERACUN?!",
-     "pemicu": 7.31,
-     "durasi": 1.69,
+     "pemicu": 7.17,
+     "durasi": 1.65,
      "fs": "70|80",
      "x": 800,
      "y": 600,
@@ -14735,20 +14738,20 @@
     },
     {
      "jenis": "stiker",
-     "teks": "RESMI!",
-     "pemicu": 9.4,
-     "durasi": 1.45,
-     "fs": "112",
-     "x": 810,
+     "teks": "INDIKASI GEOGRAFIS|RESMI!",
+     "pemicu": 9.22,
+     "durasi": 1.53,
+     "fs": "44|105",
+     "x": 770,
      "y": 600,
-     "warna": "hijau",
+     "warna": "krem|hijau",
      "rot": -0.07
     },
     {
      "jenis": "stiker",
      "teks": "PESAN DULU!",
-     "pemicu": 11.0,
-     "durasi": 1.59,
+     "pemicu": 10.9,
+     "durasi": 1.52,
      "fs": "88",
      "x": 790,
      "y": 600,
@@ -14758,8 +14761,8 @@
    ],
    "info": [
     {
-     "pemicu": 9.2,
-     "durasi": 3.09,
+     "pemicu": 9.02,
+     "durasi": 3.1,
      "y": 1150,
      "cap_y": -34,
      "cepat": 1.8,
@@ -14774,14 +14777,14 @@
       },
       {
        "ikon": "uang",
-       "teks": "Rp150–500 ribu · 2026"
+       "teks": "Rp150–500 ribu/buah · 2026"
       }
      ]
     }
    ],
    "kamera3d": [
     {
-     "pemicu": 0.106,
+     "pemicu": 0.105,
      "lon": 113.74097,
      "lat": -8.22926,
      "jarak_km": 182.466,
@@ -14811,7 +14814,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.462,
+     "pemicu": 0.461,
      "lon": 114.04962,
      "lat": -8.23437,
      "jarak_km": 145.304,
@@ -14841,7 +14844,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.818,
+     "pemicu": 0.817,
      "lon": 114.2113,
      "lat": -8.23704,
      "jarak_km": 112.594,
@@ -14861,7 +14864,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.588,
+     "pemicu": 11.415,
      "lon": 114.2211,
      "lat": -8.2372,
      "jarak_km": 108,
@@ -14871,7 +14874,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.588,
+     "pemicu": 11.415,
      "lon": 114.2211,
      "lat": -8.2372,
      "jarak_km": 108.0,
@@ -14881,7 +14884,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.708,
+     "pemicu": 11.535,
      "lon": 114.20428,
      "lat": -8.23736,
      "jarak_km": 114.072,
@@ -14891,7 +14894,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.828,
+     "pemicu": 11.655,
      "lon": 114.16223,
      "lat": -8.23776,
      "jarak_km": 125.745,
@@ -14901,7 +14904,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.948,
+     "pemicu": 11.775,
      "lon": 114.09495,
      "lat": -8.2384,
      "jarak_km": 141.716,
@@ -14911,7 +14914,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.068,
+     "pemicu": 11.895,
      "lon": 113.99403,
      "lat": -8.23936,
      "jarak_km": 161.428,
@@ -14921,7 +14924,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.188,
+     "pemicu": 12.015,
      "lon": 113.87629,
      "lat": -8.24048,
      "jarak_km": 184.085,
@@ -14931,7 +14934,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.308,
+     "pemicu": 12.135,
      "lon": 113.74173,
      "lat": -8.24176,
      "jarak_km": 208.369,
@@ -14941,7 +14944,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.428,
+     "pemicu": 12.255,
      "lon": 113.59035,
      "lat": -8.2432,
      "jarak_km": 232.358,
@@ -14951,7 +14954,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.548,
+     "pemicu": 12.375,
      "lon": 113.41374,
      "lat": -8.24488,
      "jarak_km": 253.642,
@@ -14961,7 +14964,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.668,
+     "pemicu": 12.495,
      "lon": 113.23713,
      "lat": -8.24656,
      "jarak_km": 269.682,
@@ -14969,21 +14972,36 @@
      "arah": -8.71,
      "off": -0.03,
      "ease": "lin"
+    },
+    {
+     "pemicu": 12.615,
+     "lon": 113.05211,
+     "lat": -8.24832,
+     "jarak_km": 278.324,
+     "miring": 36.0,
+     "arah": -9.27,
+     "off": -0.03,
+     "ease": "lin"
     }
    ]
   },
   {
-   "vo": "Kelewatan semua? Masih ada Watulimo, Trenggalek. Beberapa tahun, panennya bisa sampai September. Belinya di jalur Pantai Prigi, jadi habis makan durian, lanjut mantai.",
+   "vo": "Kelewatan semua? Masih ada Watulimo, Trenggalek. Dua ribu dua enam, panennya malah mundur sampai Juni. Belinya di jalur Pantai Prigi, jadi habis makan durian, lanjut mantai.",
    "wav": "vo/9_trenggalek.wav",
    "kartu": null,
    "radar": false,
    "judul": "WATULIMO, TRENGGALEK",
-   "judul_pemicu": 1.46,
+   "judul_pemicu": 1.4,
    "pil": [
     {
-     "teks": "MULAI FEBRUARI, BISA SAMPAI SEPTEMBER",
+     "teks": "BIASANYA: FEBRUARI–MEI",
      "warna": "pink",
-     "pemicu": 2.46
+     "pemicu": 2.4
+    },
+    {
+     "teks": "2026: MUNDUR SAMPAI JUNI",
+     "warna": "pink",
+     "pemicu": 5.12
     }
    ],
    "peta": {
@@ -14993,7 +15011,8 @@
     "gumpalan": [
      {
       "penanda": "7 · TRENGGALEK",
-      "pemicu": 1.12
+      "pemicu": 1.12,
+      "label": false
      }
     ]
    },
@@ -15002,7 +15021,7 @@
      "jenis": "stiker",
      "teks": "KELEWATAN|SEMUA?",
      "pemicu": 0.2,
-     "durasi": 1.26,
+     "durasi": 1.2,
      "fs": "94|130",
      "x": 540,
      "y": 560,
@@ -15011,8 +15030,8 @@
     },
     {
      "jenis": "poster",
-     "pemicu": 2.16,
-     "durasi": 8.28,
+     "pemicu": 2.1,
+     "durasi": 8.5,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -15030,8 +15049,8 @@
     },
     {
      "jenis": "poster",
-     "pemicu": 10.56,
-     "durasi": 1.25,
+     "pemicu": 10.72,
+     "durasi": 1.2,
      "kecil": 99,
      "sinar": false,
      "y": 960,
@@ -15050,8 +15069,8 @@
     {
      "jenis": "stiker",
      "teks": "MANTAI!",
-     "pemicu": 10.74,
-     "durasi": 1.02,
+     "pemicu": 10.9,
+     "durasi": 0.97,
      "fs": "116",
      "x": 810,
      "y": 570,
@@ -15061,38 +15080,28 @@
    ],
    "info": [
     {
-     "pemicu": 6.7,
-     "durasi": 4.91,
+     "pemicu": 6.94,
+     "durasi": 4.78,
      "y": 1150,
      "cap_y": -34,
      "cepat": 1.8,
      "nomor": 7,
      "warna": "pink",
      "nama": "Durian Watulimo",
-     "lokasi": "Desa Sawahan, jalur Pantai Prigi",
+     "lokasi": "Desa Sawahan, Kec. Watulimo",
      "baris": [
       {
        "ikon": "kalender",
-       "teks": "Feb–Sep"
+       "teks": "Feb–Mei"
       },
       {
        "ikon": "uang",
-       "teks": "mulai Rp10 ribu · 2025"
+       "teks": "Rp10–28 ribu · 2025"
       }
      ]
     }
    ],
    "kamera3d": [
-    {
-     "pemicu": 0.0,
-     "lon": 113.05211,
-     "lat": -8.24832,
-     "jarak_km": 278.324,
-     "miring": 36.0,
-     "arah": -9.27,
-     "off": -0.03,
-     "ease": "lin"
-    },
     {
      "pemicu": 0.12,
      "lon": 112.85868,
@@ -15204,7 +15213,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.062,
+     "pemicu": 11.174,
      "lon": 111.6981,
      "lat": -8.2612,
      "jarak_km": 108,
@@ -15214,7 +15223,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.062,
+     "pemicu": 11.174,
      "lon": 111.6981,
      "lat": -8.2612,
      "jarak_km": 108.0,
@@ -15224,80 +15233,80 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.18,
+     "pemicu": 11.291,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 109.268,
+     "jarak_km": 109.313,
      "miring": 35.92,
      "arah": 1.97,
      "off": -0.03,
      "ease": "lin"
     },
     {
-     "pemicu": 11.297,
+     "pemicu": 11.408,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 113.006,
+     "jarak_km": 113.187,
      "miring": 35.7,
      "arah": 1.87,
      "off": -0.029,
      "ease": "lin"
     },
     {
-     "pemicu": 11.414,
+     "pemicu": 11.526,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 119.216,
+     "jarak_km": 119.633,
      "miring": 35.35,
      "arah": 1.72,
      "off": -0.029,
      "ease": "lin"
     },
     {
-     "pemicu": 11.532,
+     "pemicu": 11.643,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 128.023,
+     "jarak_km": 128.795,
      "miring": 34.88,
      "arah": 1.52,
      "off": -0.028,
      "ease": "lin"
     },
     {
-     "pemicu": 11.649,
+     "pemicu": 11.761,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 139.654,
+     "jarak_km": 140.928,
      "miring": 34.3,
      "arah": 1.27,
      "off": -0.026,
      "ease": "lin"
     },
     {
-     "pemicu": 11.767,
+     "pemicu": 11.878,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 154.427,
+     "jarak_km": 156.39,
      "miring": 33.64,
      "arah": 0.99,
      "off": -0.025,
      "ease": "lin"
     },
     {
-     "pemicu": 11.884,
+     "pemicu": 11.995,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 172.737,
+     "jarak_km": 175.627,
      "miring": 32.9,
      "arah": 0.67,
      "off": -0.023,
      "ease": "lin"
     },
     {
-     "pemicu": 12.001,
+     "pemicu": 12.113,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 195.046,
+     "jarak_km": 199.161,
      "miring": 32.1,
      "arah": 0.33,
      "off": -0.022,
@@ -15306,7 +15315,7 @@
    ]
   },
   {
-   "vo": "Ini kalendernya, lengkap sama harganya. Screenshot dulu, soalnya tiap tahun bisa geser kena hujan.",
+   "vo": "Ini kalendernya, lengkap sama harganya. Screenshot dulu, tapi sebelum berangkat tanya lagi, soalnya musim bisa geser.",
    "wav": "vo/10_kalender.wav",
    "kartu": null,
    "radar": false,
@@ -15323,73 +15332,73 @@
     {
      "jenis": "kilat",
      "pemicu": 0.1,
-     "durasi": 6.97,
+     "durasi": 7.47,
      "y": 975,
      "tinggi_baris": 104,
      "judul": "KALENDER DURIAN JATIM",
      "warna": "merah",
      "isi": [
       {
-       "nama": "Nganjuk · Nov–Feb",
-       "lokasi": "Sawahan, Ngetos",
-       "kanan": "< Rp150 ribu",
-       "kanan_kecil": "Waginem, per buah · 2026",
-       "warna": "ungu",
-       "gambar": "foto/juara_stiker.png",
+       "nama": "Lumajang · Okt–Des",
+       "lokasi": "Klakah, durian lato-lato",
+       "kanan": "Rp6–10 ribu",
+       "kanan_kecil": "per buah · 2026",
+       "warna": "emas",
+       "gambar": "foto/satu_stiker.png",
        "pemicu": 0.3
       },
       {
-       "nama": "Pasuruan · Des–Feb",
+       "nama": "Nganjuk · Nov–Feb",
+       "lokasi": "Sawahan, Ngetos",
+       "kanan": "Rp10–150 ribu",
+       "kanan_kecil": "per buah · 2026",
+       "warna": "ungu",
+       "gambar": "foto/juara_stiker.png",
+       "pemicu": 0.5
+      },
+      {
+       "nama": "Pasuruan · Des–Apr",
        "lokasi": "Kronto, Pasar Pasrepan",
        "kanan": "Rp25–100 ribu",
        "kanan_kecil": "per buah · 2025",
        "warna": "oranye",
        "gambar": "foto/kasmin_stiker.png",
-       "pemicu": 0.5
-      },
-      {
-       "nama": "Jombang · Jan–Mar",
-       "lokasi": "Wonosalam",
-       "kanan": "Rp25–80 ribu",
-       "kanan_kecil": "per KILO · 2026",
-       "warna": "hijau",
-       "gambar": "foto/gunungan_stiker.png",
        "pemicu": 0.7
       },
       {
-       "nama": "Lumajang · Mar–Apr",
-       "lokasi": "Klakah, Gucialit, Pasrujambe",
-       "kanan": "mulai Rp6 ribu",
-       "kanan_kecil": "lato-lato · 2026",
-       "warna": "emas",
-       "gambar": "foto/satu_stiker.png",
+       "nama": "Jombang · Jan–Mar",
+       "lokasi": "Wonosalam, perkiraan 2027",
+       "kanan": "Rp25–80 ribu",
+       "kanan_kecil": "PER KILO · 2026",
+       "warna": "hijau",
+       "gambar": "foto/gunungan_stiker.png",
        "pemicu": 0.9
       },
       {
        "nama": "Malang · Jan–Jun",
-       "lokasi": "Ngantang, Kasembon, Dampit",
+       "lokasi": "Ngantang, Dampit, Kepanjen",
        "kanan": "mulai Rp5 ribu",
-       "kanan_kecil": "saat panen raya · 2026",
+       "kanan_kecil": "per buah · Juni 2026",
        "warna": "biru",
        "gambar": "foto/pikap_stiker.png",
        "pemicu": 1.1
       },
       {
-       "nama": "Banyuwangi · Mar–Apr",
-       "lokasi": "Songgon, Glagah",
-       "kanan": "Rp150–500 ribu",
-       "kanan_kecil": "durian merah · 2026",
-       "warna": "merah",
-       "gambar": "foto/merah_stiker.png",
+       "nama": "Trenggalek · Feb–Mei",
+       "lokasi": "Watulimo, 2026 sampai Juni",
+       "kanan": "Rp10–28 ribu",
+       "kanan_kecil": "tergantung ukuran · 2025",
+       "warna": "pink",
+       "gambar": "foto/rebahan_stiker.png",
        "pemicu": 1.3
       },
       {
-       "nama": "Trenggalek · Feb–Sep",
-       "lokasi": "Watulimo, jalur Prigi",
-       "kanan": "mulai Rp10 ribu",
-       "kanan_kecil": "per buah · 2025",
-       "warna": "pink",
-       "gambar": "foto/rebahan_stiker.png",
+       "nama": "Banyuwangi · Mar–Apr",
+       "lokasi": "Songgon, Glagah, durian merah",
+       "kanan": "Rp150–500 ribu",
+       "kanan_kecil": "per buah · 2026",
+       "warna": "merah",
+       "gambar": "foto/merah_stiker.png",
        "pemicu": 1.5
       }
      ]
@@ -15397,10 +15406,10 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.057,
+     "pemicu": 0.056,
      "lon": 111.6981,
      "lat": -8.2612,
-     "jarak_km": 221.853,
+     "jarak_km": 227.567,
      "miring": 31.25,
      "arah": -0.04,
      "off": -0.02,
@@ -15410,7 +15419,7 @@
      "pemicu": 0.174,
      "lon": 111.708586,
      "lat": -8.257311,
-     "jarak_km": 253.667,
+     "jarak_km": 261.435,
      "miring": 30.36,
      "arah": -0.42,
      "off": -0.018,
@@ -15420,17 +15429,17 @@
      "pemicu": 0.291,
      "lon": 111.748518,
      "lat": -8.242503,
-     "jarak_km": 290.955,
+     "jarak_km": 301.321,
      "miring": 29.46,
      "arah": -0.8,
      "off": -0.016,
      "ease": "lin"
     },
     {
-     "pemicu": 0.409,
+     "pemicu": 0.408,
      "lon": 111.813644,
      "lat": -8.218353,
-     "jarak_km": 334.073,
+     "jarak_km": 347.669,
      "miring": 28.54,
      "arah": -1.2,
      "off": -0.014,
@@ -15440,17 +15449,17 @@
      "pemicu": 0.526,
      "lon": 111.899025,
      "lat": -8.186691,
-     "jarak_km": 383.18,
+     "jarak_km": 400.711,
      "miring": 27.64,
      "arah": -1.58,
      "off": -0.012,
      "ease": "lin"
     },
     {
-     "pemicu": 0.644,
+     "pemicu": 0.643,
      "lon": 111.99972,
      "lat": -8.149351,
-     "jarak_km": 438.129,
+     "jarak_km": 460.348,
      "miring": 26.75,
      "arah": -1.96,
      "off": -0.01,
@@ -15460,7 +15469,7 @@
      "pemicu": 0.761,
      "lon": 112.110788,
      "lat": -8.108163,
-     "jarak_km": 498.345,
+     "jarak_km": 526.006,
      "miring": 25.9,
      "arah": -2.33,
      "off": -0.008,
@@ -15470,17 +15479,17 @@
      "pemicu": 0.878,
      "lon": 112.227291,
      "lat": -8.064961,
-     "jarak_km": 562.705,
+     "jarak_km": 596.492,
      "miring": 25.1,
      "arah": -2.67,
      "off": -0.007,
      "ease": "lin"
     },
     {
-     "pemicu": 0.996,
+     "pemicu": 0.995,
      "lon": 112.344288,
      "lat": -8.021575,
-     "jarak_km": 629.425,
+     "jarak_km": 669.864,
      "miring": 24.36,
      "arah": -2.99,
      "off": -0.005,
@@ -15490,17 +15499,17 @@
      "pemicu": 1.113,
      "lon": 112.456839,
      "lat": -7.979838,
-     "jarak_km": 696.005,
+     "jarak_km": 743.358,
      "miring": 23.7,
      "arah": -3.27,
      "off": -0.004,
      "ease": "lin"
     },
     {
-     "pemicu": 1.231,
+     "pemicu": 1.23,
      "lon": 112.560003,
      "lat": -7.941581,
-     "jarak_km": 759.237,
+     "jarak_km": 813.387,
      "miring": 23.12,
      "arah": -3.52,
      "off": -0.002,
@@ -15510,7 +15519,7 @@
      "pemicu": 1.348,
      "lon": 112.648842,
      "lat": -7.908637,
-     "jarak_km": 815.325,
+     "jarak_km": 875.678,
      "miring": 22.65,
      "arah": -3.72,
      "off": -0.001,
@@ -15520,17 +15529,17 @@
      "pemicu": 1.465,
      "lon": 112.718414,
      "lat": -7.882838,
-     "jarak_km": 860.132,
+     "jarak_km": 925.549,
      "miring": 22.3,
      "arah": -3.87,
      "off": -0.001,
      "ease": "lin"
     },
     {
-     "pemicu": 1.583,
+     "pemicu": 1.582,
      "lon": 112.76378,
      "lat": -7.866015,
-     "jarak_km": 889.553,
+     "jarak_km": 958.345,
      "miring": 22.08,
      "arah": -3.97,
      "off": -0.0,
@@ -15540,21 +15549,11 @@
      "pemicu": 1.7,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 900.0,
+     "jarak_km": 970.0,
      "miring": 22,
      "arah": -4,
      "off": 0.0,
      "ease": "lin"
-    },
-    {
-     "pemicu": 7.472,
-     "lon": 112.78,
-     "lat": -7.86,
-     "jarak_km": 930,
-     "miring": 20,
-     "arah": 2,
-     "off": 0.0,
-     "ease": "inOutSine"
     }
    ]
   },
@@ -15566,14 +15565,7 @@
    "judul": "PILIH RAJAMU!",
    "judul_y": 300,
    "judul_pemicu": 0.2,
-   "pil": [
-    {
-     "teks": "TULIS NAMA DAERAHMU!",
-     "warna": "oranye",
-     "pemicu": 3.02,
-     "sampai": 5.22
-    }
-   ],
+   "pil": [],
    "peta": {
     "lon": 112.78,
     "lat": -7.86,
@@ -15667,22 +15659,43 @@
     },
     {
      "jenis": "stiker",
-     "teks": "SIMPAN DULU!",
-     "pemicu": 5.66,
-     "durasi": 3.34,
+     "teks": "TULIS DAERAHMU!",
+     "pemicu": 3.02,
+     "durasi": 2.39,
      "fs": "70",
      "x": 540,
-     "y": 1735,
-     "warna": "merah",
+     "y": 1395,
+     "warna": "kuning",
      "rot": -0.03
+    },
+    {
+     "jenis": "stiker",
+     "teks": "SIMPAN DULU!",
+     "pemicu": 5.66,
+     "durasi": 1.54,
+     "fs": "74",
+     "x": 540,
+     "y": 1395,
+     "warna": "merah",
+     "rot": 0.03
     }
    ],
    "kamera3d": [
     {
+     "pemicu": 0.0,
+     "lon": 112.78,
+     "lat": -7.86,
+     "jarak_km": 1000,
+     "miring": 20,
+     "arah": 2,
+     "off": 0.0,
+     "ease": "inOutSine"
+    },
+    {
      "pemicu": 11.705,
      "lon": 112.78,
      "lat": -7.86,
-     "jarak_km": 900,
+     "jarak_km": 970,
      "miring": 22,
      "arah": 7,
      "off": 0.0,
