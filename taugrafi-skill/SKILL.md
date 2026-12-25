@@ -94,6 +94,7 @@ Yang perlu dicari untuk **daerah (B)**:
   - **Di deskripsi**: nomor telepon usaha yang memang terpampang di Google Maps, wajib untuk tempat yang di video ditulis "chat dulu", jamnya kosong, atau musiman; plus parkir, cara bayar, toilet. Ingatkan user mengecek nomornya masih aktif. Nomor tidak ditulis di gambar video atau disimpan di repo (bisa ganti, video tidak bisa diedit).
   - **Jam ramai** hanya kalau datanya lebih dari satu hari biasa. Data satu hari, apalagi hari libur, menyesatkan: tulis di laporan ke user, jangan di video.
   - Info yang sengaja tidak dipakai disebutkan ke user beserta alasannya.
+- **Ide daerah durian berikutnya**: `references/daftar-daerah-durian.md` (22+ daerah, musim, keunikan, sumber, skor). Cek kabar panen dan bencana terbaru sebelum mulai.
 - **"Penjual X" berarti yang menjual X-nya**: untuk durian, keluarkan toko es, olahan, bibit, dan kafe tanpa bukti jual buah, lalu laporkan yang dikeluarkan (permintaan user 25-12-2026). Contoh saringan 21 → 14 titik: `contoh/23-daftar-durian-malang.md`.
 - **Lebih dari 8 tempat**: jelaskan 7–8 yang paling menarik saja, sisanya satu atau dua papan daftar ("Sebelas titik lainnya aku taruh di daftar ini … Screenshot dulu") tepat sebelum titik terakhir. Target ±2 menit, maksimal 2 menit 13 detik, ±270 kata (kata user: versi 18 tempat "kepanjangan"). Contoh: `contoh/22-dosir-durian-karanganyar.md` bagian "Versi pendek".
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
