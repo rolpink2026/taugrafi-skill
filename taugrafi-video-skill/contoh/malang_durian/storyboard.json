@@ -92,19 +92,19 @@
       {
        "adegan": 0,
        "pemicu": 1.46,
-       "durasi": 6.74,
+       "durasi": 7.29,
        "kuat": 1
       },
       {
        "adegan": 6,
        "pemicu": 0.5,
-       "durasi": 14.15,
+       "durasi": 14.45,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 3.98,
-       "durasi": 8.77,
+       "pemicu": 3.66,
+       "durasi": 8.55,
        "kuat": 1
       }
      ]
@@ -120,19 +120,19 @@
       {
        "adegan": 0,
        "pemicu": 1.68,
-       "durasi": 6.52,
+       "durasi": 7.07,
        "kuat": 1
       },
       {
        "adegan": 6,
        "pemicu": 0.6,
-       "durasi": 14.05,
+       "durasi": 14.35,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.06,
-       "durasi": 8.69,
+       "pemicu": 3.74,
+       "durasi": 8.47,
        "kuat": 1
       }
      ]
@@ -147,20 +147,20 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 1.82,
-       "durasi": 6.38,
+       "pemicu": 1.88,
+       "durasi": 6.86,
        "kuat": 1
       },
       {
        "adegan": 6,
        "pemicu": 0.7,
-       "durasi": 13.95,
+       "durasi": 14.25,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.14,
-       "durasi": 8.61,
+       "pemicu": 3.82,
+       "durasi": 8.39,
        "kuat": 1
       }
      ]
@@ -175,26 +175,26 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 2.11,
-       "durasi": 6.09,
+       "pemicu": 2.29,
+       "durasi": 6.46,
        "kuat": 1
       },
       {
        "adegan": 4,
-       "pemicu": 7.98,
-       "durasi": 9.89,
+       "pemicu": 8.35,
+       "durasi": 8.59,
        "kuat": 1
       },
       {
        "adegan": 6,
        "pemicu": 0.8,
-       "durasi": 13.85,
+       "durasi": 14.15,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.22,
-       "durasi": 8.53,
+       "pemicu": 3.9,
+       "durasi": 8.31,
        "kuat": 1
       }
      ]
@@ -209,26 +209,26 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 2.25,
-       "durasi": 5.95,
+       "pemicu": 2.49,
+       "durasi": 6.26,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 5.98,
-       "durasi": 32.79,
+       "pemicu": 6.43,
+       "durasi": 34.6,
        "kuat": 0.8
       },
       {
        "adegan": 6,
        "pemicu": 0.9,
-       "durasi": 13.75,
+       "durasi": 14.05,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.3,
-       "durasi": 8.45,
+       "pemicu": 3.98,
+       "durasi": 8.23,
        "kuat": 1
       }
      ]
@@ -243,20 +243,20 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 2.82,
-       "durasi": 5.38,
+       "pemicu": 3.3,
+       "durasi": 5.45,
        "kuat": 1
       },
       {
        "adegan": 6,
        "pemicu": 1.0,
-       "durasi": 13.65,
+       "durasi": 13.95,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.38,
-       "durasi": 8.37,
+       "pemicu": 4.06,
+       "durasi": 8.15,
        "kuat": 1
       }
      ]
@@ -271,20 +271,20 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 5.05,
-       "durasi": 3.15,
+       "pemicu": 5.45,
+       "durasi": 3.3,
        "kuat": 1
       },
       {
        "adegan": 7,
        "pemicu": 0.5,
-       "durasi": 22.48,
+       "durasi": 24.06,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.46,
-       "durasi": 8.29,
+       "pemicu": 4.14,
+       "durasi": 8.07,
        "kuat": 1
       }
      ]
@@ -299,26 +299,26 @@
      "nyala": [
       {
        "adegan": 0,
-       "pemicu": 6.84,
-       "durasi": 1.36,
+       "pemicu": 7.46,
+       "durasi": 1.29,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 3.28,
-       "durasi": 2.9,
+       "pemicu": 3.5,
+       "durasi": 3.13,
        "kuat": 1
       },
       {
        "adegan": 8,
-       "pemicu": 14.84,
-       "durasi": 22.29,
+       "pemicu": 16.4,
+       "durasi": 22.25,
        "kuat": 1
       },
       {
        "adegan": 11,
-       "pemicu": 4.54,
-       "durasi": 8.21,
+       "pemicu": 4.22,
+       "durasi": 7.99,
        "kuat": 1
       }
      ]
@@ -338,7 +338,7 @@
      -7.8230062
     ],
     "warna": "biru",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "7 · SIMON": {
@@ -347,7 +347,7 @@
      -7.8202028
     ],
     "warna": "biru",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "6 · BUNDA FINN'S": {
@@ -356,7 +356,7 @@
      -7.9214542
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "11 · MAS ARYA": {
@@ -365,7 +365,7 @@
      -7.9624301
     ],
     "warna": "pink",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "9 · VAN DURIAN": {
@@ -374,7 +374,7 @@
      -7.9258003
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "4 · KAMULYAN 2": {
@@ -383,7 +383,7 @@
      -7.9060532
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "3 · KAMULYAN": {
@@ -392,7 +392,7 @@
      -7.929685
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "5 · GUSDURIAN SULFAT": {
@@ -401,7 +401,7 @@
      -7.9607154
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "2 · MAS BUR": {
@@ -410,7 +410,7 @@
      -7.9484897
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "8 · DURIAN HARUM": {
@@ -419,7 +419,7 @@
      -8.0071699
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "10 · KEBUN MONTONG": {
@@ -428,7 +428,7 @@
      -8.0322372
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "1 · HAPPY BALAIKOTA": {
@@ -437,7 +437,7 @@
      -7.9793368
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "13 · OG DURIAN": {
@@ -446,7 +446,7 @@
      -8.1306309
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    },
    "14 · HAPPY PAKISAJI": {
@@ -455,7 +455,7 @@
      -8.0649472
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 86.96,
+    "tanpa_label_sampai": 90.31,
     "gumpal": 0.0112
    },
    "STASIUN MALANG": {
@@ -464,7 +464,7 @@
      -7.9775
     ],
     "warna": "merah",
-    "tanpa_label_sampai": 13.78,
+    "tanpa_label_sampai": 14.77,
     "gumpal": 0.0112
    }
   },
@@ -3618,7 +3618,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 2,
-    "pemicu": 9.815,
+    "pemicu": 10.91,
     "durasi": 2.85
    },
    {
@@ -5874,7 +5874,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 3,
-    "pemicu": 12.888,
+    "pemicu": 13.235,
     "durasi": 2.475
    },
    {
@@ -7810,7 +7810,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 4,
-    "pemicu": 7.385,
+    "pemicu": 7.752,
     "durasi": 2.262
    },
    {
@@ -11426,7 +11426,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 8,
-    "pemicu": 12.841,
+    "pemicu": 14.404,
     "durasi": 4.455
    }
   ],
@@ -11438,7 +11438,7 @@
    112.617872,
    -8.0649472
   ],
-  "mendarat_t": 13.43,
+  "mendarat_t": 14.2,
   "terjun_dari": 1.5,
   "pembuka_jauh": 0.12,
   "pin_min": 0.00254,
@@ -11501,57 +11501,57 @@
      },
      {
       "penanda": "11 · MAS ARYA",
-      "pemicu": 1.82,
+      "pemicu": 1.88,
       "label": false
      },
      {
       "penanda": "9 · VAN DURIAN",
-      "pemicu": 1.97,
+      "pemicu": 2.08,
       "label": false
      },
      {
       "penanda": "4 · KAMULYAN 2",
-      "pemicu": 2.11,
+      "pemicu": 2.29,
       "label": false
      },
      {
       "penanda": "3 · KAMULYAN",
-      "pemicu": 2.25,
+      "pemicu": 2.49,
       "label": false
      },
      {
       "penanda": "5 · GUSDURIAN SULFAT",
-      "pemicu": 2.39,
+      "pemicu": 2.69,
       "label": false
      },
      {
       "penanda": "2 · MAS BUR",
-      "pemicu": 2.54,
+      "pemicu": 2.89,
       "label": false
      },
      {
       "penanda": "8 · DURIAN HARUM",
-      "pemicu": 2.68,
+      "pemicu": 3.1,
       "label": false
      },
      {
       "penanda": "10 · KEBUN MONTONG",
-      "pemicu": 2.82,
+      "pemicu": 3.3,
       "label": false
      },
      {
       "penanda": "1 · HAPPY BALAIKOTA",
-      "pemicu": 3.79,
+      "pemicu": 4.07,
       "label": false
      },
      {
       "penanda": "13 · OG DURIAN",
-      "pemicu": 5.05,
+      "pemicu": 5.45,
       "label": false
      },
      {
       "penanda": "14 · HAPPY PAKISAJI",
-      "pemicu": 6.84,
+      "pemicu": 7.46,
       "label": false
      }
     ]
@@ -11560,7 +11560,7 @@
     {
      "jenis": "poster",
      "pemicu": -1.25,
-     "durasi": 9.18,
+     "durasi": 9.73,
      "kecil": 1.7,
      "y": 640,
      "y_kecil": 318,
@@ -11597,8 +11597,8 @@
      "jenis": "gelembung",
      "gambar": "foto/durian_bulat.jpg",
      "penanda": "7 · SIMON",
-     "pemicu": 3.07,
-     "durasi": 5.03,
+     "pemicu": 3.55,
+     "durasi": 5.1,
      "dx": -140,
      "dy": 177,
      "r": 67,
@@ -11613,8 +11613,8 @@
      "jenis": "gelembung",
      "gambar": "foto/kam2tangan.jpg",
      "penanda": "4 · KAMULYAN 2",
-     "pemicu": 3.27,
-     "durasi": 4.83,
+     "pemicu": 3.75,
+     "durasi": 4.9,
      "dx": 330,
      "dy": -150,
      "r": 67,
@@ -11629,8 +11629,8 @@
      "jenis": "gelembung",
      "gambar": "foto/kamking.jpg",
      "penanda": "2 · MAS BUR",
-     "pemicu": 4.09,
-     "durasi": 4.01,
+     "pemicu": 4.37,
+     "durasi": 4.28,
      "dx": -480,
      "dy": -62,
      "r": 67,
@@ -11645,8 +11645,8 @@
      "jenis": "gelembung",
      "gambar": "foto/durian_bulat.jpg",
      "penanda": "11 · MAS ARYA",
-     "pemicu": 3.47,
-     "durasi": 4.63,
+     "pemicu": 3.95,
+     "durasi": 4.7,
      "dx": 170,
      "dy": 60,
      "r": 67,
@@ -11661,8 +11661,8 @@
      "jenis": "gelembung",
      "gambar": "foto/hapkeranjang.jpg",
      "penanda": "14 · HAPPY PAKISAJI",
-     "pemicu": 7.14,
-     "durasi": 0.96,
+     "pemicu": 7.76,
+     "durasi": 0.89,
      "dx": -360,
      "dy": 305,
      "r": 67,
@@ -11676,8 +11676,8 @@
     {
      "jenis": "stiker",
      "teks": "KOLAM|RENANG?!",
-     "pemicu": 6.89,
-     "durasi": 1.11,
+     "pemicu": 7.51,
+     "durasi": 1.04,
      "fs": "74|80",
      "penanda": "14 · HAPPY PAKISAJI",
      "x": 275,
@@ -11714,7 +11714,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.15,
+     "pemicu": 8.697,
      "lon": 112.55,
      "lat": -7.914,
      "jarak_km": 139,
@@ -11731,7 +11731,7 @@
    "kartu": null,
    "radar": false,
    "judul": "DURIAN + RENANG?",
-   "judul_pemicu": 4.43,
+   "judul_pemicu": 4.65,
    "pil": [],
    "peta": {
     "lon": 112.617872,
@@ -11745,7 +11745,7 @@
      "gambar": "foto/renang_stiker.png",
      "pemicu": 0.0,
      "masuk": "lingkaran",
-     "iris": 3.48,
+     "iris": 3.7,
      "sudut": -14,
      "tengah": 0.52,
      "zoom": 1.0,
@@ -11779,7 +11779,7 @@
      "jenis": "stiker",
      "teks": "BYUR!",
      "pemicu": 0.35,
-     "durasi": 1.74,
+     "durasi": 2.06,
      "fs": "108",
      "x": 895,
      "y": 700,
@@ -11789,8 +11789,8 @@
     {
      "jenis": "stiker",
      "teks": "BAWA|BAJU RENANG?",
-     "pemicu": 0.97,
-     "durasi": 1.32,
+     "pemicu": 1.43,
+     "durasi": 1.18,
      "fs": "108|122",
      "x": 540,
      "y": 330,
@@ -11800,8 +11800,8 @@
     {
      "jenis": "stiker",
      "teks": "SERIUS, ADA!",
-     "pemicu": 2.52,
-     "durasi": 0.92,
+     "pemicu": 2.84,
+     "durasi": 0.82,
      "fs": "140",
      "x": 540,
      "y": 330,
@@ -11811,8 +11811,8 @@
     {
      "jenis": "stiker",
      "teks": "DI TITIK|TERAKHIR!",
-     "pemicu": 4.29,
-     "durasi": 1.19,
+     "pemicu": 4.81,
+     "durasi": 1.12,
      "fs": "88|116",
      "x": 540,
      "y": 1080,
@@ -11843,7 +11843,7 @@
      "fov": 58
     },
     {
-     "pemicu": 2.98,
+     "pemicu": 3.203,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 12,
@@ -11854,7 +11854,7 @@
      "fov": 58
     },
     {
-     "pemicu": 4.43,
+     "pemicu": 4.653,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 2.5,
@@ -11865,7 +11865,7 @@
      "fov": 60
     },
     {
-     "pemicu": 4.73,
+     "pemicu": 4.953,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 1.7,
@@ -11875,7 +11875,7 @@
      "ease": "outCubic"
     },
     {
-     "pemicu": 5.084,
+     "pemicu": 5.527,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 1.7,
@@ -11885,7 +11885,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 5.084,
+     "pemicu": 5.527,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 1.7,
@@ -11895,7 +11895,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.203,
+     "pemicu": 5.646,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 2.208,
@@ -11905,7 +11905,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.322,
+     "pemicu": 5.765,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 2.856,
@@ -11915,7 +11915,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.441,
+     "pemicu": 5.884,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 3.655,
@@ -11925,7 +11925,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.56,
+     "pemicu": 6.003,
      "lon": 112.618056,
      "lat": -8.064104,
      "jarak_km": 4.604,
@@ -11935,7 +11935,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 5.679,
+     "pemicu": 6.122,
      "lon": 112.618705,
      "lat": -8.061141,
      "jarak_km": 5.679,
@@ -11952,12 +11952,12 @@
    "kartu": null,
    "radar": false,
    "judul": "HAPPY DURIAN BALAIKOTA",
-   "judul_pemicu": 2.88,
+   "judul_pemicu": 3.06,
    "pil": [
     {
      "teks": "JL. GAJAHMADA · KLOJEN",
      "warna": "ungu",
-     "pemicu": 3.58
+     "pemicu": 3.76
     }
    ],
    "peta": {
@@ -11990,8 +11990,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/balkeranjang.jpg",
-     "pemicu": 3.53,
-     "durasi": 1.8,
+     "pemicu": 3.71,
+     "durasi": 2.02,
      "penanda": "1 · HAPPY BALAIKOTA",
      "kredit": "Foto: Google Maps · Happy Durian Balaikota",
      "fokus": [
@@ -12002,8 +12002,8 @@
     {
      "jenis": "stiker",
      "teks": "DAPAT BUSUK?",
-     "pemicu": 5.8,
-     "durasi": 3.46,
+     "pemicu": 7.16,
+     "durasi": 3.38,
      "fs": "98",
      "x": 540,
      "y": 715,
@@ -12013,8 +12013,8 @@
     {
      "jenis": "stiker",
      "teks": "LAPOR, DIGANTI!",
-     "pemicu": 9.51,
-     "durasi": 1.35,
+     "pemicu": 10.79,
+     "durasi": 1.17,
      "fs": "94",
      "x": 540,
      "y": 715,
@@ -12024,8 +12024,8 @@
    ],
    "info": [
     {
-     "pemicu": 5.28,
-     "durasi": 5.18,
+     "pemicu": 5.68,
+     "durasi": 5.88,
      "y": 940,
      "cap_y": -34,
      "cepat": 1.5,
@@ -12121,7 +12121,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.948,
+     "pemicu": 0.947,
      "lon": 112.632127,
      "lat": -7.999776,
      "jarak_km": 9.344,
@@ -12131,7 +12131,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.067,
+     "pemicu": 1.066,
      "lon": 112.633751,
      "lat": -7.992353,
      "jarak_km": 8.403,
@@ -12141,7 +12141,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.186,
+     "pemicu": 1.185,
      "lon": 112.635122,
      "lat": -7.986086,
      "jarak_km": 7.301,
@@ -12151,7 +12151,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.305,
+     "pemicu": 1.304,
      "lon": 112.636167,
      "lat": -7.981306,
      "jarak_km": 6.149,
@@ -12251,7 +12251,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.473,
+     "pemicu": 2.472,
      "lon": 112.6369,
      "lat": -7.97858,
      "jarak_km": 1.9,
@@ -12301,7 +12301,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.064,
+     "pemicu": 3.063,
      "lon": 112.6358,
      "lat": -7.97915,
      "jarak_km": 1.829,
@@ -12331,7 +12331,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.815,
+     "pemicu": 10.91,
      "lon": 112.635756,
      "lat": -7.979337,
      "jarak_km": 1.7,
@@ -12341,7 +12341,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 9.815,
+     "pemicu": 10.91,
      "lon": 112.63563,
      "lat": -7.97927,
      "jarak_km": 1.7,
@@ -12351,7 +12351,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.933,
+     "pemicu": 11.029,
      "lon": 112.63566,
      "lat": -7.97908,
      "jarak_km": 1.797,
@@ -12361,7 +12361,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.052,
+     "pemicu": 11.147,
      "lon": 112.63553,
      "lat": -7.97849,
      "jarak_km": 1.984,
@@ -12371,7 +12371,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.171,
+     "pemicu": 11.266,
      "lon": 112.63491,
      "lat": -7.97798,
      "jarak_km": 2.244,
@@ -12381,7 +12381,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.29,
+     "pemicu": 11.385,
      "lon": 112.63368,
      "lat": -7.97839,
      "jarak_km": 2.574,
@@ -12391,7 +12391,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.408,
+     "pemicu": 11.504,
      "lon": 112.63217,
      "lat": -7.97856,
      "jarak_km": 2.968,
@@ -12401,7 +12401,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.527,
+     "pemicu": 11.623,
      "lon": 112.63029,
      "lat": -7.97808,
      "jarak_km": 3.416,
@@ -12411,7 +12411,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.646,
+     "pemicu": 11.741,
      "lon": 112.62872,
      "lat": -7.97666,
      "jarak_km": 3.896,
@@ -12421,7 +12421,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.765,
+     "pemicu": 11.86,
      "lon": 112.62762,
      "lat": -7.97447,
      "jarak_km": 4.377,
@@ -12431,7 +12431,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.883,
+     "pemicu": 11.979,
      "lon": 112.62615,
      "lat": -7.97229,
      "jarak_km": 4.82,
@@ -12441,7 +12441,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.002,
+     "pemicu": 12.098,
      "lon": 112.62453,
      "lat": -7.97006,
      "jarak_km": 5.179,
@@ -12458,12 +12458,12 @@
    "kartu": null,
    "radar": false,
    "judul": "DURIAN MAS BUR",
-   "judul_pemicu": 3.66,
+   "judul_pemicu": 3.34,
    "pil": [
     {
      "teks": "KETAWANGGEDE · LOWOKWARU",
      "warna": "ungu",
-     "pemicu": 4.36
+     "pemicu": 4.04
     },
     {
      "teks": "PROMO LAMA · FEB 2025",
@@ -12487,7 +12487,7 @@
      "jenis": "stiker",
      "teks": "ANAK KOS|MERAPAT!",
      "pemicu": 0.35,
-     "durasi": 3.31,
+     "durasi": 2.99,
      "fs": "80|105",
      "x": 540,
      "y": 500,
@@ -12497,8 +12497,8 @@
     {
      "jenis": "stiker",
      "teks": "BULAT 5,0!",
-     "pemicu": 5.47,
-     "durasi": 2.48,
+     "pemicu": 5.23,
+     "durasi": 2.72,
      "fs": "126",
      "x": 540,
      "y": 705,
@@ -12509,7 +12509,7 @@
      "jenis": "stiker",
      "teks": "PERNAH MULAI|20 RIBUAN",
      "pemicu": 8.65,
-     "durasi": 2.17,
+     "durasi": 2.79,
      "fs": "77|108",
      "x": 540,
      "y": 700,
@@ -12519,8 +12519,8 @@
     {
      "jenis": "stiker",
      "teks": "SAM = MAS",
-     "pemicu": 12.92,
-     "durasi": 1.07,
+     "pemicu": 13.28,
+     "durasi": 1.05,
      "fs": "94",
      "x": 540,
      "y": 705,
@@ -12530,8 +12530,8 @@
    ],
    "info": [
     {
-     "pemicu": 4.3,
-     "durasi": 9.24,
+     "pemicu": 4.04,
+     "durasi": 9.84,
      "y": 940,
      "cap_y": -34,
      "cepat": 1.3,
@@ -12585,7 +12585,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.462,
+     "pemicu": 0.463,
      "lon": 112.61516,
      "lat": -7.96331,
      "jarak_km": 5.179,
@@ -12625,7 +12625,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.937,
+     "pemicu": 0.938,
      "lon": 112.61097,
      "lat": -7.95423,
      "jarak_km": 3.416,
@@ -12665,7 +12665,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.412,
+     "pemicu": 1.413,
      "lon": 112.60918,
      "lat": -7.94889,
      "jarak_km": 1.984,
@@ -12675,7 +12675,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.531,
+     "pemicu": 1.532,
      "lon": 112.60964,
      "lat": -7.94856,
      "jarak_km": 1.797,
@@ -12695,7 +12695,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.888,
+     "pemicu": 13.235,
      "lon": 112.609794,
      "lat": -7.94849,
      "jarak_km": 1.7,
@@ -12705,7 +12705,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 12.888,
+     "pemicu": 13.235,
      "lon": 112.60978,
      "lat": -7.94856,
      "jarak_km": 1.7,
@@ -12715,7 +12715,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.006,
+     "pemicu": 13.353,
      "lon": 112.60998,
      "lat": -7.94861,
      "jarak_km": 1.798,
@@ -12725,7 +12725,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.124,
+     "pemicu": 13.47,
      "lon": 112.61052,
      "lat": -7.94869,
      "jarak_km": 1.987,
@@ -12735,7 +12735,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.242,
+     "pemicu": 13.588,
      "lon": 112.61126,
      "lat": -7.94809,
      "jarak_km": 2.246,
@@ -12745,7 +12745,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.359,
+     "pemicu": 13.706,
      "lon": 112.6117,
      "lat": -7.94702,
      "jarak_km": 2.566,
@@ -12755,7 +12755,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.477,
+     "pemicu": 13.824,
      "lon": 112.61148,
      "lat": -7.94547,
      "jarak_km": 2.936,
@@ -12765,7 +12765,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.595,
+     "pemicu": 13.942,
      "lon": 112.61074,
      "lat": -7.94379,
      "jarak_km": 3.333,
@@ -12775,7 +12775,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.713,
+     "pemicu": 14.06,
      "lon": 112.60954,
      "lat": -7.94204,
      "jarak_km": 3.727,
@@ -12785,7 +12785,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.831,
+     "pemicu": 14.177,
      "lon": 112.60823,
      "lat": -7.94017,
      "jarak_km": 4.077,
@@ -12795,7 +12795,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.949,
+     "pemicu": 14.295,
      "lon": 112.60684,
      "lat": -7.93818,
      "jarak_km": 4.341,
@@ -12805,7 +12805,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.066,
+     "pemicu": 14.413,
      "lon": 112.60539,
      "lat": -7.93607,
      "jarak_km": 4.483,
@@ -12822,12 +12822,12 @@
    "kartu": null,
    "radar": false,
    "judul": "KAMULYAN DURIAN",
-   "judul_pemicu": 1.98,
+   "judul_pemicu": 2.06,
    "pil": [
     {
      "teks": "TUNGGULWULUNG · LOWOKWARU",
      "warna": "ungu",
-     "pemicu": 2.78
+     "pemicu": 2.86
     }
    ],
    "peta": {
@@ -12846,7 +12846,7 @@
      "jenis": "stiker",
      "teks": "NGIDAM|MUSANG KING?",
      "pemicu": 0.3,
-     "durasi": 1.58,
+     "durasi": 1.66,
      "fs": "80|105",
      "x": 540,
      "y": 500,
@@ -12856,8 +12856,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/kamrak.jpg",
-     "pemicu": 4.05,
-     "durasi": 4.23,
+     "pemicu": 4.51,
+     "durasi": 4.14,
      "penanda": "3 · KAMULYAN",
      "kredit": "Foto: Google Maps · Kamulyan Durian",
      "fokus": [
@@ -12868,8 +12868,8 @@
     {
      "jenis": "stiker",
      "teks": "NGGAK PAKAI|NEBAK!",
-     "pemicu": 7.18,
-     "durasi": 1.15,
+     "pemicu": 7.68,
+     "durasi": 1.02,
      "fs": "80|126",
      "x": 540,
      "y": 560,
@@ -12879,8 +12879,8 @@
    ],
    "info": [
     {
-     "pemicu": 2.48,
-     "durasi": 1.62,
+     "pemicu": 2.56,
+     "durasi": 2.0,
      "y": 940,
      "cap_y": -34,
      "cepat": 1.6,
@@ -12946,7 +12946,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.568,
+     "pemicu": 0.567,
      "lon": 112.60394,
      "lat": -7.92565,
      "jarak_km": 3.333,
@@ -13006,7 +13006,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.275,
+     "pemicu": 1.274,
      "lon": 112.60883,
      "lat": -7.92962,
      "jarak_km": 1.7,
@@ -13016,7 +13016,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.385,
+     "pemicu": 7.751,
      "lon": 112.608774,
      "lat": -7.929685,
      "jarak_km": 1.7,
@@ -13026,7 +13026,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.385,
+     "pemicu": 7.751,
      "lon": 112.60883,
      "lat": -7.92962,
      "jarak_km": 1.7,
@@ -13036,7 +13036,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.504,
+     "pemicu": 7.87,
      "lon": 112.60864,
      "lat": -7.92946,
      "jarak_km": 1.794,
@@ -13046,7 +13046,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.623,
+     "pemicu": 7.989,
      "lon": 112.60819,
      "lat": -7.92909,
      "jarak_km": 1.972,
@@ -13056,7 +13056,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.742,
+     "pemicu": 8.108,
      "lon": 112.60744,
      "lat": -7.9285,
      "jarak_km": 2.212,
@@ -13066,7 +13066,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.861,
+     "pemicu": 8.227,
      "lon": 112.60679,
      "lat": -7.92737,
      "jarak_km": 2.501,
@@ -13076,7 +13076,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.98,
+     "pemicu": 8.347,
      "lon": 112.60659,
      "lat": -7.92578,
      "jarak_km": 2.82,
@@ -13086,7 +13086,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.099,
+     "pemicu": 8.466,
      "lon": 112.60725,
      "lat": -7.92395,
      "jarak_km": 3.143,
@@ -13096,7 +13096,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.218,
+     "pemicu": 8.585,
      "lon": 112.60842,
      "lat": -7.92221,
      "jarak_km": 3.434,
@@ -13106,7 +13106,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.337,
+     "pemicu": 8.704,
      "lon": 112.60977,
      "lat": -7.92037,
      "jarak_km": 3.656,
@@ -13116,7 +13116,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.456,
+     "pemicu": 8.823,
      "lon": 112.61122,
      "lat": -7.91845,
      "jarak_km": 3.776,
@@ -13126,7 +13126,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.575,
+     "pemicu": 8.942,
      "lon": 112.61268,
      "lat": -7.91646,
      "jarak_km": 3.776,
@@ -13167,7 +13167,7 @@
      "jenis": "layar",
      "gambar": "foto/kam2depan.jpg",
      "pemicu": 1.11,
-     "durasi": 2.16,
+     "durasi": 1.9,
      "penanda": "4 · KAMULYAN 2",
      "kredit": "Foto: Google Maps · Kamulyan Durian 2",
      "fokus": [
@@ -13178,8 +13178,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/kam2daging.jpg",
-     "pemicu": 5.92,
-     "durasi": 1.33,
+     "pemicu": 4.8,
+     "durasi": 1.17,
      "penanda": "4 · KAMULYAN 2",
      "kredit": "Foto: Google Maps · Kamulyan Durian 2",
      "fokus": [
@@ -13190,8 +13190,8 @@
     {
      "jenis": "stiker",
      "teks": "SATU BIJI!",
-     "pemicu": 6.2,
-     "durasi": 0.93,
+     "pemicu": 5.08,
+     "durasi": 0.77,
      "fs": "147",
      "x": 540,
      "y": 560,
@@ -13201,8 +13201,8 @@
     {
      "jenis": "stiker",
      "teks": "BOLEH TUKAR!",
-     "pemicu": 7.65,
-     "durasi": 1.79,
+     "pemicu": 6.37,
+     "durasi": 1.77,
      "fs": "102",
      "x": 540,
      "y": 715,
@@ -13212,8 +13212,8 @@
    ],
    "info": [
     {
-     "pemicu": 7.25,
-     "durasi": 1.84,
+     "pemicu": 5.97,
+     "durasi": 1.82,
      "y": 940,
      "cap_y": -34,
      "cepat": 2.0,
@@ -13239,7 +13239,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.109,
+     "pemicu": 0.11,
      "lon": 112.61404,
      "lat": -7.91453,
      "jarak_km": 3.656,
@@ -13249,7 +13249,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.228,
+     "pemicu": 0.229,
      "lon": 112.61539,
      "lat": -7.91266,
      "jarak_km": 3.434,
@@ -13259,7 +13259,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.347,
+     "pemicu": 0.348,
      "lon": 112.61672,
      "lat": -7.91097,
      "jarak_km": 3.143,
@@ -13269,7 +13269,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.466,
+     "pemicu": 0.467,
      "lon": 112.61796,
      "lat": -7.90956,
      "jarak_km": 2.82,
@@ -13279,7 +13279,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.585,
+     "pemicu": 0.586,
      "lon": 112.61912,
      "lat": -7.90835,
      "jarak_km": 2.501,
@@ -13289,7 +13289,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.704,
+     "pemicu": 0.705,
      "lon": 112.62004,
      "lat": -7.90744,
      "jarak_km": 2.212,
@@ -13299,7 +13299,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.823,
+     "pemicu": 0.824,
      "lon": 112.62077,
      "lat": -7.90674,
      "jarak_km": 1.972,
@@ -13309,7 +13309,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.942,
+     "pemicu": 0.943,
      "lon": 112.62114,
      "lat": -7.9063,
      "jarak_km": 1.794,
@@ -13319,7 +13319,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.061,
+     "pemicu": 1.062,
      "lon": 112.62105,
      "lat": -7.90617,
      "jarak_km": 1.7,
@@ -13329,7 +13329,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.692,
+     "pemicu": 7.39,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 1.7,
@@ -13339,7 +13339,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 8.692,
+     "pemicu": 7.39,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 1.7,
@@ -13349,7 +13349,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.812,
+     "pemicu": 7.509,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 1.731,
@@ -13359,7 +13359,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.931,
+     "pemicu": 7.629,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 1.824,
@@ -13369,7 +13369,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.05,
+     "pemicu": 7.748,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 1.984,
@@ -13379,7 +13379,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.169,
+     "pemicu": 7.867,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 2.22,
@@ -13389,7 +13389,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.289,
+     "pemicu": 7.986,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 2.549,
@@ -13399,7 +13399,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.408,
+     "pemicu": 8.105,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 2.994,
@@ -13409,7 +13409,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.527,
+     "pemicu": 8.225,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 3.589,
@@ -13438,7 +13438,7 @@
     {
      "jenis": "kilat",
      "pemicu": 0.15,
-     "durasi": 5.07,
+     "durasi": 5.35,
      "y": 960,
      "tinggi_baris": 112,
      "judul": "TINGGAL MAMPIR",
@@ -13450,7 +13450,7 @@
        "warna": "ungu",
        "rating": 3.9,
        "ulasan": 199,
-       "pemicu": 0.84
+       "pemicu": 0.76
       },
       {
        "nama": "6 · Bunda Finn's",
@@ -13458,7 +13458,7 @@
        "warna": "hijau",
        "rating": 5.0,
        "ulasan": 25,
-       "pemicu": 1.06
+       "pemicu": 0.98
       },
       {
        "nama": "7 · Durian Simon",
@@ -13466,7 +13466,7 @@
        "warna": "biru",
        "rating": 4.1,
        "ulasan": 224,
-       "pemicu": 1.28
+       "pemicu": 1.2
       }
      ]
     }
@@ -13493,7 +13493,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.293,
+     "pemicu": 0.292,
      "lon": 112.621159,
      "lat": -7.906053,
      "jarak_km": 6.771,
@@ -13533,7 +13533,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.77,
+     "pemicu": 0.769,
      "lon": 112.616228,
      "lat": -7.909098,
      "jarak_km": 17.561,
@@ -13573,7 +13573,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.247,
+     "pemicu": 1.246,
      "lon": 112.591894,
      "lat": -7.924127,
      "jarak_km": 43.512,
@@ -13583,7 +13583,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.366,
+     "pemicu": 1.365,
      "lon": 112.58446,
      "lat": -7.928718,
      "jarak_km": 53.052,
@@ -13623,7 +13623,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.843,
+     "pemicu": 1.842,
      "lon": 112.558081,
      "lat": -7.945009,
      "jarak_km": 95.976,
@@ -13682,7 +13682,7 @@
     {
      "jenis": "kilat",
      "pemicu": 0.1,
-     "durasi": 8.78,
+     "durasi": 8.8,
      "y": 960,
      "tinggi_baris": 104,
      "judul": "CHAT DULU YA",
@@ -13733,7 +13733,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 7.735,
+     "pemicu": 7.753,
      "lon": 112.55,
      "lat": -7.95,
      "jarak_km": 109,
@@ -13743,7 +13743,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.735,
+     "pemicu": 7.753,
      "lon": 112.55,
      "lat": -7.95,
      "jarak_km": 109.0,
@@ -13753,7 +13753,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.856,
+     "pemicu": 7.874,
      "lon": 112.55128,
      "lat": -7.952041,
      "jarak_km": 107.431,
@@ -13763,7 +13763,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.976,
+     "pemicu": 7.994,
      "lon": 112.554898,
      "lat": -7.957808,
      "jarak_km": 102.998,
@@ -13773,7 +13773,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.097,
+     "pemicu": 8.115,
      "lon": 112.560519,
      "lat": -7.966767,
      "jarak_km": 96.253,
@@ -13783,7 +13783,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.218,
+     "pemicu": 8.236,
      "lon": 112.567806,
      "lat": -7.978383,
      "jarak_km": 87.857,
@@ -13793,7 +13793,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.338,
+     "pemicu": 8.357,
      "lon": 112.576425,
      "lat": -7.992123,
      "jarak_km": 78.488,
@@ -13803,7 +13803,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.459,
+     "pemicu": 8.477,
      "lon": 112.586042,
      "lat": -8.007452,
      "jarak_km": 68.768,
@@ -13813,7 +13813,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.58,
+     "pemicu": 8.598,
      "lon": 112.59632,
      "lat": -8.023835,
      "jarak_km": 59.212,
@@ -13823,7 +13823,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.7,
+     "pemicu": 8.719,
      "lon": 112.606925,
      "lat": -8.04074,
      "jarak_km": 50.207,
@@ -13833,7 +13833,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.821,
+     "pemicu": 8.839,
      "lon": 112.617522,
      "lat": -8.057631,
      "jarak_km": 42.009,
@@ -13843,7 +13843,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.942,
+     "pemicu": 8.96,
      "lon": 112.627775,
      "lat": -8.073975,
      "jarak_km": 34.756,
@@ -13853,7 +13853,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.062,
+     "pemicu": 9.081,
      "lon": 112.63735,
      "lat": -8.089237,
      "jarak_km": 28.491,
@@ -13863,7 +13863,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.183,
+     "pemicu": 9.201,
      "lon": 112.645911,
      "lat": -8.102884,
      "jarak_km": 23.189,
@@ -13873,7 +13873,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 9.304,
+     "pemicu": 9.322,
      "lon": 112.653123,
      "lat": -8.11438,
      "jarak_km": 18.777,
@@ -13890,12 +13890,12 @@
    "kartu": null,
    "radar": false,
    "judul": "OG DURIAN",
-   "judul_pemicu": 3.6,
+   "judul_pemicu": 3.64,
    "pil": [
     {
      "teks": "SUDIMORO · KEC. BULULAWANG",
      "warna": "emas",
-     "pemicu": 8.6
+     "pemicu": 9.36
     }
    ],
    "peta": {
@@ -13914,7 +13914,7 @@
      "jenis": "stiker",
      "teks": "CERITANYA|LUCU!",
      "pemicu": 0.3,
-     "durasi": 1.94,
+     "durasi": 1.92,
      "fs": "80|112",
      "x": 540,
      "y": 500,
@@ -13924,8 +13924,8 @@
     {
      "jenis": "stiker",
      "teks": "NUNGGU JATUH...",
-     "pemicu": 4.45,
-     "durasi": 1.74,
+     "pemicu": 4.49,
+     "durasi": 2.2,
      "fs": "94",
      "x": 540,
      "y": 720,
@@ -13935,9 +13935,9 @@
     {
      "jenis": "belah",
      "gambar": "foto/ikat_stiker.png",
-     "pemicu": 6.34,
+     "pemicu": 6.84,
      "masuk": "lingkaran",
-     "iris": 1.91,
+     "iris": 2.17,
      "sudut": -14,
      "tengah": 0.52,
      "zoom": 1.0,
@@ -13966,8 +13966,8 @@
     {
      "jenis": "stiker",
      "teks": "DIIKAT!",
-     "pemicu": 7.36,
-     "durasi": 0.82,
+     "pemicu": 8.02,
+     "durasi": 0.92,
      "fs": "154",
      "x": 540,
      "y": 250,
@@ -13977,8 +13977,8 @@
     {
      "jenis": "stiker",
      "teks": "PUNYA KEBUN|SENDIRI!",
-     "pemicu": 9.05,
-     "durasi": 1.5,
+     "pemicu": 9.81,
+     "durasi": 2.02,
      "fs": "84|108",
      "x": 540,
      "y": 705,
@@ -13988,8 +13988,8 @@
     {
      "jenis": "stiker",
      "teks": "TANYA STOK DULU!",
-     "pemicu": 10.9,
-     "durasi": 2.94,
+     "pemicu": 12.18,
+     "durasi": 3.22,
      "fs": "88",
      "x": 540,
      "y": 715,
@@ -13999,8 +13999,8 @@
    ],
    "info": [
     {
-     "pemicu": 8.9,
-     "durasi": 4.59,
+     "pemicu": 9.66,
+     "durasi": 5.39,
      "y": 940,
      "cap_y": -34,
      "cepat": 1.3,
@@ -14064,7 +14064,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.572,
+     "pemicu": 0.573,
      "lon": 112.663318,
      "lat": -8.130631,
      "jarak_km": 6.504,
@@ -14094,7 +14094,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.934,
+     "pemicu": 0.935,
      "lon": 112.663318,
      "lat": -8.130631,
      "jarak_km": 3.691,
@@ -14124,7 +14124,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.296,
+     "pemicu": 1.297,
      "lon": 112.663318,
      "lat": -8.130631,
      "jarak_km": 2.361,
@@ -14184,7 +14184,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.841,
+     "pemicu": 14.404,
      "lon": 112.663318,
      "lat": -8.130631,
      "jarak_km": 1.7,
@@ -14194,7 +14194,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 12.841,
+     "pemicu": 14.404,
      "lon": 112.66331,
      "lat": -8.13063,
      "jarak_km": 1.7,
@@ -14204,7 +14204,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.961,
+     "pemicu": 14.524,
      "lon": 112.66317,
      "lat": -8.13083,
      "jarak_km": 1.765,
@@ -14214,7 +14214,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.081,
+     "pemicu": 14.645,
      "lon": 112.66268,
      "lat": -8.13082,
      "jarak_km": 1.891,
@@ -14224,7 +14224,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.202,
+     "pemicu": 14.765,
      "lon": 112.66184,
      "lat": -8.13056,
      "jarak_km": 2.063,
@@ -14234,7 +14234,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.322,
+     "pemicu": 14.885,
      "lon": 112.66154,
      "lat": -8.12937,
      "jarak_km": 2.282,
@@ -14244,7 +14244,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.443,
+     "pemicu": 15.006,
      "lon": 112.66181,
      "lat": -8.12767,
      "jarak_km": 2.548,
@@ -14254,7 +14254,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.563,
+     "pemicu": 15.126,
      "lon": 112.66224,
      "lat": -8.12589,
      "jarak_km": 2.863,
@@ -14264,7 +14264,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.683,
+     "pemicu": 15.247,
      "lon": 112.6629,
      "lat": -8.12371,
      "jarak_km": 3.229,
@@ -14274,7 +14274,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.804,
+     "pemicu": 15.367,
      "lon": 112.66295,
      "lat": -8.12118,
      "jarak_km": 3.643,
@@ -14284,7 +14284,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.924,
+     "pemicu": 15.487,
      "lon": 112.66221,
      "lat": -8.11832,
      "jarak_km": 4.103,
@@ -14301,22 +14301,22 @@
    "kartu": null,
    "radar": false,
    "judul": "HAPPY DURIAN PAKISAJI",
-   "judul_pemicu": 1.42,
+   "judul_pemicu": 1.06,
    "pil": [
     {
      "teks": "JL. CERME · KEC. PAKISAJI",
      "warna": "emas",
-     "pemicu": 2.12
+     "pemicu": 1.76
     },
     {
      "teks": "TIKET KOLAM 12–15 RIBU · 2025–2026",
      "warna": "biru",
-     "pemicu": 5.32
+     "pemicu": 5.56
     },
     {
      "teks": "JL. CERME · KEC. PAKISAJI",
      "warna": "emas",
-     "pemicu": 6.86
+     "pemicu": 7.82
     }
    ],
    "peta": {
@@ -14333,11 +14333,11 @@
    "foto": [
     {
      "gambar": "foto/hapkeranjang.jpg",
-     "pemicu": 6.76,
+     "pemicu": 7.72,
      "judul": "PILIH SENDIRI",
      "kredit": "GOOGLE MAPS · HAPPY DURIAN",
      "y": 860,
-     "durasi": 2.21,
+     "durasi": 2.91,
      "sisi": -1
     }
    ],
@@ -14346,7 +14346,7 @@
      "jenis": "stiker",
      "teks": "TITIK TERAKHIR!",
      "pemicu": 0.3,
-     "durasi": 1.12,
+     "durasi": 0.76,
      "fs": "94",
      "x": 540,
      "y": 500,
@@ -14356,8 +14356,8 @@
     {
      "jenis": "layar",
      "gambar": "foto/hapkolam.jpg",
-     "pemicu": 3.44,
-     "durasi": 3.17,
+     "pemicu": 3.4,
+     "durasi": 4.17,
      "penanda": "14 · HAPPY PAKISAJI",
      "kredit": "Foto: Google Maps · Happy Durian",
      "utuh": true,
@@ -14366,8 +14366,8 @@
     {
      "jenis": "stiker",
      "teks": "BENERAN ADA!",
-     "pemicu": 3.99,
-     "durasi": 1.23,
+     "pemicu": 3.95,
+     "durasi": 1.51,
      "fs": "108",
      "x": 540,
      "y": 1160,
@@ -14377,8 +14377,8 @@
     {
      "jenis": "stiker",
      "teks": "TIKET BELASAN RIBU",
-     "pemicu": 5.37,
-     "durasi": 1.19,
+     "pemicu": 5.61,
+     "durasi": 1.91,
      "fs": "80",
      "x": 540,
      "y": 1165,
@@ -14388,8 +14388,8 @@
     {
      "jenis": "stiker",
      "teks": "ANAK NYEBUR,|BAPAK NGABISIN!",
-     "pemicu": 9.32,
-     "durasi": 3.03,
+     "pemicu": 10.98,
+     "durasi": 2.72,
      "fs": "84|91",
      "x": 540,
      "y": 690,
@@ -14399,8 +14399,8 @@
    ],
    "info": [
     {
-     "pemicu": 8.82,
-     "durasi": 3.18,
+     "pemicu": 10.48,
+     "durasi": 2.87,
      "y": 940,
      "cap_y": -34,
      "cepat": 1.6,
@@ -14706,7 +14706,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.297,
+     "pemicu": 13.65,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 1.7,
@@ -14728,7 +14728,7 @@
     {
      "teks": "HARI LAIN BUKA JAM 10.00",
      "warna": "emas",
-     "pemicu": 7.8
+     "pemicu": 6.88
     }
    ],
    "peta": {
@@ -14741,7 +14741,7 @@
     {
      "jenis": "cek",
      "pemicu": 0.25,
-     "durasi": 5.9,
+     "durasi": 4.98,
      "y": 935,
      "tinggi_foto": 290,
      "judul": "BIAR NGGAK ZONK",
@@ -14770,8 +14770,8 @@
     {
      "jenis": "stiker",
      "teks": "JUMAT BUKA|JAM 13.00!",
-     "pemicu": 7.0,
-     "durasi": 3.19,
+     "pemicu": 6.08,
+     "durasi": 2.72,
      "fs": "88|133",
      "x": 540,
      "y": 690,
@@ -14782,7 +14782,7 @@
    "info": [],
    "kamera3d": [
     {
-     "pemicu": 10.192,
+     "pemicu": 8.8,
      "lon": 112.617872,
      "lat": -8.064947,
      "jarak_km": 1.7,
@@ -14805,8 +14805,8 @@
     {
      "teks": "TULIS DI KOMENTAR YA!",
      "warna": "oranye",
-     "pemicu": 3.38,
-     "sampai": 5.08
+     "pemicu": 3.06,
+     "sampai": 4.76
     }
    ],
    "peta": {
@@ -14819,7 +14819,7 @@
     {
      "jenis": "kipas",
      "pemicu": 0.1,
-     "durasi": 3.53,
+     "durasi": 3.21,
      "y": 930,
      "catatan": "FOTO: GOOGLE MAPS",
      "isi": [
@@ -14832,7 +14832,7 @@
         0.5,
         0.4
        ],
-       "pemicu": 0.56,
+       "pemicu": 0.34,
        "cap": "ICIP!"
       },
       {
@@ -14844,7 +14844,7 @@
         0.5,
         0.65
        ],
-       "pemicu": 1.44,
+       "pemicu": 1.3,
        "cap": "HEMAT!"
       },
       {
@@ -14856,7 +14856,7 @@
         0.6,
         0.5
        ],
-       "pemicu": 2.7,
+       "pemicu": 2.4,
        "cap": "BYUR!"
       }
      ]
@@ -14865,8 +14865,8 @@
      "jenis": "gelembung",
      "gambar": "foto/durian_bulat.jpg",
      "penanda": "7 · SIMON",
-     "pemicu": 4.88,
-     "durasi": 4.77,
+     "pemicu": 4.56,
+     "durasi": 4.55,
      "dx": -140,
      "dy": 177,
      "r": 67,
@@ -14881,8 +14881,8 @@
      "jenis": "gelembung",
      "gambar": "foto/kam2tangan.jpg",
      "penanda": "4 · KAMULYAN 2",
-     "pemicu": 4.98,
-     "durasi": 4.67,
+     "pemicu": 4.66,
+     "durasi": 4.45,
      "dx": 330,
      "dy": -150,
      "r": 67,
@@ -14897,8 +14897,8 @@
      "jenis": "gelembung",
      "gambar": "foto/kamking.jpg",
      "penanda": "2 · MAS BUR",
-     "pemicu": 5.08,
-     "durasi": 4.57,
+     "pemicu": 4.76,
+     "durasi": 4.35,
      "dx": -480,
      "dy": -62,
      "r": 67,
@@ -14913,8 +14913,8 @@
      "jenis": "gelembung",
      "gambar": "foto/durian_bulat.jpg",
      "penanda": "11 · MAS ARYA",
-     "pemicu": 5.18,
-     "durasi": 4.47,
+     "pemicu": 4.86,
+     "durasi": 4.25,
      "dx": 170,
      "dy": 60,
      "r": 67,
@@ -14929,8 +14929,8 @@
      "jenis": "gelembung",
      "gambar": "foto/hapkeranjang.jpg",
      "penanda": "14 · HAPPY PAKISAJI",
-     "pemicu": 5.28,
-     "durasi": 4.37,
+     "pemicu": 4.96,
+     "durasi": 4.15,
      "dx": -360,
      "dy": 305,
      "r": 67,
@@ -14944,8 +14944,8 @@
     {
      "jenis": "stiker",
      "teks": "SIMPAN DULU!",
-     "pemicu": 4.96,
-     "durasi": 4.69,
+     "pemicu": 4.64,
+     "durasi": 4.47,
      "fs": "70",
      "x": 540,
      "y": 1735,
@@ -14975,7 +14975,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 4.58,
+     "pemicu": 4.26,
      "lon": 112.55,
      "lat": -7.914,
      "jarak_km": 139,
@@ -14985,7 +14985,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 12.355,
+     "pemicu": 11.807,
      "lon": 112.55,
      "lat": -7.914,
      "jarak_km": 136,
