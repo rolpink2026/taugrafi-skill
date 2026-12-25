@@ -31,8 +31,22 @@ Itu yang membuat Wonogiri tidak membosankan. Urutan aslinya, dalam detik:
 
 - Paling banyak dua tempat berturut-turut boleh berisi sama. Tempat singkat cukup dua hal; jangan memaksa tiga hal dalam 9 detik.
 - Kartu tampil 2,5–6 detik supaya bintang dan jamnya sempat dibaca. Kartu 1,6 detik itu kilat, bukan informasi.
+- **Saat video dipendekkan, periksa efek yang ikut terbuang.** Karanganyar panjang punya durian runtuh di adegan `lereng`; adegan itu dipotong untuk versi pendek, dan efeknya hilang. User langsung merasa: "kurangnya cuma satu, efek durian runtuh hilang". Pindahkan ke adegan lain.
 - **Durian runtuh** (`hujan`, `belakang=True`, ± 2 detik) 2–3 kali per video, pada kata yang cocok: "ikutin", "surga", "ribuan ulasan", "jatuh dari pohon". Kata user: "bikin manis".
 - **Pembuka = gambar buatan yang hidup** (`belah` + `poster`): benda khas daerah dari Canva di tengah, sinar berputar, huruf besar muncul pas katanya diucapkan, `uap` meliuk, lalu layar terbelah ke peta. Semarang: pohon durian disambar petir.
+
+### Narasi yang dipuji user (27-12-2026: "mereka bisa fleksibel gitu ya, serta narasinya dua-duanya juga bagus")
+Dua cara bercerita yang berbeda, dan keduanya berhasil. Pilih satu per video, jangan dicampur.
+
+| | Wonogiri: ada yang dicari | Karanganyar: dijodohkan dengan tipe orang |
+|---|---|---|
+| Benang merah | dusun yang hampir semua warganya menanam durian, ditemukan di ujung rute | "Suka ngetuk durian, padahal nggak paham bunyinya?", dijawab di ujung |
+| Masuk ke tempat | "Masih satu desa, ada …", "Terus geser ke …" | "Buat yang mager …", "Kalau takut durinya …", "Yang mau hemat, belok ke …" |
+| Isi tiap tempat | satu cerita kecil: "Kalau ternyata mentah, difoto saja, bisa diganti", "desa ini punya dusun yang namanya Duren" | satu fakta + satu celetukan: "digantung di teras, persis kayak jemuran", "Dipegang ya, bukan dipetik", "Kalau ditolak, jangan baper ya" |
+
+- **Uji tiap tempat: kalau nama lapaknya diganti nama lapak lain, kalimatnya masih cocok?** Kalau masih, itu kalimat kosong ("raknya penuh", "tinggal pilih"). Ganti dengan satu hal yang cuma ada di sana.
+- Kalimat rata-rata 8–9 kata dan saling menyambung. Di bawah 7 terdengar patah-patah seperti membaca daftar.
+- Benang merahnya kembali di jawaban dan penutup ("biar nggak modal ketuk-ketuk lagi").
 
 ## 1. Peta pemeran utama, foto menempel di peta
 Pemicu aturan ini: video dari sesi lain (25-12-2026) sekitar separuhnya foto lapak selayar, sampai 10 detik berturut-turut, dan kata user hasilnya "lebih jelek".

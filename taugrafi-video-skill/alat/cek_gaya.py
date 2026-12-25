@@ -136,6 +136,7 @@ if not G.get('foto_lama'):      # hanya untuk video sebelum 25-12-2026; jangan d
     if not KAL:      # patokan user 26-12-2026: Wonogiri. Foto asli di tiap tempat, benda 3D hanya di pembuka, garis rute menyambung
         for a in S[2:]: cek(not popup(a, 'poster', 'belah'), f"adegan {a['i']}: benda 3D di tengah video. Benda hanya di pembuka/hook; di tempat jualan pakai foto aslinya")
         for a, f in kartu: cek(popup(a, 'layar') or any(isinstance(q, dict) for q in a.get('foto') or []), f"{f['nama']}: tidak ada foto selain di kartu (perlu polaroid atau foto lebar)"); cek(f.get('foto'), f"kartu {f['nama']} tanpa foto", awas=True)
+if not KAL and 'durian' in json.dumps(S, ensure_ascii=False).lower(): cek(any(popup(a, 'hujan') for a in S), 'tidak ada efek durian runtuh (popup hujan, belakang=True), sebaiknya 2-3 kali', awas=True)
 if not G.get('foto_lama'):
     RU = sorted((r for r in PT.get('rute') or [] if r.get('titik')), key=lambda r: r.get('t', 0)); lompat = [(math.hypot((b['titik'][0][0] - a['titik'][-1][0]) * 110.3, (b['titik'][0][1] - a['titik'][-1][1]) * 110.6), b.get('t', 0)) for a, b in zip(RU, RU[1:])]
     for km, t in lompat: cek(km <= 3, f'garis rute terputus {km:.0f} km di detik {t:.0f}: sambungkan (urutkan tempatnya, papan daftar sesudah rute selesai)', awas=KAL)
