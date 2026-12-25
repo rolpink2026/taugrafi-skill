@@ -35,7 +35,8 @@ Tutup PowerShell, buka lagi, lalu:
 
 ```powershell
 $p = (Get-Command python).Source; Copy-Item $p (Join-Path (Split-Path $p) 'python3.exe')
-cd "$HOME\.claude\skills\taugrafi-video-skill"
+$S = "$HOME\taugrafi\taugrafi-video-skill"        # atau "$HOME\.claude\skills\taugrafi-video-skill", sesuai tempat pasangnya
+cd $S
 python -m pip install -r syarat.txt
 cd alat\sangar
 npm install
@@ -58,7 +59,7 @@ Skill ini dibuat dan diuji di Linux. Di Windows asli belum pernah diuji. Kalau a
 Bawaannya render memakai prosesor. Kartu grafis, **termasuk yang on board** (Intel UHD 730 di i5-11400), bisa dipakai kalau drivernya terpasang. Tes dulu, di PowerShell:
 
 ```powershell
-cd "$HOME\.claude\skills\taugrafi-video-skill\alat\sangar"
+cd "$HOME\taugrafi\taugrafi-video-skill\alat\sangar"        # atau di bawah "$HOME\.claude\skills"
 node render3d.mjs --cek-gpu
 ```
 
@@ -88,7 +89,7 @@ Kalau "tidak ketemu": perbarui driver, lalu coba `setx SANGAR_ANGLE vulkan` (pil
 
 ## 5. Memperbarui skill
 
-Jangan menimpa foldernya dengan tangan: `node_modules` dan proyek video di dalamnya bisa hilang. Pakai:
+Paling gampang, bilang ke Claude: *"Perbarui taugrafi skill dari GitHub."* Jangan menimpa foldernya dengan tangan: `node_modules` dan proyek video di dalamnya bisa hilang. Kalau mau sendiri, dari folder `taugrafi-video-skill` yang terpasang:
 
 ```
 python alat/perbarui.py --lihat     # lihat dulu apa yang berubah
@@ -99,7 +100,7 @@ Yang ditimpa dicadangkan dulu ke folder `taugrafi-cadangan-…` di samping folde
 
 ```
 git clone --depth 1 https://github.com/rolpink2026/taugrafi-skill taugrafi-baru
-python taugrafi-baru/taugrafi-video-skill/alat/perbarui.py --dari taugrafi-baru --ke "FOLDER YANG BERISI taugrafi-video-skill"
+python taugrafi-baru/taugrafi-video-skill/alat/perbarui.py --dari taugrafi-baru --ke "$HOME/.claude/skills"        # ganti kalau skillnya dipasang di tempat lain
 ```
 
 ## 6. Coba

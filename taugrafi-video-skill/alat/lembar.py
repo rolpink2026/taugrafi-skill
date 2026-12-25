@@ -4,6 +4,8 @@
   python3 lembar.py --diam <proyek> keluar.jpg [--detik 50.3,53.6]      dari gambar diam <proyek>/pratinjau3d/t_050.30.jpg (hasil render3d.mjs --still)
   python3 lembar.py --banding lama.mp4 baru.mp4 keluar.jpg [--detik 3,9.5,20]     baris atas = lama, bawah = baru, detik yang sama"""
 import subprocess, sys
+try: sys.stdout.reconfigure(encoding='utf-8')
+except Exception: pass
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 import glob, os
@@ -14,7 +16,7 @@ if '--diam' in A:
     if not F: sys.exit('belum ada gambar diam di ' + os.path.join(P[0], 'pratinjau3d'))
     S = Image.new('RGB', (k * W, -(-len(F) // k) * (H + 18)), '#111'); d = ImageDraw.Draw(S)
     for i, f in enumerate(F): x, y = i % k * W, i // k * (H + 18); S.paste(Image.open(f).convert('RGB').resize((W - 4, H)), (x, y + 16)); d.text((x + 4, y + 3), os.path.basename(f)[2:-4], fill='#fff')
-    S.save(P[-1], quality=90); sys.exit(f'{P[-1]} {len(F)} gambar')
+    S.save(P[-1], quality=90); print(P[-1], len(F), 'gambar'); sys.exit(0)
 W, H = 192, 341; lama = lambda v: float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', v], capture_output=True, text=True, check=True).stdout)
 def gambar(x):
     v, t = x; r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', v, '-frames:v', '1', '-vf', f'scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout

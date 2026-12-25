@@ -3,10 +3,12 @@
   python3 nilai_foto.py <folder foto> [lembar.jpg]
 Lalu pilih menurut references/selera-user.md bagian 1: dalam 1 detik harus kelihatan duriannya."""
 import glob, os, sys
+try: sys.stdout.reconfigure(encoding='utf-8')
+except Exception: pass
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 if len(sys.argv) < 2: sys.exit(__doc__)
-D = sys.argv[1]; F = sorted(f for f in glob.glob(D + '/**/*', recursive=True) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))); O = sys.argv[2] if len(sys.argv) > 2 else os.path.join(D, '_lembar_pilih.jpg'); F = [f for f in F if os.path.abspath(f) != os.path.abspath(O) and '.dalam.' not in f]
+D = sys.argv[1]; F = sorted(f for f in glob.glob(os.path.join(glob.escape(D), '**', '*'), recursive=True) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))); O = sys.argv[2] if len(sys.argv) > 2 else os.path.join(D, '_lembar_pilih.jpg'); F = [f for f in F if os.path.abspath(f) != os.path.abspath(O) and '.dalam.' not in f]
 if not F: sys.exit('tidak ada foto di ' + D)
 W, H, c = 270, 480, 7; r = -(-len(F) // c); L = Image.new('RGB', (c * W, r * (H + 46)), (24, 28, 34)); g = ImageDraw.Draw(L); ff = next((x for x in ('fonts/Poppins-SemiBold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(x)), None); ft = ImageFont.truetype(ff, 15) if ff else ImageFont.load_default()
 for i, f in enumerate(F):

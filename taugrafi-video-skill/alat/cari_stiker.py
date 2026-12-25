@@ -5,7 +5,7 @@
   python3 cari_stiker.py --cek                  # semua gambar harus tercatat di katalog.json
 Lihat semuanya sekaligus: stiker/KATALOG.jpg. Menambah gambar baru: simpan PNG transparan (sisi terpanjang <= 1000 px) di stiker/, catat di stiker/katalog.json, lalu jalankan --lembar."""
 import glob, json, os, re, sys
-D = os.path.dirname(os.path.abspath(__file__)); K = json.load(open(os.path.join(D, 'stiker/katalog.json')))['gambar']
+D = os.path.dirname(os.path.abspath(__file__)); K = {}; [K.update(json.load(open(os.path.join(D, 'stiker', f), encoding='utf-8'))['gambar']) for f in sorted(os.listdir(os.path.join(D, 'stiker'))) if f.startswith('katalog') and f.endswith('.json')]      # katalog_lokal.json = stiker buatan sendiri di PC, tidak ditimpa perbarui.py
 def berkas(n): return next((p for p in (os.path.join(D, 'stiker', n + '.png'), os.path.join(D, 'diorama/benda', n + '.png')) if os.path.exists(p)), None)
 def semua(): return [p for p in sorted(glob.glob(D + '/stiker/*.png')) + sorted(glob.glob(D + '/diorama/benda/*.png')) if not p.endswith('_b.png')]
 a = sys.argv[1:]

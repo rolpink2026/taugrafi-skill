@@ -3,13 +3,15 @@
   python3 cek_gaya.py <folder_proyek> [--deskripsi berkas.txt]     Wajib lolos (0 SALAH) sebelum render penuh.
 Butuh: proyek3d.json, storyboard.json, scenes_vo.json, fakta.json (dari fakta_maps.py; tambahan riset sendiri wajib punya "sumber")."""
 import glob, json, math, os, re, sys
+try: sys.stdout.reconfigure(encoding='utf-8')
+except Exception: pass
 P = sys.argv[1]; J = lambda f: json.load(open(os.path.join(P, f), encoding='utf-8')); ada = lambda f: os.path.exists(os.path.join(P, f))
 D, SB, VO = J('proyek3d.json'), J('storyboard.json'), J('scenes_vo.json'); G, PT, S = D['gaya'], D['peta'], D['adegan']; N = {'ok': 0}; SALAH, AWAS = [], []
 def cek(b, t, awas=False):
     if b: N['ok'] += 1
     else: (AWAS if awas else SALAH).append(t)
 KAL = G.get('jenis_isi') == 'kalender'      # varian data/kalender (bukan daftar lapak): angka dibuktikan lewat fakta.json tempat[].layar = {tulisan di layar: sumber}
-AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json')))['gaya']['jelajah_menyala']
+AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
 for k, v in AC.items():
     if not k.startswith('_'): cek(G.get(k) == v, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=k in (G.get('peningkatan') or []))
@@ -24,7 +26,7 @@ if not G.get('pembuka_lama'):
     kunci = lambda t: ' '.join(re.sub(r'[^a-z0-9 ]', '', t.lower()).split()[:3]); buka = VO[0][1]
     cek(not re.match(r'(aku|kita) (sudah|udah) (aku )?petakan', buka, re.I), 'pembuka "Aku sudah petakan …" sudah dipakai berkali-kali: buat kalimat lain (bank pembuka di gaya-bahasa.md)')
     for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/*/scenes_vo.json')):
-        t = json.load(open(f)); t = str((t if isinstance(t, list) else list(t.items()))[0][1]); cek(t == buka or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f.split(os.sep)[-2]}: "{t[:60]}"')
+        t = json.load(open(f, encoding='utf-8')); t = str((t if isinstance(t, list) else list(t.items()))[0][1]); cek(t == buka or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f.split(os.sep)[-2]}: "{t[:60]}"')
     for k, t in VO[:3]: m = re.search(r'titik terakhir|(di|sampai) (paling )?(akhir|ujung) video|tonton (sampai|terus|dulu)|jangan (di-?)?skip|sampai (habis|selesai)', t, re.I); cek(not m, f'adegan {k} menahan info ("{m and m[0]}"): user minta ajakan biasa, mis. "ikutin yuk", dan jawabannya jangan ditunda')
 cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
 jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
@@ -134,7 +136,7 @@ if not G.get('foto_lama'):      # hanya untuk video sebelum 25-12-2026; jangan d
     nb = sum(len(popup(a, 'poster', 'belah')) for a in S); cek(nb >= 4, f'benda 3D besar hanya {nb} momen, sebaiknya 4 atau lebih (cari di alat/cari_stiker.py)', awas=True)
 # 8. penutup
 z = S[-1]; cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
-if ada('selesai.sh'): cek('tanda_air' in open(os.path.join(P, 'selesai.sh')).read(), 'tanda air belum dipasang di selesai.sh')
+if ada('selesai.sh'): cek('tanda_air' in open(os.path.join(P, 'selesai.sh'), encoding='utf-8').read(), 'tanda air belum dipasang di selesai.sh')
 if ds:
     for x in FK or []:
         if x.get('dipakai') is False: continue

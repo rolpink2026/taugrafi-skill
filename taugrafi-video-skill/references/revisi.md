@@ -8,6 +8,8 @@ Aturan tetap:
 - **Rekaman suara tidak dibuat ulang** kalau kalimatnya sama. Kalimat yang berubah: draf pakai suara gratis. Cartesia hanya sesudah user bilang oke.
 - Baca `selera-user.md` dulu. Lihat videonya sendiri sebelum memberi pendapat.
 
+> Perintah di sini untuk **Git Bash** (alat Bash di Claude Code). Di PowerShell awalan `NAMA=isi` tidak jalan: tulis `$env:PROJECT="…"; python alat\tts.py; Remove-Item Env:PROJECT`. Jalankan berkas `.sh` lewat Git Bash.
+
 ## 1. Temukan proyeknya, lihat videonya
 Folder proyek berisi `storyboard.json`, `scenes_vo.json`, `proyek3d.json`. Kalau yang ada cuma MP4: minta folder proyeknya. Tanpa itu videonya harus disusun ulang, katakan terus terang.
 ```
@@ -32,7 +34,7 @@ Catatan yang bertabrakan atau membuat tempat hilang: tanya user dulu, sekali, se
 ## 3. Resep perbaikan yang paling sering
 Kalau proyeknya punya `buat_storyboard.py` (atau `buat_sb.py`), **ubah skrip itu**, bukan `storyboard.json`, karena berkas JSON-nya akan tertimpa. Urutan tiap perubahan:
 ```
-cd <proyek>_v2 && python3 buat_storyboard.py                                   # hanya kalau skripnya ada
+(cd "<proyek>_v2"; python3 buat_storyboard.py)                                  # hanya kalau skripnya ada
 python3 <skill>/alat/sangar/siapkan3d.py <proyek>_v2/storyboard.json
 python3 <skill>/alat/cek_gaya.py <proyek>_v2
 ```
@@ -55,7 +57,7 @@ Suara sebagian (golongan B), suara draf gratis: `TTS_HANYA=<adegan,adegan> PROJE
 
 ## 4. Periksa sebelum render
 1. `python3 alat/cek_gaya.py <proyek>_v2` sampai "BOLEH RENDER".
-2. Gambar diam tiap adegan yang berubah, 2–3 per adegan: `node alat/sangar/render3d.mjs <proyek>_v2 --still 12.5,15,18`. Hasilnya di `<proyek>_v2/pratinjau3d/`; jadikan satu lembar dengan `python3 alat/lembar.py --diam <proyek>_v2 lembar_diam.jpg`. Perintah ini juga menulis `sfx3d.json` baru, jadi jalankan minimal sekali sesudah perubahan terakhir. Tanpa itu bunyinya masih mengikuti versi lama.
+2. Gambar diam tiap adegan yang berubah, 2–3 per adegan: `node alat/sangar/render3d.mjs <proyek>_v2 --still "12.5,15,18"`. Hasilnya di `<proyek>_v2/pratinjau3d/`; jadikan satu lembar dengan `python3 alat/lembar.py --diam <proyek>_v2 lembar_diam.jpg`. Perintah ini juga menulis `sfx3d.json` baru, jadi jalankan minimal sekali sesudah perubahan terakhir. Tanpa itu bunyinya masih mengikuti versi lama.
 3. Lihat satu per satu. Tanya: catatan user yang mana yang sudah beres? Ada kerusakan baru?
 
 ## 5. Render
@@ -66,6 +68,7 @@ python3 alat/sangar/potongan_sama.py <proyek> <proyek>_v2 --bagian bagian1 --sal
 BAGIAN=bagian1 bash alat/sangar/render_bertahap.sh <proyek>_v2 utama1.mp4 11 3
 ```
 `bagian1` = nama folder potongan di proyek lama (bisa `bagian`, `bagian2`). Angka pekerja (3) samakan dengan cara render lama. Kalau alatnya bilang "RENDER ULANG SEMUA", ikuti: jalankan baris ketiga saja.
+Kalau proyek lamanya pernah disiapkan ulang sesudah dirender, alatnya juga menolak; itu benar, jangan dipaksa.
 Kalau ditolak karena "berkas mesin lebih baru" padahal skill cuma diunduh ulang: pakai `--mesin-sama`, lalu bandingkan 3 gambar diam (`--still`) di detik yang mau dipakai lagi dengan video lamanya. Sama = lanjut.
 Sesudah itu suara, tanda air, dan versi ringan: pakai skrip penyelesai proyeknya (`selesai.sh` / `tuntas.sh`; contoh di `contoh/wonogiri_durian/selesai.sh`), dengan nama keluaran baru.
 
@@ -75,4 +78,4 @@ python3 alat/lembar.py video_baru.mp4 lembar_baru.jpg
 python3 alat/lembar.py --banding video_lama.mp4 video_baru.mp4 banding.jpg     # baris atas lama, bawah baru
 ```
 Yang dikirim ke user: video baru (ringan + penuh), dan tabel pendek **catatan kamu → yang saya ubah**. Kalau ada catatan yang tidak bisa dipenuhi, sebut di situ juga. Thumbnail dan deskripsi hanya dibuat ulang kalau isinya ikut berubah.
-Catatan baru yang berlaku untuk semua video (bukan cuma yang ini): usulkan ke user untuk ditambahkan ke `selera-user.md`.
+Catatan baru yang berlaku untuk semua video (bukan cuma yang ini): usulkan ke user untuk disimpan. Di repo ini: `selera-user.md`. Di PC user: `references/selera-lokal.md` (buat kalau belum ada), karena `selera-user.md` ditimpa saat skill diperbarui. Stiker buatan sendiri di PC dicatat di `alat/stiker/katalog_lokal.json`.

@@ -12,7 +12,7 @@ Pasang salah satu atau dua-duanya (salin foldernya ke `~/.claude/skills/` atau `
 di proyek). Memasang di PC, termasuk Windows: `taugrafi-video-skill/PASANG.md`.
 
 ## Cara pakai di sesi baru (Claude Code web/aplikasi)
-Pilih repo `rolpink2026/taugrafi-skill` waktu membuka sesi. Kedua skill langsung terbaca, karena `.claude/skills/` berisi pintasan ke dua folder ini. Lalu cukup tulis:
+Pilih repo `rolpink2026/taugrafi-skill` waktu membuka sesi. Kedua skill langsung terbaca, karena `.claude/skills/` berisi pintasan ke dua folder ini. (Di PC Windows pintasannya tidak jalan: pasang lewat `taugrafi-video-skill/PASANG.md`.) Lalu cukup tulis:
 
 > Pakai taugrafi-skill lalu taugrafi-video-skill. Buatkan video durian di Kota Semarang, gaya utama Jelajah Menyala. Drafnya pakai suara gratis dulu.
 

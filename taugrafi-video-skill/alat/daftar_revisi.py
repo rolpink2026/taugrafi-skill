@@ -46,4 +46,4 @@ O += ['', '## Foto yang dipakai (nilai satu-satu dari REVISI_foto.jpg)', '', '| 
 O += ['', '## Hasil cek_gaya.py', ''] + ([f'- {x}' for x in G] or [f'- {(k.stdout.strip().splitlines() or k.stderr.strip().splitlines() or ["tidak ada keluaran"])[-1]}'])
 f = os.path.join(P, 'REVISI.md'); n = 2
 while os.path.exists(f): f = os.path.join(P, f'REVISI_{n}.md'); n += 1
-open(f, 'w', encoding='utf-8').write('\n'.join(O) + '\n'); print('\n'.join(O[2:3] + ['']) + f'{len(M)} masalah foto, {len(G)} catatan cek_gaya -> {f}'); F and print('lihat juga', os.path.join(P, 'REVISI_foto.jpg'))
+open(f, 'w', encoding='utf-8').write('\n'.join(O) + '\n'); print('\n'.join(O[2:3] + ['']) + f'{len(M)} masalah foto, ' + (f'{len(G)} catatan cek_gaya' if 'HASIL:' in k.stdout else 'cek_gaya.py TIDAK JALAN (lihat baris terakhir daftar)') + f' -> {f}'); F and print('lihat juga', os.path.join(P, 'REVISI_foto.jpg'))
