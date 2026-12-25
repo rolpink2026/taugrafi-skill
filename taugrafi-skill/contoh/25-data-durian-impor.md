@@ -1,6 +1,6 @@
 # Data: Durian impor yang worth it + penjualnya di Indonesia (riset 25 Desember 2026)
 
-Permintaan user: "Macam2 durian import yang worth it dicoba … yang jual di Indonesia di mana aja". 275 fakta varietas dicek silang (208 lolos, 61 dikoreksi, 6 dibuang); 66 calon penjual, 45 dibuang. Video: `taugrafi-video-skill/contoh/durian_impor/` (naskah disetujui user 25-12-2026, draf 1).
+Permintaan user: "Macam2 durian import yang worth it dicoba … yang jual di Indonesia di mana aja". 275 fakta varietas dicek silang (208 lolos, 61 dikoreksi, 6 dibuang); 66 calon penjual, 45 dibuang. Video: `taugrafi-video-skill/contoh/durian_impor/` (naskah disetujui user, FINAL suara Citra 25-12-2026).
 
 ## Fakta yang dipakai
 | Fakta | Sumber |
@@ -46,7 +46,7 @@ Permintaan user: "Macam2 durian import yang worth it dicoba … yang jual di Ind
 - Ri6 Vietnam, D24, Kanyao, XO: tidak ketemu penjual buah impornya di Indonesia.
 - Harga RM5-9/kg itu puncak panen Juni 2026, bukan harga biasa.
 
-## Naskah draf 1
+## Naskah (final)
 [buka] Musang King di Malaysia pernah cuma empat puluh ribuan sekilo. Di sini, bisa setengah juta! Emang seenak itu?
 [ajak] Ikutin yuk! Ini enam durian impor yang layak dicoba, sekalian belinya di mana.
 [monthong] Buat pemula, Monthong dari Thailand. Artinya bantal emas! Dagingnya tebal, baunya kalem. Yang impor kebanyakan beku, sekotak seratus sembilan puluh ribuan.
