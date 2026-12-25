@@ -1,4 +1,6 @@
-# Contoh: 18 Titik Durian Karanganyar (Jelajah Popup, satu kabupaten, 6 kecamatan menyala)
+# PATOKAN 2 gaya Jelajah Menyala: 18 Titik Durian Karanganyar
+
+> **Yang dijadikan patokan adalah versi pendek di `pendek/`** (122 detik). Folder ini memuat data, foto, dan alat pendukungnya, plus versi panjang (191 detik) yang dinilai user kepanjangan.
 
 Turunan `wonogiri_durian`. Naskah, fakta, dan data Google Maps: `taugrafi-skill/contoh/22-dosir-durian-karanganyar.md`. Status: **versi panjang FINAL suara Galang terkirim 25 Des 2026 (pengganti: dua pasang stiker yang bertumpuk dibetulkan)** (191,3 detik, 5.739 frame, −14,2 LUFS, puncak −1,5 dBFS, tanda air, tanpa layar hitam/macet). Sebelumnya draf 2 (188,1 detik, −14,0 LUFS, suara gTTS). Draf 1 (192,6 detik) dikoreksi user: poster depan dan adegan ketuk durian kelamaan. Draf 2: poster penuh 1 detik, pin pertama menancap di detik 1,70, 15 pin beruntun sampai 3,61, ketuk durian 3,9 detik, kartu Barokah "Makan di tempat". **Contoh acuan untuk waktu pembuka** (Wonogiri masih memakai waktu lama).
 

@@ -15,7 +15,7 @@ if s:
     if os.path.realpath(s).startswith(os.path.realpath(P) + os.sep): sys.exit('Salinan tidak boleh berada di dalam proyek aslinya.')
     shutil.copytree(P, s, ignore=lambda d, n: [x for x in n if (os.path.samefile(d, P) and (x.startswith('bagian') or x in ('pratinjau3d', 'qa', 'seg3d'))) or x.lower().endswith('.mp4')]); print('disalin ke', s); P = s
 D = json.load(open(os.path.join(P, 'proyek3d.json'), encoding='utf-8')); T = D['T']; pop = lambda a, *j: [q for q in a.get('popup') or [] if q['jenis'] in j]; M = []; jam = lambda t: f'{int(t // 60)}:{t % 60:04.1f}'
-F = sorted(((q['t'], q['t'] + q.get('durasi', 4), q, a) for a in D['adegan'] for q in pop(a, 'layar')), key=lambda x: x[0]); R = []; I = [(f['t'], f['t'] + (f.get('durasi') or 4.6), f['nama']) for a in D['adegan'] for f in a.get('info') or []]
+F = sorted(((q['t'], q['t'] + q.get('durasi', 2.6), q, a) for a in D['adegan'] for q in pop(a, 'layar')), key=lambda x: x[0]); R = []; I = [(f['t'], f['t'] + (f.get('durasi') or 4.6), f['nama']) for a in D['adegan'] for f in a.get('info') or []]
 for x, y, q, a in F:
     if R and x <= R[-1][1] + .6: R[-1][1] = max(R[-1][1], y); R[-1][2] += 1
     else: R.append([x, y, 1])

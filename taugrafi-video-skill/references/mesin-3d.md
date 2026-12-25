@@ -2,7 +2,7 @@
 
 ## Gaya acuan (disetujui user) — pilih dengan `"acuan"` di blok `"3d"`
 `alat/sangar/gaya_acuan.json` berisi gaya bernama; `siapkan3d.py` menggabungkannya ke blok `"3d"` (kunci di storyboard menang).
-Tanya user mau gaya yang mana bila belum jelas.
+Isinya daftar tempat dan user tidak menyebut gaya = `jelajah_menyala`. Selain itu, tanya user bila belum jelas.
 
 | `"acuan"` | Contoh / video | Ciri |
 |---|---|---|
@@ -12,6 +12,7 @@ Tanya user mau gaya yang mana bila belum jelas.
 | `"jalur_kuliner"` | `contoh/kaligesing_kecamatan` = Durian Kaligesing final | turunan `kabupaten_polaroid` untuk **berburu kuliner/tempat di daerah berbukit, siang hari**: citra satelit terang + **pohon 3D**, awan tipis, terjun superhero dari ±18 km (`terjun_dari` 7), **`kamera_mdpl`** (kamera tidak naik-turun mengikuti punggungan). Resep storyboard yang menyertainya: garis `rute` kuning terang dari kota asal (kamera mengikuti ujung garis), peta ikhtisar pin bernomor (`"1 · NAMA"`), satu pin utama per adegan (`miring` ≤ 60), **kartu `info`** (bintang menancap, angka menghitung naik, chip, cap stempel). Judul preset J |
 | `"rute_festival"` | `contoh/borobudur_magelang` = Tahun Baru 2027 Borobudur & Magelang final | turunan `jalur_kuliner` untuk **acara/festival yang tersebar di satu kabupaten**: terjun mendarat dekat (`terjun_dari` 1,5, `pembuka_jauh` 0,12), pin & riak diperkecil untuk wilayah luas (`pin_min` 0,005, `pin_skala` 0,7, `riak_skala` 0,25). Resep storyboard: adegan pembuka dipecah (terjun + orbit dekat landmark dengan kartu ringkasan, `off` −0,15 supaya pin di atas kartu), `suasana` per adegan sore → malam → fajar, rute ±28 km diikuti kamera lalu peta ikhtisar tegak 8 pin bernomor, tiap lokasi **polaroid ilustrasi SVG lalu kartu info bergambar**, tips & penutup juga berkartu (tidak boleh ada adegan kosong). Judul preset J |
 | `"jelajah_popup"` | `contoh/candimulyo_durian` = Durian Candimulyo final | turunan `jalur_kuliner` untuk **daftar tempat di satu kecamatan** (fotonya dicari sendiri, tidak minta ke user): popup foto di tiap adegan (`belah`, `duel`, `gelembung`, `layar`, `kipas`, `cek`, `kilat`, `stiker`) dan **intro cuplikan** + transisi lingkaran. Pohon sampai dekat pin (`pohon_kota_km` 0), riak kecil (`riak_skala` 0,4). Popup dan intro ditulis di storyboard, ikuti **`resep-jelajah-popup.md`**. Judul preset J |
+| **`"jelajah_menyala"`** | `contoh/wonogiri_durian`, `contoh/karanganyar_durian/pendek` | **GAYA UTAMA** daftar tempat; langkah di `resep-jelajah-menyala.md`, angkanya menang atas berkas ini |
 | `"bumi_3d"` | `contoh/durian_premium_jawa` (final) | bumi utuh sampai atap rumah, kota 3D asli, benda raksasa mendarat, foto hidup; butuh `peta.bumi`, langkah di `resep-bumi-3d.md` |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 
@@ -132,7 +133,7 @@ Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
 - Ukur, jangan dikira-kira: geseran puncak ≤ 1,6 layar/detik, putaran ≤ 35°/detik (`laju.py` di contoh yang sama).
 
 ## Template stiker dan sampul (disukai user, 24 Des 2026)
-- **Koleksi gambar benda** (`alat/stiker/` + `alat/diorama/benda/`, 50 gambar; lihat `alat/stiker/KATALOG.jpg`). **Cari dulu, baru buat** (permintaan user 25-12-2026: "klo kepepetnya gak ada baru buat"): `python3 alat/cari_stiker.py kaget mahal`, lalu `--salin <nama> <proyek>/foto`. Gambar baru wajib disimpan ke koleksi ini dan dicatat di `katalog.json` (`--cek` menolak yang belum tercatat), jadi tiap video menambah kekayaan skill. Pakai di popup `poster`, `belah` + `poster`, atau `stiker_gambar`.
+- **Koleksi gambar benda** (`alat/stiker/` + `alat/diorama/benda/`, 50 gambar; lihat `alat/stiker/KATALOG.jpg`). **Cari dulu, baru buat** (permintaan user 25-12-2026: "klo kepepetnya gak ada baru buat"): `python3 alat/cari_stiker.py kaget mahal`, lalu `--salin <nama> <proyek>/foto`. Gambar baru wajib disimpan ke koleksi ini dan dicatat di `katalog.json` (`--cek` menolak yang belum tercatat), jadi tiap video menambah kekayaan skill. Pakai di popup `poster`, `belah` + `poster`, atau sampul.
 - Gambar baru: buat dengan AI (latar putih polos, benda utuh di tengah), hapus latarnya, ekspor PNG transparan, lalu `python3 alat/stiker_potong.py`.
 - Stiker bisa tersentak saat diketuk: `gambar_isi[].ketuk: [detik, …]` (ikut berbunyi).
 - **Sampul/thumbnail**: `node alat/sangar/sampul.mjs sampul.json keluar.png` (1080x1920, huruf kartun yang sama; judul otomatis muat). Contoh: `contoh/wonogiri_durian/sampul.json`, `contoh/karanganyar_durian/sampul.json`. Isi penting di y 250–1670 supaya tidak terpotong di halaman profil.
@@ -256,7 +257,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - `layar` 2–4 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
-- `kilat`: maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
+- `kilat` (Jelajah Popup; untuk Jelajah Menyala lihat resepnya, 11 baris muat): maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
 - **Intro cuplikan:** kalau ada potongan yang lebih menarik dari pembukanya (mis. pin ikhtisar berjatuhan), ulang di depan video, ±6 detik: `intro_cuplikan.py` (bagian di bawah). Jangan salin mentah, suaranya akan mulai di tengah kalimat.
 - `kredit` maks 109 huruf (satu baris); lebih dari itu ujungnya terpotong dan `siapkan3d.py` memberi peringatan. Dahulukan Esri & OpenStreetMap; sumber berita taruh di deskripsi IG.
 - Gambar uji sambil render penuh berjalan: satu proses saja, empat sekaligus pernah menghabiskan memori.

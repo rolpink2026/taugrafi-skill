@@ -25,7 +25,7 @@ Cek: `python3 alat/cek_naskah.py naskah.md --jenis ... --gaya cerita_teman` (baw
 - Informatif dulu, baru seru. Tidak lebay, tidak pakai kata kasar.
 
 ## Aturan kalimat
-1. **Satu fakta per kalimat, tapi mengalir.** Rata-rata 12–15 kata per kalimat: rangkai kota dengan
+1. **Satu fakta per kalimat, tapi mengalir.** Untuk video rute rata-rata 12–15 kata per kalimat: rangkai kota dengan
    koma, sambung dengan "lalu/tapi/sampai/biar", dan sisipkan satu frasa yang bisa dibayangkan.
 2. **Angka konkret, tapi sedikit dan besar:** satu kalimat satu angka; angka menumpuk hanya di
    "Habis berapa?". Batas per jenis video ada di `kalibrasi.md`.

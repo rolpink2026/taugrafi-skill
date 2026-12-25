@@ -18,5 +18,5 @@
 Nomor tidak pernah digeser: nomor 1 = yang dulu utama, nomor 11 = yang utama sekarang.
 Gaya 8 dan 9 dipakai hanya kalau user menyebut namanya (penilaian user 22-12-2026: "jelek semua").
 Mesin lama di luar daftar: Rute 2D "Lewat Sini Ajah" (`contoh/ciamis_drini/`) dan Daerah 2D (`contoh/durian_tg/`).
-**Teknik baru yang bagus = gaya baru**, jangan dicampurkan ke gaya yang sudah disukai (user, 27-12-2026).
+**Teknik baru yang bagus = gaya baru**, jangan dicampurkan ke gaya yang sudah disukai (user, 26-12-2026).
 Gaya baru: tambahkan di sini, di `panduan/index.html`, dan di `SKILL.md`.

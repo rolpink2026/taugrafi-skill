@@ -40,9 +40,9 @@ pertanyaan yang ada di kepala penonton: *lewat mana, aman nggak, habis berapa?* 
 |---|---|---|---|
 | **A. Rute Perjalanan** | Ada asal → tujuan (touring motor, road trip, menyeberang pulau) | 100–170 dtk | ringkas 180–200 · 1 pulau 240–270 · etape 250–280 · epik >1.000 km 380–420 kata |
 | **B. Keunikan Daerah** | Satu tempat, komoditas, hewan, kuliner, atau tradisi | ±55 dtk | 115–135 kata |
-| **C. Panduan Daftar Lokasi** | Beberapa tempat (lapak, spot acara, wisata) dalam satu kecamatan/kabupaten: lewat mana, di mana saja, apa bedanya | ±100–130 dtk | 240–300 kata |
+| **C. Panduan Daftar Lokasi** | Beberapa tempat (lapak, spot acara, wisata) dalam satu kecamatan/kabupaten. Bawaan: gaya **Jelajah Menyala** | sampai 8 tempat ±170 dtk · lebih dari itu ±125 dtk | ±390 kata (Wonogiri) · ±270 kata (Karanganyar) |
 
-Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau user memberi **daftar beberapa tempat** di satu wilayah, pakai **C** (struktur: `references/struktur-daftar.md`). Kalau ragu, tanyakan sekali.
+Kalau user hanya menyebut satu destinasi tanpa asal, pakai **B**. Kalau user memberi **daftar beberapa tempat** di satu wilayah, pakai **C** (susunan: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; `references/struktur-daftar.md` hanya untuk gaya lain yang disebut user). Kalau ragu, tanyakan sekali.
 Kecepatan VO: **2,2–2,7 kata/detik**.
 
 **Bulan tayang** (default: bulan sekarang) menentukan sorotan, peringatan, dan perlengkapan:
@@ -87,8 +87,8 @@ Yang perlu dicari untuk **daerah (B)**:
 - waktu terbaik dan cara menikmatinya
 
 ### 3. Tulis naskah (standar Tau Grafi)
-- **Satu cerita terkuat dulu, data Maps belakangan.** Cari calon cerita di luar Google Maps (berita, sejarah, rekor, nama aneh; `references/daftar-daerah-durian.md`), pilih satu jadi benang merah, dan tepati apa yang disebut di pembuka.
-- **Patokan narasi daftar tempat: Wonogiri (`contoh/21`) dan Karanganyar (`contoh/22`)**, dua-duanya dipuji user (27-12-2026). Wonogiri mencari satu dusun; Karanganyar menjodohkan lapak dengan tipe orang. Tiap tempat satu hal yang cuma ada di sana, kalimat 8–9 kata dan saling menyambung. Selera user: `taugrafi-video-skill/references/selera-user.md`.
+- **Satu benang merah per naskah**, caranya bebas: cerita dari berita atau sejarah (Wonogiri), atau tipe orang (Karanganyar). Tepati apa yang disebut di pembuka. Bahan cerita: `references/daftar-daerah-durian.md`.
+- **Patokan narasi daftar tempat: Wonogiri (`contoh/21`) dan Karanganyar (`contoh/22`)**, dua-duanya dipuji user (26-12-2026). Wonogiri mencari satu dusun; Karanganyar menjodohkan lapak dengan tipe orang. Tiap tempat satu hal yang cuma ada di sana, kalimat 8–9 kata dan saling menyambung. Selera user: `taugrafi-video-skill/references/selera-user.md`.
 - **Daftar tempat (durian, kuliner, wisata, dll.) = gaya utama "Jelajah Menyala"** (pilihan user, 24-12-2026): **pembukanya beda tiap video** (jangan "Aku sudah petakan …" lagi) dan **jangan menahan info** (jangan "jawabannya di titik terakhir"; cukup "ikutin yuk"), permintaan user 25-12-2026, bank pembuka di `references/gaya-bahasa.md`; satu ciri khas terbukti per tempat. Susunan lengkap: `taugrafi-video-skill/references/resep-jelajah-menyala.md`; contoh naskah: `contoh/21` (Wonogiri, 7 titik) dan `contoh/22` (Karanganyar, 18 titik).
 - **Cek silang sebelum kirim draf data** (pelajaran 25-12-2026, draf 1 Raja Durian Jatim). Baca ulang naskah, layar, dan deskripsi terhadap sumbernya, cari yang "benar secara huruf tapi menyesatkan":
   - persentase atau peringkat **selalu dengan tahunnya**, dan tahun di layar sama dengan yang sedang diucapkan;
@@ -106,7 +106,7 @@ Yang perlu dicari untuk **daerah (B)**:
   - Info yang sengaja tidak dipakai disebutkan ke user beserta alasannya.
 - **Ide daerah durian berikutnya**: `references/daftar-daerah-durian.md` (22+ daerah, musim, keunikan, sumber, skor). Cek kabar panen dan bencana terbaru sebelum mulai.
 - **"Penjual X" berarti yang menjual X-nya**: untuk durian, keluarkan toko es, olahan, bibit, dan kafe tanpa bukti jual buah, lalu laporkan yang dikeluarkan (permintaan user 25-12-2026). Contoh saringan 21 → 14 titik: `contoh/23-daftar-durian-malang.md`.
-- **Lebih dari 8 tempat**: jelaskan 7–8 yang paling menarik saja, sisanya satu atau dua papan daftar ("Sebelas titik lainnya aku taruh di daftar ini … Screenshot dulu") tepat sebelum titik terakhir. Target ±2 menit, maksimal 2 menit 13 detik, ±270 kata (kata user: versi 18 tempat "kepanjangan"). Contoh: `contoh/22-dosir-durian-karanganyar.md` bagian "Versi pendek".
+- **Lebih dari 8 tempat**: jelaskan 7–8 yang paling menarik, sisanya satu papan daftar ("Sebelas titik lainnya aku taruh di daftar ini … Screenshot dulu"). Kalau sisanya cuma 1–2, gabungkan ke adegan tetangganya, tidak perlu papan. Target ±2 menit, ±270 kata (kata user: versi 18 tempat "kepanjangan"). Contoh: `contoh/22-dosir-durian-karanganyar.md` bagian "Versi pendek".
 - Struktur beat: `references/struktur-rute.md` (A) atau `references/struktur-daerah.md` (B)
 - **Gaya bicara bawaan "Cerita Teman"** (sejak 21-12-2026, pasangan suara Citra sonic-3.6): kalimat 5–14 kata, 2–4 tanya-jawab sendiri, kalimat pertama berakhir ?/!, angka ditulis huruf & dibulatkan (maks 1 per kalimat), seru 1–3 kali, partikel tanpa koma, tanpa "halo guys". Rincian di `references/gaya-bahasa.md`.
 - Bahasa, angka, dan bank frasa: `references/gaya-bahasa.md`
@@ -115,14 +115,16 @@ Yang perlu dicari untuk **daerah (B)**:
 - **Kalibrasi terukur** (anggaran kata per beat, kepadatan angka, panjang kalimat, sudut yang
   sering terlewat, hal yang bukan gaya Tau Grafi): `references/kalibrasi.md`
 - Contoh naskah asli Tau Grafi berlabel beat: `contoh/01`–`06`. **Baca semua contoh yang
-  jenisnya sama** (rute: 01–04 dan 08 ringkas, daerah: 05–06; daerah sejarah: 09 Sumbu Filosofi Jogja, buatan skill ini; daftar lokasi: 14 Durian Kaligesing dan 15 Tahun Baru Borobudur & Magelang) sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
+  jenisnya sama** (rute: 01–04 dan 08 ringkas, daerah: 05–06; daerah sejarah: 09 Sumbu Filosofi Jogja, buatan skill ini; daftar lokasi: 21 Durian Wonogiri dan 22 Durian Karanganyar bagian "Versi pendek") sebelum menulis. Kolom "Layar" di contoh itu menggambarkan visual asli Tau
   Grafi; untuk tampilan, pakai gaya Lewat Sini Ajah.
 - **Cek otomatis lalu revisi sampai lolos:** `python3 alat/cek_naskah.py naskah.md --jenis
-  ringkas|rute1|etape|epik|daerah`. Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
+  ringkas|rute1|etape|epik|daerah|menyala` (`menyala` = daftar tempat). Kalau gagal, potong fakta sampingan (jangan mempercepat bacaan),
   pindahkan angka ke "Habis berapa?", dan buang peringatan generik. Alat ini sudah diuji: keenam
   naskah asli Tau Grafi lolos.
 
 ### 4. Susun storyboard: apa, di mana, kapan
+**Daftar tempat (Jelajah Menyala): lewati langkah ini.** Storyboard-nya dibuat `buat_storyboard.py` mengikuti `resep-jelajah-menyala.md`; tidak ada presenter, rambu, atau foto AI orang.
+
 Ikuti `references/storyboard.md`:
 - **Zona layar**: Z1 HUD atas, Z2 kartu, Z3 peta dan pengendara, Z4 judul dan pil, Z5 subtitle,
   Z6 HUD bawah, presenter di pojok kiri bawah.
@@ -152,7 +154,7 @@ Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai 
 3. Kalau `taugrafi-video-skill` tidak terpasang, katakan ke user dan serahkan naskah + storyboard saja.
 
 ### 7. Cek sebelum diserahkan
-- [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib). **Daftar**: momen + wilayah + "ini peta lengkapnya", lalu beat Rute dan Ikhtisar (jumlah titik)
+- [ ] Hook ≤ 30 kata. **Rute**: angka + pertanyaan ala "emang bisa?". **Daerah**: sapaan/kontras + fakta wow (pertanyaan boleh, tidak wajib). **Daftar**: pembuka baru selagi pin jatuh, hook, lalu rute
 - [ ] Angka konkret di hook, jalur, dan "Habis berapa?" (beat lain boleh tanpa angka), **dan setiap angka ada di tabel Fakta & Sumber**
       dengan status ✅ atau 🟡 (yang 🟡 diucapkan dengan "sekitar"/"±"); 🔵 asumsi hanya untuk makan/inap di "Habis berapa?"
 - [ ] Rute: **2 pilihan jalur** dengan plus dan minus, ada "Aman nggak?" dan "Habis berapa?"
@@ -163,7 +165,7 @@ Kalau user juga minta videonya ("sekalian videonya", "narasi dan video", "pakai 
 - [ ] Peringatan, sorotan, dan perlengkapan sesuai **musim di bulan tayang**
 - [ ] Storyboard: setiap baris punya kata pemicu, zona, dan sisipan; tidak lebih dari 1 kartu besar +
       1 stiker + presenter; subtitle dan titik aktif tidak tertutup
-- [ ] Foto asli berlisensi bebas dengan kredit; foto AI berlabel "Ilustrasi AI"; tidak ada foto Google/Bing
+- [ ] Foto asli berlisensi bebas dengan kredit; foto AI berlabel "Ilustrasi AI"; tidak ada foto yang diambil sendiri dari Google/Bing (foto kiriman user boleh, dengan kredit)
 - [ ] Tidak ada promosi produk; nama tempat dieja benar
 
 ## Format keluaran

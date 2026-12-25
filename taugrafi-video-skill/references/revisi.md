@@ -44,8 +44,8 @@ Kalau hampir semua foto kelamaan, lihat dulu fungsi pembuat foto di skrip itu (`
 | Masalah | Perbaikan |
 |---|---|
 | Foto terlalu banyak | Per tempat sisakan satu foto terbaik 2–4 detik. Sisa kalimatnya di atas peta: kamera mengitari pin, kartu bintang, stiker kata. |
-| Fotonya jelek semua | Ambil bingkai dari video kiriman user, atau foto artikel media dengan kredit. Tetap tidak ada: tempat itu pindah ke papan daftar. Jangan diganti benda 3D. |
-| Rute terputus | Urutkan tempat mengikuti jalan, sambungkan semua ruas, pindahkan papan daftar ke sesudah tempat terakhir. |
+| Fotonya jelek semua | Ambil bingkai dari video kiriman user, atau foto artikel media dengan kredit. Tetap tidak ada: kartu tanpa foto (seperti Gemblong 357), atau pindah ke papan daftar. Jangan diganti benda 3D. |
+| Rute terputus | Urutkan tempat mengikuti jalan, sambungkan semua ruas. Papan daftar boleh sebelum atau sesudah titik terakhir, asal garisnya menyambung. |
 | Kartu di atas foto | Pindahkan kartu ke sesudah foto, tampil ≥ 1,5 detik. Kalau sisa adegannya tidak cukup, taruh kartu **sebelum** foto: mulai saat pin mendarat, selesai 0,1 detik sebelum foto. |
 | Stiker menutup pin sesudah foto dibuang | Pin dan labelnya kira-kira di y 620–900 bagian tengah. Stiker di y 540–580 (satu baris kecil), atau y 1060–1120 kalau tidak ada kartu. |
 | Peta kosong setelah foto dibuang | Tambah `kamera3d`: dekat pin lalu mengitar 15–25°, tidak diam. Daerah sawah atau hutan yang gelap: tambah polaroid. Batas laju ada di `resep-jelajah-menyala.md`. |

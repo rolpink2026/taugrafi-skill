@@ -31,7 +31,8 @@ Untuk **daerah** (total ±125):
 Kalau naskah melewati anggaran, **potong fakta, jangan percepat bacaan**. Yang dipotong lebih dulu:
 angka sampingan, tahun yang tidak penting, nama dusun ketiga, dan peringatan generik.
 
-Untuk **daftar lokasi (Jenis C)**: **240–300 kata** (±100–130 dtk), angka 0,8–3,5 per 100 kata, total 2–10,
+Untuk **daftar tempat gaya Jelajah Menyala** (bawaan): ±390 kata sampai 8 tempat (Wonogiri), ±270 kata kalau ada papan daftar (Karanganyar), 8–9 kata per kalimat.
+Untuk **daftar lokasi gaya lama (Jenis C)**: **240–300 kata** (±100–130 dtk), angka 0,8–3,5 per 100 kata, total 2–10,
 9–14 beat, maks ±35 kata dan 2 angka per beat titik. Teruji: Durian Kaligesing 280 kata/7 angka,
 Tahun Baru Borobudur & Magelang 280 kata/4 angka. Struktur: `struktur-daftar.md`.
 
@@ -95,6 +96,7 @@ Aturan:
 
 ## 3. Kalimat: deskriptif dan mengalir
 
+(Untuk video rute gaya Tau Grafi. Daftar tempat Jelajah Menyala: 8–9 kata, saling menyambung.)
 Tau Grafi rata-rata **12–15 kata per kalimat**, karena memakai rangkaian kota dengan koma dan
 frasa deskriptif. Hasil uji yang terlalu pendek (8–11 kata) terasa seperti daftar poin.
 - Setiap beat jalur, sorotan, dan tiba **wajib punya satu frasa yang bisa dibayangkan**:

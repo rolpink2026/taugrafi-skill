@@ -3,6 +3,7 @@
 Permintaan user: "versi Durian di Wonogiri dan Karanganyar, ada berapa dan kamu petakan, kayak video Durian Klaten; kalau kebanyakan Wonogiri dulu". Daftarnya dicari sendiri (kuota SearchApi habis, Google Maps tidak dibuka).
 
 ## Pola yang dipakai
+> Patokan narasi gaya 11. Yang **tidak** ditiru lagi: kalimat "Aku sudah petakan …" dan jawaban yang ditunda sampai ujung (user: "dikira pelit info").
 - **Kontras + janji ditunda**: hook menyebut hal yang sudah terkenal (ibu kota mi ayam bakso), lalu "satu dusun" yang aneh. Namanya baru dijawab di titik terakhir, jadi penonton menunggu sampai ujung peta.
 - Titiknya sedikit (7), jadi titik terakhir diberi **tiga adegan** (asal-usul, cara jual, rekor), bukan daftar kilat.
 - Desa yang tidak punya lapak bernama disebut sebagai **desa**, bukan toko.

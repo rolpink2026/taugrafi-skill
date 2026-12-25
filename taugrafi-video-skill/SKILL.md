@@ -28,7 +28,7 @@ Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbaru
 ## Pilih mesin
 | Jenis video | Mesin | Contoh jadi |
 |---|---|---|
-| **⭐ Gaya 11, Jelajah Menyala: GAYA UTAMA** (pilihan user 24-12-2026). Pakai untuk semua daftar tempat di satu kabupaten/kota kalau user tidak menyebut gaya lain | mesin 3D `alat/sangar/` dengan `"acuan": "jelajah_menyala"` + `peta.area` + huruf kartun 3D | `contoh/wonogiri_durian/`, `contoh/karanganyar_durian/`, langkah lengkap: **`references/resep-jelajah-menyala.md`**, semua nilai persis: **`references/spek-jelajah-menyala.md`**, isi per detik: `contoh/wonogiri_durian/RINCIAN.md`, pengecek wajib: `alat/cek_gaya.py` |
+| **⭐ Gaya 11, Jelajah Menyala: GAYA UTAMA** (pilihan user 24-12-2026). Pakai untuk semua daftar tempat di satu kabupaten/kota kalau user tidak menyebut gaya lain | mesin 3D `alat/sangar/` dengan `"acuan": "jelajah_menyala"` + `peta.area` + huruf kartun 3D | `contoh/wonogiri_durian/`, `contoh/karanganyar_durian/pendek/`, langkah lengkap: **`references/resep-jelajah-menyala.md`**, semua nilai persis: **`references/spek-jelajah-menyala.md`**, isi per detik: `contoh/wonogiri_durian/RINCIAN.md`, pengecek wajib: `alat/cek_gaya.py` |
 | **Gaya 12, Jelajah Fakta**: topik data atau jenis (musim, harga, varietas, satu provinsi, lintas negara), bukan daftar tempat | mesin 3D yang sama + `"jenis_isi": "kalender"` | `contoh/raja_durian_jatim/`, `contoh/durian_impor/`, aturan: `references/resep-jelajah-fakta.md` |
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
@@ -51,7 +51,7 @@ Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbaru
    video drafnya, lalu render ulang dengan VO final. VO dinormalisasi otomatis ke -16 LUFS (Cartesia mentah ±-33 LUFS = terlalu pelan).
 4. **Gambar**: foto berlisensi bebas lewat `alat/commons.py` (catat lisensi + pemotret untuk `kartu_label`), kartu
    **ilustrasi rekonstruksi 3D** (`render3d.mjs --ilustrasi`, gratis, cocok untuk sejarah/bangunan), atau gambar AI lewat Canva
-   (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1 gambar uji). **Tidak memakai foto Google/Bing.**
+   (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1 gambar uji). **Jangan mengambil sendiri foto dari Google/Bing.** Foto dan video Google Maps yang **dikirim user** justru dipakai lebih dulu, dengan kredit; ingatkan izinnya sebelum diunggah.
    Gaya `jelajah_popup`: foto tiap tempat **dicari sendiri tanpa meminta ke user** (artikel media → YouTube → foto sekitar → FOTO SUASANA), urutan dan aturannya di `references/resep-jelajah-popup.md`.
 5. **Adegan**: rute → salin `contoh/ciamis_drini/render_lsa.py`, sesuaikan per beat storyboard;
    daerah → isi `storyboard.json` (kata pemicu tiap elemen).

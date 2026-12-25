@@ -1,5 +1,7 @@
 # Struktur Jenis C — Panduan Daftar Lokasi
 
+> **Bawaan daftar tempat sekarang gaya Jelajah Menyala** (patokan Wonogiri dan Karanganyar): susunannya di `taugrafi-video-skill/references/resep-jelajah-menyala.md`, contohnya `contoh/21` dan `contoh/22`. Isi berkas ini hanya untuk gaya lain (Jalur Kuliner, Rute Festival, Jelajah Popup) kalau namanya disebut user.
+
 Dipelajari dari dua video final buatan skill ini:
 - **Durian Kaligesing, Purworejo** (`contoh/14`, ±2 menit, 280 kata, 7 angka): 7 titik lapak di sepanjang satu jalan.
 - **Tahun Baru 2027 Borobudur & Magelang** (`contoh/15`, ±1:50, 280 kata, 4 angka): 8 titik acara dalam satu kabupaten.

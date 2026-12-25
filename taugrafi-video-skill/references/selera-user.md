@@ -1,6 +1,6 @@
 # Selera user (satu halaman, sengaja pendek)
 
-**Patokan video daftar tempat hanya dua: Wonogiri dan Karanganyar** (user, 24 dan 27-12-2026). Sebelum mulai, buka `contoh/wonogiri_durian/` dan `contoh/karanganyar_durian/` (`RINCIAN.md` = isi detik demi detik, `buat_storyboard.py` = cara membuatnya), lalu `resep-jelajah-menyala.md`. Tiru caranya, jangan disalin mentah: dua video itu saja sudah berbeda satu sama lain.
+**Patokan video daftar tempat hanya dua: Wonogiri dan Karanganyar** (user, 24 dan 26-12-2026). Sebelum mulai, buka `contoh/wonogiri_durian/` dan `contoh/karanganyar_durian/pendek/` (**versi pendek**; versi panjang di folder induknya dinilai user kepanjangan. `RINCIAN.md` = isi detik demi detik, `buat_storyboard.py` = cara membuatnya), lalu `resep-jelajah-menyala.md`. Tiru caranya, jangan disalin mentah: dua video itu saja sudah berbeda satu sama lain.
 
 ## Berlaku untuk semua video
 1. **Fakta dicek ke sumbernya.** Harga dan persentase selalu dengan waktu dan satuannya. Pujian di ulasan dibandingkan dengan ulasan terbaru.

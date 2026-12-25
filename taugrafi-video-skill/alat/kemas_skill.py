@@ -6,8 +6,8 @@ besar contoh tidak ikut. Lengkapnya diambil dari GitHub oleh perbarui.py --pasan
 import os, re, sys, zipfile
 if len(sys.argv) != 2: sys.exit(__doc__)
 AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); K = sys.argv[1]; os.makedirs(K, exist_ok=True); BATAS_MB, BATAS_BERKAS = 28, 187
-LENGKAP = {'README.md', 'RINCIAN.md', 'buat_storyboard.py', 'storyboard.json', 'scenes_vo.json', 'fakta.json', 'sampul.json', 'selesai.sh', 'laju.py'}      # dua patokan ikut lengkap (Karanganyar = versi pendeknya); contoh lain cuma pembukanya (dibaca cek_gaya.py supaya pembuka tidak kembar)
-CONTOH = {'wonogiri_durian': LENGKAP, 'karanganyar_durian': {'README.md', 'scenes_vo.json'}, 'karanganyar_durian/pendek': LENGKAP, 'malang_durian': {'scenes_vo.json'}, 'raja_durian_jatim': {'scenes_vo.json'}, 'durian_impor': {'scenes_vo.json'}}
+LENGKAP = {'README.md', 'RINCIAN.md', 'buat_storyboard.py', 'scenes_vo.json', 'fakta.json', 'sampul.json', 'selesai.sh', 'laju.py'}      # dua patokan ikut lengkap (Karanganyar = versi pendeknya); contoh lain cuma kalimat pembukanya, di pembuka_terpakai.json
+CONTOH = {'wonogiri_durian': LENGKAP, 'karanganyar_durian': {'README.md', 'fakta.json', 'sampul.json', 'kecilkan.py'}, 'karanganyar_durian/pendek': {'RINCIAN.md', 'buat_storyboard.py', 'scenes_vo.json'}, '': {'pembuka_terpakai.json'}}
 def ikut(s, r): b = r.split('/'); return s == 'taugrafi-skill' or b[0] != 'panduan' and (b[0] != 'contoh' or b[-1] in CONTOH.get('/'.join(b[1:-1]), ()))
 for s in ('taugrafi-skill', 'taugrafi-video-skill'):
     A = os.path.join(AKAR, s); F = []

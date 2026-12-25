@@ -49,7 +49,7 @@ def terbang(G, t0, t1, d0, d1, puncak, a1=None, m0=MP, m1=MP, off0=OP, off1=OP, 
         kunci(t0 + (t1 - t0) * w, di(H, u), d, lem(m0, m1, hl(w)) , lem(a0, tgh, hl(w / .85)) + lem(0, a1 - tgh, hl((w - .3) / .7)), off=lem(off0, off1, hl(w)))
 def putar(t1, p, da, d=DP, m=MP, off=OP, ease='inOutSine'):   # zoom terkunci, kamera hanya berputar pelan mengitari pin
     kunci(t1, p, d, m, ARAH['v'] + da, ease, off)
-OBJEK = {'orchpohon': 'pohon berbuah', 'orchdaging': 'daging', 'idakebun': 'keunikan', 'idadaging': 'daging', 'nungdaging': 'daging', 'bololapak': 'lapak', 'gibranpohon': 'pohon berbuah', 'dimlebar': 'buah', 'pogogikat': 'orang + durian'}   # isi tiap foto selayar, wajib (references/selera-user.md)
+OBJEK = {'orchpohon': 'pohon berbuah', 'orchdaging': 'daging', 'idakebun': 'keunikan', 'idadaging': 'daging', 'nungdaging': 'daging', 'bololapak': 'lapak', 'gibranpohon': 'pohon berbuah', 'dimlebar': 'buah', 'pogogikat': 'orang + durian'}   # catatan isi tiap foto selayar, boleh kosong
 def layar(n, t, d, pin=None, kr=None, **k): return dict(jenis='layar', gambar=foto(n), objek=OBJEK.get(n), pemicu=round(t, 2), durasi=round(d, 2), penanda=pin, kredit=kr, **k)
 def info(t, sampai, **k): return dict(pemicu=round(t, 2), durasi=round(sampai - t, 2), y=940, cap_y=-34, **k)
 def stiker(teks, t, d, fs=50, **k): return dict(jenis='stiker', teks=teks, pemicu=round(t, 2), durasi=round(d, 2), fs='|'.join(str(round(float(f) * 1.75)) for f in str(fs).split('|')), **k)

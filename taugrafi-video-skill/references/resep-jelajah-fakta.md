@@ -1,6 +1,6 @@
 # Gaya 12 "Jelajah Fakta"
 
-Dipisahkan dari Jelajah Menyala 27-12-2026 (ide user: yang bagus sesudah Karanganyar dijadikan gaya sendiri). Dua videonya sudah disetujui user: **Raja Durian Jawa Timur** (`contoh/raja_durian_jatim/`) dan **6 Durian Impor** (`contoh/durian_impor/`). Rasa tampilannya: `references/target/raja_durian_jatim.jpg` dan `references/target/durian_impor.jpg`.
+Dipisahkan dari Jelajah Menyala 26-12-2026 (ide user: yang bagus sesudah Karanganyar dijadikan gaya sendiri). Dua videonya sudah disetujui user: **Raja Durian Jawa Timur** (`contoh/raja_durian_jatim/`) dan **6 Durian Impor** (`contoh/durian_impor/`). Rasa tampilannya: `references/target/raja_durian_jatim.jpg` dan `references/target/durian_impor.jpg`.
 
 **Pakai kalau** topiknya data atau jenis: musim panen, harga, varietas, peringkat, asal-usul, satu provinsi atau lintas negara. **Jangan pakai kalau** isinya daftar tempat yang bisa didatangi; itu Jelajah Menyala.
 

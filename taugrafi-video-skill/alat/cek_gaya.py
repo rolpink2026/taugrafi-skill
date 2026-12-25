@@ -10,6 +10,7 @@ D, SB, VO = J('proyek3d.json'), J('storyboard.json'), J('scenes_vo.json'); G, PT
 def cek(b, t, awas=False):
     if b: N['ok'] += 1
     else: (AWAS if awas else SALAH).append(t)
+tinggi = lambda q: sum(([float(x) for x in str(q.get('fs', 90)).split('|')] * q['teks'].count('|') + [float(str(q.get('fs', 90)).split('|')[-1])])[:q['teks'].count('|') + 1]) * .95      # tinggi stiker (px)
 KAL = G.get('jenis_isi') == 'kalender'      # varian data/kalender (bukan daftar lapak): angka dibuktikan lewat fakta.json tempat[].layar = {tulisan di layar: sumber}
 AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
@@ -25,14 +26,14 @@ if ps:
 if not G.get('pembuka_lama'):
     kunci = lambda t: ' '.join(re.sub(r'[^a-z0-9 ]', '', t.lower()).split()[:3]); buka = VO[0][1]
     cek(not re.match(r'(aku|kita) (sudah|udah) (aku )?petakan', buka, re.I), 'pembuka "Aku sudah petakan …" sudah dipakai berkali-kali: buat kalimat lain (bank pembuka di gaya-bahasa.md)')
-    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/*/scenes_vo.json')):
-        t = json.load(open(f, encoding='utf-8')); t = str((t if isinstance(t, list) else list(t.items()))[0][1]); cek(t == buka or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f.split(os.sep)[-2]}: "{t[:60]}"')
+    for f, t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/pembuka_terpakai.json'), encoding='utf-8')).items(): cek(t == buka or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f}: "{t[:60]}"')      # tambahkan pembuka video yang sudah jadi ke berkas itu
     for k, t in VO[:3]: m = re.search(r'titik terakhir|(di|sampai) (paling )?(akhir|ujung) video|tonton (sampai|terus|dulu)|jangan (di-?)?skip|sampai (habis|selesai)', t, re.I); cek(not m, f'adegan {k} menahan info ("{m and m[0]}"): user minta ajakan biasa, mis. "ikutin yuk", dan jawabannya jangan ditunda')
 cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
 jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
 # 3. hook
 hk = [q for a in S[1:3] for q in popup(a, 'belah')]; cek(hk and hk[0].get('poster') and hk[0].get('masuk') == 'lingkaran', 'hook harus belah + poster hidup, masuk lingkaran')
 # 3b. pembuka cepat (permintaan user 24-12-2026: "pemirsa saya suka efek langsung pas pin nancap"). Contoh lama yang sudah final: "3d": {"waktu_lama": true}
+cek(not G.get('waktu_lama') or 'wonogiri' in json.dumps(D.get('judul_video') or '').lower() + semua.lower()[:200], 'waktu_lama terpasang: itu hanya untuk Wonogiri dan mematikan pemeriksaan pin yang telat jatuh. Hapus dari blok 3d', awas=True)
 if not G.get('waktu_lama'):
     if ps: q = ps[0]['t'] + ps[0].get('kecil', 1.6); cek(q <= 1.15, f"poster penuh sampai detik {q:.2f}, maksimal ±1 detik (kecil = 1,7)")
     JT = sorted(g['t'] for g in a0.get('gumpalan') or []); cek(JT and JT[0] <= 2, f"pin pertama baru menancap di detik {JT[0] if JT else '-'}, paling lambat detik 2")
@@ -65,7 +66,7 @@ for a, f in kartu:
         if '24 jam' in t: cek(any('24 jam' in v for v in (x['jam'] or {}).values()), f"{f['nama']}: 24 jam tidak ada di fakta")
     if x.get('perkiraan'): cek(any('perkiraan' in b['teks'].lower() for b in f.get('baris') or []), f"{f['nama']}: titiknya perkiraan, harus ditulis di kartu")
 if KAL and FK:
-    LY = {k: v for x in FK for k, v in x['layar'].items()}; cek(all(LY.values()), 'fakta.json: ada tulisan layar tanpa sumber')
+    LY = {k: v for x in FK for k, v in (x.get('layar') or {}).items()}; cek(all(LY.values()), 'fakta.json: ada tulisan layar tanpa sumber')
     TL = [b['teks'] for _, f in kartu for b in f.get('baris') or []] + [t for q in papan for t in (q['nama'], q.get('kanan'), q.get('kanan_kecil')) if t] + [q['teks'] for a in S for q in a.get('pil') or []] + [p['teks'].replace('|', ' ') for a in S for p in popup(a, 'stiker')]
     for t in TL: cek(not re.search(r'\d|Jan|Feb|Mar|Apr|Jun|Nov|Des|PANEN', t) or t in LY, f'tulisan layar "{t}" belum ada sumbernya di fakta.json')
     for q in papan: cek('Rp' not in (q.get('kanan') or '') or re.search(r'20[12]\d', q.get('kanan_kecil') or ''), f"papan {q['nama']}: harga tanpa tahun")
@@ -94,7 +95,7 @@ for i, x in enumerate(SK):
 # 5d. stiker tidak boleh menutup pil (pil di tengah, y ±1300): di situ biasanya ada nama tempat atau tahun harganya
 for a in S:
     for p in popup(a, 'stiker'):
-        if p.get('penanda') or not 1185 <= p.get('y', 0) <= 1450 or abs(p.get('x', 540) - 540) > 420: continue
+        if p.get('penanda') or p.get('y', 0) + tinggi(p) / 2 <= 1265 or p.get('y', 0) - tinggi(p) / 2 >= 1338 or abs(p.get('x', 540) - 540) > 420: continue
         for i, q in enumerate(a.get('pil') or []):
             habis = a['pil'][i + 1]['t'] if i + 1 < len(a['pil']) else a['t0'] + q['sampai'] if q.get('sampai') is not None else a['t1']; tumpuk = min(habis, p['t'] + p['durasi']) - max(q['t'], p['t'])
             cek(tumpuk < .15, f'stiker "{p["teks"]}" menutup pil "{q["teks"]}" {tumpuk:.1f} detik: pindahkan stikernya ke y 1165 atau lebih atas')
@@ -106,8 +107,9 @@ for a in S:
         tx = json.dumps(bersih(f), ensure_ascii=False); cek(not re.search(HG, tx) or re.search(TH, tx, re.I), f"kartu {f['nama']}: ada harga tanpa bulan/tahun di kartu yang sama")
     tx = json.dumps(bersih([a.get('popup'), a.get('pil')]), ensure_ascii=False); cek(not re.search(HG, tx) or re.search(TH, tx + a['vo'], re.I), f"adegan {a['i']}: ada harga tanpa tahun/musim")
 # 7. tulisan dan aturan umum
-teks = json.dumps(SB, ensure_ascii=False) + semua; ds = open(sys.argv[sys.argv.index('--deskripsi') + 1], encoding='utf-8').read() if '--deskripsi' in sys.argv else ''
-cek(not re.search(r'(?<![\d.,])(\+62|08\d{2})[\s-]?\d{3,4}[\s-]?\d{3,5}', teks + ds), 'ada nomor telepon'); cek(len(D['kredit']) <= 109, 'kredit lebih dari 109 huruf'); cek('Esri' in D['kredit'] and 'OpenStreetMap' in D['kredit'], 'kredit peta kurang'); cek('AI' in D['kredit'] or not hk, 'gambar AI belum disebut di kredit', awas=True)
+isi_teks = lambda v: [t for x in v.values() for t in isi_teks(x)] if isinstance(v, dict) else [t for x in v for t in isi_teks(x)] if isinstance(v, list) else [v] if isinstance(v, str) else []
+ds = open(sys.argv[sys.argv.index('--deskripsi') + 1], encoding='utf-8').read() if '--deskripsi' in sys.argv else ''
+cek(not re.search(r'(?<![\d.,:])(\+?62[\s.-]?8\d{1,2}|08\d{2}|\(0\d{2,3}\)|0\d{2,3}(?=[\s-]))[\s.-]?\d{3,4}[\s.-]?\d{3,5}(?!\d)', ' '.join(isi_teks([SB.get('adegan'), S, D['kredit']])) + ' ' + semua), 'ada nomor telepon di video'); cek(len(D['kredit']) <= 109, 'kredit lebih dari 109 huruf'); cek('Esri' in D['kredit'] and 'OpenStreetMap' in D['kredit'], 'kredit peta kurang'); cek('AI' in D['kredit'] or not hk, 'gambar AI belum disebut di kredit', awas=True)
 cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); KT_, AD_, DT_ = ((220, 330), (11, 15), (105, 134)) if papan else ((330 if n <= 7 else 380, 450), (14, 19), (150, 200))      # ada papan daftar = versi pendek ±2 menit
 for v, (lo, hi), t in ((kata, KT_, 'naskah {} kata'), (len(S), AD_, '{} adegan'), (round(D['T']), DT_, 'panjang {} detik')): cek(lo <= v <= hi, t.format(v) + f' ({lo}-{hi})', awas=True)
 for a in S:
@@ -117,15 +119,16 @@ from PIL import Image
 for a in S:
     for q in popup(a, 'layar'):
         if ada(q['gambar']) and not q.get('utuh'): w, h = Image.open(os.path.join(P, q['gambar'])).size; cek(min(w, h * 9 / 16) >= 600, f"{q['gambar']} terlalu kecil untuk selayar ({min(w, h * 9 / 16):.0f} px, min 600)")
-# 7b. patokan = Wonogiri dan Karanganyar saja (permintaan user 27-12-2026: aturan gaya yang ditambahkan sesudahnya dibuang karena membuat video kaku)
+# 7b. patokan = Wonogiri dan Karanganyar saja (permintaan user 26-12-2026: aturan gaya yang ditambahkan sesudahnya dibuang karena membuat video kaku)
 for a, f in kartu:      # keterbacaan: kartu tidak menimpa foto
-    for q in popup(a, 'layar'): tt = min(q['t'] + q.get('durasi', 4), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa foto {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
+    for q in [q for b in S for q in popup(b, 'layar')]: tt = min(q['t'] + q.get('durasi', 2.6), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa foto {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
     for q in a.get('foto') or []:
         if isinstance(q, dict) and q.get('t') is not None: tt = min(q['t'] + (q.get('durasi') or 3.2) + .45, f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .7, f"kartu {f['nama']} menimpa polaroid {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
 RU = sorted((r for r in PT.get('rute') or [] if r.get('titik')), key=lambda r: r.get('t', 0)); lompat = [(math.hypot((b['titik'][0][0] - a['titik'][-1][0]) * 110.3, (b['titik'][0][1] - a['titik'][-1][1]) * 110.6), b.get('t', 0)) for a, b in zip(RU, RU[1:])]
-foto_ = sum(len(popup(a, 'layar')) + sum(isinstance(q, dict) for q in a.get('foto') or []) for a in S); dk = sorted(f['durasi'] for _, f in kartu); benda = [a['i'] for a in S[2:] if popup(a, 'poster', 'belah')]; kal_ = [k for _, t in VO for k in re.split(r'(?<=[.!?])\s+', t) if k]
+foto_ = sum(len(popup(a, 'layar')) + sum(isinstance(q, dict) for q in a.get('foto') or []) for a in S); dk = sorted(f['durasi'] for _, f in kartu); benda = [a['i'] for a in S[2:] if any(q['jenis'] == 'poster' or q.get('poster') and q is not (hk or [None])[0] for q in popup(a, 'poster', 'belah'))]; kal_ = [k for _, t in VO for k in re.split(r'(?<=[.!?])\s+', t) if k]
 if not KAL and kartu:      # dua hal yang bikin user kecewa di Malang, Madiun, dan Semarang draf 1; di dua patokan tidak pernah terjadi
     for km, t in lompat: cek(km <= 3, f'garis rute terputus {km:.0f} km di detik {t:.0f}: urutkan tempatnya mengikuti jalan dan sambungkan semua ruas')
+    UJ = [t for r in RU for t in (r['titik'][0], r['titik'][-1])]; lewat = [f['nama'] for _, f in kartu for k in TT if k.startswith(f"{f.get('nomor')} · ") and min([math.hypot((u[0] - PT['penanda'][k]['lonlat'][0]) * 110.3, (u[1] - PT['penanda'][k]['lonlat'][1]) * 110.6) for u in UJ] or [99]) > .5]; cek(not lewat, f'garis rute tidak sampai ke: {", ".join(lewat)}', awas=True)
     cek(not benda, f'benda 3D di tengah video (adegan {benda}): benda cuma di poster dan hook, di tempat jualan pakai foto aslinya')
     TABEL = [('momen foto per tempat', foto_ / len(kartu), 2.0, 1.1, 1), ('kartu berfoto (%)', 100 * sum(bool(f.get('foto')) for _, f in kartu) / len(kartu), 100, 86, 0), ('lama kartu, nilai tengah (detik)', dk[len(dk) // 2], 3.2, 3.3, 1),
              ('durian runtuh (kali)', sum(len(popup(a, 'hujan')) for a in S), 3, 0, 0), ('kata per kalimat', kata / max(1, len(kal_)), 9.4, 8.4, 1), ('panjang (detik)', D['T'], 171, 122, 0)]
@@ -135,7 +138,7 @@ for a in S:
     jy = a.get('judul_y') or 400
     for q in popup(a, 'stiker'):
         if q.get('penanda'): continue
-        n = len(q['teks'].split('|')); h = sum(([float(x) for x in str(q['fs']).split('|')] * n)[:n]) * .95; tt = min(a['t1'], D['T'] - 3, q['t'] + q['durasi']) - max(a['judul_t'], q['t'])
+        h = tinggi(q); tt = min(a['t1'], D['T'] - 3, q['t'] + q['durasi']) - max(a['judul_t'], q['t'])
         if q['y'] - h / 2 < jy + 42 and q['y'] + h / 2 > jy - 55: cek(tt <= .12, f"adegan {a['i']}: stiker \"{q['teks']}\" menimpa judul \"{a['judul']}\" {tt:.1f} detik: selesaikan stikernya sebelum judul muncul, atau taruh di y 560")
 # 8. penutup
 z = S[-1]; cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
@@ -146,5 +149,6 @@ if ds:
     cek(all(re.search(rf'\b{i}\. ', ds) for i in range(1, n + 1)), 'deskripsi tidak memuat semua titik'); cek(re.search(r'\d+ \w+ 20\d\d', ds), 'deskripsi tanpa tanggal data')
     for a, f in kartu:
         if f.get('rating'): cek(f"{f['rating']:.1f}".replace('.', ',') in ds, f"rating {f['nama']} tidak ada di deskripsi")
+if KAL: print('GAYA 12 Jelajah Fakta (jenis_isi kalender): rute, benda 3D, dan foto lapak TIDAK diperiksa. Untuk daftar tempat, hapus jenis_isi.')
 if not KAL and kartu: print('PATOKAN'.ljust(34) + 'video ini'.rjust(10) + 'Wonogiri'.rjust(10) + 'Karanganyar'.rjust(13)); [print(t.ljust(34) + ''.join(f'{v:.{d}f}'.rjust(w) for v, w in ((x, 10), (w_, 10), (k_, 13)))) for t, x, w_, k_, d in TABEL]; print('(pembanding, bukan syarat; Karanganyar = versi pendek)')
 print(f"LOLOS {N['ok']} pemeriksaan"); [print('AWAS  ', t) for t in AWAS]; [print('SALAH ', t) for t in SALAH]; print('HASIL:', 'BOLEH RENDER' if not SALAH else f'{len(SALAH)} SALAH, BETULKAN DULU'); sys.exit(1 if SALAH else 0)
