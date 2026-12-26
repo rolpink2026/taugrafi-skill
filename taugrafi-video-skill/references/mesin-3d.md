@@ -257,6 +257,9 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - `layar` 2–4 detik, lalu kartu `info`; jangan dua efek besar bersamaan.
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
+- **`susun`: kartu foto/video bertumpuk** (contoh: `contoh/semarang_durian/`). `isi` = 1–2 kartu: `{"gambar" atau "video", "masuk": "penuh" | "impak", "pemicu", "x", "y", "w", "h", "rot", "judul", "kredit", "fokus", "zoom"}`. `penuh` = selayar dulu selama `kecil` detik lalu mengecil jadi kartu; `impak` = menghantam masuk. Kartu rating muncul **sesudah** `durasi`-nya habis.
+- **Memutar video kiriman user**: `python3 alat/lembar.py --video <video.mp4> foto/vid_x.jpg --dari 9.5 --lama 3.2` menulis lembar bingkai + `vid_x.json`; isi json itu dipasang di `"video"`. Video Google Maps biasanya 360×640: tajam di kartu lebar ≤ 640 px, buram kalau selayar.
+- **Lingkaran petir** untuk pembuka: `belah` + `"masuk": "lingkaran", "cincin": true, "dari": <nama pin>, "buka": 0.7`; kameranya harus menukik menerus ke pin itu, jangan melompat.
 - `kilat` (Jelajah Popup; untuk Jelajah Menyala lihat resepnya, 11 baris muat): maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
 - **Intro cuplikan:** kalau ada potongan yang lebih menarik dari pembukanya (mis. pin ikhtisar berjatuhan), ulang di depan video, ±6 detik: `intro_cuplikan.py` (bagian di bawah). Jangan salin mentah, suaranya akan mulai di tengah kalimat.
 - `kredit` maks 109 huruf (satu baris); lebih dari itu ujungnya terpotong dan `siapkan3d.py` memberi peringatan. Dahulukan Esri & OpenStreetMap; sumber berita taruh di deskripsi IG.

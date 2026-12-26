@@ -9,6 +9,7 @@
 //  kilat     papan daftar cepat: baris tempat menancap satu per satu (nama, bintang, jam), dikelompokkan warna
 //  stiker    ledakan komik berisi teks pendek
 //  hujan     durian berjatuhan dan memantul
+//  susun     kartu foto/video bertumpuk: foto selayar mengecil jadi kartu, kartu berikutnya menghantam masuk (video = lembar bingkai dari lembar.py --video)
 //  poster    judul pembuka raksasa huruf kartun 3D (komik.js), lalu mengecil dan peta mengambil alih
 import { FotoHidup } from './fotohidup.js';
 import { muatKomik, stikerKomik, poster } from './komik.js';
@@ -67,7 +68,7 @@ export class Popup {
     const muat = async f => { if (!f || this.img[f]) return; try { this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob()); } catch (e) { console.log('[sangar] foto popup gagal ' + f); }
       if (this.D.gaya?.foto_hidup) { const r = await fetch(this.base + f.replace(/\.\w+$/, '.dalam.png')); if (r.ok) { this.dalam[f] = await createImageBitmap(await r.blob()); this.hidup ||= new FotoHidup(); } } };
     for (const a of this.D.adegan) for (const p of a.popup || []) {
-      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) await muat(q.gambar); for (const q of [...(p.gambar_isi || []), ...(p.poster?.gambar_isi || [])]) await muat(q.gambar);
+      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) { await muat(q.gambar); if (q.video) await muat(q.video.lembar); } for (const q of [...(p.gambar_isi || []), ...(p.poster?.gambar_isi || [])]) await muat(q.gambar);
     }
     this.awal = this.L.some(p => (p.jenis === 'belah' || p.jenis === 'poster') && p.t < 0.6);   // video dibuka foto: jangan mulai dari hitam
   }
@@ -76,7 +77,7 @@ export class Popup {
   bawah(g, t, F) {
     let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
     if (gl > 0) { g.save(); g.globalAlpha = gl; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.restore(); }   // peta digelapkan, judul & pil tetap terang
-    for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'belah') this.belah(g, t, p);
+    for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'susun') this.susun(g, t, F, p); for (const p of this.L) if (p.jenis === 'belah') { this.belah(g, t, p, F); if (p.cincin) this.cincin(g, t, p, F); }
     for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
   }
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
@@ -88,8 +89,9 @@ export class Popup {
   kanvasPoster(p, t) {      // belah + poster: gambar yang terbelah = poster hidup (komik.js), bukan foto
     const c = this.kp ||= Object.assign(document.createElement('canvas'), { width: W, height: H }), q = c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, W, H); poster(q, t, { kecil: 99, durasi: 99, sinar_alfa: 1, ...p.poster, t: p.t }, this.img); return c;
   }
-  belah(g, t, p) {
-    const ti = p.iris ?? 0.8, lt = t - p.t, img = p.poster && lt >= 0 && lt <= ti + 1.0 ? this.kanvasPoster(p, t) : this.img[p.gambar]; if (!img || lt < 0 || lt > ti + 1.0) return; const buka = p.masuk === 'lingkaran' && lt < 0.45; if (buka) { g.save(); g.beginPath(); g.arc(W / 2, H / 2, 1120 * E.inOutCubic(lt / 0.45), 0, 7); g.clip(); }
+  titikBuka(p, F) { return (p.dari && this.pin(F, p.dari)) || { x: W / 2, y: H / 2 }; }
+  belah(g, t, p, F) {
+    const ti = p.iris ?? 0.8, lt = t - p.t, img = p.poster && lt >= 0 && lt <= ti + 1.0 ? this.kanvasPoster(p, t) : this.img[p.gambar]; if (!img || lt < 0 || lt > ti + 1.0) return; const lb = p.buka ?? 0.45, buka = p.masuk === 'lingkaran' && lt < lb; if (buka) { const k = E.inOutCubic(lt / lb), q = p.dari ? this.titikBuka(p, F) : null; g.save(); g.beginPath(); if (q) g.arc(q.x, q.y, 2250 * k, 0, 7); else g.arc(W / 2, H / 2, 1120 * k, 0, 7); g.clip(); }
     const a = (p.sudut ?? -28) * Math.PI / 180, out = E.inCubic(clamp((lt - ti - 0.1) / 0.75)), cx = W / 2, cy = H * (p.tengah ?? 0.46);
     const nx = -Math.sin(a), ny = Math.cos(a), zoom = (p.poster ? 1.0 + 0.015 * lt : (p.zoom ?? 1.08) + 0.10 * lt) + 0.05 * Math.exp(-Math.max(0, lt - ti) * 9) * (lt > ti ? 1 : 0);
     const getar = lt > ti - 0.04 && lt < ti + 0.28 ? 14 * (1 - (lt - ti) / 0.28) * Math.sin(lt * 95) : 0;
@@ -117,6 +119,55 @@ export class Popup {
       g.beginPath(); g.moveTo(-z * 0.5, z * 0.5); g.lineTo(0, -z); g.lineTo(z * 0.5, z * 0.5); g.closePath(); g.fill(); g.restore();
     }
     if (buka) g.restore();
+  }
+
+  // cincin petir di tepi lingkaran pembuka (opsional: belah + "cincin": true, "dari": penanda, "buka": detik)
+  cincin(g, t, p, F) {
+    const lt = t - p.t, lb = p.buka ?? 0.45, pra = 0.5; if (lt < -pra || lt > lb + 0.25) return; const q = this.titikBuka(p, F), n = Math.floor(t * 24);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round';
+    const petir = (r, tebal, kasar, al, col, bibit) => { g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = tebal; g.beginPath(); for (let i = 0; i <= 90; i++) { const j = i % 90, a = j / 90 * Math.PI * 2, x = r + (hash(j * 5.7 + n * 13.1 + bibit) - 0.5) * kasar; g[i ? 'lineTo' : 'moveTo'](q.x + Math.cos(a) * x, q.y + Math.sin(a) * x); } g.stroke(); };
+    if (lt < 0) {      // mengumpulkan tenaga di pin: cincin menyusut, kilat menyambar dari atas
+      const u = 1 + lt / pra, r = 330 * (1 - E.inCubic(u)) + 26; g.shadowColor = '#7fb0ff'; g.shadowBlur = 40; petir(r, 10 * u + 2, 30, 0.9 * u, '#cfe0ff', 1);
+      const gr = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, 260); gr.addColorStop(0, `rgba(220,232,255,${0.75 * u * u})`); gr.addColorStop(1, 'rgba(120,160,255,0)'); g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(q.x - 260, q.y - 260, 520, 520);
+      if (u > 0.45) { g.globalAlpha = 0.95; g.strokeStyle = '#ffffff'; g.lineWidth = 9; g.beginPath(); for (let i = 0; i <= 12; i++) g[i ? 'lineTo' : 'moveTo'](q.x + (i < 12 ? (hash(i * 3.3 + n) - 0.5) * 150 * (1 - i / 14) : 0), (q.y + 20) * i / 12 - 20); g.stroke(); g.lineWidth = 26; g.globalAlpha = 0.28; g.strokeStyle = '#8fb6ff'; g.stroke(); }
+    } else {
+      const r = 2250 * E.inOutCubic(clamp(lt / lb)), al = 1 - clamp((lt - lb) / 0.25); g.shadowColor = '#6fa4ff'; g.shadowBlur = 60; petir(r, 46, 60, 0.45 * al, '#5f8dff', 2); petir(r, 16, 44, 0.95 * al, '#ffffff', 3); petir(r + 46, 6, 70, 0.7 * al, '#ffe27a', 4);
+      g.shadowBlur = 0; for (let i = 0; i < 40; i++) { const a = hash(i * 2.3) * Math.PI * 2, rr2 = r + 30 + 190 * hash(i * 6.1) * clamp(lt / lb), z = 5 + 9 * hash(i * 4.7); g.globalAlpha = al * 0.9; g.fillStyle = i % 3 ? '#ffffff' : '#ffe27a'; g.beginPath(); g.arc(q.x + Math.cos(a) * rr2, q.y + Math.sin(a) * rr2, z, 0, 7); g.fill(); }
+      g.globalAlpha = 0.55 * Math.exp(-lt * 9); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+    }
+    g.restore();
+  }
+
+  // ------------------------------------------------------------ kartu foto/video bertumpuk
+  sumberGambar(q, lt, d) {      // -> [gambar, sx, sy, sw, sh]: bingkai video, foto hidup, atau foto biasa
+    if (q.video) { const v = q.video, im = this.img[v.lembar]; if (!im) return null; const w = im.width / v.kolom, h = im.height / v.baris; let i = Math.floor(Math.max(0, lt) * v.fps); const m = 2 * v.n - 2; i %= m; if (i >= v.n) i = m - i; return [im, (i % v.kolom) * w, Math.floor(i / v.kolom) * h, w, h]; }
+    const im = this.img[q.gambar]; if (!im) return null; if (this.dalam[q.gambar]) return [this.hidup.gambar(im, this.dalam[q.gambar], clamp(lt / d), 1.04 + 0.1 * clamp(lt / d), q.fokus || [0.5, 0.5], q.gerak, q.kuat ?? 1, 0), 0, 0, W, H]; return [im, 0, 0, im.width, im.height];
+  }
+  susun(g, t, F, p) {
+    const d = p.durasi ?? 4, akhir = p.t + d; if (t < p.t || t > akhir) return; const lout = 0.38, ko = E.inCubic(clamp((t - akhir + lout) / lout));
+    p.isi.forEach((q, i) => {
+      const lt = t - q.t; if (lt < 0) return; const S = this.sumberGambar(q, lt, akhir - q.t); if (!S) return; const penuhkah = q.masuk === 'penuh', kk = penuhkah ? E.inOutCubic(clamp((lt - (q.kecil ?? 1.6)) / 0.5)) : 1;
+      const b = q.judul ? 84 : 16, w = lerp(W, q.w ?? 520, kk), h = lerp(H, q.h ?? 680, kk), tepi = 16 * kk, bw = lerp(0, b, kk); let x = lerp(W / 2, q.x ?? W / 2, kk), y = lerp(H / 2, q.y ?? 860, kk), rot = (q.rot ?? 0) * kk, sk = 1, al = 1;
+      if (penuhkah && kk > 0.98) { const u = lt - (q.kecil ?? 1.6) - 0.5; sk = 1 + 0.05 * Math.exp(-u * 8) * Math.sin(u * 24); }
+      if (!penuhkah) { const u = lt - 0.2; sk = u < 0 ? lerp(2.5, 1, E.inCubic(clamp(lt / 0.2))) : 1 + 0.075 * Math.exp(-u * 9) * Math.sin(u * 32); al = clamp(lt / 0.1); rot += u < 0 ? 0.22 * (1 - lt / 0.2) : 0; }
+      for (const o of p.isi) if (o !== q && o.masuk !== 'penuh') { const u = t - o.t - 0.2; if (u > 0 && o.t > q.t) { const e = Math.exp(-u * 7); x += Math.sign(x - (o.x ?? W / 2) || -1) * 34 * e; rot += 0.03 * e * Math.sin(u * 26); } }      // kartu lama terdorong hantaman
+      y += kk * 5 * Math.sin(t * 1.7 + i * 2); const s = Math.sign((q.x ?? W / 2) - W / 2) || (i % 2 ? 1 : -1); x += s * 1150 * ko; rot += s * 0.35 * ko;
+      g.save();
+      if (penuhkah && lt < 0.5) { const o = this.pin(F, p.penanda) || { x: W / 2, y: 860 }, k = E.inOutCubic(lt / 0.5); g.beginPath(); g.arc(lerp(o.x, W / 2, k), lerp(o.y, H / 2, k), 26 + 2224 * k, 0, 7); g.clip(); }
+      g.translate(x, y); g.rotate(rot); g.scale(sk, sk); g.globalAlpha = al;
+      if (kk > 0) { g.shadowColor = `rgba(0,0,0,${0.6 * kk})`; g.shadowBlur = 46; g.shadowOffsetY = 20; rr(g, -w / 2, -h / 2, w, h, 26 * kk); g.fillStyle = '#fffdf7'; g.fill(); g.shadowColor = 'transparent'; }
+      const iw = w - 2 * tepi, ih = h - tepi - bw, ix = -w / 2 + tepi, iy = -h / 2 + tepi; g.save(); rr(g, ix, iy, iw, ih, 16 * kk + 0.01); g.clip();
+      const [im, sx, sy, sw, sh] = S, fk = q.fokus || [0.5, 0.5], car = iw / ih, z = q.zoom ?? (q.video ? 1.02 : 1); let cw = sw, ch = sh; if (sw / sh > car) cw = sh * car; else ch = sw / car; cw /= z; ch /= z; const f2 = this.dalam[q.gambar] ? [0.5, fk[1]] : fk;
+      g.imageSmoothingQuality = 'high'; g.drawImage(im, sx + clamp(sw * f2[0] - cw / 2, 0, sw - cw), sy + clamp(sh * f2[1] - ch / 2, 0, sh - ch), cw, ch, ix, iy, iw, ih);
+      if (kk < 1) { const v = g.createLinearGradient(0, iy + ih * 0.55, 0, iy + ih); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${0.62 * (1 - kk)})`); g.fillStyle = v; g.fillRect(ix, iy, iw, ih); const v2 = g.createLinearGradient(0, iy, 0, iy + ih * 0.32); v2.addColorStop(0, `rgba(0,0,0,${0.48 * (1 - kk)})`); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(ix, iy, iw, ih); }
+      const kl = penuhkah ? 0 : Math.exp(-Math.max(0, lt - 0.2) * 10) * (lt > 0.18 ? 0.75 : 0); if (kl > 0.01) { g.fillStyle = `rgba(255,255,255,${kl})`; g.fillRect(ix, iy, iw, ih); } g.restore();
+      if (q.judul && kk > 0.6) { g.globalAlpha = al * clamp((kk - 0.6) / 0.4); g.fillStyle = '#1d1a14'; g.textAlign = 'center'; g.textBaseline = 'middle'; pas(g, q.judul, w - 44, q.fs ?? 40); g.fillText(q.judul, 0, h / 2 - (q.kredit ? 52 : 42)); if (q.kredit) { g.fillStyle = '#7b7468'; pas(g, q.kredit, w - 50, 19, '"TG Semi"', 12); g.fillText(q.kredit, 0, h / 2 - 20); } }
+      g.restore();
+      const u = lt - 0.18; if (!penuhkah && u > 0 && u < 0.6) {      // hantaman: cincin dan debu
+        const cx = q.x ?? W / 2, cy = q.y ?? 860, a2 = 1 - u / 0.6; g.save(); g.globalAlpha = a2; g.strokeStyle = '#ffffff'; g.lineWidth = 16 * a2 + 1; rr(g, cx - w / 2 - 170 * E.outCubic(u / 0.6), cy - h / 2 - 170 * E.outCubic(u / 0.6), w + 340 * E.outCubic(u / 0.6), h + 340 * E.outCubic(u / 0.6), 60); g.stroke();
+        for (let j = 0; j < 26; j++) { const a = j / 26 * Math.PI * 2 + hash(j) * 0.3, r0 = 0.5 * Math.min(w, h) + 60 + 420 * hash(j * 3.7) * E.outCubic(u / 0.6); g.fillStyle = j % 2 ? '#fff6d8' : warna(q.warna || 'emas'); g.beginPath(); g.arc(cx + Math.cos(a) * r0 * w / h * 1.25, cy + Math.sin(a) * r0 * 1.1, 5 + 9 * hash(j * 9.1) * a2, 0, 7); g.fill(); } g.restore();
+      }
+    });
   }
 
   // ------------------------------------------------------------ foto selayar dari/ke pin
@@ -295,8 +346,9 @@ export class Popup {
   suara() {
     const L = []; for (const p of this.L) {
       const a = (t, j, v = 1) => L.push([t, j, v]), d = p.durasi;
-      if (p.jenis === 'belah') { a(p.t + (p.iris ?? 0.8) - 0.12, 'sabet', 1); a(p.t + (p.iris ?? 0.8) + 0.02, 'krek', 1); for (const q of p.poster?.gambar_isi || []) for (const v of q.ketuk || []) a(p.t + v, 'dug', 1); for (const b of p.poster?.baris || []) { a(p.t + (b.tunda ?? 0.12) + 0.05, 'pop', 1); a(p.t + (b.tunda ?? 0.12) + 0.08, 'dug', 0.6); } }
+      if (p.jenis === 'belah') { if (p.cincin) { a(p.t - 0.45, 'whoosh', 0.8); a(p.t, 'hantam', 1); a(p.t + 0.06, 'sabet', 0.8); } a(p.t + (p.iris ?? 0.8) - 0.12, 'sabet', 1); a(p.t + (p.iris ?? 0.8) + 0.02, 'krek', 1); for (const q of p.poster?.gambar_isi || []) for (const v of q.ketuk || []) a(p.t + v, 'dug', 1); for (const b of p.poster?.baris || []) { a(p.t + (b.tunda ?? 0.12) + 0.05, 'pop', 1); a(p.t + (b.tunda ?? 0.12) + 0.08, 'dug', 0.6); } }
       else if (p.jenis === 'layar') { a(p.t, 'whoosh', 0.8); a(p.t + 0.35, 'jepret', 0.8); a(p.t + (d ?? 2.6) - 0.42, 'kibas', 0.7); }
+      else if (p.jenis === 'susun') { for (const q of p.isi) if (q.masuk === 'penuh') { a(q.t, 'whoosh', 0.8); a(q.t + 0.35, 'jepret', 0.8); a(q.t + (q.kecil ?? 1.6), 'kibas', 0.8); a(q.t + (q.kecil ?? 1.6) + 0.45, 'pop', 0.7); } else { a(q.t, 'whoosh', 0.6); a(q.t + 0.18, 'hantam', 0.8); a(q.t + 0.24, 'jepret', 0.5); } a(p.t + (d ?? 4) - 0.38, 'kibas', 0.7); }
       else if (p.jenis === 'gelembung') { a(p.t, 'pop', 0.8); }
       else if (p.jenis === 'duel') { a(p.t, 'whoosh', 0.9); a(p.t + 0.36, 'hantam', 1); for (const q of [p.kiri, p.kanan]) if (q.t != null) a(q.t, 'pop', 0.8); a(p.t + (d ?? 5), 'kibas', 0.7); }
       else if (p.jenis === 'lotre') { a(p.t, 'klik', 1); a(p.t + 0.1, 'gulir', 0.8); (p.hasil || [1, 1, 1]).forEach((r, i) => { const h = p.t + (p.henti?.[i] ?? 1.1 + i * 0.5); a(h, 'dug', 0.8); a(h + 0.04, r === 'ANYEP' ? 'klik' : 'ding', 0.8); }); }

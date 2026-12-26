@@ -1,6 +1,6 @@
 """Foto tiap tempat untuk video Semarang gaya Wonogiri: foto + bingkai video kiriman user (nomor telepon dan cap kamera dipotong). kvenv/bin/python -I siapfoto.py"""
 import cv2, numpy as np, subprocess
-B='/tmp/claude-0/s/929158380875/scratchpad/'; D=B+'semarang/kiriman/'; O=B+'semarang_v3/foto/'
+B='/tmp/claude-0/s/929158380875/scratchpad/'; D=B+'semarang/kiriman/'; O=B+'semarang_v4/foto/'
 f=lambda t,n:f'{D}{t}/{t} - Foto {n:02d}.jpg'
 def v(t,n,d):
     r=subprocess.run(['ffmpeg','-v','error','-ss',str(d),'-i',f'{D}{t}/{t} - Video {n:02d}.mp4','-frames:v','1','-f','image2pipe','-c:v','png','-'],capture_output=True).stdout; return cv2.imdecode(np.frombuffer(r,np.uint8),cv2.IMREAD_COLOR)
@@ -17,4 +17,8 @@ for n,q,(x0,y0,x1,y1),g,j,W in A:
 N=[a[0] for a in A]; L=np.zeros((2*400,7*300,3),'uint8')
 for i,n in enumerate(N):
     q=cv2.imread(f'{O}{n}.jpg'); k=min(294/q.shape[1],370/q.shape[0]); q=cv2.resize(q,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); r,c=divmod(i,7); L[r*400+24:r*400+24+q.shape[0],c*300:c*300+q.shape[1]]=q; cv2.putText(L,n,(c*300+4,r*400+17),cv2.FONT_HERSHEY_SIMPLEX,.55,(255,255,255),1)
-cv2.imwrite(B+'semarang_v3/qa/foto.jpg',L)
+cv2.imwrite(B+'semarang_v4/qa/foto.jpg',L)
+
+# potongan video (draf 3), masing-masing: lembar.py --video <berkas> foto/vid_<nama>.jpg --dari <a> --lama <b>
+# pemes Pasar Durian 01 (4.6, 2.8) | rtpilih Pak RT 02 (16.6, 3.6) | gre Grebek 01 (2.9, 3.6) | sar Sarkoni 02 (4.0, 3.4)
+# surmotor Surga 01 (1.45, 2.8) | surbuka Surga 03 (4.4, 2.2) | muh Muhibin 01 (0.2, 3.4) | gar Gardenida 02 (2.6, 3.2)

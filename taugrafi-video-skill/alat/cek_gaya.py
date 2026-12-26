@@ -114,6 +114,7 @@ cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); KT_, AD_, DT
 for v, (lo, hi), t in ((kata, KT_, 'naskah {} kata'), (len(S), AD_, '{} adegan'), (round(D['T']), DT_, 'panjang {} detik')): cek(lo <= v <= hi, t.format(v) + f' ({lo}-{hi})', awas=True)
 for a in S:
     for q in popup(a, 'stiker'): cek(q['durasi'] >= .75, f"adegan {a['i']}: stiker {q['teks']} hanya {q['durasi']:.1f} detik"); cek(q['teks'].upper() == q['teks'], f"stiker {q['teks']} harus huruf besar")
+    for q in [x for p in popup(a, 'susun') for x in p['isi']]: g = q.get('gambar') or q['video']['lembar']; cek(ada(g), f'{g} tidak ada'); cek(q.get('kredit'), f'kartu foto/video {g} tanpa kredit')
     for q in popup(a, 'layar'): cek(ada(q['gambar']), f"{q['gambar']} tidak ada"); cek(q.get('kredit'), f"foto {q['gambar']} tanpa kredit")
 from PIL import Image
 for a in S:
@@ -122,16 +123,17 @@ for a in S:
 # 7b. patokan = Wonogiri dan Karanganyar saja (permintaan user 26-12-2026: aturan gaya yang ditambahkan sesudahnya dibuang karena membuat video kaku)
 for a, f in kartu:      # keterbacaan: kartu tidak menimpa foto
     for q in [q for b in S for q in popup(b, 'layar')]: tt = min(q['t'] + q.get('durasi', 2.6), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa foto {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
+    for q in [q for b in S for q in popup(b, 'susun')]: tt = min(q['t'] + q.get('durasi', 4), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa kartu foto/video ({tt:.1f} detik): munculkan bergantian")
     for q in a.get('foto') or []:
         if isinstance(q, dict) and q.get('t') is not None: tt = min(q['t'] + (q.get('durasi') or 3.2) + .45, f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .7, f"kartu {f['nama']} menimpa polaroid {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
 RU = sorted((r for r in PT.get('rute') or [] if r.get('titik')), key=lambda r: r.get('t', 0)); lompat = [(math.hypot((b['titik'][0][0] - a['titik'][-1][0]) * 110.3, (b['titik'][0][1] - a['titik'][-1][1]) * 110.6), b.get('t', 0)) for a, b in zip(RU, RU[1:])]
-foto_ = sum(len(popup(a, 'layar')) + sum(isinstance(q, dict) for q in a.get('foto') or []) for a in S); dk = sorted(f['durasi'] for _, f in kartu); benda = [a['i'] for a in S[2:] if any(q['jenis'] == 'poster' or q.get('poster') and q is not (hk or [None])[0] for q in popup(a, 'poster', 'belah'))]; kal_ = [k for _, t in VO for k in re.split(r'(?<=[.!?])\s+', t) if k]
+foto_ = sum(len(popup(a, 'layar')) + sum(len(q['isi']) for q in popup(a, 'susun')) + sum(isinstance(q, dict) for q in a.get('foto') or []) for a in S); dk = sorted(f['durasi'] for _, f in kartu); benda = [a['i'] for a in S[2:] if any(q['jenis'] == 'poster' or q.get('poster') and q is not (hk or [None])[0] for q in popup(a, 'poster', 'belah'))]; kal_ = [k for _, t in VO for k in re.split(r'(?<=[.!?])\s+', t) if k]
 if not KAL and kartu:      # dua hal yang bikin user kecewa di Malang, Madiun, dan Semarang draf 1; di dua patokan tidak pernah terjadi
     for km, t in lompat: cek(km <= 3, f'garis rute terputus {km:.0f} km di detik {t:.0f}: urutkan tempatnya mengikuti jalan dan sambungkan semua ruas')
     UJ = [t for r in RU for t in (r['titik'][0], r['titik'][-1])]; lewat = [f['nama'] for _, f in kartu for k in TT if k.startswith(f"{f.get('nomor')} · ") and min([math.hypot((u[0] - PT['penanda'][k]['lonlat'][0]) * 110.3, (u[1] - PT['penanda'][k]['lonlat'][1]) * 110.6) for u in UJ] or [99]) > .5]; cek(not lewat, f'garis rute tidak sampai ke: {", ".join(lewat)}', awas=True)
     cek(not benda, f'benda 3D di tengah video (adegan {benda}): benda cuma di poster dan hook, di tempat jualan pakai foto aslinya')
     TABEL = [('momen foto per tempat', foto_ / len(kartu), 2.0, 1.1, 1), ('kartu berfoto (%)', 100 * sum(bool(f.get('foto')) for _, f in kartu) / len(kartu), 100, 86, 0), ('lama kartu, nilai tengah (detik)', dk[len(dk) // 2], 3.2, 3.3, 1),
-             ('durian runtuh (kali)', sum(len(popup(a, 'hujan')) for a in S), 3, 0, 0), ('kata per kalimat', kata / max(1, len(kal_)), 9.4, 8.4, 1), ('panjang (detik)', D['T'], 171, 122, 0)]
+             ('potongan video diputar', sum(bool(q.get('video')) for a in S for p in popup(a, 'susun') for q in p['isi']), 0, 0, 0), ('durian runtuh (kali)', sum(len(popup(a, 'hujan')) for a in S), 3, 0, 0), ('kata per kalimat', kata / max(1, len(kal_)), 9.4, 8.4, 1), ('panjang (detik)', D['T'], 171, 122, 0)]
 # 7c. stiker tidak menimpa judul adegan (kejadian 25-12-2026: draf Semarang; semua video yang disetujui bersih)
 for a in S:
     if not a.get('judul') or a.get('judul_t') is None: continue

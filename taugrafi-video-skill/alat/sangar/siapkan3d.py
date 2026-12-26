@@ -363,7 +363,7 @@ if cfg3.get("bangunan"):
     bangunan = bangunan_osm(near, fk, cfg3)
 
 # ------------------------------------------------------------------ salah tulis yang biasanya lolos tanpa pesan
-POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul", "poster")
+POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul", "poster", "susun")
 WARNA = ("oranye", "hijau", "biru", "merah", "kuning", "ungu", "tosca", "pink", "emas", "putih")
 def periksa(x, letak):
     if isinstance(x, list): [periksa(v, letak) for v in x]

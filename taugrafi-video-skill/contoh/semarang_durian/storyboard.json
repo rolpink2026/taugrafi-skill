@@ -122,7 +122,7 @@
       },
       {
        "adegan": 8,
-       "pemicu": 9.27,
+       "pemicu": 11.5,
        "durasi": 14.66,
        "kuat": 1
       },
@@ -134,8 +134,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 4.72,
-       "durasi": 7.65,
+       "pemicu": 4.74,
+       "durasi": 7.63,
        "kuat": 1
       }
      ]
@@ -157,7 +157,7 @@
       {
        "adegan": 4,
        "pemicu": 9.89,
-       "durasi": 46.1,
+       "durasi": 50.98,
        "kuat": 1
       },
       {
@@ -168,8 +168,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 4.8,
-       "durasi": 7.57,
+       "pemicu": 4.82,
+       "durasi": 7.55,
        "kuat": 1
       }
      ]
@@ -196,8 +196,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 4.88,
-       "durasi": 7.49,
+       "pemicu": 4.9,
+       "durasi": 7.47,
        "kuat": 1
       }
      ]
@@ -230,8 +230,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 4.96,
-       "durasi": 7.41,
+       "pemicu": 4.98,
+       "durasi": 7.39,
        "kuat": 1
       }
      ]
@@ -258,8 +258,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 5.04,
-       "durasi": 7.33,
+       "pemicu": 5.06,
+       "durasi": 7.31,
        "kuat": 1
       }
      ]
@@ -292,8 +292,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 5.12,
-       "durasi": 7.25,
+       "pemicu": 5.14,
+       "durasi": 7.23,
        "kuat": 1
       }
      ]
@@ -320,8 +320,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 5.2,
-       "durasi": 7.17,
+       "pemicu": 5.22,
+       "durasi": 7.15,
        "kuat": 1
       }
      ]
@@ -348,8 +348,8 @@
       },
       {
        "adegan": 13,
-       "pemicu": 5.28,
-       "durasi": 7.09,
+       "pemicu": 5.3,
+       "durasi": 7.07,
        "kuat": 1
       }
      ]
@@ -2211,7 +2211,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 2,
-    "pemicu": 1.9000000000000001,
+    "pemicu": 1.9,
     "durasi": 2.1
    },
    {
@@ -12755,7 +12755,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 5,
-    "pemicu": 11.658,
+    "pemicu": 11.662,
     "durasi": 1.788
    },
    {
@@ -15011,7 +15011,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 6,
-    "pemicu": 10.536,
+    "pemicu": 13.183,
     "durasi": 2.452
    },
    {
@@ -21203,7 +21203,7 @@
     "naik": 0.06,
     "kepala_naik": 0.06,
     "adegan": 8,
-    "pemicu": 7.671,
+    "pemicu": 9.901,
     "durasi": 2.933
    }
   ],
@@ -21529,7 +21529,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.313,
+     "pemicu": 7.312,
      "lon": 110.3965,
      "lat": -7.032,
      "jarak_km": 62,
@@ -21565,6 +21565,9 @@
      "jenis": "belah",
      "gambar": "foto/petir_stiker.png",
      "pemicu": 1.66,
+     "cincin": true,
+     "dari": "8 · DURIAN KHOLIL",
+     "buka": 0.7,
      "masuk": "lingkaran",
      "iris": 3.8,
      "sudut": -14,
@@ -21651,17 +21654,17 @@
    "foto": [
     {
      "gambar": "foto/kholtiang.jpg",
-     "pemicu": 9.13,
+     "pemicu": 9.11,
      "judul": "PENANGKAL PETIRNYA",
      "kredit": "YEAR OF THE DURIAN · 2021",
      "y": 800,
-     "durasi": 3.36,
+     "durasi": 3.38,
      "sisi": 1
     }
    ],
    "kamera3d": [
     {
-     "pemicu": 0.45,
+     "pemicu": 0.1,
      "lon": 110.3965,
      "lat": -7.032,
      "jarak_km": 62,
@@ -21671,18 +21674,18 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 0.47,
+     "pemicu": 1.91,
      "lon": 110.325557,
      "lat": -7.092779,
-     "jarak_km": 15,
-     "miring": 38,
-     "arah": -58,
+     "jarak_km": 14,
+     "miring": 40,
+     "arah": -20,
      "off": 0.0,
-     "ease": "lin",
+     "ease": "inOutCubic",
      "fov": 58
     },
     {
-     "pemicu": 4.957,
+     "pemicu": 4.958,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 12,
@@ -21693,7 +21696,7 @@
      "fov": 58
     },
     {
-     "pemicu": 6.407,
+     "pemicu": 6.408,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.5,
@@ -21704,7 +21707,7 @@
      "fov": 60
     },
     {
-     "pemicu": 6.707,
+     "pemicu": 6.708,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -21714,7 +21717,7 @@
      "ease": "outCubic"
     },
     {
-     "pemicu": 13.728,
+     "pemicu": 13.73,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -21724,7 +21727,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 13.728,
+     "pemicu": 13.73,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -21734,7 +21737,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.85,
+     "pemicu": 13.851,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.292,
@@ -21744,7 +21747,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.971,
+     "pemicu": 13.972,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 3.074,
@@ -21754,7 +21757,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.093,
+     "pemicu": 14.094,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 4.074,
@@ -21764,7 +21767,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.214,
+     "pemicu": 14.215,
      "lon": 110.326365,
      "lat": -7.091731,
      "jarak_km": 5.301,
@@ -21774,7 +21777,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.335,
+     "pemicu": 14.337,
      "lon": 110.329202,
      "lat": -7.088048,
      "jarak_km": 6.732,
@@ -21824,8 +21827,8 @@
      "jenis": "layar",
      "gambar": "foto/pemdaging.jpg",
      "objek": "daging",
-     "pemicu": 5.69,
-     "durasi": 2.7,
+     "pemicu": 6.15,
+     "durasi": 2.6,
      "penanda": "1 · PASAR DURIAN",
      "kredit": "Foto: Google Maps · Pasar Durian Official",
      "fokus": [
@@ -21836,8 +21839,8 @@
     {
      "jenis": "stiker",
      "teks": "MELELEH!",
-     "pemicu": 6.44,
-     "durasi": 1.7,
+     "pemicu": 6.9,
+     "durasi": 1.45,
      "fs": "147",
      "x": 540,
      "y": 560,
@@ -21845,24 +21848,44 @@
      "rot": -0.05
     },
     {
-     "jenis": "stiker",
-     "teks": "BONUS|ES KRIM!",
-     "pemicu": 10.38,
-     "durasi": 1.11,
-     "fs": "70|112",
-     "x": 540,
-     "y": 560,
-     "warna": "krem|pink",
-     "rot": 0.04
+     "jenis": "susun",
+     "pemicu": 8.8,
+     "durasi": 2.74,
+     "isi": [
+      {
+       "video": {
+        "lembar": "foto/vid_pemes.jpg",
+        "kolom": 9,
+        "baris": 5,
+        "n": 39,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 8.8,
+       "judul": "FREE ICE CREAM!",
+       "kredit": "VIDEO: GOOGLE MAPS · PASAR DURIAN",
+       "x": 540,
+       "y": 860,
+       "w": 600,
+       "h": 740,
+       "rot": -0.03,
+       "fokus": [
+        0.56,
+        0.5
+       ],
+       "zoom": 1.16,
+       "warna": "pink"
+      }
+     ]
     }
    ],
    "info": [
     {
-     "pemicu": 8.54,
-     "durasi": 2.95,
+     "pemicu": 3.88,
+     "durasi": 2.22,
      "y": 940,
      "cap_y": -34,
-     "cepat": 1.6,
+     "cepat": 2.0,
      "nomor": 1,
      "warna": "ungu",
      "nama": "Pasar Durian Official",
@@ -21885,7 +21908,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.029,
+     "pemicu": 0.028,
      "lon": 110.33378,
      "lat": -7.082107,
      "jarak_km": 8.301,
@@ -21905,7 +21928,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.272,
+     "pemicu": 0.271,
      "lon": 110.34689,
      "lat": -7.065094,
      "jarak_km": 11.342,
@@ -21915,7 +21938,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.393,
+     "pemicu": 0.392,
      "lon": 110.354789,
      "lat": -7.054843,
      "jarak_km": 12.482,
@@ -21925,7 +21948,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.515,
+     "pemicu": 0.514,
      "lon": 110.363163,
      "lat": -7.043976,
      "jarak_km": 13.153,
@@ -21935,7 +21958,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.636,
+     "pemicu": 0.635,
      "lon": 110.371695,
      "lat": -7.032903,
      "jarak_km": 13.258,
@@ -21955,7 +21978,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.879,
+     "pemicu": 0.878,
      "lon": 110.387968,
      "lat": -7.011784,
      "jarak_km": 11.793,
@@ -21975,7 +21998,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.122,
+     "pemicu": 1.121,
      "lon": 110.401077,
      "lat": -6.994771,
      "jarak_km": 8.877,
@@ -21985,7 +22008,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.243,
+     "pemicu": 1.242,
      "lon": 110.405655,
      "lat": -6.988831,
      "jarak_km": 7.288,
@@ -21995,7 +22018,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.365,
+     "pemicu": 1.364,
      "lon": 110.408492,
      "lat": -6.985148,
      "jarak_km": 5.8,
@@ -22005,7 +22028,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.486,
+     "pemicu": 1.485,
      "lon": 110.4093,
      "lat": -6.9841,
      "jarak_km": 4.497,
@@ -22025,7 +22048,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.729,
+     "pemicu": 1.728,
      "lon": 110.4093,
      "lat": -6.9841,
      "jarak_km": 2.558,
@@ -22055,7 +22078,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.017,
+     "pemicu": 2.016,
      "lon": 110.40907,
      "lat": -6.98393,
      "jarak_km": 1.938,
@@ -22065,7 +22088,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.134,
+     "pemicu": 2.133,
      "lon": 110.4093,
      "lat": -6.9836,
      "jarak_km": 2.005,
@@ -22085,7 +22108,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.367,
+     "pemicu": 2.366,
      "lon": 110.41003,
      "lat": -6.98212,
      "jarak_km": 2.175,
@@ -22095,7 +22118,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.484,
+     "pemicu": 2.483,
      "lon": 110.41052,
      "lat": -6.98107,
      "jarak_km": 2.259,
@@ -22115,7 +22138,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.717,
+     "pemicu": 2.716,
      "lon": 110.41217,
      "lat": -6.97884,
      "jarak_km": 2.382,
@@ -22125,7 +22148,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.834,
+     "pemicu": 2.833,
      "lon": 110.41367,
      "lat": -6.97827,
      "jarak_km": 2.406,
@@ -22145,7 +22168,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.067,
+     "pemicu": 3.066,
      "lon": 110.41668,
      "lat": -6.97706,
      "jarak_km": 2.362,
@@ -22155,7 +22178,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.184,
+     "pemicu": 3.183,
      "lon": 110.41788,
      "lat": -6.976,
      "jarak_km": 2.297,
@@ -22175,7 +22198,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.417,
+     "pemicu": 3.416,
      "lon": 110.41985,
      "lat": -6.97399,
      "jarak_km": 2.108,
@@ -22185,7 +22208,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.534,
+     "pemicu": 3.533,
      "lon": 110.42066,
      "lat": -6.97316,
      "jarak_km": 2.001,
@@ -22205,7 +22228,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.767,
+     "pemicu": 3.766,
      "lon": 110.42181,
      "lat": -6.97197,
      "jarak_km": 1.808,
@@ -22215,7 +22238,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.884,
+     "pemicu": 3.883,
      "lon": 110.42207,
      "lat": -6.97166,
      "jarak_km": 1.738,
@@ -22235,7 +22258,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.787,
+     "pemicu": 10.786,
      "lon": 110.421858,
      "lat": -6.9716,
      "jarak_km": 1.7,
@@ -22245,7 +22268,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 10.787,
+     "pemicu": 10.786,
      "lon": 110.42207,
      "lat": -6.97154,
      "jarak_km": 1.7,
@@ -22255,7 +22278,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.905,
+     "pemicu": 10.904,
      "lon": 110.42221,
      "lat": -6.97154,
      "jarak_km": 1.791,
@@ -22265,7 +22288,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.023,
+     "pemicu": 11.022,
      "lon": 110.42272,
      "lat": -6.97128,
      "jarak_km": 1.963,
@@ -22275,7 +22298,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.14,
+     "pemicu": 11.139,
      "lon": 110.42365,
      "lat": -6.97129,
      "jarak_km": 2.195,
@@ -22285,7 +22308,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.258,
+     "pemicu": 11.257,
      "lon": 110.42488,
      "lat": -6.9712,
      "jarak_km": 2.473,
@@ -22295,7 +22318,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.376,
+     "pemicu": 11.375,
      "lon": 110.42645,
      "lat": -6.97099,
      "jarak_km": 2.778,
@@ -22305,7 +22328,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.494,
+     "pemicu": 11.493,
      "lon": 110.42824,
      "lat": -6.97055,
      "jarak_km": 3.086,
@@ -22325,7 +22348,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.729,
+     "pemicu": 11.728,
      "lon": 110.43239,
      "lat": -6.96969,
      "jarak_km": 3.574,
@@ -22335,7 +22358,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.847,
+     "pemicu": 11.846,
      "lon": 110.43468,
      "lat": -6.96979,
      "jarak_km": 3.688,
@@ -22345,7 +22368,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.965,
+     "pemicu": 11.964,
      "lon": 110.43698,
      "lat": -6.97007,
      "jarak_km": 3.688,
@@ -22362,13 +22385,13 @@
    "kartu": null,
    "radar": false,
    "judul": "KAMPUNG DURIAN PAK RT",
-   "judul_pemicu": 3.37,
+   "judul_pemicu": 3.33,
    "pil": [
     {
      "teks": "PALEBON · GAYAMSARI",
      "warna": "hijau",
-     "pemicu": 3.47,
-     "sampai": 7.86
+     "pemicu": 3.43,
+     "sampai": 7.84
     }
    ],
    "peta": {
@@ -22384,48 +22407,75 @@
    },
    "popup": [
     {
-     "jenis": "layar",
-     "gambar": "foto/rtpiramida.jpg",
-     "objek": "buah",
-     "pemicu": 1.94,
-     "durasi": 3.71,
-     "penanda": "2 · PAK RT",
-     "kredit": "Foto: Google Maps · Kampung Durian Pak RT",
-     "fokus": [
-      0.5,
-      0.45
+     "jenis": "susun",
+     "pemicu": 1.91,
+     "durasi": 9.83,
+     "isi": [
+      {
+       "gambar": "foto/rtpiramida.jpg",
+       "objek": "buah",
+       "masuk": "penuh",
+       "penanda": "2 · PAK RT",
+       "pemicu": 1.91,
+       "kecil": 3.79,
+       "x": 298,
+       "y": 840,
+       "w": 468,
+       "h": 640,
+       "rot": -0.055,
+       "judul": "PIRAMIDA DURIAN",
+       "kredit": "GOOGLE MAPS · PAK RT",
+       "fs": 36,
+       "fokus": [
+        0.5,
+        0.45
+       ]
+      },
+      {
+       "video": {
+        "lembar": "foto/vid_rtpilih.jpg",
+        "kolom": 10,
+        "baris": 5,
+        "n": 50,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 7.74,
+       "judul": "WAJIB DICOBA DULU!",
+       "kredit": "VIDEO: GOOGLE MAPS · PAK RT",
+       "x": 772,
+       "y": 890,
+       "w": 486,
+       "h": 690,
+       "rot": 0.05,
+       "fs": 37,
+       "fokus": [
+        0.5,
+        0.6
+       ],
+       "warna": "hijau"
+      }
      ]
     },
     {
      "jenis": "stiker",
      "teks": "PIRAMIDA!",
-     "pemicu": 2.69,
-     "durasi": 2.86,
+     "pemicu": 2.66,
+     "durasi": 2.89,
      "fs": "133",
      "x": 540,
      "y": 590,
      "warna": "kuning",
      "rot": -0.04
-    },
-    {
-     "jenis": "stiker",
-     "teks": "WAJIB DICOBA|DULU!",
-     "pemicu": 8.46,
-     "durasi": 3.08,
-     "fs": "63|88",
-     "x": 540,
-     "y": 548,
-     "warna": "krem|merah",
-     "rot": -0.04
     }
    ],
    "info": [
     {
-     "pemicu": 7.86,
-     "durasi": 7.91,
+     "pemicu": 11.86,
+     "durasi": 3.91,
      "y": 940,
      "cap_y": -34,
-     "cepat": 1.6,
+     "cepat": 2.2,
      "nomor": 2,
      "warna": "hijau",
      "nama": "Kampung Durian Pak RT",
@@ -22456,7 +22506,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.095,
+     "pemicu": 0.096,
      "lon": 110.43917,
      "lat": -6.97062,
      "jarak_km": 3.574,
@@ -22684,28 +22734,34 @@
    },
    "popup": [
     {
-     "jenis": "layar",
-     "gambar": "foto/gredaging.jpg",
-     "objek": "daging",
+     "jenis": "susun",
      "pemicu": 2.38,
-     "durasi": 2.35,
-     "penanda": "3 · GREBEK DUREN",
-     "kredit": "Foto: Google Maps · Grebek Duren",
-     "fokus": [
-      0.45,
-      0.5
+     "durasi": 3.45,
+     "isi": [
+      {
+       "video": {
+        "lembar": "foto/vid_gre.jpg",
+        "kolom": 10,
+        "baris": 5,
+        "n": 50,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 2.38,
+       "judul": "ADEM, ADA AC!",
+       "kredit": "VIDEO: GOOGLE MAPS · GREBEK DUREN",
+       "x": 540,
+       "y": 850,
+       "w": 640,
+       "h": 760,
+       "rot": -0.025,
+       "fokus": [
+        0.5,
+        0.3
+       ],
+       "warna": "biru"
+      }
      ]
-    },
-    {
-     "jenis": "stiker",
-     "teks": "ADEM, ADA AC!",
-     "pemicu": 4.88,
-     "durasi": 2.67,
-     "fs": "91",
-     "x": 540,
-     "y": 548,
-     "warna": "biru",
-     "rot": 0.04
     },
     {
      "jenis": "stiker",
@@ -22721,11 +22777,11 @@
    ],
    "info": [
     {
-     "pemicu": 4.83,
-     "durasi": 3.91,
+     "pemicu": 5.88,
+     "durasi": 2.91,
      "y": 940,
      "cap_y": -34,
-     "cepat": 1.6,
+     "cepat": 2.0,
      "nomor": 3,
      "warna": "biru",
      "nama": "Grebek Duren",
@@ -22742,7 +22798,7 @@
        "teks": "Ruangan ber-AC"
       }
      ],
-     "foto": "foto/grerak.jpg",
+     "foto": "foto/gredaging.jpg",
      "kredit": "GOOGLE MAPS"
     }
    ],
@@ -23059,28 +23115,58 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/sargantung.jpg",
-     "pemicu": 3.5,
-     "judul": "RAJA DURIAN",
-     "kredit": "GOOGLE MAPS · PAK SARKONI",
-     "y": 790,
-     "durasi": 1.97,
-     "sisi": -1
-    }
-   ],
    "popup": [
+    {
+     "jenis": "layar",
+     "gambar": "foto/sargantung.jpg",
+     "objek": "buah",
+     "pemicu": 3.5,
+     "durasi": 2.1,
+     "penanda": "4 · RAJA DURIAN",
+     "kredit": "Foto: Google Maps · Raja Durian Pak Sarkoni",
+     "fokus": [
+      0.5,
+      0.55
+     ],
+     "kuat": 1.35
+    },
+    {
+     "jenis": "susun",
+     "pemicu": 5.65,
+     "durasi": 3.66,
+     "isi": [
+      {
+       "video": {
+        "lembar": "foto/vid_sar.jpg",
+        "kolom": 6,
+        "baris": 8,
+        "n": 48,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 5.65,
+       "judul": "TUMPUKANNYA SEGINI!",
+       "kredit": "VIDEO: GOOGLE MAPS · PAK SARKONI",
+       "x": 540,
+       "y": 905,
+       "w": 980,
+       "h": 640,
+       "rot": -0.02,
+       "fs": 44,
+       "warna": "emas"
+      }
+     ]
+    },
     {
      "jenis": "stiker",
      "teks": "1.600+ ULASAN!",
      "pemicu": 7.8,
-     "durasi": 1.45,
-     "fs": "91",
+     "durasi": 1.36,
+     "fs": "88",
      "x": 540,
-     "y": 548,
+     "y": 515,
      "warna": "merah",
-     "rot": -0.04
+     "rot": -0.03
     },
     {
      "jenis": "hujan",
@@ -23090,35 +23176,24 @@
      "belakang": true
     },
     {
-     "jenis": "layar",
-     "gambar": "foto/sartumpuk.jpg",
-     "objek": "buah",
-     "pemicu": 9.35,
-     "durasi": 2.91,
-     "penanda": "4 · RAJA DURIAN",
-     "kredit": "Foto: Google Maps · Raja Durian Pak Sarkoni",
-     "utuh": true,
-     "latar": "peta"
-    },
-    {
      "jenis": "stiker",
      "teks": "TUNAI SAJA YA!",
-     "pemicu": 10.3,
-     "durasi": 1.91,
-     "fs": "84",
+     "pemicu": 10.26,
+     "durasi": 2.0,
+     "fs": "91",
      "x": 540,
-     "y": 1175,
+     "y": 548,
      "warna": "kuning",
      "rot": 0.03
     }
    ],
    "info": [
     {
-     "pemicu": 5.62,
-     "durasi": 3.63,
+     "pemicu": 9.38,
+     "durasi": 2.98,
      "y": 940,
      "cap_y": -34,
-     "cepat": 1.6,
+     "cepat": 1.9,
      "nomor": 4,
      "warna": "emas",
      "nama": "Raja Durian Pak Sarkoni",
@@ -23135,7 +23210,7 @@
        "teks": "Bayar tunai"
       }
      ],
-     "foto": "foto/sargantung.jpg",
+     "foto": "foto/sartumpuk.jpg",
      "kredit": "GOOGLE MAPS"
     }
    ],
@@ -23381,7 +23456,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.657,
+     "pemicu": 11.662,
      "lon": 110.386992,
      "lat": -7.074631,
      "jarak_km": 1.7,
@@ -23391,7 +23466,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 11.657,
+     "pemicu": 11.662,
      "lon": 110.38697,
      "lat": -7.07469,
      "jarak_km": 1.7,
@@ -23401,7 +23476,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.777,
+     "pemicu": 11.781,
      "lon": 110.38686,
      "lat": -7.07465,
      "jarak_km": 1.734,
@@ -23411,7 +23486,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.896,
+     "pemicu": 11.9,
      "lon": 110.38656,
      "lat": -7.07454,
      "jarak_km": 1.796,
@@ -23421,7 +23496,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.015,
+     "pemicu": 12.02,
      "lon": 110.38607,
      "lat": -7.0744,
      "jarak_km": 1.87,
@@ -23431,7 +23506,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.134,
+     "pemicu": 12.139,
      "lon": 110.38546,
      "lat": -7.07424,
      "jarak_km": 1.946,
@@ -23441,7 +23516,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.253,
+     "pemicu": 12.258,
      "lon": 110.38464,
      "lat": -7.07409,
      "jarak_km": 2.016,
@@ -23451,7 +23526,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.373,
+     "pemicu": 12.377,
      "lon": 110.38373,
      "lat": -7.0741,
      "jarak_km": 2.068,
@@ -23461,7 +23536,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.492,
+     "pemicu": 12.496,
      "lon": 110.38292,
      "lat": -7.07458,
      "jarak_km": 2.096,
@@ -23471,7 +23546,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.611,
+     "pemicu": 12.616,
      "lon": 110.38247,
      "lat": -7.07547,
      "jarak_km": 2.096,
@@ -23481,7 +23556,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.73,
+     "pemicu": 12.735,
      "lon": 110.38196,
      "lat": -7.07627,
      "jarak_km": 2.068,
@@ -23491,7 +23566,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.85,
+     "pemicu": 12.854,
      "lon": 110.38115,
      "lat": -7.07669,
      "jarak_km": 2.016,
@@ -23503,17 +23578,17 @@
    ]
   },
   {
-   "vo": "Dari raja, sekilo lagi sudah sampai surga. Surga Durian, buka dua puluh empat jam! Kata pembelinya, ada yang manis, ada yang manis pahit, persis kayak hidup.",
+   "vo": "Dari raja, sekilo lagi sudah sampai surga. Tenang, kamu masih hidup! Surga yang ini ada di Google Maps, dan bukanya dua puluh empat jam. Kata pembelinya, rasanya manis-manis pahit. Persis kayak mantan.",
    "wav": "vo/6_surga.wav",
    "kartu": null,
    "radar": false,
    "judul": "SURGA DURIAN",
-   "judul_pemicu": 2.72,
+   "judul_pemicu": 4.7,
    "pil": [
     {
      "teks": "PUNTAN, NGIJO · GUNUNGPATI",
      "warna": "emas",
-     "pemicu": 3.42
+     "pemicu": 5.3
     }
    ],
    "peta": {
@@ -23527,23 +23602,12 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/surmotor.jpg",
-     "pemicu": 2.92,
-     "judul": "SEKERANJANG PENUH",
-     "kredit": "GOOGLE MAPS · SURGA DURIAN",
-     "y": 790,
-     "durasi": 2.19,
-     "sisi": 1
-    }
-   ],
    "popup": [
     {
      "jenis": "stiker",
      "teks": "RAJA KE SURGA|CUMA 1 KM",
      "pemicu": 0.3,
-     "durasi": 2.07,
+     "durasi": 2.19,
      "fs": "70|98",
      "x": 540,
      "y": 535,
@@ -23559,23 +23623,89 @@
     },
     {
      "jenis": "stiker",
-     "teks": "MANIS? ATAU|MANIS PAHIT?",
-     "pemicu": 6.58,
-     "durasi": 4.56,
-     "fs": "56|80",
+     "teks": "TENANG,|MASIH HIDUP!",
+     "pemicu": 2.94,
+     "durasi": 1.66,
+     "fs": "102|154",
      "x": 540,
-     "y": 545,
-     "warna": "krem|oranye",
-     "rot": 0.04
+     "y": 560,
+     "warna": "krem|kuning",
+     "rot": -0.05
+    },
+    {
+     "jenis": "susun",
+     "pemicu": 9.63,
+     "durasi": 4.3,
+     "isi": [
+      {
+       "video": {
+        "lembar": "foto/vid_surmotor.jpg",
+        "kolom": 9,
+        "baris": 5,
+        "n": 39,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 9.63,
+       "judul": "SEKERANJANG PENUH",
+       "kredit": "VIDEO: GOOGLE MAPS · SURGA DURIAN",
+       "x": 300,
+       "y": 892,
+       "w": 474,
+       "h": 640,
+       "rot": -0.055,
+       "fs": 35,
+       "fokus": [
+        0.55,
+        0.3
+       ],
+       "warna": "emas"
+      },
+      {
+       "video": {
+        "lembar": "foto/vid_surbuka.jpg",
+        "kolom": 8,
+        "baris": 4,
+        "n": 31,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 11.12,
+       "judul": "MANIS-MANIS PAHIT",
+       "kredit": "VIDEO: GOOGLE MAPS · SURGA DURIAN",
+       "x": 772,
+       "y": 920,
+       "w": 482,
+       "h": 640,
+       "rot": 0.05,
+       "fs": 36,
+       "fokus": [
+        0.5,
+        0.5
+       ],
+       "warna": "oranye"
+      }
+     ]
+    },
+    {
+     "jenis": "stiker",
+     "teks": "KAYAK MANTAN!",
+     "pemicu": 12.5,
+     "durasi": 1.43,
+     "fs": "91",
+     "x": 540,
+     "y": 512,
+     "warna": "pink",
+     "rot": -0.03
     }
    ],
    "info": [
     {
-     "pemicu": 5.26,
-     "durasi": 5.93,
+     "pemicu": 5.1,
+     "durasi": 4.46,
      "y": 940,
      "cap_y": -34,
-     "cepat": 1.6,
+     "cepat": 1.8,
      "nomor": 5,
      "warna": "emas",
      "nama": "Surga Durian",
@@ -23598,7 +23728,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.112,
+     "pemicu": 0.111,
      "lon": 110.38034,
      "lat": -7.0769,
      "jarak_km": 1.946,
@@ -23638,7 +23768,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.589,
+     "pemicu": 0.588,
      "lon": 110.37889,
      "lat": -7.07687,
      "jarak_km": 1.7,
@@ -23648,7 +23778,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.536,
+     "pemicu": 13.183,
      "lon": 110.378887,
      "lat": -7.076858,
      "jarak_km": 1.7,
@@ -23658,7 +23788,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 10.536,
+     "pemicu": 13.183,
      "lon": 110.37889,
      "lat": -7.07687,
      "jarak_km": 1.7,
@@ -23668,7 +23798,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.659,
+     "pemicu": 13.306,
      "lon": 110.37912,
      "lat": -7.07691,
      "jarak_km": 1.804,
@@ -23678,7 +23808,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.781,
+     "pemicu": 13.428,
      "lon": 110.37965,
      "lat": -7.07696,
      "jarak_km": 2.004,
@@ -23688,7 +23818,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.904,
+     "pemicu": 13.551,
      "lon": 110.38058,
      "lat": -7.07677,
      "jarak_km": 2.279,
@@ -23698,7 +23828,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.027,
+     "pemicu": 13.674,
      "lon": 110.38162,
      "lat": -7.07587,
      "jarak_km": 2.618,
@@ -23708,7 +23838,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.149,
+     "pemicu": 13.796,
      "lon": 110.3831,
      "lat": -7.07521,
      "jarak_km": 3.005,
@@ -23718,7 +23848,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.272,
+     "pemicu": 13.919,
      "lon": 110.385,
      "lat": -7.07472,
      "jarak_km": 3.414,
@@ -23728,7 +23858,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.394,
+     "pemicu": 14.041,
      "lon": 110.3869,
      "lat": -7.07556,
      "jarak_km": 3.806,
@@ -23738,7 +23868,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.517,
+     "pemicu": 14.164,
      "lon": 110.38775,
      "lat": -7.07776,
      "jarak_km": 4.135,
@@ -23748,7 +23878,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.64,
+     "pemicu": 14.287,
      "lon": 110.38755,
      "lat": -7.08027,
      "jarak_km": 4.355,
@@ -23790,28 +23920,59 @@
      "gambar": "foto/muhtumpuk.jpg",
      "objek": "buah",
      "pemicu": 1.74,
-     "durasi": 3.6,
+     "durasi": 3.52,
      "penanda": "6 · PAK MUHIBIN",
      "kredit": "Foto: Google Maps · Durian Pak Muhibin",
      "utuh": true,
      "latar": "peta"
     },
     {
+     "jenis": "susun",
+     "pemicu": 5.3,
+     "durasi": 3.5,
+     "isi": [
+      {
+       "video": {
+        "lembar": "foto/vid_muh.jpg",
+        "kolom": 10,
+        "baris": 5,
+        "n": 48,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 5.3,
+       "judul": "DIBELAH, BARU KETAHUAN",
+       "kredit": "VIDEO: GOOGLE MAPS · PAK MUHIBIN",
+       "x": 540,
+       "y": 922,
+       "w": 700,
+       "h": 680,
+       "rot": 0.025,
+       "fs": 42,
+       "fokus": [
+        0.5,
+        0.42
+       ],
+       "warna": "merah"
+      }
+     ]
+    },
+    {
      "jenis": "stiker",
      "teks": "\"LAGI KOSONG\"",
-     "pemicu": 7.16,
-     "durasi": 1.59,
-     "fs": "91",
+     "pemicu": 7.2,
+     "durasi": 1.53,
+     "fs": "88",
      "x": 540,
-     "y": 548,
+     "y": 508,
      "warna": "merah",
-     "rot": -0.04
+     "rot": -0.03
     },
     {
      "jenis": "stiker",
      "teks": "TANYA HARGA DULU!",
-     "pemicu": 9.0,
-     "durasi": 3.04,
+     "pemicu": 9.18,
+     "durasi": 2.86,
      "fs": "80",
      "x": 540,
      "y": 548,
@@ -23821,11 +23982,11 @@
    ],
    "info": [
     {
-     "pemicu": 5.49,
-     "durasi": 6.6,
+     "pemicu": 8.9,
+     "durasi": 3.24,
      "y": 940,
      "cap_y": -34,
-     "cepat": 1.6,
+     "cepat": 2.0,
      "nomor": 6,
      "warna": "emas",
      "nama": "Durian Pak Muhibin",
@@ -24068,7 +24229,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.618,
+     "pemicu": 12.617,
      "lon": 110.38501,
      "lat": -7.10114,
      "jarak_km": 5.138,
@@ -24080,7 +24241,7 @@
    ]
   },
   {
-   "vo": "Mau makan di tengah kebunnya? Ke Kebun Durian Gardenida, di Plalangan. Buahnya dibungkus satu-satu di pohon, dan ada yang segede ini!",
+   "vo": "Mau makan di tengah kebunnya? Ke Kebun Durian Gardenida, di Plalangan. Buahnya dibungkus satu-satu di pohon, dan ada yang segede ini! Meluknya saja butuh dua tangan.",
    "wav": "vo/8_gardenida.wav",
    "kartu": null,
    "radar": false,
@@ -24104,24 +24265,44 @@
      }
     ]
    },
-   "foto": [
-    {
-     "gambar": "foto/garbungkus.jpg",
-     "pemicu": 4.44,
-     "judul": "DIBUNGKUS SATU-SATU",
-     "kredit": "GOOGLE MAPS · GARDENIDA",
-     "y": 800,
-     "durasi": 2.22,
-     "sisi": 1
-    }
-   ],
    "popup": [
+    {
+     "jenis": "susun",
+     "pemicu": 4.44,
+     "durasi": 2.45,
+     "isi": [
+      {
+       "video": {
+        "lembar": "foto/vid_gar.jpg",
+        "kolom": 9,
+        "baris": 5,
+        "n": 45,
+        "fps": 14
+       },
+       "masuk": "impak",
+       "pemicu": 4.44,
+       "judul": "DIBUNGKUS SATU-SATU",
+       "kredit": "VIDEO: GOOGLE MAPS · GARDENIDA",
+       "x": 540,
+       "y": 860,
+       "w": 620,
+       "h": 750,
+       "rot": 0.03,
+       "fs": 42,
+       "fokus": [
+        0.45,
+        0.55
+       ],
+       "warna": "pink"
+      }
+     ]
+    },
     {
      "jenis": "layar",
      "gambar": "foto/garbesar.jpg",
      "objek": "orang + durian",
-     "pemicu": 6.91,
-     "durasi": 1.36,
+     "pemicu": 6.99,
+     "durasi": 3.51,
      "penanda": "7 · GARDENIDA",
      "kredit": "Foto: Google Maps · Kebun Durian Gardenida",
      "fokus": [
@@ -24132,8 +24313,8 @@
     {
      "jenis": "stiker",
      "teks": "SEGEDE INI!",
-     "pemicu": 7.21,
-     "durasi": 0.96,
+     "pemicu": 7.53,
+     "durasi": 2.67,
      "fs": "126",
      "x": 540,
      "y": 985,
@@ -24170,7 +24351,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.098,
+     "pemicu": 0.097,
      "lon": 110.38326,
      "lat": -7.09897,
      "jarak_km": 5.37,
@@ -24310,7 +24491,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.671,
+     "pemicu": 9.901,
      "lon": 110.367157,
      "lat": -7.091968,
      "jarak_km": 1.7,
@@ -24320,7 +24501,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.671,
+     "pemicu": 9.901,
      "lon": 110.36728,
      "lat": -7.09196,
      "jarak_km": 1.7,
@@ -24330,7 +24511,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.793,
+     "pemicu": 10.023,
      "lon": 110.36732,
      "lat": -7.0917,
      "jarak_km": 1.8,
@@ -24340,7 +24521,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 7.915,
+     "pemicu": 10.145,
      "lon": 110.36736,
      "lat": -7.09111,
      "jarak_km": 1.993,
@@ -24350,7 +24531,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.038,
+     "pemicu": 10.267,
      "lon": 110.36725,
      "lat": -7.09019,
      "jarak_km": 2.262,
@@ -24360,7 +24541,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.16,
+     "pemicu": 10.39,
      "lon": 110.36681,
      "lat": -7.08893,
      "jarak_km": 2.604,
@@ -24370,7 +24551,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.282,
+     "pemicu": 10.512,
      "lon": 110.36534,
      "lat": -7.08835,
      "jarak_km": 3.015,
@@ -24380,7 +24561,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.404,
+     "pemicu": 10.634,
      "lon": 110.36335,
      "lat": -7.08847,
      "jarak_km": 3.483,
@@ -24390,7 +24571,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.526,
+     "pemicu": 10.756,
      "lon": 110.36115,
      "lat": -7.08913,
      "jarak_km": 3.987,
@@ -24400,7 +24581,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.649,
+     "pemicu": 10.878,
      "lon": 110.35878,
      "lat": -7.09008,
      "jarak_km": 4.495,
@@ -24410,7 +24591,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.771,
+     "pemicu": 11.001,
      "lon": 110.35622,
      "lat": -7.09104,
      "jarak_km": 4.963,
@@ -24658,7 +24839,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.659,
+     "pemicu": 14.661,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -24668,7 +24849,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 14.659,
+     "pemicu": 14.661,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -24678,7 +24859,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.782,
+     "pemicu": 14.785,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.758,
@@ -24688,7 +24869,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.906,
+     "pemicu": 14.908,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.932,
@@ -24698,7 +24879,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 15.03,
+     "pemicu": 15.032,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.239,
@@ -24708,7 +24889,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 15.153,
+     "pemicu": 15.155,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.714,
@@ -24972,7 +25153,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 4.136,
+     "pemicu": 4.137,
      "lon": 110.402,
      "lat": -7.035,
      "jarak_km": 45,
@@ -25065,8 +25246,8 @@
     {
      "teks": "TULIS DI KOMENTAR YA!",
      "warna": "oranye",
-     "pemicu": 4.12,
-     "sampai": 5.82
+     "pemicu": 4.14,
+     "sampai": 5.84
     }
    ],
    "peta": {
@@ -25079,7 +25260,7 @@
     {
      "jenis": "kipas",
      "pemicu": 0.1,
-     "durasi": 4.27,
+     "durasi": 4.29,
      "y": 880,
      "catatan": "FOTO: GOOGLE MAPS",
      "isi": [
@@ -25092,7 +25273,7 @@
         0.5,
         0.45
        ],
-       "pemicu": 0.58,
+       "pemicu": 0.56,
        "cap": "ADEM!"
       },
       {
@@ -25125,8 +25306,8 @@
      "jenis": "gelembung",
      "gambar": "foto/kholbatang.jpg",
      "penanda": "8 · DURIAN KHOLIL",
-     "pemicu": 5.62,
-     "durasi": 3.65,
+     "pemicu": 5.64,
+     "durasi": 3.63,
      "dx": -20,
      "dy": 235,
      "r": 70,
@@ -25142,8 +25323,8 @@
      "jenis": "gelembung",
      "gambar": "foto/garbesar.jpg",
      "penanda": "7 · GARDENIDA",
-     "pemicu": 5.72,
-     "durasi": 3.55,
+     "pemicu": 5.74,
+     "durasi": 3.53,
      "dx": 35,
      "dy": 260,
      "r": 70,
@@ -25159,8 +25340,8 @@
      "jenis": "gelembung",
      "gambar": "foto/muhkuning.jpg",
      "penanda": "6 · PAK MUHIBIN",
-     "pemicu": 5.82,
-     "durasi": 3.45,
+     "pemicu": 5.84,
+     "durasi": 3.43,
      "dx": 165,
      "dy": 215,
      "r": 70,
@@ -25176,8 +25357,8 @@
      "jenis": "gelembung",
      "gambar": "foto/sargantung.jpg",
      "penanda": "4 · RAJA DURIAN",
-     "pemicu": 5.92,
-     "durasi": 3.35,
+     "pemicu": 5.94,
+     "durasi": 3.33,
      "dx": 365,
      "dy": -60,
      "r": 70,
@@ -25193,8 +25374,8 @@
      "jenis": "gelembung",
      "gambar": "foto/gredaging.jpg",
      "penanda": "3 · GREBEK DUREN",
-     "pemicu": 6.02,
-     "durasi": 3.25,
+     "pemicu": 6.04,
+     "durasi": 3.23,
      "dx": -235,
      "dy": -95,
      "r": 70,
@@ -25210,8 +25391,8 @@
      "jenis": "gelembung",
      "gambar": "foto/rtpiramida.jpg",
      "penanda": "2 · PAK RT",
-     "pemicu": 6.12,
-     "durasi": 3.15,
+     "pemicu": 6.14,
+     "durasi": 3.13,
      "dx": 150,
      "dy": 150,
      "r": 70,
@@ -25237,7 +25418,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 5.32,
+     "pemicu": 5.34,
      "lon": 110.3965,
      "lat": -7.032,
      "jarak_km": 62,

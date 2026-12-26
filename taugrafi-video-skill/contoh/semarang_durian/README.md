@@ -16,3 +16,12 @@ Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-s
 - Syarat dari cek silang tetap: tahun catatan ditulis, umur pohon "diperkirakan", tidak dibilang masih berdiri.
 - Wilayah kecil, pin dibesarkan × 24,8/14,8. Nomor telepon di spanduk dipotong.
 - **Klaim yang dibetulkan**: "Pak Muhibin jujurnya kebangetan" dibuang. Pujian itu dari satu ulasan setahun lalu, sedangkan dua ulasan Desember 2026 mengeluh harganya tidak terbuka. Sekarang: "tahun lalu ... jawabnya kosong" + "harganya ditanya di depan ya". Siapa penanam pohon Kholil juga beda antar sumber (neneknya di IDN Times, kakeknya di Year of the Durian), jadi ditulis "dua generasi di atas Pak Kholil".
+
+## Draf 3 (26 Des 2026), catatan user untuk video ini
+| Kata user | Yang diubah |
+|---|---|
+| "Pak RT 10 detik cuma nampilin rating, padahal bisa dibagi 2 … full trus zoomout jadi card, lalu impact card lagi, baru ratingnya" | popup baru `susun`: foto piramida penuh, mengecil jadi kartu, kartu video menghantam, baru rating 3,9 detik |
+| "transisi di detik 8-9 mendadak" | kamera menukik menerus ke pin, petir menyambar pin, lingkaran listrik membesar dari pin (`belah` + `"cincin": true, "dari": pin, "buka": 0.7`) |
+| "Pak Sarkoni gambar pertama bagus klo full" | foto durian gantung selayar dengan gerak 3D |
+| "Surga durian perlu narasi yang gokil" | "Tenang, kamu masih hidup! Surga yang ini ada di Google Maps … manis-manis pahit. Persis kayak mantan." |
+| "gak ada video yang diputar blas" | 8 potongan video kiriman user diputar di kartu (sumbernya 360 px, jadi jangan selayar) |
