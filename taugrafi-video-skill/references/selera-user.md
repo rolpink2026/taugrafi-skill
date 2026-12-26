@@ -9,7 +9,7 @@
 4. **Penjual durian = yang jual buahnya**, bukan toko es, olahan, atau bibit.
 5. **Pembuka beda tiap video**, tidak menahan info; ajakan cukup "ikutin yuk". Isi video harus menepati pembukanya.
 6. **Suara**: draf pakai yang gratis. Final Siti atau Citra, sesudah user bilang oke, direkam sekali.
-7. **Kirim**: video ringan + penuh, thumbnail, deskripsi.
+7. **Kirim**: video ringan + penuh, thumbnail, deskripsi. Deskripsi maksimal **2.200 karakter** termasuk tagar (batas Instagram; emoji dihitung dua) dan 5 tagar, supaya satu teks muat di IG dan TikTok.
 
 ## Yang tidak disukai
 Stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
