@@ -36,6 +36,7 @@ Berkas relatif dari `alat/`; `proyek:` = berkas di folder proyek Wonogiri (`cont
 | Suara Indonesia di Cartesia (dicek 24-12-2026) | cewek: Citra, Siti, Safira, Ratna, Risa, Intan, Anisa; cowok: Galang saja. Selain Citra dan Siti, suara ceweknya bernada layanan pelanggan | daftar suara Cartesia |
 | Siti lebih pelan dari Citra dan Galang | pada speed 1,12 cuma 1,9-2,2 kata/detik dan jeda komanya 0,34-0,40 dtk. **Jangan rekam ulang**: rapatkan dengan `rakit.py` (jeda dalam kalimat > 0,20 dtk jadi 0,15; jeda antarkalimat ? 0,36, . dan ! 0,28; tempo per adegan 1,05-1,12 di `tempo.json`). Hasil 2,2-2,7 kata/detik | `contoh/karanganyar_durian/pendek/rakit.py` |
 | Waktu kata bisa salah diam-diam | whisper pernah menaruh satu kalimat penuh di detik 0 (baris Pak Narto, terjadi pada Galang dan Siti). Sesudah suara final, jalankan `ukur_kalimat.py`: mengukur per kalimat dan menampilkan kata yang beda > 0,3 dtk; `--pakai <adegan,…>` memasang hasilnya. Sesudah itu siapkan3d.py dulu, baru ulang.sh dua kali | `contoh/karanganyar_durian/pendek/ukur_kalimat.py` |
+| Dengarkan balik tiap kalimat final | transkripsi `vo/<n>_<adegan>_s<j>.wav` tanpa memberi tahu naskahnya, lalu bandingkan. Cari kata yang artinya bisa terbalik ("bukanya" terdengar "bukannya"). Betulkan dengan memotong rekaman yang ada, bukan merekam ulang | `contoh/semarang_durian/README.md` |
 
 ## Jeda dan waktu
 | Hal | Nilai | Sumber |
