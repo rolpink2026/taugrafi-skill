@@ -1,12 +1,12 @@
 {
  "sinar_warna": [
-  "#cfd8ff",
-  "#5b6fe0",
-  "#1c1f63",
-  "rgba(8,10,50,0.42)"
+  "#a6f5cd",
+  "#149a6d",
+  "#043a30",
+  "rgba(0,44,34,0.42)"
  ],
- "pusat_sinar": 1250,
- "lencana": "PAKAI PENANGKAL PETIR!",
+ "pusat_sinar": 1120,
+ "lencana": "DARI KOTA SAMPAI KEBUN!",
  "lencana_y": 262,
  "baris": [
   {
@@ -18,50 +18,42 @@
   {
    "teks": "DURIAN",
    "warna": "krem",
-   "fs": 262,
-   "y": 645
+   "fs": 250,
+   "y": 640
   },
   {
    "teks": "DI SEMARANG!",
-   "warna": "merah",
+   "warna": "biru",
    "fs": 150,
-   "y": 845
+   "y": 825
   }
  ],
  "gambar": [
   {
-   "gambar": "foto/petir_stiker.png",
-   "x": 560,
-   "y": 1290,
-   "lebar": 430,
-   "rot": 0.0
+   "gambar": "foto/durian_utuh_belah.png",
+   "x": 690,
+   "y": 1085,
+   "lebar": 600,
+   "rot": 0.03
+  },
+  {
+   "gambar": "foto/lumpia_stiker.png",
+   "x": 450,
+   "y": 1330,
+   "lebar": 800,
+   "rot": -0.03
   }
  ],
  "bulat": [],
  "stiker": [
   {
-   "teks": "JEDERRR!",
+   "teks": "BUKAN CUMA LUMPIA!",
    "warna": "kuning",
-   "fs": 92,
-   "x": 240,
-   "y": 1080,
-   "rot": -0.12
-  },
-  {
-   "teks": "POHONNYA",
-   "warna": "krem",
-   "fs": 70,
+   "fs": 120,
    "x": 540,
-   "y": 1590,
-   "rot": -0.03
-  },
-  {
-   "teks": "PERNAH KESAMBAR!",
-   "warna": "merah",
-   "fs": 92,
-   "x": 540,
-   "y": 1695,
-   "rot": -0.03
+   "y": 1600,
+   "rot": -0.03,
+   "lebar": 1000
   }
  ]
 }

@@ -2,7 +2,7 @@
 
 > **Patokan gaya 13 "Jelajah Video"** (`references/resep-jelajah-video.md`), user 26 Des 2026: "Mantabb ini josss simpan". Untuk daftar tempat tanpa video lapak, patokannya tetap `wonogiri_durian/` dan `karanganyar_durian/`.
 
-Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **FINAL suara Citra terkirim, dengan ending kartu bukti + logo asli** (26 Des 2026, 4.558 frame, 151,9 detik, −13,9 LUFS, puncak −1,5). Final pertama 147,6 detik. Draf 3 bersuara gratis 156,4 detik, draf 2 151,5 detik.
+Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **FINAL suara Citra, pembuka lumpia + ending kartu bukti** (26 Des 2026, 4.343 frame, 144,8 detik). Final kedua (pembuka petir) 151,9 detik. Final pertama 147,6 detik. Draf 3 bersuara gratis 156,4 detik, draf 2 151,5 detik.
 
 **Kenapa ada draf 2.** Draf 1 memakai 6 foto selayar, benda 3D di tengah video, dan kameranya melompat 9 km karena papan daftar ditaruh di tengah. Kata user: "foto2 di card tempat penjual duriannya kok jadi gak pernah dipakai ya? Yang Wonogiri itu paling bagus, dia lengkap", dan rutenya terputus. Draf 2 mengikuti Wonogiri:
 
@@ -37,3 +37,8 @@ Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-s
 - Dua kalimat baru direkam Citra (110 huruf), tempo ×1,05 seperti yang lain. Semua "kata pembeli" sudah dicocokkan ke data ulasan kiriman user.
 - **Ganti rekaman = ukur ulang waktu kata.** `ulang.sh` menyimpan waktu kata dari `proyek3d.json` lama untuk rekaman baru, jadi subtitle ikut suara draf. Urutannya: hapus catatan lama di `vo/_kata_simpan.json` → `siapkan3d.py` → `ukur_kalimat.py --pakai sumber` → `siapkan3d.py` → `ulang.sh`.
 - Hanya dua potongan terakhir (detik 132 ke atas) yang dirender ulang; 12 potongan sebelumnya dipakai lagi karena gambarnya sama.
+
+## Pembuka lumpia (26 Des 2026)
+- User: "klo yang durian pohonya kena petir gak mengena di saya", yang terbaik mi ayam bakso Wonogiri. Diganti lumpia (`alat/stiker/lumpia_piring.png`), sekali terbelah. Preview dua kali belah ditolak.
+- Dua kalimat pertama direkam ulang Citra (207 huruf); kalimat lain tidak disentuh.
+- **Pembuka berubah panjang tanpa merender ulang semuanya**: ujung suara hook ditambah sunyi 0,03 detik supaya semua adegan sesudahnya bergeser tepat 215 frame. Semua kunci waktunya dibandingkan otomatis dan sama, jadi hanya 17 detik pertama yang dirender; sisanya potongan lama mulai frame 725.

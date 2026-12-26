@@ -80,26 +80,26 @@ foto = lambda n: f'foto/{n}' if n.endswith('.png') else f'foto/{n}.jpg'
 def benda(n, t, sampai, x=540, y=770, lebar=600, rot=-.03, ketuk=()):      # benda 3D di atas peta (poster tanpa latar)
     return dict(jenis='poster', pemicu=round(t, 2), durasi=round(sampai - t, 2), kecil=99, sinar=False, y=960, baris=[], gambar_isi=[dict(gambar=foto(n + '_stiker.png'), x=x - 540, y=y - 960, lebar=lebar, rot=rot, tunda=.02, **({'ketuk': [round(v, 2) for v in ketuk]} if ketuk else {}))])
 # ================ 0. poster + peta menyala, pin jatuh mulai dari kampung si pohon
-a1, a2, a3 = tk('ikhtisar', 'penangkal', 3.0), tk('ikhtisar', 'serius!', 4.2), tk('ikhtisar', 'seratus', 6.0); T = l('ikhtisar')
+a1 = tk('ikhtisar', 'kebunnya', 4.2); T = l('ikhtisar')
 JP = {k: round(1.2 + .14 * i, 2) for i, k in enumerate(KU0)}
 KLP = [('kholil', 'kholbatang', -20, 235, [.6, .5]), ('gardenida', 'garbesar', 35, 260, [.5, .62]), ('muhibin', 'muhkuning', 165, 215, [.5, .5]), ('sarkoni', 'sargantung', 365, -60, [.4, .5]), ('grebek', 'gredaging', -235, -95, [.5, .45]), ('pakrt', 'rtpiramida', 150, 150, [.5, .5])]
-GB = {k: 3.3 + .18 * i for i, (k, *_) in enumerate(KLP)}
+GB = {k: 2.75 + .14 * i for i, (k, *_) in enumerate(KLP)}
 VID = lambda n: json.load(open(f'foto/vid_{n}.json'))      # potongan video kiriman user (lembar.py --video)
 def kv(n, t, judul, kr, x=540, y=870, w=560, h=700, rot=-.03, **k): return dict(video=VID(n), masuk='impak', pemicu=round(t, 2), judul=judul, kredit='VIDEO: ' + kr, x=x, y=y, w=w, h=h, rot=rot, **k)
 def susun(t, d, isi, **k): return dict(jenis='susun', pemicu=round(t, 2), durasi=round(d, 2), isi=isi, **k)
 def gel(t, akhir, jeda=0): return [dict(jenis='gelembung', gambar=foto(g), penanda=LB[k], pemicu=round((GB[k] if jeda == 0 else t + jeda * i), 2), durasi=round(akhir - (GB[k] if jeda == 0 else t + jeda * i), 2), dx=dx, dy=dy, r=70, warna=NM[k][1], nomor=KU.index(k) + 1, nama=NM[k][0], fokus=fk) for i, (k, g, dx, dy, fk) in enumerate(KLP)]
-s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=.75, label_wilayah_pemicu=99, pil=[dict(pil('CATATAN RADAR SEMARANG, 2021', 'oranye', round(a3 - .5, 2)), y=1390)], peta=peta(TENGAH, 11, *[G(LB[k], JP[k], label=False) for k in KU0]),
-  popup=[dict(jenis='poster', pemicu=-1.25, durasi=round(T + .98, 2), kecil=1.7, y=640, y_kecil=318, skala_kecil=.47, lencana='ADA PENANGKAL PETIRNYA!', baris=[dict(teks='16 TITIK', warna='oranye', fs=250), dict(teks='DURIAN', warna='krem', fs=262), dict(teks='SEMARANG!', warna='biru', fs=165)],
-      gambar_isi=[dict(gambar='foto/petir_stiker.png', x=10, y=830, lebar=425, rot=.02)])] + gel(0, T - .1)
-      + [stiker('PAKAI PENANGKAL|PETIR?!', a1 - .1, T - a1 - .1, penanda=LB['kholil'], x=195, y=-190, fs='32|48', warna='krem|merah', rot=-.03, panah=[-60, 95, -14, -34])])
+s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=.75, label_wilayah_pemicu=99, pil=[], peta=peta(TENGAH, 11, *[G(LB[k], JP[k], label=False) for k in KU0]),
+  popup=[dict(jenis='poster', pemicu=-1.25, durasi=round(T + .98, 2), kecil=1.7, y=640, y_kecil=318, skala_kecil=.47, lencana='DARI KOTA SAMPAI KEBUN!', baris=[dict(teks='16 TITIK', warna='oranye', fs=250), dict(teks='DURIAN', warna='krem', fs=262), dict(teks='SEMARANG!', warna='biru', fs=165)],
+      gambar_isi=[dict(gambar='foto/durian_utuh_belah.png', x=0, y=800, lebar=680, rot=.02)])] + gel(0, T - .1)
+      + [stiker('ADA|KEBUNNYA!', a1 - .1, T - a1 - .1, penanda=LB['gardenida'], x=-255, y=-250, fs='34|50', warna='krem|hijau', rot=-.03, panah=[-20, 80, 15, -75])])
 # ================ hook: pohon disambar petir
-h1, h2, h3, h4, h6, h5 = tk('hook', 'disambar', 2.6), tk('hook', 'separuhnya', 4.0), tk('hook', 'terbakar!', 4.6), tk('hook', 'namanya', 5.4), tk('hook', 'nih,', 8.6), tk('hook', 'ikutin', 10.4); h0 = max(0, round(h4 - 3.9, 2)); MEND = round(tt('hook', h4) + 1.15, 2)
+# pembuka lumpia (pola Wonogiri: satu gambar, satu kali terbelah tepat di kata "Tapi")
+L_hk, L_hl, h4, L_hp, h6 = tk('hook', 'kotanya', .66), tk('hook', 'lumpia.', 1.18), tk('hook', 'tapi', 2.2), tk('hook', 'dipasangi', 4.9), tk('hook', 'nih,', 7.0); h0, h5 = 0, h6 + .3; MEND = round(tt('hook', h4) + 1.15, 2)
 s('hook').update(judul='DURIAN KHOLIL', judul_pemicu=round(h4 + .85, 2), pil=[pil('BUBAKAN · KEC. MIJEN', 'oranye', round(h4 + 1.3, 2))], peta=peta(PG, 15),
-  popup=[dict(jenis='belah', gambar='foto/petir_stiker.png', pemicu=h0, cincin=True, dari=LB['kholil'], buka=.7, masuk='lingkaran', iris=round(h4 - h0 - .1, 2), sudut=-14, tengah=.52, zoom=1.0, serpihan=['kuning', 'krem'],
-              poster=dict(sinar_warna=['#cfd8ff', '#5b6fe0', '#1c1f63', 'rgba(8,10,50,0.42)'], y=960, teks_y=-620, baris=[dict(teks='DISAMBAR', warna='krem', fs=178, tunda=round(h1 - h0 - .1, 2)), dict(teks='PETIR!', warna='kuning', fs=290, tunda=round(tk('hook', 'petir,', h1 + .4) - h0 - .05, 2))],
-                          gambar_isi=[dict(gambar='foto/petir_stiker.png', x=0, y=305, lebar=520, rot=.0, tunda=.05, ketuk=[round(h1 - h0 + .1, 2), round(h2 - h0, 2)])], uap=[0, 150, 150])),
-         stiker('KATA DINAS PERTANIAN SEMARANG, 2023', max(.1, h0 + .3), h4 - max(.1, h0 + .3) - .1, x=540, y=1745, fs=21, warna='krem', rot=.0), dict(jenis='hujan', pemicu=round(h5 - .1, 2), durasi=1.9, n=20, belakang=True), stiker('IKUTIN|YUK!', h5 + .1, l('hook') - h5 - .5, x=205, y=860, fs='44|60', warna='krem|kuning', rot=-.06)],
-  foto=[pola('kholtiang', h6 - .15, h5 - h6 + 1.6, 'PENANGKAL PETIRNYA', 'YEAR OF THE DURIAN · 2021', 1, 800)])
+  popup=[dict(jenis='belah', gambar='foto/lumpia_stiker.png', pemicu=.0, masuk='lingkaran', iris=round(h4 + .05, 2), sudut=-14, tengah=.55, zoom=1.0,
+              poster=dict(sinar_warna=['#a6f5cd', '#149a6d', '#043a30', 'rgba(0,44,34,0.42)'], y=960, teks_y=-590, baris=[dict(teks='KOTANYA', warna='krem', fs=200, tunda=round(L_hk - .08, 2)), dict(teks='LUMPIA!', warna='oranye', fs=285, tunda=round(L_hl - .05, 2))], gambar_isi=[dict(gambar='foto/lumpia_stiker.png', x=0, y=140, lebar=1000, rot=.0, tunda=.05)], uap=[-70, -190, 110])),
+         dict(jenis='hujan', pemicu=round(h4 + 1.3, 2), durasi=1.9, n=20, belakang=True), stiker('SAMPAI DIPASANGI|PENANGKAL PETIR!', L_hp - .1, h6 - L_hp - .3, x=540, y=1090, fs='42|56', warna='krem|kuning', rot=-.04)],
+  foto=[pola('kholtiang', h6 - .1, 2.2, 'PENANGKAL PETIRNYA', 'YEAR OF THE DURIAN · 2021', 1, 800)])
 # ================ 1. Tugu Muda -> Pasar Durian Jl. Pemuda.  Pola tiap tempat (patokan Wonogiri): rute tiba -> polaroid -> kartu berfoto -> foto selayar/lebar
 b1, b2, b3, b4, b5, bh = tk('pemuda', 'dua', 2.0), tk('pemuda', 'pasar', 3.8), tk('pemuda', 'es', 9.6), tk('pemuda', 'sini', 6.0), tk('pemuda', 'icip', 6.6), tk('pemuda', 'habis', 8.7); T = l('pemuda'); RS = (max(1.9, b1 - .2), max(4.0, b2)); b6 = bh - .15 - 2.0
 RUTE.append(dict(titik=JL['pemuda'], warna='#fff06a', terang=4.0, lebar=10, naik=.06, kepala_naik=.06, adegan=NO['pemuda'], pemicu=RS[0], durasi=round(RS[1] - RS[0], 2)))

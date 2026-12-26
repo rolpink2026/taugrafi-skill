@@ -8,12 +8,20 @@ Gaya video final **16 Titik Durian Semarang** (`contoh/semarang_durian/`, disetu
 |---|---|---|
 | Patokan | Wonogiri, Karanganyar | Semarang |
 | Di tiap tempat | foto selayar + kartu bintang | **video di kartu** + foto selayar + kartu bintang |
-| Hook | benda besar lalu layar terbelah | benda besar, kamera menukik ke pin, lingkaran petir membesar dari pin |
+| Hook | makanan khas kotanya, sekali terbelah, tembus ke pin | sama (Semarang: lumpia) |
 | Durian runtuh | 3 kali / tidak ada | 3 kali, dari atas ke bawah, di belakang tulisan |
 | Ending | kartu TIM lalu ajakan follow tanpa suara | kartu TIM, **kartu bukti ulasan**, ajakan follow **bersuara** |
-| Panjang | 2 menit – 2 menit 51 | 2 menit 32 detik, 15 adegan, 368 kata |
+| Panjang | 2 menit – 2 menit 51 | 2 menit 25 detik, 15 adegan |
 
 Mesin, huruf, peta, kecamatan menyala, rute, dan cara kerjanya sama: ikuti langkah di `resep-jelajah-menyala.md`, tapi salin `contoh/semarang_durian/` dan tulis `"acuan": "jelajah_video"`. Yang berbeda hanya yang ditulis di halaman ini.
+
+## Hook: ikon kota yang semua orang tahu, lalu dibelokkan ke durian
+Semarang sempat memakai pohon durian disambar petir (fakta unik, tapi tidak dikenal dan bukan makanan). Kata user: "gak mengena"; yang terbaik tetap mi ayam bakso Wonogiri. Finalnya:
+1. *"Semarang itu kotanya lumpia."* Sepiring lumpia besar beruap, tulisan "KOTANYA LUMPIA!" jatuh pas diucapkan, sekitar 2,3 detik.
+2. *"Tapi ada satu pohon durian di sini, yang sampai dipasangi penangkal petir!"* Layar terbelah tepat di kata "Tapi", tembus ke pin, durian runtuh.
+3. *"Nih, tiangnya."* Foto asli buktinya, lalu mulai rute.
+- **Satu gambar, satu kali terbelah.** Versi dua gambar (lumpia dibelah, isinya durian, terbelah lagi) ditolak: "User ntar blm apa2 udah bosen".
+- Kalimat ikhtisar jangan membocorkan fakta di hook. Thumbnail memakai benda yang sama: "BUKAN CUMA LUMPIA!".
 
 ## Isi tiap tempat (Semarang), sengaja tidak seragam
 | Tempat | Urutan di layar |

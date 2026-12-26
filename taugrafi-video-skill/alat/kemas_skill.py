@@ -8,7 +8,7 @@ if len(sys.argv) != 2: sys.exit(__doc__)
 AKAR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); K = sys.argv[1]; os.makedirs(K, exist_ok=True); BATAS_MB, BATAS_BERKAS = 28, 187
 LENGKAP = {'README.md', 'RINCIAN.md', 'buat_storyboard.py', 'scenes_vo.json', 'fakta.json', 'sampul.json', 'selesai.sh', 'laju.py'}      # dua patokan ikut lengkap (Karanganyar = versi pendeknya); contoh lain cuma kalimat pembukanya, di pembuka_terpakai.json
 CONTOH = {'wonogiri_durian': LENGKAP, 'karanganyar_durian': {'README.md', 'kecilkan.py'}, 'karanganyar_durian/pendek': {'RINCIAN.md', 'buat_storyboard.py', 'scenes_vo.json'}, 'semarang_durian': {'README.md', 'buat_storyboard.py', 'scenes_vo.json'}, '': {'pembuka_terpakai.json'}}      # semarang = patokan gaya 13
-def ikut(s, r): b = r.split('/'); return s == 'taugrafi-skill' or b[0] != 'panduan' and b[:2] != ['references', 'target'] and (b[0] != 'contoh' or b[-1] in CONTOH.get('/'.join(b[1:-1]), ()))
+def ikut(s, r): b = r.split('/'); return b[-1] != 'pohon_penangkal_petir.png' and (s == 'taugrafi-skill' or b[0] != 'panduan' and b[:2] != ['references', 'target'] and (b[0] != 'contoh' or b[-1] in CONTOH.get('/'.join(b[1:-1]), ())))
 for s in ('taugrafi-skill', 'taugrafi-video-skill'):
     A = os.path.join(AKAR, s); F = []
     for r, d, f in os.walk(A): d[:] = sorted(x for x in d if x not in ('node_modules', '__pycache__', '.git')); F += [os.path.relpath(os.path.join(r, n), A).replace(os.sep, '/') for n in sorted(f) if not n.endswith('.pyc')]

@@ -687,7 +687,7 @@
    ],
    "asal": "gabungan benda 3D sendiri",
    "dipakai": [
-    "durian semarang"
+    "durian semarang (diganti lumpia di final)"
    ]
   },
   "durian_kusam_medali": {
@@ -721,6 +721,22 @@
    "asal": "gabungan benda 3D sendiri",
    "dipakai": [
     "durian madiun"
+   ]
+  },
+  "lumpia_piring": {
+   "isi": "sepiring lumpia goreng dengan saus dan acar",
+   "cocok": [
+    "lumpia",
+    "semarang",
+    "gorengan",
+    "makan",
+    "lapar",
+    "kuliner",
+    "jajanan"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "durian semarang"
    ]
   }
  }

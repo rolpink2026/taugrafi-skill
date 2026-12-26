@@ -112,13 +112,13 @@
       {
        "adegan": 0,
        "pemicu": 1.2,
-       "durasi": 6.65,
+       "durasi": 4.89,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 4.85,
-       "durasi": 8.66,
+       "pemicu": 1.96,
+       "durasi": 6.14,
        "kuat": 1
       },
       {
@@ -152,7 +152,7 @@
       {
        "adegan": 0,
        "pemicu": 1.48,
-       "durasi": 6.37,
+       "durasi": 4.61,
        "kuat": 1
       },
       {
@@ -186,7 +186,7 @@
       {
        "adegan": 0,
        "pemicu": 2.32,
-       "durasi": 5.53,
+       "durasi": 3.77,
        "kuat": 1
       },
       {
@@ -214,12 +214,12 @@
       {
        "adegan": 0,
        "pemicu": 2.46,
-       "durasi": 5.39,
+       "durasi": 3.63,
        "kuat": 1
       },
       {
        "adegan": 1,
-       "pemicu": 13.61,
+       "pemicu": 8.2,
        "durasi": 10.45,
        "kuat": 1
       },
@@ -248,7 +248,7 @@
       {
        "adegan": 0,
        "pemicu": 2.74,
-       "durasi": 5.11,
+       "durasi": 3.35,
        "kuat": 1
       },
       {
@@ -276,7 +276,7 @@
       {
        "adegan": 0,
        "pemicu": 2.88,
-       "durasi": 4.97,
+       "durasi": 3.21,
        "kuat": 1
       },
       {
@@ -310,7 +310,7 @@
       {
        "adegan": 0,
        "pemicu": 3.16,
-       "durasi": 4.69,
+       "durasi": 2.93,
        "kuat": 1
       },
       {
@@ -338,7 +338,7 @@
       {
        "adegan": 0,
        "pemicu": 3.3,
-       "durasi": 4.55,
+       "durasi": 2.79,
        "kuat": 1
       },
       {
@@ -370,7 +370,7 @@
      -7.0927786
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "16 · PAK TOLIB": {
@@ -379,7 +379,7 @@
      -7.0648012
     ],
     "warna": "oranye",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "14 · PASAR GUNUNGPATI": {
@@ -388,7 +388,7 @@
      -7.0713981
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "7 · GARDENIDA": {
@@ -397,7 +397,7 @@
      -7.0919682
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "5 · SURGA DURIAN": {
@@ -406,7 +406,7 @@
      -7.0768575
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "4 · RAJA DURIAN": {
@@ -415,7 +415,7 @@
      -7.074631
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "6 · PAK MUHIBIN": {
@@ -424,7 +424,7 @@
      -7.0951046
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "15 · PUSAT DURIAN": {
@@ -433,7 +433,7 @@
      -7.0565221
     ],
     "warna": "emas",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "3 · GREBEK DUREN": {
@@ -442,7 +442,7 @@
      -6.992974
     ],
     "warna": "biru",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "1 · PASAR DURIAN": {
@@ -451,7 +451,7 @@
      -6.9716003
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "11 · DURIAN KUPAS": {
@@ -460,7 +460,7 @@
      -6.9947378
     ],
     "warna": "ungu",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "9 · MAS YANTO": {
@@ -469,7 +469,7 @@
      -6.9732393
     ],
     "warna": "pink",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "10 · MAS FAJAR": {
@@ -478,7 +478,7 @@
      -6.9619433
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "2 · PAK RT": {
@@ -487,7 +487,7 @@
      -6.9765152
     ],
     "warna": "hijau",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "13 · MAKNYUSS": {
@@ -496,7 +496,7 @@
      -7.0132476
     ],
     "warna": "merah",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "12 · RESTU 58": {
@@ -505,7 +505,7 @@
      -6.9843918
     ],
     "warna": "tosca",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    },
    "TUGU MUDA": {
@@ -514,7 +514,7 @@
      -6.9841
     ],
     "warna": "merah",
-    "tanpa_label_sampai": 20.96,
+    "tanpa_label_sampai": 13.79,
     "gumpal": 0.0369
    }
   },
@@ -21217,7 +21217,7 @@
    110.3255573,
    -7.0927786
   ],
-  "mendarat_t": 14.65,
+  "mendarat_t": 10.0,
   "terjun_dari": 1.5,
   "pembuka_jauh": 0.12,
   "pin_min": 0.00838,
@@ -21250,21 +21250,14 @@
  },
  "adegan": [
   {
-   "vo": "Ada pohon durian di Semarang yang dipasangi penangkal petir. Serius! Umurnya diperkirakan lebih dari seratus tahun.",
+   "vo": "Ada enam belas titik durian di Semarang! Dari Tugu Muda, sampai ke kebunnya di atas sana.",
    "wav": "vo/0_ikhtisar.wav",
    "kartu": null,
    "radar": false,
    "judul": null,
    "wilayah_pemicu": 0.75,
    "label_wilayah_pemicu": 99,
-   "pil": [
-    {
-     "teks": "CATATAN RADAR SEMARANG, 2021",
-     "warna": "oranye",
-     "pemicu": 6.07,
-     "y": 1390
-    }
-   ],
+   "pil": [],
    "peta": {
     "lon": 110.3965,
     "lat": -7.032,
@@ -21356,12 +21349,12 @@
     {
      "jenis": "poster",
      "pemicu": -1.25,
-     "durasi": 8.83,
+     "durasi": 7.07,
      "kecil": 1.7,
      "y": 640,
      "y_kecil": 318,
      "skala_kecil": 0.47,
-     "lencana": "ADA PENANGKAL PETIRNYA!",
+     "lencana": "DARI KOTA SAMPAI KEBUN!",
      "baris": [
       {
        "teks": "16 TITIK",
@@ -21381,10 +21374,10 @@
      ],
      "gambar_isi": [
       {
-       "gambar": "foto/petir_stiker.png",
-       "x": 10,
-       "y": 830,
-       "lebar": 425,
+       "gambar": "foto/durian_utuh_belah.png",
+       "x": 0,
+       "y": 800,
+       "lebar": 680,
        "rot": 0.02
       }
      ]
@@ -21393,8 +21386,8 @@
      "jenis": "gelembung",
      "gambar": "foto/kholbatang.jpg",
      "penanda": "8 · DURIAN KHOLIL",
-     "pemicu": 3.3,
-     "durasi": 4.45,
+     "pemicu": 2.75,
+     "durasi": 3.24,
      "dx": -20,
      "dy": 235,
      "r": 70,
@@ -21410,8 +21403,8 @@
      "jenis": "gelembung",
      "gambar": "foto/garbesar.jpg",
      "penanda": "7 · GARDENIDA",
-     "pemicu": 3.48,
-     "durasi": 4.27,
+     "pemicu": 2.89,
+     "durasi": 3.1,
      "dx": 35,
      "dy": 260,
      "r": 70,
@@ -21427,8 +21420,8 @@
      "jenis": "gelembung",
      "gambar": "foto/muhkuning.jpg",
      "penanda": "6 · PAK MUHIBIN",
-     "pemicu": 3.66,
-     "durasi": 4.09,
+     "pemicu": 3.03,
+     "durasi": 2.96,
      "dx": 165,
      "dy": 215,
      "r": 70,
@@ -21444,8 +21437,8 @@
      "jenis": "gelembung",
      "gambar": "foto/sargantung.jpg",
      "penanda": "4 · RAJA DURIAN",
-     "pemicu": 3.84,
-     "durasi": 3.91,
+     "pemicu": 3.17,
+     "durasi": 2.82,
      "dx": 365,
      "dy": -60,
      "r": 70,
@@ -21461,8 +21454,8 @@
      "jenis": "gelembung",
      "gambar": "foto/gredaging.jpg",
      "penanda": "3 · GREBEK DUREN",
-     "pemicu": 4.02,
-     "durasi": 3.73,
+     "pemicu": 3.31,
+     "durasi": 2.68,
      "dx": -235,
      "dy": -95,
      "r": 70,
@@ -21478,8 +21471,8 @@
      "jenis": "gelembung",
      "gambar": "foto/rtpiramida.jpg",
      "penanda": "2 · PAK RT",
-     "pemicu": 4.2,
-     "durasi": 3.55,
+     "pemicu": 3.45,
+     "durasi": 2.54,
      "dx": 150,
      "dy": 150,
      "r": 70,
@@ -21493,20 +21486,20 @@
     },
     {
      "jenis": "stiker",
-     "teks": "PAKAI PENANGKAL|PETIR?!",
-     "pemicu": 2.1,
-     "durasi": 5.55,
-     "fs": "56|84",
-     "penanda": "8 · DURIAN KHOLIL",
-     "x": 195,
-     "y": -190,
-     "warna": "krem|merah",
+     "teks": "ADA|KEBUNNYA!",
+     "pemicu": 4.43,
+     "durasi": 1.46,
+     "fs": "60|88",
+     "penanda": "7 · GARDENIDA",
+     "x": -255,
+     "y": -250,
+     "warna": "krem|hijau",
      "rot": -0.03,
      "panah": [
-      -60,
-      95,
-      -14,
-      -34
+      -20,
+      80,
+      15,
+      -75
      ]
     }
    ],
@@ -21532,7 +21525,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 7.796,
+     "pemicu": 6.04,
      "lon": 110.3965,
      "lat": -7.032,
      "jarak_km": 62,
@@ -21544,17 +21537,17 @@
    ]
   },
   {
-   "vo": "Kata dinas pertaniannya, pohon ini pernah disambar petir, sampai separuhnya terbakar! Namanya durian Kholil, dari Bubakan, Mijen. Nih, penangkal petirnya. Ikutin yuk, sekalian cari yang bisa dimakan.",
+   "vo": "Semarang itu kotanya lumpia. Tapi ada satu pohon durian di sini, yang sampai dipasangi penangkal petir! Nih, tiangnya.",
    "wav": "vo/1_hook.wav",
    "kartu": null,
    "radar": false,
    "judul": "DURIAN KHOLIL",
-   "judul_pemicu": 6.0,
+   "judul_pemicu": 3.11,
    "pil": [
     {
      "teks": "BUBAKAN · KEC. MIJEN",
      "warna": "oranye",
-     "pemicu": 6.45
+     "pemicu": 3.56
     }
    ],
    "peta": {
@@ -21566,102 +21559,80 @@
    "popup": [
     {
      "jenis": "belah",
-     "gambar": "foto/petir_stiker.png",
-     "pemicu": 1.25,
-     "cincin": true,
-     "dari": "8 · DURIAN KHOLIL",
-     "buka": 0.7,
+     "gambar": "foto/lumpia_stiker.png",
+     "pemicu": 0.0,
      "masuk": "lingkaran",
-     "iris": 3.8,
+     "iris": 2.31,
      "sudut": -14,
-     "tengah": 0.52,
+     "tengah": 0.55,
      "zoom": 1.0,
-     "serpihan": [
-      "kuning",
-      "krem"
-     ],
      "poster": {
       "sinar_warna": [
-       "#cfd8ff",
-       "#5b6fe0",
-       "#1c1f63",
-       "rgba(8,10,50,0.42)"
+       "#a6f5cd",
+       "#149a6d",
+       "#043a30",
+       "rgba(0,44,34,0.42)"
       ],
       "y": 960,
-      "teks_y": -620,
+      "teks_y": -590,
       "baris": [
        {
-        "teks": "DISAMBAR",
+        "teks": "KOTANYA",
         "warna": "krem",
-        "fs": 178,
-        "tunda": 0.89
+        "fs": 200,
+        "tunda": 0.54
        },
        {
-        "teks": "PETIR!",
-        "warna": "kuning",
-        "fs": 290,
-        "tunda": 1.38
+        "teks": "LUMPIA!",
+        "warna": "oranye",
+        "fs": 285,
+        "tunda": 1.01
        }
       ],
       "gambar_isi": [
        {
-        "gambar": "foto/petir_stiker.png",
+        "gambar": "foto/lumpia_stiker.png",
         "x": 0,
-        "y": 305,
-        "lebar": 520,
+        "y": 140,
+        "lebar": 1000,
         "rot": 0.0,
-        "tunda": 0.05,
-        "ketuk": [
-         1.09,
-         2.39
-        ]
+        "tunda": 0.05
        }
       ],
       "uap": [
-       0,
-       150,
-       150
+       -70,
+       -190,
+       110
       ]
      }
     },
     {
-     "jenis": "stiker",
-     "teks": "KATA DINAS PERTANIAN SEMARANG, 2023",
-     "pemicu": 1.55,
-     "durasi": 3.5,
-     "fs": "37",
-     "x": 540,
-     "y": 1745,
-     "warna": "krem",
-     "rot": 0.0
-    },
-    {
      "jenis": "hujan",
-     "pemicu": 10.08,
+     "pemicu": 3.56,
      "durasi": 1.9,
      "n": 20,
      "belakang": true
     },
     {
      "jenis": "stiker",
-     "teks": "IKUTIN|YUK!",
-     "pemicu": 10.28,
-     "durasi": 2.53,
-     "fs": "77|105",
-     "x": 205,
-     "y": 860,
+     "teks": "SAMPAI DIPASANGI|PENANGKAL PETIR!",
+     "pemicu": 4.41,
+     "durasi": 1.46,
+     "fs": "74|98",
+     "x": 540,
+     "y": 1090,
      "warna": "krem|kuning",
-     "rot": -0.06
+     "rot": -0.04
     }
    ],
    "foto": [
     {
      "gambar": "foto/kholtiang.jpg",
-     "pemicu": 8.31,
+     "pemicu": 6.17,
      "judul": "PENANGKAL PETIRNYA",
      "kredit": "YEAR OF THE DURIAN · 2021",
      "y": 800,
-     "durasi": 3.32,
+     "durasi": 2.2,
      "sisi": 1
     }
    ],
@@ -21677,7 +21648,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 1.5,
+     "pemicu": 0.25,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 14,
@@ -21688,7 +21659,7 @@
      "fov": 58
     },
     {
-     "pemicu": 4.554,
+     "pemicu": 1.66,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 12,
@@ -21699,7 +21670,7 @@
      "fov": 58
     },
     {
-     "pemicu": 6.004,
+     "pemicu": 3.11,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.5,
@@ -21710,7 +21681,7 @@
      "fov": 60
     },
     {
-     "pemicu": 6.304,
+     "pemicu": 3.41,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -21720,7 +21691,7 @@
      "ease": "outCubic"
     },
     {
-     "pemicu": 12.511,
+     "pemicu": 7.101,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -21730,7 +21701,7 @@
      "ease": "inOutSine"
     },
     {
-     "pemicu": 12.511,
+     "pemicu": 7.101,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 1.7,
@@ -21740,7 +21711,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.629,
+     "pemicu": 7.219,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.208,
@@ -21750,7 +21721,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.747,
+     "pemicu": 7.337,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 2.859,
@@ -21760,7 +21731,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.865,
+     "pemicu": 7.454,
      "lon": 110.325557,
      "lat": -7.092779,
      "jarak_km": 3.672,
@@ -21770,7 +21741,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 12.983,
+     "pemicu": 7.572,
      "lon": 110.325697,
      "lat": -7.092597,
      "jarak_km": 4.659,
@@ -21780,7 +21751,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.1,
+     "pemicu": 7.69,
      "lon": 110.327205,
      "lat": -7.09064,
      "jarak_km": 5.816,
@@ -22001,7 +21972,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.069,
+     "pemicu": 1.068,
      "lon": 110.388906,
      "lat": -7.010567,
      "jarak_km": 11.64,
@@ -22011,7 +21982,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.187,
+     "pemicu": 1.186,
      "lon": 110.395076,
      "lat": -7.002559,
      "jarak_km": 10.434,
@@ -22121,7 +22092,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.423,
+     "pemicu": 2.422,
      "lon": 110.40941,
      "lat": -6.9834,
      "jarak_km": 2.037,
@@ -22151,7 +22122,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.787,
+     "pemicu": 2.786,
      "lon": 110.41113,
      "lat": -6.97987,
      "jarak_km": 2.331,
@@ -22181,7 +22152,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.151,
+     "pemicu": 3.15,
      "lon": 110.41612,
      "lat": -6.97742,
      "jarak_km": 2.381,
@@ -22211,7 +22182,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.515,
+     "pemicu": 3.514,
      "lon": 110.42002,
      "lat": -6.97383,
      "jarak_km": 2.086,
@@ -22241,7 +22212,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 3.879,
+     "pemicu": 3.878,
      "lon": 110.42205,
      "lat": -6.9717,
      "jarak_km": 1.75,
@@ -22341,7 +22312,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.774,
+     "pemicu": 10.773,
      "lon": 110.43019,
      "lat": -6.97002,
      "jarak_km": 3.363,
@@ -22509,7 +22480,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 0.096,
+     "pemicu": 0.095,
      "lon": 110.43917,
      "lat": -6.97062,
      "jarak_km": 3.574,
@@ -22649,7 +22620,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.072,
+     "pemicu": 14.071,
      "lon": 110.44557,
      "lat": -6.97527,
      "jarak_km": 2.544,
@@ -22827,7 +22798,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.242,
+     "pemicu": 0.241,
      "lon": 110.42515,
      "lat": -6.96999,
      "jarak_km": 5.986,
@@ -22897,7 +22868,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.083,
+     "pemicu": 1.082,
      "lon": 110.40737,
      "lat": -6.98512,
      "jarak_km": 3.876,
@@ -22967,7 +22938,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.924,
+     "pemicu": 1.923,
      "lon": 110.40149,
      "lat": -6.99292,
      "jarak_km": 1.7,
@@ -23027,7 +22998,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 8.043,
+     "pemicu": 8.042,
      "lon": 110.40009,
      "lat": -6.99401,
      "jarak_km": 2.371,
@@ -23239,7 +23210,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.257,
+     "pemicu": 0.256,
      "lon": 110.3915,
      "lat": -7.01419,
      "jarak_km": 6.08,
@@ -23319,7 +23290,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.228,
+     "pemicu": 1.227,
      "lon": 110.3933,
      "lat": -7.04664,
      "jarak_km": 6.554,
@@ -23399,7 +23370,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 2.199,
+     "pemicu": 2.198,
      "lon": 110.38627,
      "lat": -7.07021,
      "jarak_km": 2.681,
@@ -23489,7 +23460,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.565,
+     "pemicu": 10.564,
      "lon": 110.38656,
      "lat": -7.07454,
      "jarak_km": 1.796,
@@ -23539,7 +23510,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 11.161,
+     "pemicu": 11.16,
      "lon": 110.38292,
      "lat": -7.07458,
      "jarak_km": 2.096,
@@ -23831,7 +23802,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 13.466,
+     "pemicu": 13.465,
      "lon": 110.38162,
      "lat": -7.07587,
      "jarak_km": 2.618,
@@ -23881,7 +23852,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 14.079,
+     "pemicu": 14.078,
      "lon": 110.38755,
      "lat": -7.08027,
      "jarak_km": 4.355,
@@ -24052,7 +24023,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.517,
+     "pemicu": 0.516,
      "lon": 110.38958,
      "lat": -7.09206,
      "jarak_km": 3.414,
@@ -24102,7 +24073,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.13,
+     "pemicu": 1.129,
      "lon": 110.39455,
      "lat": -7.09487,
      "jarak_km": 1.804,
@@ -24142,7 +24113,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.409,
+     "pemicu": 10.408,
      "lon": 110.39465,
      "lat": -7.09481,
      "jarak_km": 1.796,
@@ -24152,7 +24123,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.527,
+     "pemicu": 10.526,
      "lon": 110.39462,
      "lat": -7.09432,
      "jarak_km": 1.982,
@@ -24162,7 +24133,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.645,
+     "pemicu": 10.644,
      "lon": 110.39402,
      "lat": -7.09369,
      "jarak_km": 2.24,
@@ -24424,7 +24395,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.923,
+     "pemicu": 0.922,
      "lon": 110.37017,
      "lat": -7.0875,
      "jarak_km": 3.399,
@@ -24434,7 +24405,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.041,
+     "pemicu": 1.04,
      "lon": 110.36843,
      "lat": -7.0881,
      "jarak_km": 2.957,
@@ -24524,7 +24495,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.373,
+     "pemicu": 10.372,
      "lon": 110.36736,
      "lat": -7.09111,
      "jarak_km": 1.993,
@@ -24574,7 +24545,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 10.984,
+     "pemicu": 10.983,
      "lon": 110.36115,
      "lat": -7.08913,
      "jarak_km": 3.987,
@@ -24712,7 +24683,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.267,
+     "pemicu": 0.266,
      "lon": 110.348,
      "lat": -7.0944,
      "jarak_km": 5.681,
@@ -24762,7 +24733,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 0.878,
+     "pemicu": 0.877,
      "lon": 110.33421,
      "lat": -7.09384,
      "jarak_km": 3.987,
@@ -24812,7 +24783,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.489,
+     "pemicu": 1.488,
      "lon": 110.32623,
      "lat": -7.09279,
      "jarak_km": 1.993,
@@ -25052,7 +25023,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.006,
+     "pemicu": 1.005,
      "lon": 110.371999,
      "lat": -7.057676,
      "jarak_km": 30.066,
@@ -25072,7 +25043,7 @@
      "ease": "lin"
     },
     {
-     "pemicu": 1.253,
+     "pemicu": 1.252,
      "lon": 110.393003,
      "lat": -7.0418,
      "jarak_km": 42.24,
@@ -25156,7 +25127,7 @@
    ],
    "kamera3d": [
     {
-     "pemicu": 4.194,
+     "pemicu": 4.193,
      "lon": 110.402,
      "lat": -7.035,
      "jarak_km": 45,
@@ -25226,7 +25197,7 @@
    "info": [],
    "kamera3d": [
     {
-     "pemicu": 7.819,
+     "pemicu": 7.82,
      "lon": 110.402,
      "lat": -7.035,
      "jarak_km": 40,
