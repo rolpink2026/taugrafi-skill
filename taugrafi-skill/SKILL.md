@@ -98,6 +98,7 @@ Yang perlu dicari untuk **daerah (B)**:
   - "sudah dilarang di sana": sebut siapa yang dilarang, di mana, dan sejak kapan;
   - tautan sumber harus benar-benar memuat angka yang diklaim, jadi buka lagi halamannya;
   - peta provinsi: pulau besarnya ikut (Madura termasuk Jawa Timur).
+- **Daftar tempat yang ada video lapaknya** = gaya 13 "Jelajah Video": `taugrafi-video-skill/references/resep-jelajah-video.md` (contoh: Semarang). Susunan naskahnya sama dengan gaya utama, ditambah ending "Ratingnya bukan ngarang ya, semua dari ulasan asli di Google Maps", jadi semua "kata pembeli" wajib ada di data ulasannya.
 - **Topik data atau jenis** (musim, harga, varietas, satu provinsi) = gaya 12 "Jelajah Fakta": `taugrafi-video-skill/references/resep-jelajah-fakta.md`. Gambarnya jangan membocorkan jawaban sebelum diucapkan.
 - **Info penting untuk penonton wajib disertakan** (permintaan user 25-12-2026: "jika ada info apa dan penting untuk penonton ya sertakan"). Sebelum menulis naskah, daftar semua info yang ada di data kiriman, lalu pilih tempatnya:
   - **Di video**: rating + jumlah ulasan, jam buka (termasuk hari yang beda, mis. Jumat), tutup hari apa, kisaran harga + tahunnya, garansi/icip, **waktu terbaik datang** (dari ulasan: "datang dekat jam buka, sorenya tinggal sedikit"), musim.

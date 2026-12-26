@@ -16,7 +16,7 @@ Kalau user minta video tapi **belum ada naskah**:
 - Tidak terpasang → minta naskahnya, atau tulis naskah sederhana dan katakan bahwa standar
   narasi Tau Grafi + riset fakta ada di `taugrafi-skill`.
 
-User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (12 gaya bernama; **gaya utama: Jelajah Menyala**).
+User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (13 gaya bernama; **gaya utama: Jelajah Menyala**).
 
 ## ⭐ Baca dulu, setiap kali: `references/selera-user.md`
 Satu halaman: patokan (**Wonogiri dan Karanganyar saja**), tujuh hal yang berlaku untuk semua video, dan cara kerja. Kalau ada `references/selera-lokal.md` (catatan di PC user), baca juga. Komentar user untuk satu video jangan dijadikan aturan baru.
@@ -30,6 +30,7 @@ Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbaru
 |---|---|---|
 | **⭐ Gaya 11, Jelajah Menyala: GAYA UTAMA** (pilihan user 24-12-2026). Pakai untuk semua daftar tempat di satu kabupaten/kota kalau user tidak menyebut gaya lain | mesin 3D `alat/sangar/` dengan `"acuan": "jelajah_menyala"` + `peta.area` + huruf kartun 3D | `contoh/wonogiri_durian/`, `contoh/karanganyar_durian/pendek/`, langkah lengkap: **`references/resep-jelajah-menyala.md`**, semua nilai persis: **`references/spek-jelajah-menyala.md`**, isi per detik: `contoh/wonogiri_durian/RINCIAN.md`, pengecek wajib: `alat/cek_gaya.py` |
 | **Gaya 12, Jelajah Fakta**: topik data atau jenis (musim, harga, varietas, satu provinsi, lintas negara), bukan daftar tempat | mesin 3D yang sama + `"jenis_isi": "kalender"` | `contoh/raja_durian_jatim/`, `contoh/durian_impor/`, aturan: `references/resep-jelajah-fakta.md` |
+| **Gaya 13, Jelajah Video**: daftar tempat satu kota/kabupaten yang **ada video lapaknya** di data kiriman user | mesin 3D yang sama dengan `"acuan": "jelajah_video"`: video diputar di kartu, ending bukti ulasan Google Maps + follow bersuara | `contoh/semarang_durian/`, langkah: `references/resep-jelajah-video.md` (dasarnya resep gaya 11) |
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
 | **Daerah, versi 3D "sangar"** (gaya 1–6; untuk acara malam, neon, sejarah, atau kalau nama gayanya disebut) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **gaya acuan (`alat/sangar/gaya_acuan.json`, `"acuan"` di blok `"3d"`): `nye_jogja` bawaan = `contoh/jogja_tahun_baru/` (draf 9, malam neon); `sumbu_filosofi` = `contoh/jogja_sumbu/` (siang→neon + kartu sejarah, judul serif emas); `kabupaten_polaroid` = `contoh/magelang_kabupaten/` (neon, wilayah luas); `jalur_kuliner` = `contoh/kaligesing_kecamatan/` (siang, rute + kartu info); `rute_festival` = `contoh/borobudur_magelang/` (acara se-kabupaten); `jelajah_popup` = `contoh/candimulyo_durian/` (daftar tempat + popup foto + intro cuplikan, `references/resep-jelajah-popup.md`)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |

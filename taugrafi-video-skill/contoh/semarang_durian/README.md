@@ -1,6 +1,6 @@
-# Contoh: 16 Titik Durian Semarang (Jelajah Menyala, patokan Wonogiri)
+# Contoh: 16 Titik Durian Semarang (patokan gaya 13, Jelajah Video)
 
-> **Bukan patokan** (draf 3 disetujui user 26 Des 2026, tapi patokan gaya tetap dua video di bawah). Untuk video baru, contohnya `wonogiri_durian/` dan `karanganyar_durian/`.
+> **Patokan gaya 13 "Jelajah Video"** (`references/resep-jelajah-video.md`), user 26 Des 2026: "Mantabb ini josss simpan". Untuk daftar tempat tanpa video lapak, patokannya tetap `wonogiri_durian/` dan `karanganyar_durian/`.
 
 Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **FINAL suara Citra terkirim, dengan ending kartu bukti + logo asli** (26 Des 2026, 4.558 frame, 151,9 detik, −13,9 LUFS, puncak −1,5). Final pertama 147,6 detik. Draf 3 bersuara gratis 156,4 detik, draf 2 151,5 detik.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pemeriksa gaya 11 "Jelajah Menyala": menolak video yang melenceng dari contoh Wonogiri atau angkanya tidak cocok dengan fakta.
+"""Pemeriksa gaya 11 "Jelajah Menyala" (dan 13 "Jelajah Video" kalau "acuan": "jelajah_video"): menolak video yang melenceng dari contoh Wonogiri atau angkanya tidak cocok dengan fakta.
   python3 cek_gaya.py <folder_proyek> [--deskripsi berkas.txt]     Wajib lolos (0 SALAH) sebelum render penuh.
 Butuh: proyek3d.json, storyboard.json, scenes_vo.json, fakta.json (dari fakta_maps.py; tambahan riset sendiri wajib punya "sumber")."""
 import glob, json, math, os, re, sys
@@ -12,7 +12,8 @@ def cek(b, t, awas=False):
     else: (AWAS if awas else SALAH).append(t)
 tinggi = lambda q: sum(([float(x) for x in str(q.get('fs', 90)).split('|')] * q['teks'].count('|') + [float(str(q.get('fs', 90)).split('|')[-1])])[:q['teks'].count('|') + 1]) * .95      # tinggi stiker (px)
 KAL = G.get('jenis_isi') == 'kalender'      # varian data/kalender (bukan daftar lapak): angka dibuktikan lewat fakta.json tempat[].layar = {tulisan di layar: sumber}
-AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_menyala']
+JV = G.get('acuan') == 'jelajah_video'      # gaya 13: patokannya Semarang, videonya wajib diputar dan ditutup kartu bukti
+AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_video' if JV else 'jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
 for k, v in AC.items():
     if not k.startswith('_'): cek(G.get(k) == v or k == 'cta_durasi' and any(p['jenis'] == 'bukti' for p in S[-1].get('popup') or []) and 2.8 <= G.get(k, 0) <= 3.8, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=k in (G.get('peningkatan') or []))
@@ -110,7 +111,7 @@ for a in S:
 isi_teks = lambda v: [t for x in v.values() for t in isi_teks(x)] if isinstance(v, dict) else [t for x in v for t in isi_teks(x)] if isinstance(v, list) else [v] if isinstance(v, str) else []
 ds = open(sys.argv[sys.argv.index('--deskripsi') + 1], encoding='utf-8').read() if '--deskripsi' in sys.argv else ''
 cek(not re.search(r'(?<![\d.,:])(\+?62[\s.-]?8\d{1,2}|08\d{2}|\(0\d{2,3}\)|0\d{2,3}(?=[\s-]))[\s.-]?\d{3,4}[\s.-]?\d{3,5}(?!\d)', ' '.join(isi_teks([SB.get('adegan'), S, D['kredit']])) + ' ' + semua), 'ada nomor telepon di video'); cek(len(D['kredit']) <= 109, 'kredit lebih dari 109 huruf'); cek('Esri' in D['kredit'] and 'OpenStreetMap' in D['kredit'], 'kredit peta kurang'); cek('AI' in D['kredit'] or not hk, 'gambar AI belum disebut di kredit', awas=True)
-cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); KT_, AD_, DT_ = ((220, 330), (11, 15), (105, 134)) if papan else ((330 if n <= 7 else 380, 450), (14, 19), (150, 200))      # ada papan daftar = versi pendek ±2 menit
+cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); KT_, AD_, DT_ = ((220, 330), (11, 15), (105, 134)) if papan and not JV else ((300, 400), (13, 17), (130, 165)) if JV else ((330 if n <= 7 else 380, 450), (14, 19), (150, 200))      # ada papan daftar = versi pendek ±2 menit
 for v, (lo, hi), t in ((kata, KT_, 'naskah {} kata'), (len(S), AD_, '{} adegan'), (round(D['T']), DT_, 'panjang {} detik')): cek(lo <= v <= hi, t.format(v) + f' ({lo}-{hi})', awas=True)
 for a in S:
     for q in popup(a, 'stiker'): cek(q['durasi'] >= .75, f"adegan {a['i']}: stiker {q['teks']} hanya {q['durasi']:.1f} detik"); cek(q['teks'].upper() == q['teks'], f"stiker {q['teks']} harus huruf besar")
@@ -132,8 +133,8 @@ if not KAL and kartu:      # dua hal yang bikin user kecewa di Malang, Madiun, d
     for km, t in lompat: cek(km <= 3, f'garis rute terputus {km:.0f} km di detik {t:.0f}: urutkan tempatnya mengikuti jalan dan sambungkan semua ruas')
     UJ = [t for r in RU for t in (r['titik'][0], r['titik'][-1])]; lewat = [f['nama'] for _, f in kartu for k in TT if k.startswith(f"{f.get('nomor')} · ") and min([math.hypot((u[0] - PT['penanda'][k]['lonlat'][0]) * 110.3, (u[1] - PT['penanda'][k]['lonlat'][1]) * 110.6) for u in UJ] or [99]) > .5]; cek(not lewat, f'garis rute tidak sampai ke: {", ".join(lewat)}', awas=True)
     cek(not benda, f'benda 3D di tengah video (adegan {benda}): benda cuma di poster dan hook, di tempat jualan pakai foto aslinya')
-    TABEL = [('momen foto per tempat', foto_ / len(kartu), 2.0, 1.1, 1), ('kartu berfoto (%)', 100 * sum(bool(f.get('foto')) for _, f in kartu) / len(kartu), 100, 86, 0), ('lama kartu, nilai tengah (detik)', dk[len(dk) // 2], 3.2, 3.3, 1),
-             ('potongan video diputar', sum(bool(q.get('video')) for a in S for p in popup(a, 'susun') for q in p['isi']), 0, 0, 0), ('durian runtuh (kali)', sum(len(popup(a, 'hujan')) for a in S), 3, 0, 0), ('kata per kalimat', kata / max(1, len(kal_)), 9.4, 8.4, 1), ('panjang (detik)', D['T'], 171, 122, 0)]
+    TABEL = [('momen foto per tempat', foto_ / len(kartu), 2.0, 1.1, 2.0, 1), ('kartu berfoto (%)', 100 * sum(bool(f.get('foto')) for _, f in kartu) / len(kartu), 100, 86, 100, 0), ('lama kartu, nilai tengah (detik)', dk[len(dk) // 2], 3.2, 3.3, 2.7, 1),
+             ('potongan video diputar', sum(bool(q.get('video')) for a in S for p in popup(a, 'susun') for q in p['isi']), 0, 0, 8, 0), ('durian runtuh (kali)', sum(len(popup(a, 'hujan')) for a in S), 3, 0, 3, 0), ('kata per kalimat', kata / max(1, len(kal_)), 9.4, 8.4, 8.0, 1), ('panjang (detik)', D['T'], 171, 122, 152, 0)]
 # 7c. stiker tidak menimpa judul adegan (kejadian 25-12-2026: draf Semarang; semua video yang disetujui bersih)
 for a in S:
     if not a.get('judul') or a.get('judul_t') is None: continue
@@ -143,6 +144,7 @@ for a in S:
         h = tinggi(q); tt = min(a['t1'], D['T'] - 3, q['t'] + q['durasi']) - max(a['judul_t'], q['t'])
         if q['y'] - h / 2 < jy + 42 and q['y'] + h / 2 > jy - 55: cek(tt <= .12, f"adegan {a['i']}: stiker \"{q['teks']}\" menimpa judul \"{a['judul']}\" {tt:.1f} detik: selesaikan stikernya sebelum judul muncul, atau taruh di y 560")
 # 8. penutup
+if JV: jv = sum(any(q.get('video') for p in popup(a, 'susun') for q in p['isi']) for a in S); cek(jv >= len(kartu) / 2, f'gaya Jelajah Video: video lapak baru diputar di {jv} dari {len(kartu)} tempat (minimal separuh; tidak ada videonya = pakai jelajah_menyala)'); cek(popup(S[-1], 'bukti'), 'gaya Jelajah Video: adegan terakhir belum memakai kartu bukti')
 BK = popup(S[-1], 'bukti'); z = S[-2] if BK else S[-1]      # ending dengan kartu bukti sumber: penutup TIM = adegan sebelumnya
 if BK:
     cek(BK[0].get('angka') == (jml := sum(q.get('ulasan') or 0 for q in {q['nama']: q for a in S for q in (a.get('info') or []) + [r for p in popup(a, 'kilat') for r in p['isi']] if q.get('rating') is not None}.values())), f"kartu bukti {BK[0].get('angka')} ulasan, padahal jumlah di kartu dan papan {jml}")
@@ -156,5 +158,5 @@ if ds:
     for a, f in kartu:
         if f.get('rating'): cek(f"{f['rating']:.1f}".replace('.', ',') in ds, f"rating {f['nama']} tidak ada di deskripsi")
 if KAL: print('GAYA 12 Jelajah Fakta (jenis_isi kalender): rute, benda 3D, dan foto lapak TIDAK diperiksa. Untuk daftar tempat, hapus jenis_isi.')
-if not KAL and kartu: print('PATOKAN'.ljust(34) + 'video ini'.rjust(10) + 'Wonogiri'.rjust(10) + 'Karanganyar'.rjust(13)); [print(t.ljust(34) + ''.join(f'{v:.{d}f}'.rjust(w) for v, w in ((x, 10), (w_, 10), (k_, 13)))) for t, x, w_, k_, d in TABEL]; print('(pembanding, bukan syarat; Karanganyar = versi pendek)')
+if not KAL and kartu: print('PATOKAN'.ljust(34) + 'video ini'.rjust(10) + 'Wonogiri'.rjust(10) + 'Karanganyar'.rjust(13) + 'Semarang'.rjust(10)); [print(t.ljust(34) + ''.join(f'{v:.{d}f}'.rjust(w) for v, w in ((x, 10), (w_, 10), (k_, 13), (s_, 10)))) for t, x, w_, k_, s_, d in TABEL]; print('(pembanding, bukan syarat; Karanganyar = versi pendek, Semarang = gaya 13 Jelajah Video)')
 print(f"LOLOS {N['ok']} pemeriksaan"); [print('AWAS  ', t) for t in AWAS]; [print('SALAH ', t) for t in SALAH]; print('HASIL:', 'BOLEH RENDER' if not SALAH else f'{len(SALAH)} SALAH, BETULKAN DULU'); sys.exit(1 if SALAH else 0)
