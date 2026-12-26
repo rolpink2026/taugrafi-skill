@@ -25451,6 +25451,7 @@
    "popup": [
     {
      "jenis": "bukti",
+     "logo": "gmaps",
      "pemicu": 0.05,
      "durasi": 7.89,
      "y": 860,

@@ -17,6 +17,8 @@ import { muatKomik, stikerKomik, poster } from './komik.js';
 import { E, clamp, prog, spring, warna, hash, lerp } from './util.js';
 
 const W = 1080, H = 1920;
+// ikon Google Maps (Wikimedia Commons: Google Maps icon (2020).svg), kotak 92,3 x 132,3; merek milik Google, hanya untuk menyebut sumber data
+const GMAPS = [['#1a73e8', 'M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z'], ['#ea4335', 'M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z'], ['#4285f4', 'M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3'], ['#fbbc04', 'M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3'], ['#34a853', 'M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2']];
 function rr(g, x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
   g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
@@ -305,8 +307,11 @@ export class Popup {
     g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = 14; rr(g, -w / 2, -h / 2, w, h, 44); g.fillStyle = 'rgba(10,16,28,0.97)'; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 4; g.strokeStyle = col; g.stroke();
     g.save(); rr(g, -w / 2, -h / 2, w, h, 44); g.clip(); const kx = -w / 2 - 200 + (w + 400) * clamp((lt - 1.3) / 0.7), kg = g.createLinearGradient(kx - 120, 0, kx + 120, 50); kg.addColorStop(0, 'rgba(255,255,255,0)'); kg.addColorStop(0.5, 'rgba(255,255,255,0.20)'); kg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = kg; g.fillRect(-w / 2, -h / 2, w, h); g.restore();   // kilau sesudah angka penuh
     const y0 = p.isi ? -h / 2 + 142 : 0, cx = -w / 2 + 130, dn = 1 + 0.10 * Math.exp(-Math.max(0, lt - 1.35) * 5) * Math.sin(Math.max(0, lt - 1.35) * 18);   // bulatan berisi pin peta
-    g.save(); g.translate(cx, y0); g.scale(dn, dn); g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, -12, 34, Math.PI * 0.86, Math.PI * 2.14); g.lineTo(0, 50); g.closePath(); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(0, -12, 14, 0, 7); g.fill(); g.restore();
-    const x0 = cx + 112, lb = w / 2 - 36 - x0; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#c9d6e4'; pas(g, p.atas || '', lb, 34, '"TG Semi"'); g.fillText(p.atas || '', x0, y0 - 74);
+    g.save(); g.translate(cx, y0); g.scale(dn, dn);
+    if (p.logo === 'gmaps') {      // ikon Google Maps di bulatan putih (penanda asal data)
+      g.beginPath(); g.arc(0, 0, 84, 0, 7); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 6; g.strokeStyle = col; g.stroke(); g.save(); g.scale(0.94, 0.94); g.translate(-46.15, -66.15); for (const [f, d] of GMAPS) { g.fillStyle = f; g.fill(new Path2D(d)); } g.restore();
+    } else { g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, -12, 34, Math.PI * 0.86, Math.PI * 2.14); g.lineTo(0, 50); g.closePath(); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(0, -12, 14, 0, 7); g.fill(); }
+    g.restore(); const x0 = cx + 112, lb = w / 2 - 36 - x0; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#c9d6e4'; pas(g, p.atas || '', lb, 34, '"TG Semi"'); g.fillText(p.atas || '', x0, y0 - 74);
     const n = Math.round((p.angka ?? 0) * E.outCubic(clamp((lt - 0.2) / 1.15))), ang = n.toLocaleString('id-ID').replace(/,/g, '.'); g.font = '92px "TG Tebal"'; const la = g.measureText((p.angka ?? 0).toLocaleString('id-ID').replace(/,/g, '.')).width; g.fillStyle = '#ffd23f'; g.fillText(ang, x0, y0 - 4);
     g.fillStyle = '#ffffff'; pas(g, p.judul || '', lb - la - 20, 52); g.fillText(p.judul || '', x0 + la + 20, y0 + 6); g.fillStyle = '#ffcf4a'; pas(g, p.bawah || '', lb, 32, '"TG Semi"'); g.fillText(p.bawah || '', x0, y0 + 70);
     const I = p.isi || [], ruang = w - 72 - (I.length - 1) * 16; let fc = 34, LT; do { g.font = `${fc}px "TG Tebal"`; LT = I.map(q => g.measureText(q.teks).width); } while (LT.reduce((a, b) => a + b + 92, 0) > ruang && --fc > 18);   // huruf sama besar, lebar kotak ikut tulisannya
