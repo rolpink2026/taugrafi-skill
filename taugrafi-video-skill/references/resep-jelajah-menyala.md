@@ -87,6 +87,9 @@ Kalimat pembuka Wonogiri dan Karanganyar jangan disalin: user kemudian meminta *
 | titik terakhir (1–3 adegan) | yang paling unik atau angka paling besar | Dusun Pogog: jatuh sendiri, 10 kilo |
 | dompet dan/atau tips | harga **dengan waktunya**; cek buka, tunai, sepakati harga | |
 | penutup | "kamu tim …, …, atau …?" + simpan + video berikutnya | |
+| sumber (pilihan, 6 dtk) | kartu `bukti` + ajakan follow bersuara, disetujui user untuk Semarang 26-12-2026 | "Ratingnya bukan ngarang ya, semua dari ulasan asli di Google Maps. Follow, biar kota berikutnya nggak kelewat!" |
+
+**Kartu follow memakai foto profil asli akun**: `3d.logo_akun: true` (permintaan user 26-12-2026; tanpa itu masih bulatan bertulis "LSA"). Kartu `bukti`: `angka` = jumlah ulasan semua tempat yang ratingnya tampil (`cek_gaya.py` menghitung ulang), hanya dipakai kalau rating, jam, dan kata pembelinya memang dari Google Maps. Contoh jadi: `contoh/semarang_durian/buat_storyboard.py` bagian "sumber data".
 
 **Lebih dari 8 titik = versi pendek ±2 menit (maksimal 2 menit 13 detik)**, permintaan user 24-12-2026 ("kepanjangan … nunjukin 7–8 saja, selebihnya di list aja"). Contoh jadi: `contoh/karanganyar_durian/pendek/` (18 titik, 268 kata, 13 adegan, 122 detik).
 - **7–8 tempat dijelaskan**. Pilih yang: dipakai tiga kartu TIM di penutup, dijanjikan di pembuka ("gemblong"), punya cerita lucu/unik dari ulasan, fotonya bagus, dan tersebar di beberapa kecamatan.

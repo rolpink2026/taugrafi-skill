@@ -15,7 +15,7 @@ KAL = G.get('jenis_isi') == 'kalender'      # varian data/kalender (bukan daftar
 AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
 for k, v in AC.items():
-    if not k.startswith('_'): cek(G.get(k) == v, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=k in (G.get('peningkatan') or []))
+    if not k.startswith('_'): cek(G.get(k) == v or k == 'cta_durasi' and any(p['jenis'] == 'bukti' for p in S[-1].get('popup') or []) and 2.8 <= G.get(k, 0) <= 3.8, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=k in (G.get('peningkatan') or []))
 semua = ' '.join(t for _, t in VO); kata = len(semua.split()); popup = lambda a, *j: [p for p in a.get('popup') or [] if p['jenis'] in j]
 kota = {k for k in PT['penanda'] if not re.match(r'\d+ · ', k)}; TT = [k for k in PT['penanda'] if k not in kota]; n = len(TT)
 # 2. pembuka
@@ -143,7 +143,11 @@ for a in S:
         h = tinggi(q); tt = min(a['t1'], D['T'] - 3, q['t'] + q['durasi']) - max(a['judul_t'], q['t'])
         if q['y'] - h / 2 < jy + 42 and q['y'] + h / 2 > jy - 55: cek(tt <= .12, f"adegan {a['i']}: stiker \"{q['teks']}\" menimpa judul \"{a['judul']}\" {tt:.1f} detik: selesaikan stikernya sebelum judul muncul, atau taruh di y 560")
 # 8. penutup
-z = S[-1]; cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
+BK = popup(S[-1], 'bukti'); z = S[-2] if BK else S[-1]      # ending dengan kartu bukti sumber: penutup TIM = adegan sebelumnya
+if BK:
+    cek(BK[0].get('angka') == (jml := sum(q.get('ulasan') or 0 for q in {q['nama']: q for a in S for q in (a.get('info') or []) + [r for p in popup(a, 'kilat') for r in p['isi']] if q.get('rating') is not None}.values())), f"kartu bukti {BK[0].get('angka')} ulasan, padahal jumlah di kartu dan papan {jml}")
+    cek(G.get('logo_akun'), 'kartu follow masih bertulis LSA: isi 3d.logo_akun true')
+cek(KAL or popup(z, 'kipas') and len(popup(z, 'kipas')[0]['isi']) == 3, 'penutup tanpa tiga kartu TIM'); cek(len(popup(z, 'gelembung')) >= 5, 'peta penutup tanpa gelembung foto'); ar = lambda K: K[-1]['arah'] % 360; b = abs((ar(z['kamera3d']) - ar(a0['kamera3d']) + 180) % 360 - 180); cek(b <= 25, f'arah peta penutup beda {b:.0f} derajat dari pembuka')
 if ada('selesai.sh'): cek('tanda_air' in open(os.path.join(P, 'selesai.sh'), encoding='utf-8').read(), 'tanda air belum dipasang di selesai.sh')
 if ds:
     for x in FK or []:

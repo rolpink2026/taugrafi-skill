@@ -2,7 +2,7 @@
 
 > **Bukan patokan** (draf 3 disetujui user 26 Des 2026, tapi patokan gaya tetap dua video di bawah). Untuk video baru, contohnya `wonogiri_durian/` dan `karanganyar_durian/`.
 
-Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **FINAL suara Citra terkirim** (26 Des 2026, 4.429 frame, 147,6 detik, −13,9 LUFS, puncak −1,5). Draf 3 bersuara gratis 156,4 detik, draf 2 151,5 detik.
+Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-skill/contoh/27-data-durian-semarang.md`. Status: **final kedua (ending kartu bukti + logo asli) sedang dirender** (26 Des 2026, 4.558 frame, 151,9 detik). Final pertama 147,6 detik. Draf 3 bersuara gratis 156,4 detik, draf 2 151,5 detik.
 
 **Kenapa ada draf 2.** Draf 1 memakai 6 foto selayar, benda 3D di tengah video, dan kameranya melompat 9 km karena papan daftar ditaruh di tengah. Kata user: "foto2 di card tempat penjual duriannya kok jadi gak pernah dipakai ya? Yang Wonogiri itu paling bagus, dia lengkap", dan rutenya terputus. Draf 2 mengikuti Wonogiri:
 
@@ -31,3 +31,9 @@ Data Google Maps kiriman user (27 tempat, 42 foto, 20 video). Fakta: `taugrafi-s
 - **Satu tempo untuk semua adegan (×1,05)**, disusun dari potongan per kalimat `vo/<n>_<adegan>_s<j>.wav` dengan jeda `?` 0,58 dan `.` `!` 0,45 detik. `tts.py` menyamakan panjang dengan draf gTTS, akibatnya pembuka ×1,13 dan enam adegan malah diperlambat ×0,94. Hasil susunan ulang 9 detik lebih pendek dan temponya rata.
 - **Kata yang salah dengar**: "bukanya 24 jam" terdengar "bukannya 24 jam" (artinya terbalik). Suku "-nya" dipotong dari rekaman (2,566–2,698 detik, sambungan 10 ms), jadi "buka 24 jam", tanpa rekam ulang. Naskah ikut diganti.
 - Sesudah waktu kata diukur ulang, tiga kartu jadi terlalu singkat (1,6–2,2 detik) dan diberi waktu lagi: Pasar Durian 2,2, Grebek 2,6, Kholil 2,6 detik. Pita "CATATAN RADAR SEMARANG" diturunkan (`y` 1390) karena menutupi nama tempat.
+
+## Ending kartu bukti (26 Des 2026)
+- Permintaan user: popup di akhir bahwa datanya dari ulasan Google Maps, supaya penonton percaya lalu follow. Adegan `sumber`: judul "BUKAN NGARANG!", angka naik ke **3.764** (jumlah ulasan 15 tempat yang ratingnya tampil), tiga centang, lalu kartunya naik dan kartu follow masuk di bawahnya.
+- Dua kalimat baru direkam Citra (110 huruf), tempo ×1,05 seperti yang lain. Semua "kata pembeli" sudah dicocokkan ke data ulasan kiriman user.
+- **Ganti rekaman = ukur ulang waktu kata.** `ulang.sh` menyimpan waktu kata dari `proyek3d.json` lama untuk rekaman baru, jadi subtitle ikut suara draf. Urutannya: hapus catatan lama di `vo/_kata_simpan.json` → `siapkan3d.py` → `ukur_kalimat.py --pakai sumber` → `siapkan3d.py` → `ulang.sh`.
+- Hanya dua potongan terakhir (detik 132 ke atas) yang dirender ulang; 12 potongan sebelumnya dipakai lagi karena gambarnya sama.
