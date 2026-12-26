@@ -43,12 +43,13 @@ def jadwal(berkas):
                 for v in r['isi']: s = v.get('kecil', 1.6) if v.get('masuk') == 'penuh' else 0; kotak(v['t'] + s, t1, v.get('x', 540) - v.get('w', 520) / 2 - 20, v.get('y', 860) - v.get('h', 680) / 2 - 20, v.get('x', 540) + v.get('w', 520) / 2 + 20, v.get('y', 860) + v.get('h', 680) / 2 + 20)
             if j == 'kilat': h = 122 + len(r['isi']) * r.get('tinggi_baris', 88); y = (y or 940) - h / 2; kotak(t0, t1, 48, y, 1032, y + h)
             elif j == 'cek': h = 164 + r.get('tinggi_foto', 330) + len(r['isi']) * 122; y = (y or 830) - h / 2; kotak(t0, t1, 100, y, 980, y + h)
+            elif j == 'bukti': h = 210 if r.get('isi') else 160; kotak(t0, t1, 80, min(y or 900, r.get('y_naik', 560) if r.get('naik') is not None else 9999) - h, 1000, (y or 900) + h)
             elif j in ('kipas', 'duel', 'lotre'): kotak(t0, t1, 150, (y or 850) - 430, 930, (y or 850) + 430)
             elif j == 'stiker' and y:
                 B = r['teks'].split('|'); fs = [float(v) for v in str(r.get('fs', 80)).split('|')]; fs = (fs + fs[-1:] * len(B))[:len(B)]; h = sum(fs) * 1.12 / 2 + 14; L = max(len(b) * v for b, v in zip(B, fs)) * .66 / 2 + 20; kotak(t0, t1, r.get('x', 540) - L, y - h, r.get('x', 540) + L, y + h)
             elif j == 'poster' and r.get('baris'):                                    # judul besar: penuh lalu mengecil ke atas
                 y = r.get('y_kecil', 318); kotak(t0, t1, 200, y - 200, 880, y + 200); kotak(t0, t0 + r.get('kecil', 0) + 1, 0, 0, 1080, 1700)
-    T = D['T']; kotak(T - 4.6, T, 120, 960, 960, 1380)                                # ajakan follow
+    T = D['T']; kotak(T - max(4.6, (D.get('gaya') or {}).get('cta_durasi', 3) + .4), T, 105, 815, 975, 1380)      # ajakan follow (kartunya y 830-1170)
     TP = [(48, 640), (1080 - lb - 60, 1130), (48, 1190), (1080 - lb - 60, 590), ((1080 - lb) / 2, 1410), (48, 900), (1080 - lb - 60, 820), (48, 1410), (1080 - lb - 60, 1410), (48, 560), (1080 - lb - 60, 1000), (48, 1060), (1080 - lb - 60, 250), ((1080 - lb) / 2, 245), (48, 780), (1080 - lb - 60, 700)]
     def nabrak(p, t0, t1):      # detik x bagian yang tertutup (goyangan 16 px ke samping, 10 px ke atas-bawah ikut dihitung)
         x0, y0, x1, y1 = p[0] - 18, p[1] - 14, p[0] + lb + 18, p[1] + tg + 12; return sum(max(0, min(t1, k[1]) - max(t0, k[0])) for k in K if k[2] < x1 and k[4] > x0 and k[3] < y1 and k[5] > y0)

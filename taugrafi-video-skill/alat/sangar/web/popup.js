@@ -7,6 +7,7 @@
 //  kipas     kartu varietas seperti kipas; yang disebut maju ke depan
 //  cek       daftar tips yang tercentang satu per satu
 //  kilat     papan daftar cepat: baris tempat menancap satu per satu (nama, bintang, jam), dikelompokkan warna
+//  bukti     kartu sumber data sebelum ajakan follow: angka naik, sumber, centang; lalu naik memberi tempat kartu follow
 //  stiker    ledakan komik berisi teks pendek
 //  hujan     durian berjatuhan dan memantul
 //  susun     kartu foto/video bertumpuk: foto selayar mengecil jadi kartu, kartu berikutnya menghantam masuk (video = lembar bingkai dari lembar.py --video)
@@ -75,7 +76,7 @@ export class Popup {
   bernama(nama, t) { return this.L.some(p => p.jenis === 'gelembung' && p.nama && p.penanda === nama && t >= p.t && t < p.t + (p.durasi ?? (p.a.t1 - p.t))); }   // nama sudah tertulis di bawah fotonya
   pin(F, nama) { const P = nama && F.pins.find(q => q.nama === nama); if (!P || !P.head) return null; const q = F.proj(P.head); return q.on ? q : null; }
   bawah(g, t, F) {
-    let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
+    let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25, bukti: 0.35 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
     if (gl > 0) { g.save(); g.globalAlpha = gl; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.restore(); }   // peta digelapkan, judul & pil tetap terang
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'susun') this.susun(g, t, F, p); for (const p of this.L) if (p.jenis === 'belah') { this.belah(g, t, p, F); if (p.cincin) this.cincin(g, t, p, F); }
     for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
@@ -83,7 +84,7 @@ export class Popup {
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
     const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
-  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   kanvasPoster(p, t) {      // belah + poster: gambar yang terbelah = poster hidup (komik.js), bukan foto
@@ -296,6 +297,25 @@ export class Popup {
     g.restore();
   }
 
+  // ------------------------------------------------------------ kartu bukti sumber data (serupa kartu follow di hamparan.js)
+  bukti(g, t, p) {
+    const d = p.durasi ?? 5, lt = t - p.t; if (lt < 0 || lt > d + 0.45) return; const w = 900, h = p.isi ? 400 : 300, col = warna(p.warna || 'hijau'), naik = p.naik == null ? 0 : prog(lt, p.naik, 0.5, E.inOutCubic);
+    const s = Math.min(1.05, spring(lt, 1.6, 0.5)), kout = prog(t, p.t + d, 0.42, E.inCubic), y = lerp(p.y ?? 900, p.y_naik ?? 560, naik) + (1 - Math.min(1, s)) * 900 - kout * 1200;
+    g.save(); g.translate(W / 2, y); g.scale(1 + 0.03 * Math.exp(-Math.max(0, lt - 1.35) * 7) * (lt > 1.35 ? 1 : 0), 1 + 0.03 * Math.exp(-Math.max(0, lt - 1.35) * 7) * (lt > 1.35 ? 1 : 0)); g.globalAlpha = clamp(lt / 0.15);
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 40; g.shadowOffsetY = 14; rr(g, -w / 2, -h / 2, w, h, 44); g.fillStyle = 'rgba(10,16,28,0.97)'; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 4; g.strokeStyle = col; g.stroke();
+    g.save(); rr(g, -w / 2, -h / 2, w, h, 44); g.clip(); const kx = -w / 2 - 200 + (w + 400) * clamp((lt - 1.3) / 0.7), kg = g.createLinearGradient(kx - 120, 0, kx + 120, 50); kg.addColorStop(0, 'rgba(255,255,255,0)'); kg.addColorStop(0.5, 'rgba(255,255,255,0.20)'); kg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = kg; g.fillRect(-w / 2, -h / 2, w, h); g.restore();   // kilau sesudah angka penuh
+    const y0 = p.isi ? -h / 2 + 142 : 0, cx = -w / 2 + 130, dn = 1 + 0.10 * Math.exp(-Math.max(0, lt - 1.35) * 5) * Math.sin(Math.max(0, lt - 1.35) * 18);   // bulatan berisi pin peta
+    g.save(); g.translate(cx, y0); g.scale(dn, dn); g.beginPath(); g.arc(0, 0, 80, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, -12, 34, Math.PI * 0.86, Math.PI * 2.14); g.lineTo(0, 50); g.closePath(); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(0, -12, 14, 0, 7); g.fill(); g.restore();
+    const x0 = cx + 112, lb = w / 2 - 36 - x0; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#c9d6e4'; pas(g, p.atas || '', lb, 34, '"TG Semi"'); g.fillText(p.atas || '', x0, y0 - 74);
+    const n = Math.round((p.angka ?? 0) * E.outCubic(clamp((lt - 0.2) / 1.15))), ang = n.toLocaleString('id-ID').replace(/,/g, '.'); g.font = '92px "TG Tebal"'; const la = g.measureText((p.angka ?? 0).toLocaleString('id-ID').replace(/,/g, '.')).width; g.fillStyle = '#ffd23f'; g.fillText(ang, x0, y0 - 4);
+    g.fillStyle = '#ffffff'; pas(g, p.judul || '', lb - la - 20, 52); g.fillText(p.judul || '', x0 + la + 20, y0 + 6); g.fillStyle = '#ffcf4a'; pas(g, p.bawah || '', lb, 32, '"TG Semi"'); g.fillText(p.bawah || '', x0, y0 + 70);
+    const I = p.isi || [], ruang = w - 72 - (I.length - 1) * 16; let fc = 34, LT; do { g.font = `${fc}px "TG Tebal"`; LT = I.map(q => g.measureText(q.teks).width); } while (LT.reduce((a, b) => a + b + 92, 0) > ruang && --fc > 18);   // huruf sama besar, lebar kotak ikut tulisannya
+    const sisa = (ruang - LT.reduce((a, b) => a + b + 92, 0)) / (I.length || 1); let xc = -w / 2 + 36; I.forEach((q, i) => {      // centang satu per satu
+      const lc = LT[i] + 92 + sisa, xm = xc + lc / 2; xc += lc + 16; const u = t - q.t; if (u < 0) return; const k = Math.min(1.12, spring(u, 2.4, 0.45)); g.save(); g.translate(xm, h / 2 - 78); g.scale(k, k); rr(g, -lc / 2, -38, lc, 76, 38); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fill(); g.lineWidth = 3; g.strokeStyle = col; g.stroke();
+      g.font = `${fc}px "TG Tebal"`; const lt_ = LT[i], xa = -(lt_ + 50) / 2; g.fillStyle = '#ffffff'; g.fillText(q.teks, xa + 50, 3); g.beginPath(); g.arc(xa + 18, 0, 20, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(xa + 9, 1); g.lineTo(xa + 16, 8); g.lineTo(xa + 28, -7); g.stroke(); g.restore();
+    }); g.restore();
+  }
+
   // ------------------------------------------------------------ papan daftar kilat
   kilat(g, t, p) {
     const d = p.durasi ?? 12, lt = t - p.t; if (lt < 0 || lt > d + 0.45) return; const n = p.isi.length, bh = p.tinggi_baris ?? 88, kh = 100, w = 984, h = kh + n * bh + 22;
@@ -355,6 +375,7 @@ export class Popup {
       else if (p.jenis === 'kipas') { p.isi.forEach((q, i) => { a(p.t + i * 0.12, 'kibas', 0.6); a(q.t, 'whoosh', 0.6); if (q.cap) a(q.t + 0.72, 'hantam', 0.7); }); }
       else if (p.jenis === 'cek') { a(p.t, 'kibas', 0.8); for (const q of p.isi) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'ding', 0.7); } }
       else if (p.jenis === 'kilat') { a(p.t, 'whoosh', 0.8); for (const q of p.isi) { a(q.t, 'kibas', 0.6); a(q.t + 0.2, 'dug', 0.6); a(q.t + 0.3, 'ding', 0.4); } }
+      else if (p.jenis === 'bukti') { a(p.t, 'whoosh', 0.8); a(p.t + 0.2, 'gulir', 0.5); a(p.t + 1.35, 'ding', 0.9); for (const q of p.isi || []) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'klik', 0.5); } if (p.naik != null) a(p.t + p.naik, 'kibas', 0.6); }
       else if (p.jenis === 'poster') { a(Math.max(0.02, p.t), 'hantam', 0.9); a(p.t + (p.kecil ?? 1.6), 'whoosh', 1); }
       else if (p.jenis === 'stiker') { a(p.t, 'pop', 1); a(p.t + 0.03, 'dug', 0.5); }
       else if (p.jenis === 'hujan') { for (let i = 0; i < Math.min(9, p.n ?? 22); i++) a(p.t + 0.75 + hash(i * 3.3 + 1) * (d ?? 2.6) * 0.72, 'dug', 0.35); }

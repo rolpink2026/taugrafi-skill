@@ -40,7 +40,7 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `web/efek.js` | blur gerak (reproyeksi kamera), tilt-shift, grading (vinyet, aberasi, grain, split-tone) |
 | `web/hamparan.js` | lapisan 2D: awan pembuka, judul kinetik per huruf, pil pegas, subtitle karaoke, label pin/sungai/gunung/kota, HUD koordinat + kompas, transisi kilat + bocoran cahaya, CTA follow dengan kursor |
 | `jalan_putih.py` | garis jalan putih transparan dari OSM (`jalan_dekat.png`, `jalan_jauh.png`), dipanggil `siapkan3d.py` bila `peta.jalan_putih` |
-| `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`) |
+| `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`, `bukti`) |
 | `intro_cuplikan.py` | intro ±6 detik dari potongan terbaik + transisi + audio menyambung |
 | `gaya_acuan.json` | setelan 7 gaya bernama (`"acuan"`) |
 | `siapkan_bumi.py`, `web/bumi.js`, `web/durian3d.js` | gaya Bumi 3D: bumi utuh, kota dari bangunan asli, benda raksasa (`resep-bumi-3d.md`) |
@@ -250,6 +250,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 | `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
 | `poster` | judul pembuka raksasa huruf kartun 3D dengan sinar memancar, lalu mengecil ke atas dan peta mengambil alih | `lencana`, `baris[]`: `teks`, `warna`, `fs`; `gambar_isi[]`: `gambar` (PNG bergaris putih), `x`, `y`, `lebar`; `kecil` (detik mulai mengecil), `y`, `y_kecil`, `skala_kecil`. Beri `pemicu` -1,25 supaya frame pertama sudah jadi sampul |
 | `hujan` | durian berjatuhan dan memantul | `durasi`, `n`, `belakang: true` (jatuh di balik judul, pil, dan kartu) |
+| `bukti` | kartu sumber data menjelang ajakan follow: angka naik, sumber, centang; lalu naik memberi tempat kartu follow | `atas`, `angka`, `judul`, `bawah`, `isi: [{teks, pemicu}]`, `y`, `naik` (detik sejak muncul), `y_naik`, `warna`. Angkanya jumlah ulasan yang benar-benar tampil di kartu (hitung dari `fakta.json`). Ajakan follow bersuara: storyboard `ekor: 0.5`, `3d.cta_durasi` = dari kata "follow" sampai habis |
 
 - Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).
 - `fokus: [x, y]` (0..1) menentukan bagian foto yang tampak di layar tegak. Judul ada di y≈400: jangan sampai menutupi wajah; tunda `judul_pemicu` atau pakai `judul_y` per adegan.
