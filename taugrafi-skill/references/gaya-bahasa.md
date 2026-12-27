@@ -93,7 +93,7 @@ Selalu pakai "cuma", "sekitar", "ribuan", "jutaan", karena angkanya estimasi.
 - "Pernah lihat langsung … atau …-nya di …?"
 
 ## Bank pembuka (sejak 25-12-2026: beda video, beda pembuka)
-Pilih jenis yang **tidak** dipakai di 3 video terakhir, lalu tulis kalimat baru. Contoh di bawah cuma pola, jangan disalin. Semua angka tetap harus bersumber.
+Pilih jenis yang **tidak** dipakai di 3 video terakhir, lalu tulis kalimat baru (kecuali gaya 14: jenisnya tetap "jumlah titik", tiga kata pertamanya yang harus beda). Contoh di bawah cuma pola, jangan disalin. Semua angka tetap harus bersumber.
 
 | Jenis | Pola |
 |---|---|

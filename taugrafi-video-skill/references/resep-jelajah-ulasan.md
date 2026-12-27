@@ -2,9 +2,20 @@
 
 Gaya video final **11 Titik Durian Madiun** (`contoh/madiun_ulasan/`, disimpan atas permintaan user 27-12-2026). Ciri utamanya: **komentar asli pengunjung tampil di layar dan distabilo pas diucapkan**, dan "ratingnya asli" dikatakan di depan, bukan di akhir. Alasannya dari user: penonton senang kalau datanya terasa asli dan sudah dirangkumkan.
 
-**Pakai kalau** data kiriman user memuat **teks ulasannya** (bukan cuma angka rating), minimal untuk 70% tempat yang dijelaskan. Teks ulasan tidak ada = gaya 13 (ada video) atau 11 (tidak ada video). Data punya video **dan** teks ulasan, tetapi user tidak menyebut gaya: tanyakan satu kalimat, 13 atau 14.
+**Pakai kalau** data kiriman user memuat **teks ulasannya** (bukan cuma angka rating), minimal untuk 70% tempat yang dijelaskan.
+
+**Aturan memilih** (berlaku di semua halaman): user menyebut nama gaya = ikuti. Tidak menyebut dan teks ulasannya tidak ada = 13 kalau ada video lapak, 11 kalau tidak. Tidak menyebut dan teks ulasannya ada = tanya satu kalimat: "pakai Jelajah Ulasan seperti Madiun, atau gaya utama?"
 
 Dasarnya gaya 13 (`resep-jelajah-video.md`), yang dasarnya gaya 11 (`resep-jelajah-menyala.md`). Halaman ini hanya memuat yang berbeda.
+
+## Langkah
+1. Salin `contoh/madiun_ulasan/` ke folder proyek, plus `ulang.sh`, `potret.sh`, `ukur_kalimat.py`, `dengar.py`, `laju.py`, `kecilkan.py` dari `contoh/semarang_durian/`. Hapus `storyboard.json`, `kata.json`, `fakta.json`, `ulasan_dipakai.json` milik Madiun.
+2. `python3 alat/fakta_maps.py <teks kiriman user> fakta.json --ulasan fakta_semua.json`. `fakta_semua.json` memuat telepon dan semua ulasan: **cukup di folder proyek, jangan ke repo**.
+3. Baca semua ulasan. Pilih satu kutipan per tempat dan satu yang mengeluh, lalu tulis `scenes_vo.json`.
+4. Peta: `titik.json` → `alat/rute_ruas.py alun-kuning kuning-win …`, `unduh_citra.sh`, `alat/ambil_kecamatan.py`. Sama dengan gaya 11.
+5. Gambar: `siapfoto.py`, `lembar.py --halus`, `kartu_tim.py`, dan `cari_stiker.py --salin <nama> foto` untuk poster dan hook. Lalu `alat/sangar/kedalaman.py foto`.
+6. `suara_draf.py` → `buat_storyboard.py` (yang diganti tertulis di kepala berkasnya) → `siapkan3d.py` → `ulang.sh`.
+7. `cek_gaya.py <proyek>` sampai "BOLEH RENDER", lihat gambar diam semua adegan, baru render draf.
 
 | | Jelajah Menyala (11) | Jelajah Video (13) | **Jelajah Ulasan (14)** |
 |---|---|---|---|
@@ -12,9 +23,9 @@ Dasarnya gaya 13 (`resep-jelajah-video.md`), yang dasarnya gaya 11 (`resep-jelaj
 | "Kata pembelinya" | hanya diucapkan | hanya diucapkan | **komentar aslinya tampil**, kalimat yang diucapkan distabilo |
 | "Ratingnya asli" | tidak ada | di akhir (7 detik) | **di depan**, sesudah hook (6 detik), ditutup "yuk ikutin!" |
 | Ajakan follow | kartu saja | kartu + diucapkan | **kartu saja**, 3 detik, cuma musik |
-| Kartu tempat | bintang, jam | bintang, jam | bintang, jam, **alamat, nomor telepon** |
+| Kartu tempat | bintang, jam, alamat | bintang, jam, alamat | bintang, jam, alamat, **nomor telepon** |
 | Video di kartu | tidak ada | 14 gambar/detik | **30 gambar/detik**, goyangan diredam |
-| Foto selayar | 1–2 per tempat | 1 per tempat | hanya kalau fotonya memang tajam (Madiun 4 dari 7) |
+| Foto selayar | hampir tiap tempat | 6 dari 8 tempat | hanya kalau fotonya memang tajam (4 dari 7) |
 | Kartu TIM di penutup | foto | foto | foto asli dulu, objek hanya cadangan |
 | Kalimat pembuka | bebas | "Ada enam belas titik …" | intinya sama, **ucapannya beda tiap kota** |
 | Panjang | 2 menit – 2 menit 51 | 2 menit 25 | 2 menit 3, 13 adegan, 276 kata |
@@ -25,7 +36,7 @@ Dasarnya gaya 13 (`resep-jelajah-video.md`), yang dasarnya gaya 11 (`resep-jelaj
 | 0–7 | poster judul, lalu peta: 11 pin jatuh satu per satu, kecamatan menyala, foto bundar |
 | 7–16 | hook: "Madiun itu kotanya pecel. Tapi ada Mbah …" sekali terbelah, tembus ke pin, **komentar pertama** |
 | 16–22 | "Rating di video ini asli lho, dari seribu empat ratus lebih ulasan di Google Maps. Nah, yuk ikutin!" + kartu bukti + durian runtuh |
-| 22–100 | 7 tempat, 8–12 detik per tempat |
+| 22–100 | 7 tempat, 9–13 detik per tempat |
 | 100–105 | papan 4 tempat lain |
 | 105–113 | tips "biar nggak zonk", dibuktikan **komentar bintang 3 yang mengeluh** |
 | 113–120 | tiga kartu TIM, "tulis di komentar, dan simpan videonya ya" |
@@ -49,20 +60,20 @@ Tiga kata pertamanya harus beda dari semua video sebelumnya (`contoh/pembuka_ter
  "isi": [{"teks": "setengah buah suruh habisin", "pemicu": 5.5}, {"teks": "baru boleh beli", "pemicu": 7.4}],
  "sumber": "Ulasan Google Maps · dibaca 26 Des 2026", "warna": "biru", "fs": 38}
 ```
-- **Teksnya persis**, salah ketik pun dibiarkan. Yang dipotong ditandai "…". Bintang dan umurnya ikut ditulis. `cek_gaya.py` mencocokkannya dengan `fakta_semua.json` (`tempat[].ulasan_teks[]`: `bintang`, `waktu`, `teks`).
+- **Teksnya persis**, salah ketik pun dibiarkan. Yang dipotong ditandai "…". Bintang dan umurnya ikut ditulis. `cek_gaya.py` mencocokkannya dengan ulasan **tempat yang sedang tampil** di `fakta_semua.json` (`tempat[].ulasan_teks[]`: `bintang`, `waktu`, `teks`).
 - **Nama pengulas tidak ditulis**, cukup "Pengunjung" dengan siluet.
 - Stabilo (`isi`) mulai pas kalimatnya diucapkan. Suaranya boleh dengan kata sendiri, artinya harus sama.
 - Panjangnya 1–4 baris. Potong bagian yang tidak dibahas, terutama harga lama.
 - Jangan mengulang "kata pembelinya" di tiap tempat. Kartunya sudah mengatakan itu. Ganti: "ada yang cerita", "Desember ini ada yang bilang", "dulu pernah ada".
 - **Ulasan lama harus terdengar lama** ("Dulu ada yang cerita …"). Bandingkan dulu dengan ulasan terbaru; pujian 5 tahun lalu jangan jadi janji hari ini.
 - **Selipkan satu yang mengeluh** (bintang 1–3) di bagian tips. Itu yang membuat semuanya terasa jujur. Nama tempatnya tidak perlu disebut di layar.
-- Letak: berdua dengan kartu bintang = komentar di atas (`y` 700, `ekor: "bawah"`), kartu di bawahnya. Berdua dengan kartu video = video di atas (`y` 735, tinggi 560), komentar di bawah (`y` 1175–1190).
+- Letak: berdua dengan kartu bintang = komentar di atas (`y` 700, `ekor: "bawah"`), kartu di bawahnya. Berdua dengan kartu video = video di atas (`y` 735, tinggi 560), komentar di bawah (`y` 1135 untuk satu baris sampai 1190 untuk tiga baris; `y` = tengah komentar).
 
 ## Kartu bukti di depan
 Popup `bukti` (`logo: "gmaps"`) dipindah dari akhir ke sesudah hook. Satu kalimat, **tanpa basa-basi** ("sebelum jalan ya …" dan "sudah aku rangkumin, kamu tinggal pilih" dibuang user). Angkanya jumlah ulasan semua tempat yang ratingnya tampil. "Yuk ikutin" cukup sekali, di sini, tidak di hook.
 
 ## Alamat dan nomor telepon
-Izin user (26-12-2026) untuk gaya ini: "khan itu data asli dari pelapaknya". Kartu: `{"ikon": "telp", "teks": "08…"}`; papan: di `lokasi`. Hanya nomor usaha yang tertulis di Google Maps. Isi `telepon` di `fakta.json` **proyek**, jangan ikut ke repo. Ingatkan user mengecek nomornya masih aktif, karena video tidak bisa diedit.
+Izin user (26-12-2026) untuk gaya ini: "khan itu data asli dari pelapaknya". Kartu: `{"ikon": "telp", "teks": "08…"}`; papan: di `lokasi`. Hanya nomor usaha yang tertulis di Google Maps. Nomornya diambil dari `fakta_semua.json`, dan pemeriksa menolak nomor yang tertukar dengan tempat lain. Ingatkan user mengecek nomornya masih aktif, karena video tidak bisa diedit.
 
 ## Memilih gambar (urutan dari user, 27-12-2026)
 1. **Foto asli yang tajam.**
@@ -77,7 +88,7 @@ python3 alat/lembar.py --halus <video.mp4> foto/vid_x.jpg --dari 20.3 --lama 9.6
 ```
 - Hasilnya 30 gambar/detik. Rekaman yang tersendat dari aslinya diisi, bagian yang berhenti dibuang, goyangan tangan diredam. `--kartu` = `w`×`h` kartunya; di kartu tulis `"zoom": 1, "fokus": [0.5, 0.5]`.
 - `--redam 0` kalau di potongan itu ada pergantian sudut. Kamera digeser terlalu cepat: `--lambat 1.8`.
-- `--lama` harus sama atau lebih dari `durasi` kartunya. Kurang = videonya berjalan mundur.
+- **Lihat detik hasil yang dicetak**, bukan `--lama`: itu yang harus sama atau lebih dari `durasi` kartunya. Kurang = videonya berjalan mundur. Bagian yang berhenti dibuang, jadi lebihkan `--lama` sekitar 0,6 detik; dengan `--lambat 1.8` boleh lebih pendek.
 - **Sesudah klip dibuat ulang, susun ulang storyboard** (`buat_storyboard.py`, bukan cuma `siapkan3d.py`). Ukuran lembarnya tersimpan di storyboard; di Madiun gambarnya sempat bergeser karena ini. `cek_gaya.py` sekarang menolaknya.
 
 ## Penutup
@@ -87,6 +98,6 @@ Tiga kartu TIM, "tulis di komentar, dan simpan videonya ya", lalu diam. Storyboa
 Cari di koleksi dulu. Kalau memang perlu, **satu permintaan berisi 4 gambar** (kisi 2×2, latar polos, jarak lebar), lalu dipotong sendiri. Jangan satu permintaan untuk satu gambar: kuotanya milik user. Hasilnya disimpan ke `alat/stiker/`.
 
 ## Suara
-Draf: `contoh/madiun_ulasan/suara_draf.py` (gratis, per kalimat, jadi ganti satu kalimat tidak merekam semuanya). Final: Citra atau Siti sesudah user bilang oke, lalu langkah di `resep-jelajah-video.md` bagian "Suara final" (Madiun: tempo ×1,07). Tambahan dari Madiun:
-- Beri sunyi 0,3–0,5 detik di ujung adegan yang kartunya terlalu singkat, lewat `SISA` di `suara_draf.py` dan di `rakit_citra.py`.
+Draf: `contoh/madiun_ulasan/suara_draf.py` (gratis, per kalimat, jadi ganti satu kalimat tidak merekam semuanya). Final: Citra atau Siti sesudah user bilang oke, lalu langkah di `resep-jelajah-video.md` bagian "Suara final", dengan `rakit_citra.py` dari **`contoh/madiun_ulasan/`** (Madiun: tempo ×1,07). Pindahkan dulu suara drafnya ke folder lain, supaya kalau perlu bisa dibandingkan. Tambahan dari Madiun:
+- Beri sunyi 0,3–0,5 detik di ujung adegan yang kartunya terlalu singkat, lewat `SISA` di `suara_draf.py` dan `rakit_citra.py`. Nama adegannya ikut diganti.
 - Kalimat pendek yang berakhir "-ng" bisa terpotong pemangkas hening ("Masih kurang?" jadi "masih kura"). Pangkas ulang dari berkas `_raw`, tidak perlu merekam lagi.

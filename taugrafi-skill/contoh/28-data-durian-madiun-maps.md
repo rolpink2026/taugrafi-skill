@@ -13,7 +13,7 @@ Dipakai di `taugrafi-video-skill/contoh/madiun_ulasan/` (gaya 14, Jelajah Ulasan
 | 6 | Omah Duren Mbah Kliwon | 4,7 (159) | 08.00–21.00 | Unnamed Road, Mojo, Suluk, Dolopo, Madiun Regency, East Java 63174 | -7.7815807, 111.5873974 |
 | 7 | Central Durian pak gin mbatil | 4,3 (102) | 09.00–21.00 | Jl. Raya Ponorogo, Tempuran, Bangunsari, Kec. Dolopo, Kabupaten Madiun, Jawa Timur 63174 | -7.7419722, 111.5296264 |
 | 8 | Omah Duren Pak Harwadi | 4,9 (31) | Buka 24 jam | Segulung, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172 | -7.7512179, 111.6087039 |
-| 9 | Kebun durian sultan | 5,0 (27) | tidak tercantum | Jl. Raya Kresek | -7.7228261, 111.6476676 |
+| 9 | Kebun durian sultan | 5,0 (27) | tutup 16.00 (jam buka tidak tercantum) | Jl. Raya Kresek | -7.7228261, 111.6476676 |
 | 10 | Kios Durian Glatik | 4,6 (15) | Buka 24 jam | Glatik (nama jalan tidak tercantum) | -7.7579265, 111.6039943 |
 | 11 | Durian lokal asli petani | 3,2 (73) | Buka 24 jam | RT.27/RW.10, Kaligebyang, Glatik, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172 | -7.7519342, 111.5966854 |
 
@@ -24,7 +24,7 @@ Jumlah ulasan semua tempat: **1.436** (angka di kartu bukti).
 - **Mbah Kliwon, bonus durian, alpukat, manggis**: BENAR, satu ulasan 11 bulan lalu. Diucapkan "ada yang cerita … semoga kamu juga kebagian".
 - **Kembang Kuning**: karaoke gratis BENAR (10 bulan lalu). Kolamnya **bayar**, sekitar Rp15 ribu menurut ulasan 3–4 tahun lalu, jadi kolam dan karaoke jangan disebut satu napas.
 - **Pak Win**: "tidak enak, jaminan diganti" BENAR, ulasan 5 hari sebelum data dibaca.
-- **Mas Ega**: ulasan Desember 2026. Jalannya sempit menurut ulasan 2–3 tahun lalu; Radar Madiun (Januari 2025) menulis jalan ke Segulung sudah dilebarkan.
+- **Mas Ega** (no. 3): sebutan pengunjung di ulasan ("durian mas ega"), nama resminya Kebun Durian Organik (Lereng Wilis). Ulasan yang dikutip Desember 2026. Jalannya sempit menurut ulasan 2–3 tahun lalu; Radar Madiun (Januari 2025) menulis jalan ke Segulung sudah dilebarkan.
 - **Upin Ipin**: durian sisa musang dijual murah, 11 bulan lalu. Dua ulasan bintang 1 bilang tidak boleh ditukar, ada juga yang bilang boleh. Karena itu di layar: "TANYA DULU: BOLEH TUKAR?". Foto berlabel "MUSANGKING" jangan dipasang di sebelah tulisan "murah".
 - **Pak Parmin**: "dulu tukang panjat durian" dari Jawa Pos 2020 dan VIVA Januari 2016 (`contoh/26`), "kadang gak kebagian" ulasan 4 tahun lalu.
 - **Pak Gin**: "ibunya bilang sendiri, langsung diganti" ulasan **5 tahun** lalu, sedangkan yang terbaru mengeluh. Diucapkan "Dulu ada yang cerita", dan keluhan bintang 3 (11 bulan lalu, enam buah anyep) dipakai di bagian tips.

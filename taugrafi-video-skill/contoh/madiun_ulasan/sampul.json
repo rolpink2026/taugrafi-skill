@@ -30,7 +30,7 @@
  ],
  "gambar": [
   {
-   "gambar": "foto/pecel_stiker.png",
+   "gambar": "foto/pecel_pincuk_stiker.png",
    "x": 360,
    "y": 1210,
    "lebar": 640,
@@ -38,7 +38,7 @@
    "belakang": true
   },
   {
-   "gambar": "foto/durian_utuh_belah.png",
+   "gambar": "foto/durian_utuh_belah_stiker.png",
    "x": 690,
    "y": 1285,
    "lebar": 690,

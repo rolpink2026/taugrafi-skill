@@ -1,5 +1,9 @@
 """Penyusun storyboard.json 11 Titik Durian Madiun (patokan gaya 14, Jelajah Ulasan). Jalankan di folder proyek: python3 buat_storyboard.py
-Butuh: scenes_vo.json, vo/, kata.json, fakta.json (isi sendiri "telepon"), ulasan_dipakai.json, osrm_<dari>_<ke>.json (rute.py), foto/ dan foto/vid_*.json (lembar.py --halus)"""
+Butuh: scenes_vo.json, vo/, kata.json, fakta_semua.json (fakta_maps.py --ulasan), osrm_<dari>_<ke>.json (rute_ruas.py), foto/ dan foto/vid_*.json (lembar.py --halus).
+Yang diganti untuk kota baru:
+  S1 titik [lon, lat], urutannya = nomor pin · LEG tempat = asal ruasnya, angka di sebelahnya jumlah titik garis · NM nama label + warna kecamatan · KU0 urutan pin jatuh · NF tempat = "no" di fakta_semua.json
+  KLP enam foto bundar (geser x, y) · PG titik hook · TENGAH tengah peta, IKK jarak dan arah peta ikhtisar · KEC kecamatan yang menyala · SK pembesar pin = 24,8 / jari-jari wilayah (km), lihat references/spek-menyala/3-peta-kamera.md
+Fungsi: kata() komentar pengunjung · rk() kartu rating + telepon · kv() kartu video · layar() foto selayar · susun() wadah kartu video · tk(adegan, kata, cadangan) detik kata itu diucapkan"""
 import json, wave, os, math
 VO = json.load(open('scenes_vo.json')); JEDA = 0.5; NO = {k: i for i, (k, _) in enumerate(VO)}
 def dur(i, k): w = wave.open(f'vo/{i}_{k}.wav'); return w.getnframes() / w.getframerate()
@@ -73,9 +77,11 @@ def kartu(k, t, sampai, nama, lokasi, rating, ulasan, ft, baris, cap=None, cepat
     return q
 tt = lambda k, x=0: T0[NO[k]] + x
 ujung = lambda k, x=0: T0[NO[k]] + l(k) + x
-F_ = {x['no']: x for x in json.load(open('fakta.json'))['tempat']}; UL_ = {x['no']: x['ulasan_teks'] for x in json.load(open('ulasan_dipakai.json'))['tempat']}; F_ = {n: {'telepon': 'NOMOR DARI DATA', **f, 'ulasan_teks': UL_.get(n, [])} for n, f in F_.items()}; NF = dict(organik=1, petani=2, kuning=3, parmin=4, win=5, kliwon=6, upin=7, harwadi=8, gin=9, glatik=10, sultan=11); FK = {k: F_[n] for k, n in NF.items()}
+if os.path.exists('fakta_semua.json'): F_ = {x['no']: x for x in json.load(open('fakta_semua.json'))['tempat']}      # proyek: hasil fakta_maps.py --ulasan (ada telepon dan semua ulasan)
+else: UL_ = {x['no']: x['ulasan_teks'] for x in json.load(open('ulasan_dipakai.json'))['tempat']}; F_ = {x['no']: {'telepon': 'NOMOR DARI DATA', **x, 'ulasan_teks': UL_.get(x['no'], [])} for x in json.load(open('fakta.json'))['tempat']}      # contoh di repo: tanpa telepon
+NF = dict(organik=1, petani=2, kuning=3, parmin=4, win=5, kliwon=6, upin=7, harwadi=8, gin=9, glatik=10, sultan=11); FK = {k: F_[n] for k, n in NF.items()}
 OBJEK = dict(winpapan='tempat', egarak='buah', winbuah='daging', upbuah='daging', parbuah='daging', gingantung='buah', winview='pemandangan', kundaging='daging')
-def layar(n, t, d, pin=None, kr=None, **k): return dict(jenis='layar', gambar=foto(n), objek=OBJEK[n], pemicu=round(t, 2), durasi=round(d, 2), penanda=pin, kredit=kr, **k)
+def layar(n, t, d, pin=None, kr=None, **k): return dict(jenis='layar', gambar=foto(n), objek=OBJEK.get(n, 'tempat'), pemicu=round(t, 2), durasi=round(d, 2), penanda=pin, kredit=kr, **k)
 VID = lambda n: json.load(open(f'foto/vid_{n}.json'))   # 30 gambar/detik, sudah pas ukuran kartu (lembar.py --halus)
 def kv(n, t, judul, kr, x=540, y=870, w=560, h=700, rot=-.03, **k): return dict(video=VID(n), masuk='impak', pemicu=round(t, 2), judul=judul, kredit='VIDEO: GOOGLE MAPS · ' + kr, x=x, y=y, w=w, h=h, rot=rot, **dict(dict(zoom=1.0, fokus=[.5, .5]), **k))
 def susun(t, d, isi, **k): return dict(jenis='susun', pemicu=round(t, 2), durasi=round(d, 2), isi=isi, **k)
@@ -92,13 +98,13 @@ GB = {k: 2.8 + .15 * i for i, (k, *_) in enumerate(KLP)}
 def gel(t, akhir, jeda=0): return [dict(jenis='gelembung', gambar=foto(g), penanda=LB[k], pemicu=round((GB[k] if jeda == 0 else t + jeda * i), 2), durasi=round(akhir - (GB[k] if jeda == 0 else t + jeda * i), 2), dx=dx, dy=dy, r=70, warna=NM[k][1], nomor=KU.index(k) + 1, nama=NM[k][0], fokus=fk) for i, (k, g, dx, dy, fk) in enumerate(KLP)]
 s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=.75, label_wilayah_pemicu=99, pil=[], peta=peta(TENGAH, 11, *[G(LB[k], JP[k], label=False) for k in KU0]),
   popup=[dict(jenis='poster', pemicu=-1.25, durasi=round(T + .98, 2), kecil=1.7, y=640, y_kecil=318, skala_kecil=.47, lencana='BUKAN CUMA PECEL!', baris=[dict(teks='11 TITIK', warna='oranye', fs=250), dict(teks='DURIAN', warna='krem', fs=262), dict(teks='MADIUN!', warna='biru', fs=215)],
-      gambar_isi=[dict(gambar='foto/durian_utuh_belah.png', x=0, y=800, lebar=680, rot=.02)])] + gel(0, T - .1)
+      gambar_isi=[dict(gambar='foto/durian_utuh_belah_stiker.png', x=0, y=800, lebar=680, rot=.02)])] + gel(0, T - .1)
       + [stiker('LERENG|WILIS!', a1 - .25, T - a1 + .1, penanda=LB['harwadi'], x=-60, y=-285, fs='32|52', warna='krem|hijau', rot=-.03, panah=[15, 80, 0, -70])])
 # ================ hook: pecel -> sekali terbelah -> Mbah Kliwon + ulasannya
 hk, hl_, h4, hs, hb = tk('hook', 'kotanya', .5), tk('hook', 'pecel.', 1.0), tk('hook', 'tapi', 1.9), tk('hook', 'setengah', 5.4), tk('hook', 'baru', 6.7); hn = tk('hook', 'nyuruh', 4.0) - .25; hg = tk('hook', 'gratis,', 6.6); h0 = 0; T = l('hook'); MEND = round(tt('hook', h4) + 1.15, 2)
 s('hook').update(judul='MBAH KLIWON', judul_pemicu=round(h4 + .85, 2), pil=[pil('SULUK · KEC. DOLOPO', 'oranye', round(h4 + 1.3, 2))], peta=peta(PG, 15),
-  popup=[dict(jenis='belah', gambar='foto/pecel_stiker.png', pemicu=.0, masuk='lingkaran', iris=round(h4 + .05, 2), sudut=-14, tengah=.55, zoom=1.0,
-              poster=dict(sinar_warna=['#ffc08a', '#d93a26', '#5a0a12', 'rgba(84,6,12,0.42)'], y=960, teks_y=-600, baris=[dict(teks='KOTANYA', warna='krem', fs=200, tunda=round(hk - .08, 2)), dict(teks='PECEL!', warna='kuning', fs=300, tunda=round(hl_ - .05, 2))], gambar_isi=[dict(gambar='foto/pecel_stiker.png', x=0, y=140, lebar=900, rot=.0, tunda=.05)], uap=[0, -250, 110])),
+  popup=[dict(jenis='belah', gambar='foto/pecel_pincuk_stiker.png', pemicu=.0, masuk='lingkaran', iris=round(h4 + .05, 2), sudut=-14, tengah=.55, zoom=1.0,
+              poster=dict(sinar_warna=['#ffc08a', '#d93a26', '#5a0a12', 'rgba(84,6,12,0.42)'], y=960, teks_y=-600, baris=[dict(teks='KOTANYA', warna='krem', fs=200, tunda=round(hk - .08, 2)), dict(teks='PECEL!', warna='kuning', fs=300, tunda=round(hl_ - .05, 2))], gambar_isi=[dict(gambar='foto/pecel_pincuk_stiker.png', x=0, y=140, lebar=900, rot=.0, tunda=.05)], uap=[0, -250, 110])),
          kata('kliwon', hn, T - .35, 5, '2 tahun lalu', 'di suruh mencoba durian nya dulu, setengah buah suruh habisin katanya bonus setelah itu baru boleh beli 😄', [('setengah buah suruh habisin', hs), ('katanya bonus', hg), ('baru boleh beli', hb)], y=1015)])
 # ================ 1. alun-alun -> Kembang Kuning
 b1, b2, b3, b4, b5 = tk('kuning', 'kembang', 1.9), tk('kuning', 'duriannya', 3.1), tk('kuning', 'kolam', 4.8), tk('kuning', 'kata', 6.4), tk('kuning', 'karaokenya', 7.4); T = l('kuning'); RS = (1.1, max(5.0, b2 + 1.95))

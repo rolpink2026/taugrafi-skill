@@ -15862,7 +15862,7 @@
      ],
      "gambar_isi": [
       {
-       "gambar": "foto/durian_utuh_belah.png",
+       "gambar": "foto/durian_utuh_belah_stiker.png",
        "x": 0,
        "y": 800,
        "lebar": 680,
@@ -16047,7 +16047,7 @@
    "popup": [
     {
      "jenis": "belah",
-     "gambar": "foto/pecel_stiker.png",
+     "gambar": "foto/pecel_pincuk_stiker.png",
      "pemicu": 0.0,
      "masuk": "lingkaran",
      "iris": 2.38,
@@ -16079,7 +16079,7 @@
       ],
       "gambar_isi": [
        {
-        "gambar": "foto/pecel_stiker.png",
+        "gambar": "foto/pecel_pincuk_stiker.png",
         "x": 0,
         "y": 140,
         "lebar": 900,
@@ -16116,7 +16116,8 @@
        "pemicu": 7.74
       }
      ],
-     "warna": "biru"
+     "warna": "biru",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026"
     }
    ],
    "kamera3d": [
@@ -16951,6 +16952,7 @@
       }
      ],
      "warna": "hijau",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "fs": 44,
      "ekor": "bawah"
     }
@@ -17580,6 +17582,7 @@
       }
      ],
      "warna": "emas",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "ekor": "bawah"
     },
     {
@@ -18099,6 +18102,7 @@
       }
      ],
      "warna": "emas",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "fs": 42
     }
    ],
@@ -18401,6 +18405,7 @@
       }
      ],
      "warna": "emas",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "fs": 44
     },
     {
@@ -18721,6 +18726,7 @@
       }
      ],
      "warna": "oranye",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "ekor": "bawah"
     }
    ],
@@ -19258,7 +19264,8 @@
        "pemicu": 9.28
       }
      ],
-     "warna": "oranye"
+     "warna": "oranye",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026"
     }
    ],
    "info": [
@@ -19524,6 +19531,7 @@
       }
      ],
      "warna": "oranye",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "ekor": "bawah"
     }
    ],
@@ -20072,6 +20080,7 @@
       }
      ],
      "warna": "merah",
+     "sumber": "Ulasan Google Maps · dibaca 26 Des 2026",
      "fs": 42,
      "ekor": false
     },

@@ -35,4 +35,6 @@ for n, d in K.items():
     t = ' '.join([n.replace('_', ' '), d['isi'], ' '.join(d['cocok'])]).lower(); s = sum((3 if re.search(r'\b' + re.escape(w) + r'\b', t) else 1 if w in t else 0) for w in kata)
     if s and berkas(n): N.append((s, n, d))      # versi klik tidak memuat semua gambar
 for s, n, d in sorted(N, key=lambda x: -x[0])[:8]: print(f"{n:32s} {d['isi']}  |  cocok: {', '.join(d['cocok'])}  |  dipakai: {', '.join(d.get('dipakai', [])) or 'belum pernah'}")
-if not N: print('Tidak ada yang cocok. Coba kata lain, lihat stiker/KATALOG.jpg, gabungkan dua gambar yang ada; kalau tetap tidak ada baru buat baru, lalu simpan ke koleksi ini.')
+T_ = [n for n, d in K.items() if not berkas(n) and any(re.search(r'\b' + re.escape(w) + r'\b', ' '.join([n.replace('_', ' '), d['isi'], ' '.join(d['cocok'])]).lower()) for w in kata)]
+if T_: print('Ada di versi lengkap (python3 alat/perbarui.py --pasang ~/taugrafi):', ', '.join(T_))
+if not N and not T_: print('Tidak ada yang cocok. Coba kata lain, lihat stiker/KATALOG.jpg, gabungkan dua gambar yang ada; kalau tetap tidak ada baru buat baru, lalu simpan ke koleksi ini.')

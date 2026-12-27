@@ -10,12 +10,15 @@ Data Google Maps kiriman user: 11 tempat, foto, 27 video pendek, dan **teks ulas
 | `buat_storyboard.py` | penyusun storyboard: komentar (`kata()`), kartu rating + telepon (`rk()`), kartu video (`kv()`), rute, kamera |
 | `storyboard.json` | hasil jadinya, nilai persis tiap popup (nomor telepon diganti "NOMOR DARI DATA") |
 | `ulasan_dipakai.json` | 9 potongan ulasan yang dikutip |
-| `fakta.json` | rating, jam, titik. Di proyek, tambahkan `telepon` per tempat dari data user |
-| `suara_draf.py` | suara gratis per kalimat |
+| `fakta.json`, `titik.json` | rating, jam, titik. Telepon dan semua ulasan ada di `fakta_semua.json` proyek (`fakta_maps.py --ulasan`), tidak di sini |
+| `unduh_citra.sh`, `siapfoto.py` | petak citra satelit; potongan foto lapak |
+| `suara_draf.py`, `rakit_citra.py` | suara gratis per kalimat; penyusun suara final (dengan sunyi di ujung adegan) |
 | `kartu_tim.py` | tiga kartu TIM dari foto asli, plus cara menaruh objek di lokasi asli |
 | `sampul.json`, `deskripsi.txt` | thumbnail dan deskripsi IG |
 
-Skrip lain sama dengan `contoh/semarang_durian/`: `ulang.sh`, `potret.sh`, `ukur_kalimat.py`, `rakit_citra.py`, `dengar.py`, `laju.py`, `kecilkan.py`.
+Skrip lain sama dengan `contoh/semarang_durian/`: `ulang.sh`, `potret.sh`, `ukur_kalimat.py`, `dengar.py`, `laju.py`, `kecilkan.py`.
+
+Berkas yang tidak ada di folder ini (versi klik hanya memuat sebagian): `python3 alat/perbarui.py --pasang ~/taugrafi`. Rute: `alat/rute_ruas.py alun-kuning kuning-win win-organik organik-upin upin-parmin parmin-kliwon kliwon-gin`. Gambar poster dan hook: `alat/cari_stiker.py --salin pecel_pincuk foto`, begitu juga `durian_utuh_belah`.
 
 ## Isi tiap tempat
 | Tempat | Urutan di layar |

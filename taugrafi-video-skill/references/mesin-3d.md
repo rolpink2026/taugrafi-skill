@@ -2,7 +2,7 @@
 
 ## Gaya acuan (disetujui user) — pilih dengan `"acuan"` di blok `"3d"`
 `alat/sangar/gaya_acuan.json` berisi gaya bernama; `siapkan3d.py` menggabungkannya ke blok `"3d"` (kunci di storyboard menang).
-Isinya daftar tempat dan user tidak menyebut gaya = `jelajah_menyala`. Selain itu, tanya user bila belum jelas.
+Isinya daftar tempat dan user tidak menyebut gaya = `jelajah_menyala` (ada video lapak = `jelajah_video`; ada teks ulasannya = tanya user, mau `jelajah_ulasan` atau tidak). Selain itu, tanya user bila belum jelas.
 
 | `"acuan"` | Contoh / video | Ciri |
 |---|---|---|
@@ -13,6 +13,8 @@ Isinya daftar tempat dan user tidak menyebut gaya = `jelajah_menyala`. Selain it
 | `"rute_festival"` | `contoh/borobudur_magelang` = Tahun Baru 2027 Borobudur & Magelang final | turunan `jalur_kuliner` untuk **acara/festival yang tersebar di satu kabupaten**: terjun mendarat dekat (`terjun_dari` 1,5, `pembuka_jauh` 0,12), pin & riak diperkecil untuk wilayah luas (`pin_min` 0,005, `pin_skala` 0,7, `riak_skala` 0,25). Resep storyboard: adegan pembuka dipecah (terjun + orbit dekat landmark dengan kartu ringkasan, `off` −0,15 supaya pin di atas kartu), `suasana` per adegan sore → malam → fajar, rute ±28 km diikuti kamera lalu peta ikhtisar tegak 8 pin bernomor, tiap lokasi **polaroid ilustrasi SVG lalu kartu info bergambar**, tips & penutup juga berkartu (tidak boleh ada adegan kosong). Judul preset J |
 | `"jelajah_popup"` | `contoh/candimulyo_durian` = Durian Candimulyo final | turunan `jalur_kuliner` untuk **daftar tempat di satu kecamatan** (fotonya dicari sendiri, tidak minta ke user): popup foto di tiap adegan (`belah`, `duel`, `gelembung`, `layar`, `kipas`, `cek`, `kilat`, `stiker`) dan **intro cuplikan** + transisi lingkaran. Pohon sampai dekat pin (`pohon_kota_km` 0), riak kecil (`riak_skala` 0,4). Popup dan intro ditulis di storyboard, ikuti **`resep-jelajah-popup.md`**. Judul preset J |
 | **`"jelajah_menyala"`** | `contoh/wonogiri_durian`, `contoh/karanganyar_durian/pendek` | **GAYA UTAMA** daftar tempat; langkah di `resep-jelajah-menyala.md`, angkanya menang atas berkas ini |
+| `"jelajah_video"` | `contoh/semarang_durian` | gaya 13: video lapak diputar di kartu, ending bukti ulasan; `resep-jelajah-video.md` |
+| `"jelajah_ulasan"` | `contoh/madiun_ulasan` | gaya 14: komentar pengunjung distabilo, bukti di depan, follow tanpa diucapkan; `resep-jelajah-ulasan.md` |
 | `"bumi_3d"` | `contoh/durian_premium_jawa` (final) | bumi utuh sampai atap rumah, kota 3D asli, benda raksasa mendarat, foto hidup; butuh `peta.bumi`, langkah di `resep-bumi-3d.md` |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 
@@ -250,7 +252,7 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 | `stiker` | ledakan komik berisi teks pendek | `teks`, `x`, `y`, `fs`, `warna`, atau `penanda` |
 | `poster` | judul pembuka raksasa huruf kartun 3D dengan sinar memancar, lalu mengecil ke atas dan peta mengambil alih | `lencana`, `baris[]`: `teks`, `warna`, `fs`; `gambar_isi[]`: `gambar` (PNG bergaris putih), `x`, `y`, `lebar`; `kecil` (detik mulai mengecil), `y`, `y_kecil`, `skala_kecil`. Beri `pemicu` -1,25 supaya frame pertama sudah jadi sampul |
 | `hujan` | durian berjatuhan dan memantul | `durasi`, `n`, `belakang: true` (jatuh di balik judul, pil, dan kartu) |
-| `bukti` | kartu sumber data menjelang ajakan follow: angka naik, sumber, centang; lalu naik memberi tempat kartu follow | `atas`, `angka`, `judul`, `bawah`, `isi: [{teks, pemicu}]`, `y`, `naik` (detik sejak muncul), `y_naik`, `warna`, `logo: "gmaps"` (ikon Google Maps berwarna, permintaan user 26-12-2026; tanpa itu pin polos). Angkanya jumlah ulasan yang benar-benar tampil di kartu (hitung dari `fakta.json`). Ajakan follow bersuara: storyboard `ekor: 0.5`, `3d.cta_durasi` = dari kata "follow" sampai habis (2,8–3,8). `3d.logo_akun: true` = kartu follow memakai foto profil asli @lewatsiniajah (tersimpan di `hamparan.js`), atau isi nama berkas foto |
+| `bukti` | kartu sumber data menjelang ajakan follow (gaya 14: sesudah hook, tanpa `naik`): angka naik, sumber, centang; lalu naik memberi tempat kartu follow | `atas`, `angka`, `judul`, `bawah`, `isi: [{teks, pemicu}]`, `y`, `naik` (detik sejak muncul), `y_naik`, `warna`, `logo: "gmaps"` (ikon Google Maps berwarna, permintaan user 26-12-2026; tanpa itu pin polos). Angkanya jumlah ulasan yang benar-benar tampil di kartu (hitung dari `fakta.json`). Ajakan follow bersuara: storyboard `ekor: 0.5`, `3d.cta_durasi` = dari kata "follow" sampai habis (2,8–3,8). `3d.logo_akun: true` = kartu follow memakai foto profil asli @lewatsiniajah (tersimpan di `hamparan.js`), atau isi nama berkas foto |
 
 - Supaya foto pembuka tampil dari frame pertama, beri `belah` `"pemicu": -0.5` (adegan 0 mulai di detik 0,5).
 - `fokus: [x, y]` (0..1) menentukan bagian foto yang tampak di layar tegak. Judul ada di y≈400: jangan sampai menutupi wajah; tunda `judul_pemicu` atau pakai `judul_y` per adegan.

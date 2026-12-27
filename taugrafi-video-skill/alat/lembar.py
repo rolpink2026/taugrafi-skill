@@ -6,7 +6,7 @@
   python3 lembar.py --video masukan.mp4 foto/vid_x.jpg --dari 9.5 --lama 3.2     potongan video user jadi lembar bingkai untuk popup "susun" ("video": isi vid_x.json yang ikut ditulis)
   python3 lembar.py --halus masukan.mp4 foto/vid_x.jpg --dari 2.1 --lama 2.4 --kartu 860x600 [--fokus 0.5,0.4] [--zoom 1.1] [--redam 8] [--lambat 1.8]
      gaya 14: 30 gambar/detik penuh (tidak patah-patah), gambar kembar/berhenti dari rekaman aslinya dibuang lalu diisi, goyangan tangan diredam (--redam 0 kalau ada pergantian sudut),
-     dipotong pas ukuran kartu. --kartu = w x h kartu "susun" berjudul; di kartunya tulis "zoom": 1, "fokus": [0.5, 0.5]. --lama harus >= durasi kartunya. Dijalankan ulang = susun ulang storyboard"""
+     dipotong pas ukuran kartu. --kartu = w x h kartu "susun" berjudul; di kartunya tulis "zoom": 1, "fokus": [0.5, 0.5]. detik HASIL yang dicetak (bukan --lama) harus >= durasi kartunya. Dijalankan ulang = susun ulang storyboard"""
 import subprocess, sys
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
@@ -18,14 +18,15 @@ if len(P) != (3 if b else 2): sys.exit(__doc__)
 if '--halus' in A:
     import json, math, numpy as np, shutil, tempfile
     kw, kh = map(int, opsi('--kartu', '640x560').split('x')); iw, ih = kw - 32, kh - 100; fx, fy = map(float, opsi('--fokus', '0.5,0.5').split(',')); z, redam, lambat = opsi('--zoom', 1.0), opsi('--redam', 8), opsi('--lambat', 1.0); a, l = opsi('--dari', 0.0), opsi('--lama', 3.0); T = tempfile.mkdtemp(); MA, KE = os.path.abspath(P[0]), os.path.abspath(P[1])
+    os.makedirs(os.path.dirname(KE), exist_ok=True); a_, b_ = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0', MA], capture_output=True, text=True, check=True).stdout.strip().strip(',').split('/')); FR = a_ / b_
     def ff(*x, **k): return subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *x], check=True, cwd=T, **k)
     def kembar(f, *pra):      # nomor gambar yang sama persis dengan gambar sebelumnya
         q = np.frombuffer(ff(*pra, '-i', f, '-vf', 'scale=160:160,format=gray', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-', capture_output=True).stdout, np.uint8).reshape(-1, 160 * 160).astype(np.int16); d = np.abs(np.diff(q, axis=0)).mean(1); return [int(i) + 1 for i in np.flatnonzero(d < .35)], len(q)
-    K, n0 = kembar(MA, '-ss', str(a), '-t', str(l)); run, diam = [], []
+    K, n0 = kembar(MA, '-ss', str(a), '-t', str(l)); run, diam = [], []; n0 or sys.exit('tidak ada gambar: --dari melewati akhir video?')
     for i in K + [10 ** 9]:
         if run and i != run[-1] + 1: diam += [(run[0], run[-1])] if len(run) >= 6 else []; run = []
         run.append(i)
-    sisa = [i for i in K if not any(p <= i <= q for p, q in diam)]; isi = len(sisa) > .05 * n0; pra = ([f"select='not({'+'.join(f'between(n,{p},{q})' for p, q in diam)})'", 'setpts=N/30/TB'] if diam else []) + (['mpdecimate=hi=64*6:lo=64*3:frac=0.2'] if isi else [])
+    sisa = [i for i in K if not any(p <= i <= q for p, q in diam)]; isi = len(sisa) > .05 * n0; pra = ([f"select='not({'+'.join(f'between(n,{p},{q})' for p, q in diam)})'", f'setpts=N/{FR:.5f}/TB'] if diam else []) + (['mpdecimate=hi=64*6:lo=64*3:frac=0.2'] if isi else [])
     ff('-ss', str(a), '-t', str(l), '-i', MA, '-vf', ','.join(pra + ['scale=iw*2:-2:flags=lanczos', 'setpts=PTS-STARTPTS']), '-fps_mode', 'vfr', '-an', '-c:v', 'libx264', '-crf', '8', '-preset', 'veryfast', 'a.mp4'); s = []
     if redam: ff('-i', 'a.mp4', '-vf', 'vidstabdetect=shakiness=6:accuracy=12:result=g.trf', '-f', 'null', '-'); s = [f'vidstabtransform=input=g.trf:smoothing={redam}:optzoom=1:zoomspeed=0.1:interpol=bicubic']
     s += [f'setpts={lambat}*PTS'] if lambat != 1 else []; s += ['minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none' if isi or lambat != 1 else 'fps=30']

@@ -2,7 +2,7 @@
 
 Gaya video final **16 Titik Durian Semarang** (`contoh/semarang_durian/`, disetujui user 26-12-2026: "Mantabb ini josss"). Ciri utamanya: **video asli dari lapaknya diputar di kartu**, lalu ditutup bukti bahwa datanya dari ulasan Google Maps.
 
-**Pakai kalau** isinya daftar tempat di satu kota/kabupaten **dan ada video lapaknya** (biasanya ikut di data Google Maps kiriman user), minimal untuk separuh tempat yang dijelaskan. **Tidak ada video** = gaya 11 Jelajah Menyala. Topik data atau jenis = gaya 12.
+**Pakai kalau** isinya daftar tempat di satu kota/kabupaten **dan ada video lapaknya** (biasanya ikut di data Google Maps kiriman user), minimal untuk separuh tempat yang dijelaskan. **Tidak ada video** = gaya 11 Jelajah Menyala. Topik data atau jenis = gaya 12. **Datanya memuat teks ulasan** = ada pilihan gaya 14 (`resep-jelajah-ulasan.md`), tanyakan dulu ke user.
 
 | | Jelajah Menyala (11) | Jelajah Video (13) |
 |---|---|---|
@@ -38,7 +38,7 @@ Semarang sempat memakai pohon durian disambar petir (fakta unik, tapi tidak dike
 Tempat yang fotonya kurang atau tidak ada videonya masuk papan daftar (8 titik, dua papan, sesudah tempat terakhir).
 
 ## Video di kartu
-- Potong: `python3 alat/lembar.py --video <video.mp4> foto/vid_x.jpg --dari 9.5 --lama 3.2`, lalu pasang isi `vid_x.json` di popup `susun` → `isi[].video` (rincian di `mesin-3d.md`).
+- Potong: `python3 alat/lembar.py --video <video.mp4> foto/vid_x.jpg --dari 9.5 --lama 3.2`, lalu pasang isi `vid_x.json` di popup `susun` → `isi[].video` (rincian di `mesin-3d.md`). Itu 14 gambar/detik, seperti Semarang; user mengeluh patah-patah di Madiun, jadi untuk video baru pakai `--halus` (30 gambar/detik, `resep-jelajah-ulasan.md`).
 - Panjang potongan 2,2–3,6 detik. Pilih detik yang ada geraknya: durian dibuka, dipilih, motor berkeranjang. Tonton dulu semua videonya.
 - Video Google Maps biasanya 360×640. **Di kartu lebar maksimal 640 px tajam, selayar buram.** Yang selayar tetap foto (minimal 600 px sesudah dipotong 9:16).
 - Potong nomor telepon dan cap kamera. Kredit kartu: `VIDEO: GOOGLE MAPS · NAMA TEMPAT`.
