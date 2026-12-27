@@ -86,7 +86,7 @@ export class Popup {
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
     const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
-  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, ulasan: this.ulasan, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   kanvasPoster(p, t) {      // belah + poster: gambar yang terbelah = poster hidup (komik.js), bukan foto
@@ -321,6 +321,31 @@ export class Popup {
     }); g.restore();
   }
 
+  // ------------------------------------------------------------ komentar pengunjung seperti di Google Maps, kalimat yang sedang diucapkan distabilo (gaya 14)
+  ulasan(g, t, p) {
+    const d = p.durasi ?? 4, lt = t - p.t; if (lt < 0 || lt > d + 0.35) return; const w = p.w ?? 960, pad = 36, fs = p.fs ?? 38, lh = Math.round(fs * 1.38);
+    g.save(); g.font = `${fs}px "TG Semi", "Noto Color Emoji"`;
+    if (!p._b) {      // susun baris sekali saja
+      const K = []; let x = 0, y = 0, i = 0; const sp = g.measureText(' ').width;
+      for (const k of p.teks.split(' ')) { const m = g.measureText(k).width; if (x > 0 && x + m > w - 2 * pad) { x = 0; y++; } K.push({ k, x, y, w: m, a: i, b: i + k.length }); x += m + sp; i += k.length + 1; }
+      p._b = K; p._n = y + 1; p._s = (p.isi || []).map(q => { const a = p.teks.indexOf(q.teks); if (a < 0) console.log('[sangar] stabilo tidak ketemu: ' + q.teks); return { a, b: a + q.teks.length, t: q.t, d: q.lama ?? Math.min(1.4, 0.35 + q.teks.length * 0.022) }; });
+    }
+    const h = 132 + p._n * lh + 48, s = Math.min(1.05, spring(lt, 2.0, 0.5)), out = E.inCubic(clamp((lt - d) / 0.3)), y0 = (p.y ?? 1080), x0 = (p.x ?? W / 2) - w / 2;
+    g.globalAlpha = clamp(lt / 0.12) * (1 - out); g.translate(x0 + 120, y0 - h / 2); g.scale(0.55 + 0.45 * s, 0.55 + 0.45 * s); g.translate(-120, (1 - Math.min(1, s)) * 60 + out * 60); g.rotate((p.rot ?? -0.008) * Math.min(1, s));
+    g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 42; g.shadowOffsetY = 16; g.fillStyle = '#ffffff'; rr(g, 0, 0, w, h, 34); g.fill();
+    if (p.ekor !== false) { g.beginPath(); if (p.ekor === 'bawah') { g.moveTo(92, h - 4); g.lineTo(112, h + 40); g.lineTo(156, h - 4); } else { g.moveTo(92, 4); g.lineTo(112, -40); g.lineTo(156, 4); } g.closePath(); g.shadowColor = 'transparent'; g.fill(); } g.shadowColor = 'transparent';
+    const col = warna(p.warna || 'biru'); g.fillStyle = col; g.beginPath(); g.arc(pad + 38, 68, 38, 0, 7); g.fill(); g.save(); g.beginPath(); g.arc(pad + 38, 68, 38, 0, 7); g.clip(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(pad + 38, 58, 14, 0, 7); g.fill(); g.beginPath(); g.ellipse(pad + 38, 102, 27, 25, 0, 0, 7); g.fill(); g.restore();   // siluet, nama tidak ditulis
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#202124'; g.font = '32px "TG Tebal"'; g.fillText(p.nama || 'Pengunjung', pad + 94, 50);
+    for (let i = 0; i < 5; i++) { const cx = pad + 108 + i * 33, cy = 89, k = Math.min(1.2, spring(lt - 0.18 - i * 0.07, 2.6, 0.45)); g.save(); g.translate(cx, cy); if (k > 0) g.scale(k, k); g.beginPath(); for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + j * Math.PI / 5, r = j % 2 ? 6.6 : 15; g[j ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fillStyle = i < (p.bintang ?? 5) ? '#fbbc04' : '#dadce0'; g.fill(); g.restore(); }
+    g.font = '26px "TG Semi"'; g.fillStyle = '#70757a'; g.fillText(p.waktu || '', pad + 284, 91);
+    g.save(); g.translate(w - pad - 46, 24); g.scale(0.62, 0.62); for (const [f, q] of GMAPS) { g.fillStyle = f; g.fill(new Path2D(q)); } g.restore();
+    const yt = 132 + lh / 2; for (const K of p._b) for (const q of p._s) {      // stabilo menyapu dari kiri ke kanan
+      const a = Math.max(K.a, q.a), b = Math.min(K.b + 1, q.b); if (q.a < 0 || a >= b) continue; const u = clamp((t - q.t) / q.d) * (q.b - q.a) + q.a, e = Math.min(b, u); if (e <= a) continue;
+      const px = i => i >= K.b ? K.w + (i > K.b ? g.measureText(' ').width : 0) : g.measureText(K.k.slice(0, i - K.a)).width; g.font = `${fs}px "TG Semi", "Noto Color Emoji"`; const xa = px(a), xb = px(Math.floor(e)); g.fillStyle = '#ffe066'; rr(g, pad + K.x + xa - 5, yt + K.y * lh - fs * 0.62, xb - xa + 10, fs * 1.22, 9); g.fill(); }
+    g.font = `${fs}px "TG Semi", "Noto Color Emoji"`; g.fillStyle = '#202124'; for (const K of p._b) g.fillText(K.k, pad + K.x, yt + K.y * lh);
+    g.font = '21px "TG Semi"'; g.fillStyle = '#9aa0a6'; g.fillText(p.sumber || 'Ulasan Google Maps', pad, h - 30); g.restore();
+  }
+
   // ------------------------------------------------------------ papan daftar kilat
   kilat(g, t, p) {
     const d = p.durasi ?? 12, lt = t - p.t; if (lt < 0 || lt > d + 0.45) return; const n = p.isi.length, bh = p.tinggi_baris ?? 88, kh = 100, w = 984, h = kh + n * bh + 22;
@@ -380,6 +405,7 @@ export class Popup {
       else if (p.jenis === 'kipas') { p.isi.forEach((q, i) => { a(p.t + i * 0.12, 'kibas', 0.6); a(q.t, 'whoosh', 0.6); if (q.cap) a(q.t + 0.72, 'hantam', 0.7); }); }
       else if (p.jenis === 'cek') { a(p.t, 'kibas', 0.8); for (const q of p.isi) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'ding', 0.7); } }
       else if (p.jenis === 'kilat') { a(p.t, 'whoosh', 0.8); for (const q of p.isi) { a(q.t, 'kibas', 0.6); a(q.t + 0.2, 'dug', 0.6); a(q.t + 0.3, 'ding', 0.4); } }
+      else if (p.jenis === 'ulasan') { a(p.t, 'pop', 0.9); a(p.t + 0.12, 'ding', 0.7); for (const q of p.isi || []) a(q.t, 'kibas', 0.5); }
       else if (p.jenis === 'bukti') { a(p.t, 'whoosh', 0.8); a(p.t + 0.2, 'gulir', 0.5); a(p.t + 1.35, 'ding', 0.9); for (const q of p.isi || []) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'klik', 0.5); } if (p.naik != null) a(p.t + p.naik, 'kibas', 0.6); }
       else if (p.jenis === 'poster') { a(Math.max(0.02, p.t), 'hantam', 0.9); a(p.t + (p.kecil ?? 1.6), 'whoosh', 1); }
       else if (p.jenis === 'stiker') { a(p.t, 'pop', 1); a(p.t + 0.03, 'dug', 0.5); }

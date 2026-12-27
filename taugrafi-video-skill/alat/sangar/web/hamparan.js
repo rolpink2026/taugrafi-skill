@@ -47,6 +47,7 @@ function ikonInfo(g, jenis, x, y, col) {   // ikon chip kartu info: jam, parkir,
   else if (jenis === 'cek') { g.beginPath(); g.arc(x, y, 14, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(x - 7, y); g.lineTo(x - 2, y + 6); g.lineTo(x + 8, y - 6); g.stroke(); }
   else if (jenis === 'pohon') { g.beginPath(); g.moveTo(x, y - 15); g.lineTo(x + 12, y + 6); g.lineTo(x - 12, y + 6); g.closePath(); g.fill(); g.fillRect(x - 3, y + 5, 6, 9); }
   else if (jenis === 'kalender') { rrect(g, x - 14, y - 12, 28, 26, 5); g.stroke(); g.fillRect(x - 14, y - 12, 28, 8); g.beginPath(); g.moveTo(x - 7, y - 17); g.lineTo(x - 7, y - 9); g.moveTo(x + 7, y - 17); g.lineTo(x + 7, y - 9); g.stroke(); }
+  else if (jenis === 'telp') { rrect(g, x - 9, y - 16, 18, 32, 5); g.fill(); g.fillStyle = '#fff'; g.fillRect(x - 6, y - 11, 12, 19); g.beginPath(); g.arc(x, y + 12, 1.8, 0, 7); g.fill(); }
   else if (jenis === 'uang') { rrect(g, x - 16, y - 10, 32, 20, 4); g.stroke(); g.beginPath(); g.arc(x, y, 5, 0, 7); g.stroke(); }
   else if (jenis === 'keranjang') { g.beginPath(); g.moveTo(x - 15, y - 4); g.lineTo(x + 15, y - 4); g.lineTo(x + 10, y + 13); g.lineTo(x - 10, y + 13); g.closePath(); g.fill(); g.beginPath(); g.arc(x, y - 4, 9, Math.PI, 0); g.stroke(); }
   else { g.beginPath(); g.arc(x, y - 4, 10, Math.PI, 0); g.lineTo(x, y + 14); g.closePath(); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y - 4, 4, 0, 7); g.fill(); }   // pin

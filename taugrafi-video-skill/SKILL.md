@@ -16,7 +16,7 @@ Kalau user minta video tapi **belum ada naskah**:
 - Tidak terpasang → minta naskahnya, atau tulis naskah sederhana dan katakan bahwa standar
   narasi Tau Grafi + riset fakta ada di `taugrafi-skill`.
 
-User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (13 gaya bernama; **gaya utama: Jelajah Menyala**).
+User bertanya "ada gaya apa saja" → jawab dari `references/daftar-gaya.md` (14 gaya bernama; **gaya utama: Jelajah Menyala**).
 
 ## ⭐ Baca dulu, setiap kali: `references/selera-user.md`
 Satu halaman: patokan (**Wonogiri dan Karanganyar saja**), tujuh hal yang berlaku untuk semua video, dan cara kerja. Kalau ada `references/selera-lokal.md` (catatan di PC user), baca juga. Komentar user untuk satu video jangan dijadikan aturan baru.
@@ -31,6 +31,7 @@ Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbaru
 | **⭐ Gaya 11, Jelajah Menyala: GAYA UTAMA** (pilihan user 24-12-2026). Pakai untuk semua daftar tempat di satu kabupaten/kota kalau user tidak menyebut gaya lain | mesin 3D `alat/sangar/` dengan `"acuan": "jelajah_menyala"` + `peta.area` + huruf kartun 3D | `contoh/wonogiri_durian/`, `contoh/karanganyar_durian/pendek/`, langkah lengkap: **`references/resep-jelajah-menyala.md`**, semua nilai persis: **`references/spek-jelajah-menyala.md`**, isi per detik: `contoh/wonogiri_durian/RINCIAN.md`, pengecek wajib: `alat/cek_gaya.py` |
 | **Gaya 12, Jelajah Fakta**: topik data atau jenis (musim, harga, varietas, satu provinsi, lintas negara), bukan daftar tempat | mesin 3D yang sama + `"jenis_isi": "kalender"` | `contoh/raja_durian_jatim/`, `contoh/durian_impor/`, aturan: `references/resep-jelajah-fakta.md` |
 | **Gaya 13, Jelajah Video**: daftar tempat satu kota/kabupaten yang **ada video lapaknya** di data kiriman user | mesin 3D yang sama dengan `"acuan": "jelajah_video"`: video diputar di kartu, ending bukti ulasan Google Maps + follow bersuara | `contoh/semarang_durian/`, langkah: `references/resep-jelajah-video.md` (dasarnya resep gaya 11) |
+| **Gaya 14, Jelajah Ulasan**: daftar tempat satu kota/kabupaten yang **ada teks ulasannya** di data kiriman user | mesin 3D yang sama dengan `"acuan": "jelajah_ulasan"`: komentar asli pengunjung distabilo (popup `ulasan`), kartu bukti di depan, video kartu 30 gambar/detik (`lembar.py --halus`), follow tanpa diucapkan | `contoh/madiun_ulasan/`, langkah: `references/resep-jelajah-ulasan.md` (dasarnya resep gaya 13) |
 | **Rute** (asal → tujuan, motor/mobil) | `alat/render_base.py` + adegan `render_lsa.py`, gaya Lewat Sini Ajah | `contoh/ciamis_drini/` (153 dtk) |
 | **Daerah** (satu tempat/komoditas/tradisi) | `alat/render_daerah.py` + `storyboard.json`, gaya Tau Grafi, tanpa menulis kode | `contoh/durian_tg/` (53 dtk) |
 | **Daerah, versi 3D "sangar"** (gaya 1–6; untuk acara malam, neon, sejarah, atau kalau nama gayanya disebut) | `alat/sangar/` (three.js headless): `siapkan3d.py` → `render3d.mjs` + `audio3d.py`, storyboard yang sama | **gaya acuan (`alat/sangar/gaya_acuan.json`, `"acuan"` di blok `"3d"`): `nye_jogja` bawaan = `contoh/jogja_tahun_baru/` (draf 9, malam neon); `sumbu_filosofi` = `contoh/jogja_sumbu/` (siang→neon + kartu sejarah, judul serif emas); `kabupaten_polaroid` = `contoh/magelang_kabupaten/` (neon, wilayah luas); `jalur_kuliner` = `contoh/kaligesing_kecamatan/` (siang, rute + kartu info); `rute_festival` = `contoh/borobudur_magelang/` (acara se-kabupaten); `jelajah_popup` = `contoh/candimulyo_durian/` (daftar tempat + popup foto + intro cuplikan, `references/resep-jelajah-popup.md`)**, `contoh/durian_tg/` (kabupaten), `contoh/jogja_sumbu/` (kota + sejarah, garis sumbu, model 3D) + `references/mesin-3d.md` |
@@ -43,7 +44,7 @@ Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbaru
 2. **Peta**: rute → `alat/routes.py rute.json` (bawaan motor tanpa tol; `--mesin mobil` untuk mobil)
    menghasilkan `places.json` + `routes.json`. Citra satelit: `alat/tiles.py` (EOX CC BY 4.0, atau
    `TILES=esri` untuk tampilan Tau Grafi). Daerah → batas kabupaten dari Nominatim (`polygon_geojson`).
-   **Gambar benda: cari dulu, baru buat.** `python3 alat/cari_stiker.py <kata>` (50 gambar, `alat/stiker/KATALOG.jpg`); gambar baru wajib disimpan ke koleksi itu.
+   **Gambar benda: cari dulu, baru buat.** `python3 alat/cari_stiker.py <kata>` (56 gambar, `alat/stiker/KATALOG.jpg`); gambar baru wajib disimpan ke koleksi itu.
 3. **Voice-over**: naskah per beat → `scenes_vo.json` → `alat/tts.py`. Suara final: **Cartesia sonic-3.6, hanya Siti (`TTS_PROFIL=siti_ceria`) atau Citra (bawaan)**, berlaku untuk semua video sejak 25-12-2026 (permintaan user: "video2 selanjutnya jika sudah final pake siti atau citra saja"). `galang_dokumenter` (cowok) hanya kalau user memintanya lagi. Final tetap menunggu user bilang oke; draf pakai suara gratis
    (kunci di `CARTESIA_API_KEY` / network secret host `api.cartesia.ai`; jangan pernah ditulis ke file atau commit). Tanpa kunci → gTTS.
    **Suara gokil/ekspresif gratis**: `alat/vo_lokal.py` (VoxCPM2, tanpa kuota; gaya diatur per kalimat, kejelasan dan tanda baca dicek otomatis; suara `gokil` dan `ibu_pasar`, bisa dialog). User menilai Galang kurang semangat untuk video lucu.
@@ -52,7 +53,7 @@ Skill ketinggalan versi, atau user minta "perbarui skill": `python3 alat/perbaru
    video drafnya, lalu render ulang dengan VO final. VO dinormalisasi otomatis ke -16 LUFS (Cartesia mentah ±-33 LUFS = terlalu pelan).
 4. **Gambar**: foto berlisensi bebas lewat `alat/commons.py` (catat lisensi + pemotret untuk `kartu_label`), kartu
    **ilustrasi rekonstruksi 3D** (`render3d.mjs --ilustrasi`, gratis, cocok untuk sejarah/bangunan), atau gambar AI lewat Canva
-   (beri tahu user dulu: **memakai kuota AI Canva-nya**; buat 1 gambar uji). **Jangan mengambil sendiri foto dari Google/Bing.** Foto dan video Google Maps yang **dikirim user** justru dipakai lebih dulu, dengan kredit; ingatkan izinnya sebelum diunggah.
+   (beri tahu user dulu: **memakai kuota AI Canva-nya**; **satu permintaan = satu kisi 2×2 berisi 4 gambar**, lalu dipotong sendiri, permintaan user 27-12-2026). **Jangan mengambil sendiri foto dari Google/Bing.** Foto dan video Google Maps yang **dikirim user** justru dipakai lebih dulu, dengan kredit; ingatkan izinnya sebelum diunggah.
    Gaya `jelajah_popup`: foto tiap tempat **dicari sendiri tanpa meminta ke user** (artikel media → YouTube → foto sekitar → FOTO SUASANA), urutan dan aturannya di `references/resep-jelajah-popup.md`.
 5. **Adegan**: rute → salin `contoh/ciamis_drini/render_lsa.py`, sesuaikan per beat storyboard;
    daerah → isi `storyboard.json` (kata pemicu tiap elemen).

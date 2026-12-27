@@ -1,0 +1,92 @@
+{
+ "_catatan": "Hanya potongan ulasan yang dikutip di video, tanpa nama pengulas. Data lengkapnya (dan nomor telepon) ada di kiriman user, tidak disimpan di repo.",
+ "tempat": [
+  {
+   "no": 1,
+   "nama": "Kebun DURIAN Organik (Lereng Wilis) Segulung MADIUN",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "seminggu lalu",
+     "teks": "duriannya enak semuaa, gak ada yang mengecewakan …"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "nama": "KEBUN DURIAN KEMBANG KUNING",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "10 bulan lalu",
+     "teks": "… Tmp juga enak. Ada free karaoke. …"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "nama": "Duren Pak Parmin",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "4 tahun lalu",
+     "teks": "… kadang gak kebagian krn banykny pembeli..saya sarankan utk pesan terlebih dulu 1 atau 2 hari sebelumny"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "nama": "Pondok durian pak win",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "5 hari lalu",
+     "teks": "… macem2 jenis ... tidak enak, jaminan diganti ..."
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "nama": "Omah Duren Mbah Kliwon - ꦲꦺꦴꦩꦃꦢꦸꦫꦺꦤ꧀‌ꦩ꧀ꦧꦃꦏ꧀ꦭꦶꦮꦺꦴꦤ꧀",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "11 bulan lalu",
+     "teks": "… Mbahnya ramah banget..... Dikasih bonus duren juga..... Beli apokat juga dilebihin .... + bonus manggis juga........ Muantappppppp"
+    },
+    {
+     "bintang": 5,
+     "waktu": "2 tahun lalu",
+     "teks": "… di suruh mencoba durian nya dulu, setengah buah suruh habisin katanya bonus setelah itu baru boleh beli 😄 …"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "nama": "Durian upin ipin mas joko",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "11 bulan lalu",
+     "teks": "… Durian sisa musang dijual murah. …"
+    }
+   ]
+  },
+  {
+   "no": 9,
+   "nama": "Central Durian pak gin mbatil",
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "5 tahun lalu",
+     "teks": "… Pas buka ada yang jelek, diganti sama ibunya. Padahal kami tidak melihat, ibunya yang bilang sendiri. …"
+    },
+    {
+     "bintang": 3,
+     "waktu": "11 bulan lalu",
+     "teks": "Kemarin beli nyobain 1 buah dimakan ditempat, rasanya emang mantap. Dan beli lagi 6 buah dibawa pulang, begitu dibuka semuanya anyep"
+    }
+   ]
+  }
+ ]
+}

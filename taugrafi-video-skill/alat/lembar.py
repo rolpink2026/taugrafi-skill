@@ -3,15 +3,37 @@
   python3 lembar.py video.mp4 keluar.jpg [--jumlah 48] [--kolom 12] [--dari 0] [--sampai 60]
   python3 lembar.py --diam <proyek> keluar.jpg [--detik 50.3,53.6]      dari gambar diam <proyek>/pratinjau3d/t_050.30.jpg (hasil render3d.mjs --still)
   python3 lembar.py --banding lama.mp4 baru.mp4 keluar.jpg [--detik 3,9.5,20]     baris atas = lama, bawah = baru, detik yang sama
-  python3 lembar.py --video masukan.mp4 foto/vid_x.jpg --dari 9.5 --lama 3.2     potongan video user jadi lembar bingkai untuk popup "susun" ("video": isi vid_x.json yang ikut ditulis)"""
+  python3 lembar.py --video masukan.mp4 foto/vid_x.jpg --dari 9.5 --lama 3.2     potongan video user jadi lembar bingkai untuk popup "susun" ("video": isi vid_x.json yang ikut ditulis)
+  python3 lembar.py --halus masukan.mp4 foto/vid_x.jpg --dari 2.1 --lama 2.4 --kartu 860x600 [--fokus 0.5,0.4] [--zoom 1.1] [--redam 8] [--lambat 1.8]
+     gaya 14: 30 gambar/detik penuh (tidak patah-patah), gambar kembar/berhenti dari rekaman aslinya dibuang lalu diisi, goyangan tangan diredam (--redam 0 kalau ada pergantian sudut),
+     dipotong pas ukuran kartu. --kartu = w x h kartu "susun" berjudul; di kartunya tulis "zoom": 1, "fokus": [0.5, 0.5]. --lama harus >= durasi kartunya. Dijalankan ulang = susun ulang storyboard"""
 import subprocess, sys
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
 import glob, os
-A = sys.argv[1:]; opsi = lambda n, d: type(d)(A[A.index(n) + 1]) if n in A else d; b = '--banding' in A; P = [x for i, x in enumerate(A) if not x.startswith('--') and (i == 0 or not A[i - 1].startswith('--') or A[i - 1] in ('--banding', '--diam', '--video'))]
+A = sys.argv[1:]; opsi = lambda n, d: type(d)(A[A.index(n) + 1]) if n in A else d; b = '--banding' in A; P = [x for i, x in enumerate(A) if not x.startswith('--') and (i == 0 or not A[i - 1].startswith('--') or A[i - 1] in ('--banding', '--diam', '--video', '--halus'))]
 if len(P) != (3 if b else 2): sys.exit(__doc__)
+if '--halus' in A:
+    import json, math, numpy as np, shutil, tempfile
+    kw, kh = map(int, opsi('--kartu', '640x560').split('x')); iw, ih = kw - 32, kh - 100; fx, fy = map(float, opsi('--fokus', '0.5,0.5').split(',')); z, redam, lambat = opsi('--zoom', 1.0), opsi('--redam', 8), opsi('--lambat', 1.0); a, l = opsi('--dari', 0.0), opsi('--lama', 3.0); T = tempfile.mkdtemp(); MA, KE = os.path.abspath(P[0]), os.path.abspath(P[1])
+    def ff(*x, **k): return subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *x], check=True, cwd=T, **k)
+    def kembar(f, *pra):      # nomor gambar yang sama persis dengan gambar sebelumnya
+        q = np.frombuffer(ff(*pra, '-i', f, '-vf', 'scale=160:160,format=gray', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-', capture_output=True).stdout, np.uint8).reshape(-1, 160 * 160).astype(np.int16); d = np.abs(np.diff(q, axis=0)).mean(1); return [int(i) + 1 for i in np.flatnonzero(d < .35)], len(q)
+    K, n0 = kembar(MA, '-ss', str(a), '-t', str(l)); run, diam = [], []
+    for i in K + [10 ** 9]:
+        if run and i != run[-1] + 1: diam += [(run[0], run[-1])] if len(run) >= 6 else []; run = []
+        run.append(i)
+    sisa = [i for i in K if not any(p <= i <= q for p, q in diam)]; isi = len(sisa) > .05 * n0; pra = ([f"select='not({'+'.join(f'between(n,{p},{q})' for p, q in diam)})'", 'setpts=N/30/TB'] if diam else []) + (['mpdecimate=hi=64*6:lo=64*3:frac=0.2'] if isi else [])
+    ff('-ss', str(a), '-t', str(l), '-i', MA, '-vf', ','.join(pra + ['scale=iw*2:-2:flags=lanczos', 'setpts=PTS-STARTPTS']), '-fps_mode', 'vfr', '-an', '-c:v', 'libx264', '-crf', '8', '-preset', 'veryfast', 'a.mp4'); s = []
+    if redam: ff('-i', 'a.mp4', '-vf', 'vidstabdetect=shakiness=6:accuracy=12:result=g.trf', '-f', 'null', '-'); s = [f'vidstabtransform=input=g.trf:smoothing={redam}:optzoom=1:zoomspeed=0.1:interpol=bicubic']
+    s += [f'setpts={lambat}*PTS'] if lambat != 1 else []; s += ['minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none' if isi or lambat != 1 else 'fps=30']
+    W0, H0 = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', os.path.join(T, 'a.mp4')], capture_output=True, text=True, check=True).stdout.strip().split(',')[:2]); r = iw / ih; cw, ch = (H0 * r, H0) if W0 / H0 > r else (W0, W0 / r); cw /= z; ch /= z
+    s += [f'crop={int(cw)}:{int(ch)}:{int(min(max(W0 * fx - cw / 2, 0), W0 - cw))}:{int(min(max(H0 * fy - ch / 2, 0), H0 - ch))}', f'scale={iw}:{ih}:flags=lanczos', 'hqdn3d=1.2:1.2:2:2', 'unsharp=5:5:0.7', opsi('--saring', 'eq=saturation=1.12:contrast=1.04')]
+    ff('-i', 'a.mp4', '-vf', ','.join(s), '-r', '30', '-c:v', 'libx264', '-crf', '8', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', 'b.mp4'); K2, n = kembar(os.path.join(T, 'b.mp4')); kol = max(1, round(math.sqrt(n * ih / iw))); bar = math.ceil(n / kol)
+    ff('-i', 'b.mp4', '-vf', f'tile={kol}x{bar}', '-frames:v', '1', '-q:v', '3', KE); shutil.rmtree(T); o = dict(lembar=os.path.join(os.path.basename(os.path.dirname(KE)), os.path.basename(KE)), kolom=kol, baris=bar, n=n, fps=30); json.dump(o, open(os.path.splitext(KE)[0] + '.json', 'w'))
+    print(o, f'{n / 30:.2f} detik, {os.path.getsize(KE) / 1e6:.1f} MB; rekaman asli: {len(sisa)} gambar kembar{" (diisi)" if isi else ""}, bagian berhenti dibuang: {diam or "-"}; sisa kembar: {len(K2)}'); sys.exit(0)
 if '--video' in A:      # 14 bingkai/detik, tinggi 720: cukup tajam untuk kartu, ringan di memori
     import json, math
     fps = opsi('--fps', 14); n = max(2, round(opsi('--lama', 3.0) * fps)); w0, h0 = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', P[0]], capture_output=True, text=True, check=True).stdout.strip().split(',')[:2]); kol = math.ceil(math.sqrt(n * 720 / (720 * w0 / h0)) if h0 > w0 else math.sqrt(n * h0 / w0)); bar = math.ceil(n / kol); uk = '-2:720' if h0 > w0 else '880:-2'

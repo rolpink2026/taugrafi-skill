@@ -107,6 +107,7 @@ Pilih jenis yang **tidak** dipakai di 3 video terakhir, lalu tulis kalimat baru.
 | Jalan-jalan | "Koper siap? Kita keliling tiga negara, cuma buat durian." |
 | Dompet | "Bawa seratus ribu, dapat apa?" |
 | Kabar terbaru | "Per hari ini, pedagang durian di sini sudah nggak boleh jualan." |
+| Jumlah titik, ucapannya ganti (gaya 14) | "Giliran Madiun nih! Ada sebelas titik …", "Orang Madiun merapat! …", "Lagi di Madiun? Tenang, …" (daftar lengkap: `taugrafi-video-skill/references/resep-jelajah-ulasan.md`) |
 
 **Ajakan**: "ikutin yuk", "yuk, mulai dari yang paling …", "gas, kita keliling", "sini, aku tunjukin". Satu kali saja, lalu langsung kasih isinya.
 

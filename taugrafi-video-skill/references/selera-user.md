@@ -1,18 +1,18 @@
 # Selera user (satu halaman, sengaja pendek)
 
-**Patokan video daftar tempat hanya dua: Wonogiri dan Karanganyar** (user, 24 dan 26-12-2026). Kalau data kirimannya **ada video lapaknya**, patokannya Semarang: gaya 13 "Jelajah Video", `resep-jelajah-video.md` (user, 26-12-2026: "ada videonya soalnya"). Sebelum mulai, buka `contoh/wonogiri_durian/` dan `contoh/karanganyar_durian/pendek/` (**versi pendek**; versi panjang di folder induknya dinilai user kepanjangan. `RINCIAN.md` = isi detik demi detik, `buat_storyboard.py` = cara membuatnya), lalu `resep-jelajah-menyala.md`. Tiru caranya, jangan disalin mentah: dua video itu saja sudah berbeda satu sama lain.
+**Patokan video daftar tempat hanya dua: Wonogiri dan Karanganyar** (user, 24 dan 26-12-2026). Kalau data kirimannya **ada video lapaknya**, patokannya Semarang: gaya 13 "Jelajah Video", `resep-jelajah-video.md` (user, 26-12-2026: "ada videonya soalnya"). Kalau datanya **memuat teks ulasan pengunjung**, ada juga gaya 14 "Jelajah Ulasan", patokannya Madiun, `resep-jelajah-ulasan.md` (user, 27-12-2026: "simpan jadi gaya baru"). Sebelum mulai, buka `contoh/wonogiri_durian/` dan `contoh/karanganyar_durian/pendek/` (**versi pendek**; versi panjang di folder induknya dinilai user kepanjangan. `RINCIAN.md` = isi detik demi detik, `buat_storyboard.py` = cara membuatnya), lalu `resep-jelajah-menyala.md`. Tiru caranya, jangan disalin mentah: dua video itu saja sudah berbeda satu sama lain.
 
 ## Berlaku untuk semua video
 1. **Fakta dicek ke sumbernya.** Harga dan persentase selalu dengan waktu dan satuannya. Pujian di ulasan dibandingkan dengan ulasan terbaru.
 2. **Tulisan tidak bertumpuk**, gambar tidak buram dan tidak silau.
-3. **Nomor telepon tidak tampil di video** dan tidak disimpan di repo.
+3. **Nomor telepon tidak tampil di video** dan tidak disimpan di repo. Pengecualian: gaya 14, di kartu dan papan saja, atas izin user.
 4. **Penjual durian = yang jual buahnya**, bukan toko es, olahan, atau bibit.
 5. **Pembuka beda tiap video**, tidak menahan info; ajakan cukup "ikutin yuk". Isi video harus menepati pembukanya.
 6. **Suara**: draf pakai yang gratis. Final Siti atau Citra, sesudah user bilang oke, direkam sekali.
 7. **Kirim**: video ringan + penuh, thumbnail, deskripsi. Deskripsi maksimal **2.200 karakter** termasuk tagar (batas Instagram; emoji dihitung dua) dan 5 tagar, supaya satu teks muat di IG dan TikTok.
 
 ## Yang tidak disukai
-Stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
+Video di kartu yang patah-patah, foto buram dari cuplikan video padahal ada foto aslinya, stiker polos menggantikan foto asli, stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
 
 ## Cara kerja
 - Komentar untuk satu video = perbaikan video itu saja, **bukan aturan baru**. Aturan di sini hanya bertambah kalau user bilang berlaku untuk semua video.

@@ -1,0 +1,60 @@
+{
+ "sinar_warna": [
+  "#ffd9a0",
+  "#d9402a",
+  "#560a10",
+  "rgba(84,6,12,0.40)"
+ ],
+ "pusat_sinar": 1120,
+ "lencana": "SAMPAI LERENG WILIS!",
+ "lencana_y": 262,
+ "baris": [
+  {
+   "teks": "11 TITIK",
+   "warna": "oranye",
+   "fs": 250,
+   "y": 420
+  },
+  {
+   "teks": "DURIAN",
+   "warna": "krem",
+   "fs": 250,
+   "y": 640
+  },
+  {
+   "teks": "DI MADIUN!",
+   "warna": "biru",
+   "fs": 170,
+   "y": 830
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/pecel_stiker.png",
+   "x": 360,
+   "y": 1210,
+   "lebar": 640,
+   "rot": -0.04,
+   "belakang": true
+  },
+  {
+   "gambar": "foto/durian_utuh_belah.png",
+   "x": 690,
+   "y": 1285,
+   "lebar": 690,
+   "rot": 0.03
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "BUKAN CUMA PECEL!",
+   "warna": "kuning",
+   "fs": 120,
+   "x": 540,
+   "y": 1620,
+   "rot": -0.03,
+   "lebar": 1000
+  }
+ ]
+}

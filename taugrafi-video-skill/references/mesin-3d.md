@@ -40,7 +40,7 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `web/efek.js` | blur gerak (reproyeksi kamera), tilt-shift, grading (vinyet, aberasi, grain, split-tone) |
 | `web/hamparan.js` | lapisan 2D: awan pembuka, judul kinetik per huruf, pil pegas, subtitle karaoke, label pin/sungai/gunung/kota, HUD koordinat + kompas, transisi kilat + bocoran cahaya, CTA follow dengan kursor |
 | `jalan_putih.py` | garis jalan putih transparan dari OSM (`jalan_dekat.png`, `jalan_jauh.png`), dipanggil `siapkan3d.py` bila `peta.jalan_putih` |
-| `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`, `bukti`) |
+| `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`, `bukti`, `ulasan`) |
 | `intro_cuplikan.py` | intro ±6 detik dari potongan terbaik + transisi + audio menyambung |
 | `gaya_acuan.json` | setelan 7 gaya bernama (`"acuan"`) |
 | `siapkan_bumi.py`, `web/bumi.js`, `web/durian3d.js` | gaya Bumi 3D: bumi utuh, kota dari bangunan asli, benda raksasa (`resep-bumi-3d.md`) |
@@ -133,7 +133,7 @@ Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
 - Ukur, jangan dikira-kira: geseran puncak ≤ 1,6 layar/detik, putaran ≤ 35°/detik (`laju.py` di contoh yang sama).
 
 ## Template stiker dan sampul (disukai user, 24 Des 2026)
-- **Koleksi gambar benda** (`alat/stiker/` + `alat/diorama/benda/`, 50 gambar; lihat `alat/stiker/KATALOG.jpg`). **Cari dulu, baru buat** (permintaan user 25-12-2026: "klo kepepetnya gak ada baru buat"): `python3 alat/cari_stiker.py kaget mahal`, lalu `--salin <nama> <proyek>/foto`. Gambar baru wajib disimpan ke koleksi ini dan dicatat di `katalog.json` (`--cek` menolak yang belum tercatat), jadi tiap video menambah kekayaan skill. Pakai di popup `poster`, `belah` + `poster`, atau sampul.
+- **Koleksi gambar benda** (`alat/stiker/` + `alat/diorama/benda/`, 56 gambar; lihat `alat/stiker/KATALOG.jpg`). **Cari dulu, baru buat** (permintaan user 25-12-2026: "klo kepepetnya gak ada baru buat"): `python3 alat/cari_stiker.py kaget mahal`, lalu `--salin <nama> <proyek>/foto`. Gambar baru wajib disimpan ke koleksi ini dan dicatat di `katalog.json` (`--cek` menolak yang belum tercatat), jadi tiap video menambah kekayaan skill. Pakai di popup `poster`, `belah` + `poster`, atau sampul.
 - Gambar baru: buat dengan AI (latar putih polos, benda utuh di tengah), hapus latarnya, ekspor PNG transparan, lalu `python3 alat/stiker_potong.py`.
 - Stiker bisa tersentak saat diketuk: `gambar_isi[].ketuk: [detik, …]` (ikut berbunyi).
 - **Sampul/thumbnail**: `node alat/sangar/sampul.mjs sampul.json keluar.png` (1080x1920, huruf kartun yang sama; judul otomatis muat). Contoh: `contoh/wonogiri_durian/sampul.json`, `contoh/semarang_durian/sampul.json`. Isi penting di y 250–1670 supaya tidak terpotong di halaman profil.
@@ -259,7 +259,8 @@ Isi `"popup": [ {...} ]` di adegan. Tanpa kunci ini video lama tidak berubah. Se
 - Daerah pedesaan/kebun: `"pohon_kota_km": 0` di blok `"3d"` supaya pohon tumbuh sampai dekat pin.
 - Ikhtisar di layar tegak: putar `arah` supaya sebaran pin memanjang ke dalam layar, bukan ke samping.
 - **`susun`: kartu foto/video bertumpuk** (contoh: `contoh/semarang_durian/`). `isi` = 1–2 kartu: `{"gambar" atau "video", "masuk": "penuh" | "impak", "pemicu", "x", "y", "w", "h", "rot", "judul", "kredit", "fokus", "zoom"}`. `penuh` = selayar dulu selama `kecil` detik lalu mengecil jadi kartu; `impak` = menghantam masuk. Kartu rating muncul **sesudah** `durasi`-nya habis.
-- **Memutar video kiriman user**: `python3 alat/lembar.py --video <video.mp4> foto/vid_x.jpg --dari 9.5 --lama 3.2` menulis lembar bingkai + `vid_x.json`; isi json itu dipasang di `"video"`. Video Google Maps biasanya 360×640: tajam di kartu lebar ≤ 640 px, buram kalau selayar.
+- **`ulasan`: komentar pengunjung seperti di Google Maps** (gaya 14, contoh: `contoh/madiun_ulasan/`). Kunci: `teks`, `bintang`, `waktu`, `isi: [{teks, pemicu, lama}]` (bagian yang distabilo, menyapu dari kiri), `y` (tengah kartu), `x`, `w` (960), `fs` (38), `ekor`: `"atas"` bawaan, `"bawah"`, atau `false`, `warna` (siluet), `sumber`, `nama` (bawaan "Pengunjung", jangan diisi nama orang). Ikon `"telp"` tersedia untuk `baris` kartu info.
+- **Memutar video kiriman user**: `python3 alat/lembar.py --video <video.mp4> foto/vid_x.jpg --dari 9.5 --lama 3.2` menulis lembar bingkai + `vid_x.json`; isi json itu dipasang di `"video"`. Video Google Maps biasanya 360×640: tajam di kartu lebar ≤ 640 px, buram kalau selayar. `--video` mengambil 14 gambar/detik; **`--halus`** (gaya 14) 30 gambar/detik, goyangan diredam, dan dipotong pas ukuran kartu.
 - **Lingkaran petir** untuk pembuka: `belah` + `"masuk": "lingkaran", "cincin": true, "dari": <nama pin>, "buka": 0.7`; kameranya harus menukik menerus ke pin itu, jangan melompat.
 - `kilat` (Jelajah Popup; untuk Jelajah Menyala lihat resepnya, 11 baris muat): maks 8 baris, 33–35 kata, ±14 detik, tanpa `judul` adegan (judulnya sudah ada di papan) supaya pin di atas papan tetap terlihat.
 - **Intro cuplikan:** kalau ada potongan yang lebih menarik dari pembukanya (mis. pin ikhtisar berjatuhan), ulang di depan video, ±6 detik: `intro_cuplikan.py` (bagian di bawah). Jangan salin mentah, suaranya akan mulai di tengah kalimat.

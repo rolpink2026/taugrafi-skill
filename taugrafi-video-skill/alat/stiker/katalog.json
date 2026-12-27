@@ -189,7 +189,8 @@
    "asal": "AI (Canva)",
    "dipakai": [
     "malang",
-    "raja durian jatim"
+    "raja durian jatim",
+    "durian madiun"
    ]
   },
   "durian_tupai": {
@@ -738,6 +739,36 @@
    "dipakai": [
     "durian semarang"
    ]
+  },
+  "pecel_pincuk": {
+   "isi": "nasi pecel di tampah daun pisang dengan peyek, telur, dan tempe",
+   "cocok": [
+    "pecel",
+    "madiun",
+    "sambal kacang",
+    "makan",
+    "lapar",
+    "kuliner",
+    "sarapan"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "durian madiun"
+   ]
+  },
+  "musang_durian": {
+   "isi": "musang gemuk memeluk durian terbelah",
+   "cocok": [
+    "musang",
+    "luwak",
+    "sisa musang",
+    "jatuhan",
+    "kenyang",
+    "lucu",
+    "hewan"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": []
   }
  }
 }

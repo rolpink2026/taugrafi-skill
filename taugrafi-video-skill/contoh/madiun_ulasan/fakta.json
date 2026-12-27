@@ -1,0 +1,218 @@
+{
+ "dibaca": "26 Desember 2026",
+ "tempat": [
+  {
+   "no": 1,
+   "nama": "Kebun DURIAN Organik (Lereng Wilis) Segulung MADIUN",
+   "jenis": "Kebun Buah",
+   "rating": 4.6,
+   "ulasan": 201,
+   "alamat": "Jalan gondoriyo, RT.12/RW.4, Gemagah, Segulung, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172",
+   "jam": {
+    "Senin–Minggu": "07.00–22.00"
+   },
+   "status": "Buka · Tutup pukul 22.00",
+   "bayar": null,
+   "koordinat": [
+    -7.7456038,
+    111.6052459
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 2,
+   "nama": "Durian lokal asli petani",
+   "jenis": "Kebun Buah",
+   "rating": 3.2,
+   "ulasan": 73,
+   "alamat": "RT.27/RW.10, Kaligebyang, Glatik, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172",
+   "jam": {
+    "Senin–Minggu": "Buka 24 jam"
+   },
+   "status": "Buka 24 jam",
+   "bayar": null,
+   "koordinat": [
+    -7.7519342,
+    111.5966854
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 3,
+   "nama": "KEBUN DURIAN KEMBANG KUNING",
+   "jenis": "Kebun Buah",
+   "rating": 4.3,
+   "ulasan": 179,
+   "alamat": "7JJR+8J9, Raya, Jl. Raya Kresek Jl. Raya Dungus, Kembang Kuning, Bolo, Kare, Madiun Regency, East Java 63182",
+   "jam": {
+    "Sabtu": "09.30–17.00",
+    "Minggu": "09.45–18.00",
+    "Senin": "09.30–17.00",
+    "Selasa": "09.30–17.00",
+    "Rabu": "09.30–17.00",
+    "Kamis": "09.30–17.00",
+    "Jumat": "09.30–17.00"
+   },
+   "status": "Tutup · Buka pukul 09.30",
+   "bayar": null,
+   "koordinat": [
+    -7.7192166,
+    111.6416227
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 4,
+   "nama": "Duren Pak Parmin",
+   "jenis": "Toko Buah dan Sayuran",
+   "rating": 4.5,
+   "ulasan": 416,
+   "alamat": "6H8Q+MFP, Krajan, Suluk, Kec. Dolopo, Kabupaten Madiun, Jawa Timur 63174",
+   "jam": {
+    "Senin–Minggu": "08.00–21.00"
+   },
+   "status": "Buka · Tutup pukul 21.00",
+   "bayar": "Hanya tunai",
+   "koordinat": [
+    -7.7832905,
+    111.5887111
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 5,
+   "nama": "Pondok durian pak win",
+   "jenis": "Restoran",
+   "rating": 4.6,
+   "ulasan": 176,
+   "alamat": "Jl. Gondoriyo, Gemagah, Segulung, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172",
+   "jam": {
+    "Senin–Minggu": "07.00–22.00"
+   },
+   "status": "Buka · Tutup pukul 22.00",
+   "bayar": "Hanya tunai",
+   "koordinat": [
+    -7.7433055,
+    111.6038006
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 6,
+   "nama": "Omah Duren Mbah Kliwon - ꦲꦺꦴꦩꦃꦢꦸꦫꦺꦤ꧀‌ꦩ꧀ꦧꦃꦏ꧀ꦭꦶꦮꦺꦴꦤ꧀",
+   "jenis": "Restoran Hidangan Penutup",
+   "rating": 4.7,
+   "ulasan": 159,
+   "alamat": "Unnamed Road, Mojo, Suluk, Dolopo, Madiun Regency, East Java 63174",
+   "jam": {
+    "Senin–Minggu": "08.00–21.00"
+   },
+   "status": "Buka · Tutup pukul 21.00",
+   "bayar": "Hanya tunai",
+   "koordinat": [
+    -7.7815807,
+    111.5873974
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 7,
+   "nama": "Durian upin ipin mas joko",
+   "jenis": "Restoran",
+   "rating": 4.4,
+   "ulasan": 57,
+   "alamat": "Segulung, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172",
+   "jam": {
+    "Senin–Minggu": "08.00–19.00"
+   },
+   "status": "Buka · Tutup pukul 19.00",
+   "bayar": "Hanya tunai",
+   "koordinat": [
+    -7.7475037,
+    111.6083377
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 8,
+   "nama": "Omah Duren Pak Harwadi",
+   "jenis": "Pertanian",
+   "rating": 4.9,
+   "ulasan": 31,
+   "alamat": "6JX5+XQ8, Segulung, Kec. Dagangan, Kabupaten Madiun, Jawa Timur 63172",
+   "jam": {
+    "Senin–Minggu": "Buka 24 jam"
+   },
+   "status": "Buka 24 jam",
+   "bayar": null,
+   "koordinat": [
+    -7.7512179,
+    111.6087039
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 9,
+   "nama": "Central Durian pak gin mbatil",
+   "jenis": "Kedai Sarapan & Makan Siang",
+   "rating": 4.3,
+   "ulasan": 102,
+   "alamat": "7G5H+6V6, Jl. Raya Ponorogo, Tempuran, Bangunsari, Kec. Dolopo, Kabupaten Madiun, Jawa Timur 63174",
+   "jam": {
+    "Senin–Minggu": "09.00–21.00"
+   },
+   "status": "Segera buka · 09.00",
+   "bayar": "Hanya tunai",
+   "koordinat": [
+    -7.7419722,
+    111.5296264
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 10,
+   "nama": "Kios Durian Glatik",
+   "jenis": "Toko Buah dan Sayuran",
+   "rating": 4.6,
+   "ulasan": 15,
+   "alamat": null,
+   "jam": {
+    "Senin–Minggu": "Buka 24 jam"
+   },
+   "status": "Buka 24 jam",
+   "bayar": null,
+   "koordinat": [
+    -7.7579265,
+    111.6039943
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  },
+  {
+   "no": 11,
+   "nama": "Kebun durian sultan",
+   "jenis": "Kebun Buah",
+   "rating": 5.0,
+   "ulasan": 27,
+   "alamat": "Jl. Raya Kresek",
+   "jam": {},
+   "status": "Buka · Tutup pukul 16.00",
+   "bayar": null,
+   "koordinat": [
+    -7.7228261,
+    111.6476676
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "26 Desember 2026"
+  }
+ ]
+}
