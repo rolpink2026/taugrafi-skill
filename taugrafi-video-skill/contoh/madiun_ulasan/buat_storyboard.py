@@ -88,7 +88,7 @@ def susun(t, d, isi, **k): return dict(jenis='susun', pemicu=round(t, 2), durasi
 def kata(k, t, sampai, bintang, waktu, teks, sorot, y=690, **o):      # komentar pengunjung: teks wajib potongan persis dari data kiriman user
     U = [u for u in FK[k]['ulasan_teks'] if teks in u['teks'] and u['bintang'] == bintang and u['waktu'] == waktu]; assert len(U) == 1, (k, 'ulasan tidak persis', teks); assert all(s in teks for s, _ in sorot), (k, sorot)
     kiri = '' if U[0]['teks'].startswith(teks) else '… '; kanan = '' if U[0]['teks'].endswith(teks) else ' …'
-    return dict(jenis='ulasan', pemicu=round(t, 2), durasi=round(sampai - t, 2), y=y, bintang=bintang, waktu=waktu, teks=kiri + teks + kanan, isi=[dict(teks=s, pemicu=round(p, 2)) for s, p in sorot], warna=o.pop('warna', 'biru'), sumber='Ulasan Google Maps · dibaca 26 Des 2026', **o)
+    return dict(jenis='ulasan', pemicu=round(t, 2), durasi=round(sampai - t, 2), y=y, bintang=bintang, waktu=waktu, teks=kiri + teks + kanan, nama=U[0].get('nama'), isi=[dict(teks=s, pemicu=round(p, 2)) for s, p in sorot], warna=o.pop('warna', 'biru'), sumber='Ulasan Google Maps · dibaca 26 Des 2026', **o)
 def rk(k, t, sampai, nama, lokasi, ft, baris, cepat=2.0, **o):      # kartu rating + telepon dari data lapaknya sendiri
     f = FK[k]; q = kartu(k, t, sampai, nama, lokasi, f['rating'], f['ulasan'], ft, [(i, f['telepon'] if b == 'TELP' else b) for i, b in baris], cepat=cepat); q.update(o); return q
 # ================ 0. poster + pin jatuh

@@ -60,8 +60,8 @@ Tiga kata pertamanya harus beda dari semua video sebelumnya (`contoh/pembuka_ter
  "isi": [{"teks": "setengah buah suruh habisin", "pemicu": 5.5}, {"teks": "baru boleh beli", "pemicu": 7.4}],
  "sumber": "Ulasan Google Maps · dibaca 26 Des 2026", "warna": "biru", "fs": 38}
 ```
-- **Teksnya persis**, salah ketik pun dibiarkan. Yang dipotong ditandai "…". Bintang dan umurnya ikut ditulis. `cek_gaya.py` mencocokkannya dengan ulasan **tempat yang sedang tampil** di `fakta_semua.json` (`tempat[].ulasan_teks[]`: `bintang`, `waktu`, `teks`).
-- **Nama pengulas tidak ditulis**, cukup "Pengunjung" dengan siluet.
+- **Teksnya persis**, salah ketik pun dibiarkan. Yang dipotong ditandai "…". Bintang dan umurnya ikut ditulis. `cek_gaya.py` mencocokkannya dengan ulasan **tempat yang sedang tampil** di `fakta_semua.json` (`tempat[].ulasan_teks[]`: `nama`, `bintang`, `waktu`, `teks`).
+- **Nama pengulas ditulis apa adanya dari data** (user, 27-12-2026: "tulis aja namanya, jangan cuma pengunjung, kita butuh data asli"). Kunci `nama`, diisi otomatis dari `fakta_semua.json`. Namanya tidak ada di data = minta ke user; belum dapat = "Pengunjung". **Jangan pernah mengarang nama**, `cek_gaya.py` mencocokkannya. Nama hanya untuk video, tidak disimpan di repo.
 - Stabilo (`isi`) mulai pas kalimatnya diucapkan. Suaranya boleh dengan kata sendiri, artinya harus sama.
 - Panjangnya 1–4 baris. Potong bagian yang tidak dibahas, terutama harga lama.
 - Jangan mengulang "kata pembelinya" di tiap tempat. Kartunya sudah mengatakan itu. Ganti: "ada yang cerita", "Desember ini ada yang bilang", "dulu pernah ada".
