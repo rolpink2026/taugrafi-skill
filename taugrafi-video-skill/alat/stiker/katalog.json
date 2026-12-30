@@ -769,6 +769,121 @@
    ],
    "asal": "AI (Canva)",
    "dipakai": []
+  },
+  "durian_roti": {
+   "isi": "roti bakar keemasan berbentuk durian",
+   "cocok": [
+    "roti",
+    "empuk",
+    "lembut",
+    "kue",
+    "bakery",
+    "si",
+    "roti"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
+  },
+  "landak_durian": {
+   "isi": "landak lucu memeluk durian",
+   "cocok": [
+    "landak",
+    "duri",
+    "lucu",
+    "gemas",
+    "hewan",
+    "si",
+    "landak",
+    "ucil",
+    "kecil"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
+  },
+  "fosil_kerang": {
+   "isi": "batu berisi fosil siput dan kerang laut, dengan kuas",
+   "cocok": [
+    "fosil",
+    "purba",
+    "laut",
+    "kerang",
+    "siput",
+    "arkeologi",
+    "temuan",
+    "sejarah"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
+  },
+  "kepalan_durian": {
+   "isi": "kepalan tangan di sebelah durian seukuran kepalan",
+   "cocok": [
+    "kepalan",
+    "kecil",
+    "mini",
+    "ukuran",
+    "tangan",
+    "sekepal",
+    "si",
+    "kepeul"
+   ],
+   "asal": "AI (Canva)",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
+  },
+  "durian_permen_karet": {
+   "isi": "maskot durian meniup permen karet merah muda",
+   "cocok": [
+    "permen",
+    "karet",
+    "balon",
+    "rasa",
+    "unik",
+    "manis",
+    "lucu"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
+  },
+  "tiga_lapak_durian": {
+   "isi": "tiga warung durian berjajar",
+   "cocok": [
+    "lapak",
+    "warung",
+    "kios",
+    "deretan",
+    "pinggir",
+    "jalan",
+    "pasar"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
+  },
+  "durian_jingga": {
+   "isi": "durian terbuka berdaging jingga kemerahan",
+   "cocok": [
+    "jingga",
+    "oranye",
+    "senja",
+    "lembayung",
+    "layung",
+    "tembaga"
+   ],
+   "asal": "gabungan benda 3D sendiri",
+   "dipakai": [
+    "raja durian jawa barat"
+   ]
   }
  }
 }
