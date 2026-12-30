@@ -1,6 +1,6 @@
 # Data: Raja Durian Jawa Barat + kalender panen (riset 30 Desember 2026, versi 2)
 
-Status: **naskah disetujui user 30-12-2026 ("Gas aja sudah oke"); draf video suara gratis dikirim, menunggu putusan suara final**. Versi 1 ditolak ("cari lagi dengan teliti, minimal 7 lokasi, masak Jabar cuma itu"). Versi 2: 43 lokasi dari 25 kabupaten/kota diperiksa silang, 20 lolos. Dipakai 14: dua belas dari yang lolos, ditambah Cikakak (di luar 43 itu, dibaca sendiri dari beberapa berita) dan Buahdua (cadangan, bulannya dari data SIMLUH). Gaya 12 "Jelajah Fakta", patokannya `taugrafi-video-skill/contoh/raja_durian_jatim/`.
+Status: **naskah disetujui user 30-12-2026 ("Gas aja sudah oke"); draf 3 (foto asli, pembuka 4 kandidat) dikirim, menunggu putusan suara final**. Versi 1 ditolak ("cari lagi dengan teliti, minimal 7 lokasi, masak Jabar cuma itu"). Versi 2: 43 lokasi dari 25 kabupaten/kota diperiksa silang, 20 lolos. Dipakai 14: dua belas dari yang lolos, ditambah Cikakak (di luar 43 itu, dibaca sendiri dari beberapa berita) dan Buahdua (cadangan, bulannya dari data SIMLUH). Gaya 12 "Jelajah Fakta", patokannya `taugrafi-video-skill/contoh/raja_durian_jatim/`.
 
 ## Peringkat 2025 (ribu kuintal; 10 kuintal = 1 ton)
 | No | Kabupaten | Produksi | | No | Kabupaten | Produksi |
@@ -71,7 +71,7 @@ Kabupaten Bandung nomor 4 di Jabar, tetapi desa sentra dan bulan panennya tetap 
 
 ## Naskah versi 2 (dipakai di draf video)
 [ikhtisar] Tebak, siapa juara durian Jawa Barat? Subang? Sepuluh besar aja nggak masuk! Majalengka? Nomor lima. Bogor? Nomor tiga. Cianjur? Nomor dua! Juaranya, Tasikmalaya!
-[hook] Dua ribu dua lima, panennya dua puluh tiga ribu ton lebih. Dua kali lipat Bogor! Tapi yang lebih seru, di Jawa Barat, tiap bulan ada yang panen. Nih, kalendernya.
+[hook] Setahun, panennya dua puluh tiga ribu ton lebih. Dua kali lipat Bogor! Tapi yang lebih seru, di Jawa Barat, tiap bulan ada yang panen. Nih, kalendernya.
 [majalengka] Januari, ke Sinapeul, Majalengka. Pohon induk durian Perwira masih berdiri, dan kata pemiliknya, umurnya dua ratus tahun lebih!
 [cianjur] Masih sampai Maret, ke Leuwikoja, Cianjur. Ada Si Roti yang lembut, ada Si Kepeul, yang cuma sekepalan tangan.
 [subang] Di Subang, begitu masuk Bunihayu, pinggir jalannya penuh lapak durian. Ramainya sampai Februari.
@@ -96,4 +96,4 @@ Semua dari artikel yang menyebut desanya; berkas fotonya tidak disimpan di repo.
 | Cikakak | lapak; penjual membelah durian | Sukabumi Times; Jurnal Sukabumi |
 | Karacak | warung Durian Cengal; daging Durian Cengal | dok. pribadi/Republika; Andi Setyo Pambudi/Kompas.com |
 Trik: gambar besar di detik ada di halaman yang sama tanpa bingkai media (alamat `/community/media/visual/`). Foto mendatar di kartu `susun`: pakai `gerak3d` (tanpa itu, `.dalam.png` membuatnya terpotong tegak).
-Berkas asli yang lebih besar (cukup untuk selayar penuh, potongan tegak ≥ 600 px): Infonews TV ukuran penuh 1600x1204 (`=s0`), Kompas.com Bunihayu 1600x1200 (`/data/photo/...` tanpa `crops`), Kompas.com Cengal 2026x1587. Foto detik mentok 1024x577: hanya untuk kartu. Penajam AI (Swin2SR) dicoba: foto Si Layung jadi seperti lukisan, tidak dipakai.
+Berkas asli yang lebih besar (cukup untuk selayar penuh, potongan tegak ≥ 600 px): Infonews TV ukuran penuh 1600x1204 (`=s0`), Kompas.com Bunihayu 1600x1200 (`/data/photo/...` tanpa `crops`), Kompas.com Cengal 2026x1587. Foto detik mentok 1024x577: hanya untuk kartu. Penajam AI (Swin2SR, gratis, ±4 menit per foto di sini): foto Si Layung jadi seperti lukisan, tidak dipakai; fosil dan Cikakak bagus (dicampur 80%), Perwira cukup. Selayar penuh di draf 3: Sinapeul, Leuwikoja, Bunihayu, Bangunkarya (fosil), Cikakak, Karacak. Salopa dan Kalijaya belum ada foto besar.
