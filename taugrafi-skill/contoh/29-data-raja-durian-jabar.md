@@ -1,6 +1,6 @@
 # Data: Raja Durian Jawa Barat + kalender panen (riset 30 Desember 2026, versi 2)
 
-Status: **naskah disetujui user 30-12-2026 ("Gas aja sudah oke"); draf 3 (foto asli, pembuka 4 kandidat) dikirim, menunggu putusan suara final**. Versi 1 ditolak ("cari lagi dengan teliti, minimal 7 lokasi, masak Jabar cuma itu"). Versi 2: 43 lokasi dari 25 kabupaten/kota diperiksa silang, 20 lolos. Dipakai 14: dua belas dari yang lolos, ditambah Cikakak (di luar 43 itu, dibaca sendiri dari beberapa berita) dan Buahdua (cadangan, bulannya dari data SIMLUH). Gaya 12 "Jelajah Fakta", patokannya `taugrafi-video-skill/contoh/raja_durian_jatim/`.
+Status: **naskah disetujui user 30-12-2026 ("Gas aja sudah oke"); FINAL suara Citra terkirim 30-12-2026; resepnya di `taugrafi-video-skill/contoh/raja_durian_jabar/`**. Versi 1 ditolak ("cari lagi dengan teliti, minimal 7 lokasi, masak Jabar cuma itu"). Versi 2: 43 lokasi dari 25 kabupaten/kota diperiksa silang, 20 lolos. Dipakai 14: dua belas dari yang lolos, ditambah Cikakak (di luar 43 itu, dibaca sendiri dari beberapa berita) dan Buahdua (cadangan, bulannya dari data SIMLUH). Gaya 12 "Jelajah Fakta", patokannya `taugrafi-video-skill/contoh/raja_durian_jatim/`.
 
 ## Peringkat 2025 (ribu kuintal; 10 kuintal = 1 ton)
 | No | Kabupaten | Produksi | | No | Kabupaten | Produksi |

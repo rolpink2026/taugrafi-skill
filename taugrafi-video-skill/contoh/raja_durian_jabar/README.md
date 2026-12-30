@@ -1,6 +1,6 @@
 # Contoh: Raja Durian Jawa Barat + kalender panen 14 lokasi
 
-**Gaya 12, Jelajah Fakta**, tapi isinya memakai pola Wonogiri dan Karanganyar: **foto asli selayar penuh, lalu kartu yang fotonya bergerak**. Fakta dan sumbernya: `taugrafi-skill/contoh/29-data-raja-durian-jabar.md`. Status: suara final Citra direkam 30 Des 2026 (44 kalimat, sekali rekam), 13 adegan, ±2 menit.
+**Gaya 12, Jelajah Fakta**, tapi isinya memakai pola Wonogiri dan Karanganyar: **foto asli selayar penuh, lalu kartu yang fotonya bergerak**. Fakta dan sumbernya: `taugrafi-skill/contoh/29-data-raja-durian-jabar.md`. Status: **FINAL suara Citra** terkirim 30 Des 2026: 120,8 detik, 3.623 frame, 13 adegan, −14,0 LUFS, puncak −1,5 dBFS (44 kalimat, sekali rekam).
 
 ## Komentar user yang membentuk video ini
 | Draf | Kata user | Yang diubah |
@@ -21,6 +21,6 @@ nama bulan besar saat kamera terbang → foto selayar penuh ±2 detik (`layar()`
 - `foto_penuh.py` = potongan selayar, foto berbingkai untuk hook, dan bulatan bulan untuk tempat tanpa foto. Daftar sumber: `sumber_foto.md`.
 
 ## Suara final
-`tts.py` per kalimat (Citra, profil bawaan) → `rakit_citra.py 1.07` → `siapkan3d.py` → `ukur_kalimat.py --pakai <semua adegan>` → `siapkan3d.py` → `ulang.sh` dua kali. Jeda tebak-tebakan dan daftar nama dirapatkan di `jeda()`. Kalau kalimat satu adegan berubah, hapus dulu nomor adegannya dari `kata.json`, supaya waktu kalimat lama tidak terbawa.
+`tts.py` per kalimat (Citra, profil bawaan) → `rakit_citra.py 1.07` → `siapkan3d.py` → `ukur_kalimat.py --pakai <semua adegan>` → `siapkan3d.py` → `ulang.sh` dua kali. Jeda tebak-tebakan dan daftar nama dirapatkan di `jeda()`. Efek suara sebelum detik 1 dikecilkan ke 40% di `sfx3d.json`, karena menutupi kata pertama ("Tebak"), lalu suaranya dipasang ulang tanpa mengubah gambar (`-c:v copy`). Kalau kalimat satu adegan berubah, hapus dulu nomor adegannya dari `kata.json`, supaya waktu kalimat lama tidak terbawa.
 
 Skrip lain sama dengan `contoh/semarang_durian/` (`potret.sh`, `ukur_kalimat.py`, `laju.py`) dan `contoh/raja_durian_jatim/` (`kecilkan.py`, `unduh_citra.sh`). Mesin cuma sanggup 8 kabupaten menyala sekaligus.
