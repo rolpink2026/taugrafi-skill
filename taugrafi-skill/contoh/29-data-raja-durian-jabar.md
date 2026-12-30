@@ -70,7 +70,7 @@ Kabupaten Bandung nomor 4 di Jabar, tetapi desa sentra dan bulan panennya tetap 
 - Festival: tidak ada satu pun yang tanggal 2027-nya terbukti.
 
 ## Naskah versi 2 (dipakai di draf video)
-[ikhtisar] Tebak, siapa juara durian Jawa Barat? Bogor? Bukan. Subang? Sepuluh besar aja nggak masuk! Jawabannya, Tasikmalaya!
+[ikhtisar] Tebak, siapa juara durian Jawa Barat? Subang? Sepuluh besar aja nggak masuk! Majalengka? Nomor lima. Bogor? Nomor tiga. Cianjur? Nomor dua! Juaranya, Tasikmalaya!
 [hook] Dua ribu dua lima, panennya dua puluh tiga ribu ton lebih. Dua kali lipat Bogor! Tapi yang lebih seru, di Jawa Barat, tiap bulan ada yang panen. Nih, kalendernya.
 [majalengka] Januari, ke Sinapeul, Majalengka. Pohon induk durian Perwira masih berdiri, dan kata pemiliknya, umurnya dua ratus tahun lebih!
 [cianjur] Masih sampai Maret, ke Leuwikoja, Cianjur. Ada Si Roti yang lembut, ada Si Kepeul, yang cuma sekepalan tangan.

@@ -31,15 +31,20 @@ if not G.get('pembuka_lama'):
     for f, t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/pembuka_terpakai.json'), encoding='utf-8')).items(): cek(t.startswith(buka) or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f}: "{t[:60]}"')      # tambahkan pembuka video yang sudah jadi ke berkas itu
     for k, t in VO[:3]: m = re.search(r'titik terakhir|(di|sampai) (paling )?(akhir|ujung) video|tonton (sampai|terus|dulu)|jangan (di-?)?skip|sampai (habis|selesai)', t, re.I); cek(not m, f'adegan {k} menahan info ("{m and m[0]}"): user minta ajakan biasa, mis. "ikutin yuk", dan jawabannya jangan ditunda')
 cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
-jatuh = {g['penanda'] for g in a0.get('gumpalan') or []}; cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
+TBK = KAL and G.get('pembuka_tebakan')      # pembuka tebak-tebakan (gaya 12, permintaan user 30-12-2026): pin baru jatuh saat namanya disebut
+jatuh = {g['penanda'] for a in (S[:3] if TBK else S[:1]) for g in a.get('gumpalan') or []}
+if TBK:
+    TY = [(q['t'], q['teks'].replace('|', ' ')) for q in popup(a0, 'stiker')]; PJ = [g for g in a0.get('gumpalan') or []]; cek(4 <= len(PJ) <= 6, f'pembuka tebakan: {len(PJ) - 1} kandidat sebelum juaranya (3-5)')
+    for g in PJ: nm = g['penanda'].split('· ')[-1]; cek(any(abs(t - g['t']) <= .3 and nm[:5] in x for t, x in TY), f'pin {nm} tidak jatuh bersamaan dengan tulisan namanya')
+cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
 # 3. hook
 hk = [q for a in S[1:3] for q in popup(a, 'belah')]; cek(hk and hk[0].get('poster') and hk[0].get('masuk') == 'lingkaran', 'hook harus belah + poster hidup, masuk lingkaran')
 # 3b. pembuka cepat (permintaan user 24-12-2026: "pemirsa saya suka efek langsung pas pin nancap"). Contoh lama yang sudah final: "3d": {"waktu_lama": true}
 cek(not G.get('waktu_lama') or 'wonogiri' in json.dumps(D.get('judul_video') or '').lower() + semua.lower()[:200], 'waktu_lama terpasang: itu hanya untuk Wonogiri dan mematikan pemeriksaan pin yang telat jatuh. Hapus dari blok 3d', awas=True)
 if not G.get('waktu_lama'):
     if ps: q = ps[0]['t'] + ps[0].get('kecil', 1.6); cek(q <= 1.15, f"poster penuh sampai detik {q:.2f}, maksimal ±1 detik (kecil = 1,7)")
-    JT = sorted(g['t'] for g in a0.get('gumpalan') or []); cek(JT and JT[0] <= 2, f"pin pertama baru menancap di detik {JT[0] if JT else '-'}, paling lambat detik 2")
-    cek(len([x for x in JT if x <= 4]) >= min(n, 5), 'sebelum detik 4 pin yang menancap terlalu sedikit (minimal 5, beruntun)')
+    JT = sorted(g['t'] for g in a0.get('gumpalan') or []); cek(JT and JT[0] <= (3.2 if TBK else 2), f"pin pertama baru menancap di detik {JT[0] if JT else '-'}, paling lambat detik 2")
+    cek(TBK or len([x for x in JT if x <= 4]) >= min(n, 5), 'sebelum detik 4 pin yang menancap terlalu sedikit (minimal 5, beruntun)')
     if hk: q = hk[0].get('iris') or hk[0].get('durasi') or 99; cek(q <= 4, f"gambar benda hook tampil {q:.1f} detik, maksimal 4: pendekkan kalimatnya")
 # 4. kecamatan menyala, warna pin = warna kecamatan
 from shapely.geometry import shape, Point
