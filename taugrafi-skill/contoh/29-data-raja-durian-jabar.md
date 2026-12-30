@@ -95,4 +95,5 @@ Semua dari artikel yang menyebut desanya; berkas fotonya tidak disimpan di repo.
 | Bangunkarya | festival 2023; fosil temuan mahasiswa | Aldi Nur Fadilah/detikJabar; istimewa/detikJabar |
 | Cikakak | lapak; penjual membelah durian | Sukabumi Times; Jurnal Sukabumi |
 | Karacak | warung Durian Cengal; daging Durian Cengal | dok. pribadi/Republika; Andi Setyo Pambudi/Kompas.com |
-Trik: gambar besar di detik ada di halaman yang sama tanpa bingkai media (alamat `/community/media/visual/`). Foto mendatar di kartu `susun` jangan diberi `.dalam.png`: mesinnya memotong jadi tegak dulu.
+Trik: gambar besar di detik ada di halaman yang sama tanpa bingkai media (alamat `/community/media/visual/`). Foto mendatar di kartu `susun`: pakai `gerak3d` (tanpa itu, `.dalam.png` membuatnya terpotong tegak).
+Berkas asli yang lebih besar (cukup untuk selayar penuh, potongan tegak ≥ 600 px): Infonews TV ukuran penuh 1600x1204 (`=s0`), Kompas.com Bunihayu 1600x1200 (`/data/photo/...` tanpa `crops`), Kompas.com Cengal 2026x1587. Foto detik mentok 1024x577: hanya untuk kartu. Penajam AI (Swin2SR) dicoba: foto Si Layung jadi seperti lukisan, tidak dipakai.

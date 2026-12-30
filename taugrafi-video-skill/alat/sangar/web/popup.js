@@ -144,7 +144,13 @@ export class Popup {
   // ------------------------------------------------------------ kartu foto/video bertumpuk
   sumberGambar(q, lt, d) {      // -> [gambar, sx, sy, sw, sh]: bingkai video, foto hidup, atau foto biasa
     if (q.video) { const v = q.video, im = this.img[v.lembar]; if (!im) return null; const w = im.width / v.kolom, h = im.height / v.baris; let i = Math.floor(Math.max(0, lt) * v.fps); const m = 2 * v.n - 2; i %= m; if (i >= v.n) i = m - i; return [im, (i % v.kolom) * w, Math.floor(i / v.kolom) * h, w, h]; }
-    const im = this.img[q.gambar]; if (!im) return null; if (this.dalam[q.gambar]) return [this.hidup.gambar(im, this.dalam[q.gambar], clamp(lt / d), 1.04 + 0.1 * clamp(lt / d), q.fokus || [0.5, 0.5], q.gerak, q.kuat ?? 1, 0), 0, 0, W, H]; return [im, 0, 0, im.width, im.height];
+    const im = this.img[q.gambar]; if (!im) return null;
+    if (q.gerak3d) {      // opsional: foto kartu bergerak pelan (zoom + geser), dan menonjol 3D kalau ada peta kedalamannya. {"zoom": [1.05, 1.25], "geser": [dx, dy] bagian foto, "kuat": 1.2}
+      const m = q.gerak3d, k = clamp(lt / d), z = lerp((m.zoom || [1.05, 1.22])[0], (m.zoom || [1.05, 1.22])[1], k), fk = q.fokus || [0.5, 0.5], ge = m.geser || [0, 0], f = [fk[0] + ge[0] * (k - 0.5), fk[1] + ge[1] * (k - 0.5)], iw = (q.w ?? 520) - 32, ih = (q.h ?? 680) - 16 - (q.judul ? 84 : 16), uw = Math.round(iw * 1.2), uh = Math.round(ih * 1.2);
+      if (this.dalam[q.gambar]) return [this.hidup.gambar(im, this.dalam[q.gambar], k, z, f, [Math.sign(ge[0]) || 1, ge[1] ? Math.sign(ge[1]) : 0.35], m.kuat ?? 1.2, 0, [uw, uh]), 0, 0, uw, uh];
+      let cw = im.width, ch = im.height; const r = iw / ih; if (cw / ch > r) cw = ch * r; else ch = cw / r; cw /= z; ch /= z; return [im, clamp(im.width * f[0] - cw / 2, 0, im.width - cw), clamp(im.height * f[1] - ch / 2, 0, im.height - ch), cw, ch];
+    }
+    if (this.dalam[q.gambar]) return [this.hidup.gambar(im, this.dalam[q.gambar], clamp(lt / d), 1.04 + 0.1 * clamp(lt / d), q.fokus || [0.5, 0.5], q.gerak, q.kuat ?? 1, 0), 0, 0, W, H]; return [im, 0, 0, im.width, im.height];
   }
   susun(g, t, F, p) {
     const d = p.durasi ?? 4, akhir = p.t + d; if (t < p.t || t > akhir) return; const lout = 0.38, ko = E.inCubic(clamp((t - akhir + lout) / lout));
@@ -160,7 +166,7 @@ export class Popup {
       g.translate(x, y); g.rotate(rot); g.scale(sk, sk); g.globalAlpha = al;
       if (kk > 0) { g.shadowColor = `rgba(0,0,0,${0.6 * kk})`; g.shadowBlur = 46; g.shadowOffsetY = 20; rr(g, -w / 2, -h / 2, w, h, 26 * kk); g.fillStyle = '#fffdf7'; g.fill(); g.shadowColor = 'transparent'; }
       const iw = w - 2 * tepi, ih = h - tepi - bw, ix = -w / 2 + tepi, iy = -h / 2 + tepi; g.save(); rr(g, ix, iy, iw, ih, 16 * kk + 0.01); g.clip();
-      const [im, sx, sy, sw, sh] = S, fk = q.fokus || [0.5, 0.5], car = iw / ih, z = q.zoom ?? (q.video ? 1.02 : 1); let cw = sw, ch = sh; if (sw / sh > car) cw = sh * car; else ch = sw / car; cw /= z; ch /= z; const f2 = this.dalam[q.gambar] ? [0.5, fk[1]] : fk;
+      const [im, sx, sy, sw, sh] = S, fk = q.fokus || [0.5, 0.5], car = iw / ih, z = q.zoom ?? (q.video ? 1.02 : 1); let cw = sw, ch = sh; if (sw / sh > car) cw = sh * car; else ch = sw / car; cw /= z; ch /= z; const f2 = q.gerak3d ? [0.5, 0.5] : this.dalam[q.gambar] ? [0.5, fk[1]] : fk;
       g.imageSmoothingQuality = 'high'; g.drawImage(im, sx + clamp(sw * f2[0] - cw / 2, 0, sw - cw), sy + clamp(sh * f2[1] - ch / 2, 0, sh - ch), cw, ch, ix, iy, iw, ih);
       if (kk < 1) { const v = g.createLinearGradient(0, iy + ih * 0.55, 0, iy + ih); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${0.62 * (1 - kk)})`); g.fillStyle = v; g.fillRect(ix, iy, iw, ih); const v2 = g.createLinearGradient(0, iy, 0, iy + ih * 0.32); v2.addColorStop(0, `rgba(0,0,0,${0.48 * (1 - kk)})`); v2.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v2; g.fillRect(ix, iy, iw, ih); }
       const kl = penuhkah ? 0 : Math.exp(-Math.max(0, lt - 0.2) * 10) * (lt > 0.18 ? 0.75 : 0); if (kl > 0.01) { g.fillStyle = `rgba(255,255,255,${kl})`; g.fillRect(ix, iy, iw, ih); } g.restore();
