@@ -102,7 +102,7 @@ for a in S:
             habis = a['pil'][i + 1]['t'] if i + 1 < len(a['pil']) else a['t0'] + q['sampai'] if q.get('sampai') is not None else a['t1']; tumpuk = min(habis, p['t'] + p['durasi']) - max(q['t'], p['t'])
             cek(tumpuk < .15, f'stiker "{p["teks"]}" menutup pil "{q["teks"]}" {tumpuk:.1f} detik: pindahkan stikernya ke y 1165 atau lebih atas')
 # 6. harga wajib punya waktu
-HG, TH = r'Rp\s?\d|\bRIBU\b|RIBUAN|\bRB\b', r'20[12]\d|musim (ini|lalu)'
+HG, TH = r'Rp\s?\d|\bRIBU\b(?!\s*TON)|RIBUAN|\bRB\b', r'20[12]\d|musim (ini|lalu)'
 def bersih(v): return {k: bersih(x) for k, x in v.items() if k not in ('kredit', 'catatan', 'gambar', 'foto')} if isinstance(v, dict) else [bersih(x) for x in v] if isinstance(v, list) else v
 for a in S:
     for f in a.get('info') or []:
@@ -139,7 +139,9 @@ for a in S:
 # 7b. patokan = Wonogiri dan Karanganyar saja (permintaan user 26-12-2026: aturan gaya yang ditambahkan sesudahnya dibuang karena membuat video kaku)
 for a, f in kartu:      # keterbacaan: kartu tidak menimpa foto
     for q in [q for b in S for q in popup(b, 'layar')]: tt = min(q['t'] + q.get('durasi', 2.6), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa foto {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
-    for q in [q for b in S for q in popup(b, 'susun')]: tt = min(q['t'] + q.get('durasi', 4), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa kartu foto/video ({tt:.1f} detik): munculkan bergantian")
+    for q in [q for b in S for q in popup(b, 'susun')]:
+        if f.get('y') and all(i.get('masuk') != 'penuh' and (i.get('y') or 860) + (i.get('h') or 680) / 2 + (i.get('w') or 520) * abs(i.get('rot') or 0) / 2 <= f['y'] for i in q['isi']): continue      # foto di atas, kartu info di bawahnya: tidak bertumpuk
+        tt = min(q['t'] + q.get('durasi', 4), f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .3, f"kartu {f['nama']} menimpa kartu foto/video ({tt:.1f} detik): munculkan bergantian")
     for q in a.get('foto') or []:
         if isinstance(q, dict) and q.get('t') is not None: tt = min(q['t'] + (q.get('durasi') or 3.2) + .45, f['t'] + (f.get('durasi') or 4.6)) - max(q['t'], f['t']); cek(tt <= .7, f"kartu {f['nama']} menimpa polaroid {q['gambar']} ({tt:.1f} detik): munculkan bergantian")
 RU = sorted((r for r in PT.get('rute') or [] if r.get('titik')), key=lambda r: r.get('t', 0)); lompat = [(math.hypot((b['titik'][0][0] - a['titik'][-1][0]) * 110.3, (b['titik'][0][1] - a['titik'][-1][1]) * 110.6), b.get('t', 0)) for a, b in zip(RU, RU[1:])]

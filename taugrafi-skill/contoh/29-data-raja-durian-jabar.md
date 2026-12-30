@@ -82,3 +82,17 @@ Kabupaten Bandung nomor 4 di Jabar, tetapi desa sentra dan bulan panennya tetap 
 [bogor] Sampai September, ada Kampung Cengal di Leuwiliang, Bogor. Katanya, satu buah rasanya bisa beda-beda, sampai mirip permen karet!
 [kalender] Masih kurang? Ini enam lagi. Screenshot dulu, tapi tanya lagi sebelum berangkat, soalnya musim bisa geser.
 [penutup] Kamu tim Si Layung, tim Si Ucil, atau tim Perwira? Tulis di komentar, dan simpan videonya ya.
+
+## Foto asli (dipakai di draf 2, sesudah user protes "isinya stiker semua")
+Semua dari artikel yang menyebut desanya; berkas fotonya tidak disimpan di repo.
+| Kampung | Foto | Kredit |
+|---|---|---|
+| Sinapeul | pohon induk Perwira dan papannya; durian Perwira terbuka | Inin Nastain/IDN Times; Ni Luh Made Pertiwi/Kompas.com |
+| Leuwikoja | lapak di Kampung Singkup; durian Cianjur | Infonews TV; Riski Maulana/Beritasatu |
+| Bunihayu | penjual pinggir jalan; durian digantung di kebun | Ahya Nurdin/Kompas.com; Dwiky Maulana/detikJabar |
+| Tasikmalaya | kebun di Tanjungjaya; deretan durian Salopa; Si Layung | Faizal Amiruddin/detikJabar; Sindonews; dok. istimewa/Merdeka.com |
+| Kalijaya | lapak berspanduk Durian Kalijaya; festival 2018 | Dadang Hermansyah/detikJabar |
+| Bangunkarya | festival 2023; fosil temuan mahasiswa | Aldi Nur Fadilah/detikJabar; istimewa/detikJabar |
+| Cikakak | lapak; penjual membelah durian | Sukabumi Times; Jurnal Sukabumi |
+| Karacak | warung Durian Cengal; daging Durian Cengal | dok. pribadi/Republika; Andi Setyo Pambudi/Kompas.com |
+Trik: gambar besar di detik ada di halaman yang sama tanpa bingkai media (alamat `/community/media/visual/`). Foto mendatar di kartu `susun` jangan diberi `.dalam.png`: mesinnya memotong jadi tegak dulu.
