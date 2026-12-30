@@ -1,6 +1,6 @@
 # Data: Raja Durian Jawa Barat + kalender panen (riset 30 Desember 2026, versi 2)
 
-Status: **usulan versi 2, menunggu persetujuan user**. Versi 1 ditolak ("cari lagi dengan teliti, minimal 7 lokasi, masak Jabar cuma itu"). Versi 2: 43 lokasi dari 25 kabupaten/kota diperiksa silang, 20 lolos. Dipakai 14: dua belas dari yang lolos, ditambah Cikakak (di luar 43 itu, dibaca sendiri dari beberapa berita) dan Buahdua (cadangan, bulannya dari data SIMLUH). Gaya 12 "Jelajah Fakta", patokannya `taugrafi-video-skill/contoh/raja_durian_jatim/`.
+Status: **naskah disetujui user 30-12-2026 ("Gas aja sudah oke"); draf video suara gratis dikirim, menunggu putusan suara final**. Versi 1 ditolak ("cari lagi dengan teliti, minimal 7 lokasi, masak Jabar cuma itu"). Versi 2: 43 lokasi dari 25 kabupaten/kota diperiksa silang, 20 lolos. Dipakai 14: dua belas dari yang lolos, ditambah Cikakak (di luar 43 itu, dibaca sendiri dari beberapa berita) dan Buahdua (cadangan, bulannya dari data SIMLUH). Gaya 12 "Jelajah Fakta", patokannya `taugrafi-video-skill/contoh/raja_durian_jatim/`.
 
 ## Peringkat 2025 (ribu kuintal; 10 kuintal = 1 ton)
 | No | Kabupaten | Produksi | | No | Kabupaten | Produksi |
@@ -69,15 +69,15 @@ Kabupaten Bandung nomor 4 di Jabar, tetapi desa sentra dan bulan panennya tetap 
 - Durian Kujang Cikoneng: isi lapaknya dari luar daerah.
 - Festival: tidak ada satu pun yang tanggal 2027-nya terbukti.
 
-## Usulan naskah versi 2
-[ikhtisar] Juara durian Jawa Barat, tebak siapa? Bogor? Bukan. Subang? Sepuluh besar aja nggak masuk! Jawabannya, Tasikmalaya!
+## Naskah versi 2 (dipakai di draf video)
+[ikhtisar] Tebak, siapa juara durian Jawa Barat? Bogor? Bukan. Subang? Sepuluh besar aja nggak masuk! Jawabannya, Tasikmalaya!
 [hook] Dua ribu dua lima, panennya dua puluh tiga ribu ton lebih. Dua kali lipat Bogor! Tapi yang lebih seru, di Jawa Barat, tiap bulan ada yang panen. Nih, kalendernya.
 [majalengka] Januari, ke Sinapeul, Majalengka. Pohon induk durian Perwira masih berdiri, dan kata pemiliknya, umurnya dua ratus tahun lebih!
 [cianjur] Masih sampai Maret, ke Leuwikoja, Cianjur. Ada Si Roti yang lembut, ada Si Kepeul, yang cuma sekepalan tangan.
 [subang] Di Subang, begitu masuk Bunihayu, pinggir jalannya penuh lapak durian. Ramainya sampai Februari.
 [tasik] Februari sampai Maret, giliran juaranya. Di Salopa, Tasikmalaya, cari Si Layung, kuning kemerahan kayak langit senja.
 [ciamis] Sampai Mei, ke Kalijaya, Ciamis. Duriannya punya nama semua! Si Landak, Si Susu, sampai Si Ucil. Mulai lima belas ribu.
-[pangandaran] Juni, ke Bangunkarya, Pangandaran. Pernah ada mahasiswa cari durian jatuh di sini, eh, malah nemu fosil hewan laut!
+[pangandaran] Juni, geser dikit ke Bangunkarya, Pangandaran. Pernah ada mahasiswa cari durian jatuh di sini, eh, malah nemu fosil hewan laut!
 [sukabumi] Agustus, ke Cikakak, Sukabumi. Jagoannya Si Gandaria. Ada yang dua puluh ribu, ada yang sejuta sebutir!
 [bogor] Sampai September, ada Kampung Cengal di Leuwiliang, Bogor. Katanya, satu buah rasanya bisa beda-beda, sampai mirip permen karet!
 [kalender] Masih kurang? Ini enam lagi. Screenshot dulu, tapi tanya lagi sebelum berangkat, soalnya musim bisa geser.
