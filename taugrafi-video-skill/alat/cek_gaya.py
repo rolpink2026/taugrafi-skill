@@ -35,7 +35,7 @@ TBK = KAL and G.get('pembuka_tebakan')      # pembuka tebak-tebakan (gaya 12, pe
 jatuh = {g['penanda'] for a in (S[:3] if TBK else S[:1]) for g in a.get('gumpalan') or []}
 if TBK:
     TY = [(q['t'], q['teks'].replace('|', ' ')) for q in popup(a0, 'stiker')]; PJ = [g for g in a0.get('gumpalan') or []]; cek(4 <= len(PJ) <= 6, f'pembuka tebakan: {len(PJ) - 1} kandidat sebelum juaranya (3-5)')
-    for g in PJ: nm = g['penanda'].split('· ')[-1]; cek(any(abs(t - g['t']) <= .3 and nm[:5] in x for t, x in TY), f'pin {nm} tidak jatuh bersamaan dengan tulisan namanya')
+    for g in PJ: nm = g['penanda'].split('· ')[-1]; cek(any(abs(t - g['t']) <= .3 and nm[:5] in re.sub('[^A-Z]', '', x) for t, x in TY), f'pin {nm} tidak jatuh bersamaan dengan tulisan namanya')
 cek(jatuh >= set(TT), f"pin tidak jatuh di pembuka: {set(TT) - jatuh}"); cek(KAL or any(q.get('panah') for q in popup(a0, 'stiker')), 'tidak ada stiker berpanah di pembuka')
 # 3. hook
 hk = [q for a in S[1:3] for q in popup(a, 'belah')]; cek(hk and hk[0].get('poster') and hk[0].get('masuk') == 'lingkaran', 'hook harus belah + poster hidup, masuk lingkaran')
