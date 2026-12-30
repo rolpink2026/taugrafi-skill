@@ -50,13 +50,6 @@ export function stikerKomik(g, t, p, q) {
   let yy = -tinggi / 2; for (const l of L) { g.drawImage(l.c, -l.w / 2, yy + l.fs * 0.49 - l.h / 2); yy += l.fs * 0.98; } g.restore();
 }
 // poster pembuka: lencana + 2-3 baris raksasa + gambar bergaris putih; sesudah p.kecil detik mengecil ke atas dan peta mengambil alih
-// benda yang melompat dari satu titik ke titik lain (opsional). im.jalur = [{t: detik mendarat sejak popup muncul, x, y (dari tengah popup), s: skala, rot, lama: lama melompat, tinggi: tinggi lompatan px, putar: jumlah putaran, goyang: getaran selama diam}]
-function gambarLoncat(g, I, im, lt, t) {
-  const J = im.jalur; let i = 0; while (i < J.length - 1 && lt >= J[i + 1].t) i++; const a = J[i], b = J[i + 1], d = b ? Math.min(b.lama ?? 0.42, b.t - a.t) : 0, k0 = b ? Math.max(0, Math.min(1, (lt - (b.t - d)) / d)) : 0, k = k0 * k0 * (3 - 2 * k0);
-  const L = (p, q) => p + (q - p) * k, v = lt - a.t, m = k0 > 0 ? 0 : v > 0 && i > 0 ? Math.exp(-v * 9) * Math.sin(v * 30) : 0, gy = k0 > 0 ? 0 : (a.goyang || 0);
-  const x = b ? L(a.x, b.x) : a.x, y = (b ? L(a.y, b.y) - (b.tinggi ?? 160) * Math.sin(Math.PI * k0) : a.y) + 6 * Math.sin(t * 2.6), s = b ? L(a.s ?? 1, b.s ?? 1) : a.s ?? 1, rot = (b ? L(a.rot || 0, b.rot || 0) + (b.putar || 0) * 6.2832 * k : a.rot || 0) + gy * 0.16 * Math.sin(t * 24) + 0.02 * Math.sin(t * 1.9), w = im.lebar * s, h = w * I.height / I.width;
-  if (s <= 0.01) return; g.save(); g.translate(x + gy * 26 * Math.sin(t * 17), y); g.rotate(rot); g.scale(1 + 0.22 * m, 1 - 0.28 * m); g.drawImage(I, -w / 2, -h / 2, w, h); g.restore();
-}
 // papan yang barisnya masuk satu per satu dan memanjang ke bawah (opsional). q = {batas: [y0, y1, ..., yn] pecahan tinggi gambar: tepi atas baris 1 s/d tepi bawah baris n, t: [detik tiap baris sejak popup muncul]}
 function papanBaris(g, I, w, h, q, lt) {
   const b = q.batas, n = b.length - 1, H = I.height, W0 = I.width; let y = -h / 2; const iris = (a, z, yy) => g.drawImage(I, 0, a * H, W0, (z - a) * H, -w / 2, yy, w, (z - a) * h + 0.6);
@@ -76,7 +69,7 @@ export function poster(g, t, p, IMG) {
   }
   const B = p.baris.map(b => ({ ...b, s: sprite(b.teks, b.fs, b.warna) })), tinggi = B.reduce((x, b) => x + b.fs * 0.96, 0) + (p.lencana ? 110 : 0);
   g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(k, k);
-  for (const im of p.gambar_isi || []) { const I = IMG[im.gambar]; if (!I) continue; if (im.jalur) { gambarLoncat(g, I, im, lt, t); continue; } const s = Math.min(1.12, spring(Math.max(0, lt - (im.tunda ?? 0.1)), 2.4, 0.42)) * (1 - u * (im.hilang ?? 1)), w = im.lebar, h = w * I.height / I.width; if (s <= 0.01) continue; let gx = 0, gr = 0; for (const q of im.ketuk || []) { const v = lt - q; if (v > 0 && v < 0.6) { const e = Math.exp(-v * 8); gx -= 34 * e * Math.cos(v * 36); gr -= 0.055 * e * Math.sin(v * 36 + 0.6); } }      // ketuk: tersentak tiap diketuk
+  for (const im of p.gambar_isi || []) { const I = IMG[im.gambar]; if (!I) continue; const s = Math.min(1.12, spring(Math.max(0, lt - (im.tunda ?? 0.1)), 2.4, 0.42)) * (1 - u * (im.hilang ?? 1)), w = im.lebar, h = w * I.height / I.width; if (s <= 0.01) continue; let gx = 0, gr = 0; for (const q of im.ketuk || []) { const v = lt - q; if (v > 0 && v < 0.6) { const e = Math.exp(-v * 8); gx -= 34 * e * Math.cos(v * 36); gr -= 0.055 * e * Math.sin(v * 36 + 0.6); } }      // ketuk: tersentak tiap diketuk
     g.save(); g.translate(im.x + gx, im.y + 10 * Math.sin(t * 2.2 + im.x)); g.rotate((im.rot ?? 0) + 0.03 * Math.sin(t * 1.7 + im.x) + gr); g.scale(s, s); if (im.baris_muncul) papanBaris(g, I, w, h, im.baris_muncul, lt); else g.drawImage(I, -w / 2, -h / 2, w, h); g.restore(); }
   if (p.uap) for (let i = 0; i < 6; i++) {      // uap: garis putih meliuk naik lalu memudar
     const f = (t * 0.42 + i * 0.167) % 1, x = p.uap[0] + (i - 2.5) * (p.uap[2] || 95) + 14 * Math.sin(i * 2.1), y0 = p.uap[1] - f * 230, al = Math.sin(f * 3.1416) * 0.62 * clamp((lt - 0.4) / 0.4); if (al < 0.02) continue;
