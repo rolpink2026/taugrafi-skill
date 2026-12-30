@@ -80,7 +80,7 @@ Kabupaten Bandung nomor 4 di Jabar, tetapi desa sentra dan bulan panennya tetap 
 [pangandaran] Juni, geser dikit ke Bangunkarya, Pangandaran. Pernah ada mahasiswa cari durian jatuh di sini, eh, malah nemu fosil hewan laut!
 [sukabumi] Agustus, ke Cikakak, Sukabumi. Jagoannya Si Gandaria. Ada yang dua puluh ribu, ada yang sejuta sebutir!
 [bogor] Sampai September, ada Kampung Cengal di Leuwiliang, Bogor. Katanya, satu buah rasanya bisa beda-beda, sampai mirip permen karet!
-[kalender] Masih kurang? Ini enam lagi. Screenshot dulu, tapi tanya lagi sebelum berangkat, soalnya musim bisa geser.
+[kalender] Masih kurang? Ini enam lagi! Rumpin dan Jonggol, Bogor. Buahdua, Sumedang. Kuyambut, Garut. Benteng, Ciamis. Karyamukti, Banjar. Lengkapnya di sini! Screenshot dulu, tapi tanya lagi sebelum berangkat, soalnya musim bisa geser.
 [penutup] Kamu tim Si Layung, tim Si Ucil, atau tim Perwira? Tulis di komentar, dan simpan videonya ya.
 
 ## Foto asli (dipakai di draf 2, sesudah user protes "isinya stiker semua")

@@ -413,7 +413,7 @@ export class Popup {
       else if (p.jenis === 'kilat') { a(p.t, 'whoosh', 0.8); for (const q of p.isi) { a(q.t, 'kibas', 0.6); a(q.t + 0.2, 'dug', 0.6); a(q.t + 0.3, 'ding', 0.4); } }
       else if (p.jenis === 'ulasan') { a(p.t, 'pop', 0.9); a(p.t + 0.12, 'ding', 0.7); for (const q of p.isi || []) a(q.t, 'kibas', 0.5); }
       else if (p.jenis === 'bukti') { a(p.t, 'whoosh', 0.8); a(p.t + 0.2, 'gulir', 0.5); a(p.t + 1.35, 'ding', 0.9); for (const q of p.isi || []) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'klik', 0.5); } if (p.naik != null) a(p.t + p.naik, 'kibas', 0.6); }
-      else if (p.jenis === 'poster') { a(Math.max(0.02, p.t), 'hantam', 0.9); a(p.t + (p.kecil ?? 1.6), 'whoosh', 1); }
+      else if (p.jenis === 'poster') { a(Math.max(0.02, p.t), 'hantam', 0.9); a(p.t + (p.kecil ?? 1.6), 'whoosh', 1); for (const q of p.gambar_isi || []) for (const v of q.baris_muncul?.t || []) a(p.t + v, 'pop', 0.4); }
       else if (p.jenis === 'stiker') { a(p.t, 'pop', 1); a(p.t + 0.03, 'dug', 0.5); }
       else if (p.jenis === 'hujan') { for (let i = 0; i < Math.min(9, p.n ?? 22); i++) a(p.t + 0.75 + hash(i * 3.3 + 1) * (d ?? 2.6) * 0.72, 'dug', 0.35); }
     } return L;

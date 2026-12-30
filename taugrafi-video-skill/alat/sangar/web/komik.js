@@ -50,6 +50,14 @@ export function stikerKomik(g, t, p, q) {
   let yy = -tinggi / 2; for (const l of L) { g.drawImage(l.c, -l.w / 2, yy + l.fs * 0.49 - l.h / 2); yy += l.fs * 0.98; } g.restore();
 }
 // poster pembuka: lencana + 2-3 baris raksasa + gambar bergaris putih; sesudah p.kecil detik mengecil ke atas dan peta mengambil alih
+// papan yang barisnya masuk satu per satu dan memanjang ke bawah (opsional). q = {batas: [y0, y1, ..., yn] pecahan tinggi gambar: tepi atas baris 1 s/d tepi bawah baris n, t: [detik tiap baris sejak popup muncul]}
+function papanBaris(g, I, w, h, q, lt) {
+  const b = q.batas, n = b.length - 1, H = I.height, W0 = I.width; let y = -h / 2; const iris = (a, z, yy) => g.drawImage(I, 0, a * H, W0, (z - a) * H, -w / 2, yy, w, (z - a) * h + 0.6);
+  iris(0, b[0], y); y += b[0] * h;
+  for (let i = 0; i < n; i++) { const v = lt - q.t[i]; if (v <= 0) continue; const e = 1 - (1 - Math.min(1, v / 0.26)) ** 3, th = (b[i + 1] - b[i]) * h; g.save(); g.beginPath(); g.rect(-w / 2 - 2, y - 0.5, w + 4, th * e + 1); g.clip(); g.fillStyle = '#fffdf7'; g.fillRect(-w / 2 + 6, y, w - 12, th); g.translate((1 - e) * w * 0.3, 0); g.globalAlpha *= e; iris(b[i], b[i + 1], y); g.restore();
+    const kl = Math.exp(-v * 5.5) * 0.6; if (kl > 0.02) { g.save(); g.globalAlpha *= kl; g.fillStyle = '#ffd83d'; g.fillRect(-w / 2 + 6, y, w - 12, th * e); g.restore(); } y += th * e; }
+  iris(b[n], 1, y);
+}
 export function poster(g, t, p, IMG) {
   const W = 1080, H = 1920, d = p.durasi ?? 6, lt = t - p.t; if (lt < 0 || lt > d + 0.3) return;
   const tk = p.kecil ?? 1.6, u = E.inOutCubic(clamp((lt - tk) / 0.6)), out = E.inCubic(clamp((lt - d) / 0.3)), a = 1 - out, k = (1 + (p.skala_kecil ?? 0.5) * u - u) * (1 - 0.3 * out), cx = W / 2, cy = (p.y ?? 800) + ((p.y_kecil ?? 330) - (p.y ?? 800)) * u;
@@ -62,7 +70,7 @@ export function poster(g, t, p, IMG) {
   const B = p.baris.map(b => ({ ...b, s: sprite(b.teks, b.fs, b.warna) })), tinggi = B.reduce((x, b) => x + b.fs * 0.96, 0) + (p.lencana ? 110 : 0);
   g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(k, k);
   for (const im of p.gambar_isi || []) { const I = IMG[im.gambar]; if (!I) continue; const s = Math.min(1.12, spring(Math.max(0, lt - (im.tunda ?? 0.1)), 2.4, 0.42)) * (1 - u * (im.hilang ?? 1)), w = im.lebar, h = w * I.height / I.width; if (s <= 0.01) continue; let gx = 0, gr = 0; for (const q of im.ketuk || []) { const v = lt - q; if (v > 0 && v < 0.6) { const e = Math.exp(-v * 8); gx -= 34 * e * Math.cos(v * 36); gr -= 0.055 * e * Math.sin(v * 36 + 0.6); } }      // ketuk: tersentak tiap diketuk
-    g.save(); g.translate(im.x + gx, im.y + 10 * Math.sin(t * 2.2 + im.x)); g.rotate((im.rot ?? 0) + 0.03 * Math.sin(t * 1.7 + im.x) + gr); g.scale(s, s); g.drawImage(I, -w / 2, -h / 2, w, h); g.restore(); }
+    g.save(); g.translate(im.x + gx, im.y + 10 * Math.sin(t * 2.2 + im.x)); g.rotate((im.rot ?? 0) + 0.03 * Math.sin(t * 1.7 + im.x) + gr); g.scale(s, s); if (im.baris_muncul) papanBaris(g, I, w, h, im.baris_muncul, lt); else g.drawImage(I, -w / 2, -h / 2, w, h); g.restore(); }
   if (p.uap) for (let i = 0; i < 6; i++) {      // uap: garis putih meliuk naik lalu memudar
     const f = (t * 0.42 + i * 0.167) % 1, x = p.uap[0] + (i - 2.5) * (p.uap[2] || 95) + 14 * Math.sin(i * 2.1), y0 = p.uap[1] - f * 230, al = Math.sin(f * 3.1416) * 0.62 * clamp((lt - 0.4) / 0.4); if (al < 0.02) continue;
     g.save(); g.globalAlpha = al * a; g.strokeStyle = '#ffffff'; g.lineCap = 'round'; g.lineWidth = 17 - 6 * f; g.beginPath(); for (let q = 0; q <= 12; q++) { const v = q / 12; g[q ? 'lineTo' : 'moveTo'](x + 24 * Math.sin(v * 6.0 + t * 2.4 + i), y0 - v * 150); } g.stroke(); g.restore();
