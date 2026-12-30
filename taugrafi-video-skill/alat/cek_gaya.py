@@ -29,6 +29,8 @@ if not G.get('pembuka_lama'):
     kunci = lambda t: ' '.join(re.sub(r'[^a-z0-9 ]', '', t.lower()).split()[:3]); buka = VO[0][1]
     cek(not re.match(r'(aku|kita) (sudah|udah) (aku )?petakan', buka, re.I), 'pembuka "Aku sudah petakan …" sudah dipakai berkali-kali: buat kalimat lain (bank pembuka di gaya-bahasa.md)')
     for f, t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/pembuka_terpakai.json'), encoding='utf-8')).items(): cek(t.startswith(buka) or kunci(t) != kunci(buka), f'tiga kata pertama sama dengan pembuka {f}: "{t[:60]}"')      # tambahkan pembuka video yang sudah jadi ke berkas itu
+    tiga = lambda t: (lambda w: {tuple(w[i:i + 3]) for i in range(len(w) - 2)})(re.findall('[a-z]+', t.lower()))
+    for f, t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../contoh/pembuka_terpakai.json'), encoding='utf-8')).items(): sm = tiga(t) & tiga(buka); cek(t.startswith(buka) or len(sm) < 3, f'kerangka pembuka kembar dengan {f} ({len(sm)} potongan kalimat sama, mis. "{" ".join(sorted(sm)[0]) if sm else ""}"): ganti cerita dan geraknya, bukan cuma nama daerahnya')
     for k, t in VO[:3]: m = re.search(r'titik terakhir|(di|sampai) (paling )?(akhir|ujung) video|tonton (sampai|terus|dulu)|jangan (di-?)?skip|sampai (habis|selesai)', t, re.I); cek(not m, f'adegan {k} menahan info ("{m and m[0]}"): user minta ajakan biasa, mis. "ikutin yuk", dan jawabannya jangan ditunda')
 cek(a0.get('wilayah_t') is not None, 'batas kabupaten tidak digambar di pembuka')
 TBK = KAL and G.get('pembuka_tebakan')      # pembuka tebak-tebakan (gaya 12, permintaan user 30-12-2026): pin baru jatuh saat namanya disebut

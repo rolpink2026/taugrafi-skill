@@ -93,6 +93,8 @@ Selalu pakai "cuma", "sekitar", "ribuan", "jutaan", karena angkanya estimasi.
 - "Pernah lihat langsung … atau …-nya di …?"
 
 ## Bank pembuka (sejak 25-12-2026: beda video, beda pembuka)
+**Seri yang sama pun pembukanya harus unik** (Raja Durian Jabar, Jateng, Jatim: tiga cerita berbeda). Sebelum menulis, baca `taugrafi-video-skill/contoh/pembuka_terpakai.json`; pemeriksa menolak pembuka yang tiga potong kalimatnya sama dengan video lama.
+
 Pilih jenis yang **tidak** dipakai di 3 video terakhir, lalu tulis kalimat baru (kecuali gaya 14: jenisnya tetap "jumlah titik", tiga kata pertamanya yang harus beda). Contoh di bawah cuma pola, jangan disalin. Semua angka tetap harus bersumber.
 
 | Jenis | Pola |
@@ -106,6 +108,7 @@ Pilih jenis yang **tidak** dipakai di 3 video terakhir, lalu tulis kalimat baru 
 | Mitos | "Katanya makin besar makin enak. Masa?" |
 | Jalan-jalan | "Koper siap? Kita keliling tiga negara, cuma buat durian." |
 | Dompet | "Bawa seratus ribu, dapat apa?" |
+| Drama benda (peringkat jadi cerita) | "Loh, mahkota raja duriannya kabur! Ke Banyumas? Cuma numpang lewat! Jepara? Baru nempel, copot!" Pilih satu benda yang bertingkah, dan tiap daerah ditolak dengan cara berbeda. Jangan ulangi benda yang sama di video lain. |
 | Kabar terbaru | "Per hari ini, pedagang durian di sini sudah nggak boleh jualan." |
 | Jumlah titik, ucapannya ganti (gaya 14) | "Giliran Madiun nih! Ada sebelas titik …", "Orang Madiun merapat! …", "Lagi di Madiun? Tenang, …" (daftar lengkap: `taugrafi-video-skill/references/resep-jelajah-ulasan.md`) |
 

@@ -7,7 +7,7 @@
 2. **Tulisan tidak bertumpuk**, gambar tidak buram dan tidak silau.
 3. **Nomor telepon tidak tampil di video** dan tidak disimpan di repo. Pengecualian: gaya 14, di kartu dan papan saja, atas izin user.
 4. **Penjual durian = yang jual buahnya**, bukan toko es, olahan, atau bibit.
-5. **Pembuka beda tiap video**, tidak menahan info; ajakan cukup "ikutin yuk". Isi video harus menepati pembukanya.
+5. **Pembuka beda tiap video, juga dalam satu seri** (user 30-12-2026: "intronya antar video sebelumnya jangan kaku … harus unik tiap intro video … harus lebih gokil lagi"). Yang harus beda: kalimat, alur cerita, **dan gerak gambarnya**. Mengganti nama daerah di kerangka yang sama = kaku. Contoh: Jawa Barat memakai tebak-tebakan, Jawa Tengah memakai mahkota raja yang kabur dan mencoba kepala tiap daerah. Pembuka baru, tidak menahan info; ajakan cukup "ikutin yuk". Isi video harus menepati pembukanya.
 6. **Suara**: draf pakai yang gratis. Final Siti atau Citra, sesudah user bilang oke, direkam sekali.
 7. **Kirim**: video ringan + penuh, thumbnail, deskripsi. Deskripsi maksimal **2.200 karakter** termasuk tagar (batas Instagram; emoji dihitung dua) dan 5 tagar, supaya satu teks muat di IG dan TikTok.
 
