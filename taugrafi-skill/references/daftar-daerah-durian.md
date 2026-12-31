@@ -2,7 +2,7 @@
 
 Permintaan user: "kira2 daerah mana aja terkait durian ini yang perlu dijelajah dan dijelaskan". 4 pencari + 1 pemeriksa silang. Skor = kelayakan dibuat **akhir Desember 2026**: musim pas, lapak banyak, cerita kuat. Hitung ulang kalau dipakai bulan lain.
 
-**Sudah dibuat**: Banjarnegara (Simimang), Kaligesing, Candimulyo, Klaten, Pekalongan, Wonogiri, Karanganyar, Malang, Raja Durian Jatim (7 kabupaten sekilas), Raja Durian Jawa Barat (8 kampung + 6 sekilas), Durian Impor, Kota Semarang, Madiun.
+**Sudah dibuat**: Banjarnegara (Simimang), Kaligesing, Candimulyo, Klaten, Pekalongan, Wonogiri, Karanganyar, Malang, Raja Durian Jatim (7 kabupaten sekilas), Raja Durian Jawa Barat (8 kampung + 6 sekilas), Raja Durian Jawa Tengah (8 kampung + 7 sekilas), Durian Impor, Kota Semarang, Madiun.
 
 Sebelum mulai satu daerah: cek kabar panen terbaru, minta data Google Maps ke user, dan cek bencana (banjir/longsor) di daerah itu.
 

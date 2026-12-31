@@ -1,6 +1,6 @@
 # Data: Raja Durian Jawa Tengah + kalender panen (riset 30 Desember 2026)
 
-Status: **draf video suara gratis dibuat atas permintaan user ("buatkan Raja Durian Jawa Tengah seperti yang Jawa Barat")**. Penutupnya wajib kartu TIM bergantian (popup `kipas`), bukan bulatan. Pola: `taugrafi-video-skill/contoh/raja_durian_jabar/`.
+Status: **draf disetujui user 31-12-2026; suara final Citra direkam 31-12-2026; resepnya di `taugrafi-video-skill/contoh/raja_durian_jateng/`**. Penutupnya wajib kartu TIM bergantian (popup `kipas`), bukan bulatan. Pembukanya memakai kalimat contoh user yang dirapikan.
 
 ## Peringkat
 Tabel lengkap terakhir = Distanbun Jateng, Angka Tetap Hortikultura **2024** ([data.jatengprov.go.id](https://data.jatengprov.go.id/dataset/angka-tetap-hortikultura-2024), lembar BST). Kuintal: 1 Pekalongan 405.728 · 2 Semarang 205.588 · 3 Temanggung 141.247 · 4 Wonosobo 137.748 · 5 Jepara 122.464 · 6 Karanganyar 117.155 · 7 Tegal 84.024 · 8 Boyolali 73.671 · 9 Kendal 71.335 · 10 Brebes 65.111 · 12 Banjarnegara · 15 Banyumas 45.761 · 17 Klaten 39.140 · 20 Magelang · 23 Rembang. Pekalongan = 1,97 x Semarang.
