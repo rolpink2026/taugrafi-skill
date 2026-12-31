@@ -13,10 +13,12 @@
 8. **Gaya yang diminta harus persis sampelnya** (user 31-12-2026: "jika saya mau mode gaya apapun harus persis sama samplenya"). Waktu, ukuran, dan terangnya diukur dari video contoh, lalu dibandingkan gambar demi gambar pada detik yang sama sebelum dikirim. Jangan "diperbagus" sendiri: denyut pin Jateng yang dipercepat dan diterangkan dinilai "jelek".
 
 ## Yang tidak disukai
-Latar poster yang ramai dan berputar di Jelajah Juara ("jangan ramai … gradasi aja yang kalem"), video di kartu yang patah-patah, foto buram dari cuplikan video padahal ada foto aslinya, stiker polos menggantikan foto asli, stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
+Kamera diam dari jauh saat garis rute berjalan ("animasinya gak menarik pas routing cuma diem aja": kamera harus terbang mengikuti ujung garis seperti Wonogiri), video di kartu yang patah-patah, foto buram dari cuplikan video padahal ada foto aslinya, stiker polos menggantikan foto asli, stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
 
 ## Cara kerja
-- **Kerjakan persis yang diminta, jangan dilebarkan.** "Ganti background-nya" bisa berarti thumbnail saja, bukan render ulang video. Kalau permintaan menyentuh video yang sudah final dan lingkupnya bisa dua arti, tanya satu kalimat dulu sebelum render (user 31-12-2026, sesudah video Jateng dirender ulang padahal yang diminta cuma thumbnail).
+- **Kerjakan persis yang diminta, jangan dilebarkan.** "Ganti background-nya" bisa berarti thumbnail saja, bukan render ulang video. Kalau permintaan menyentuh video yang sudah final dan lingkupnya bisa dua arti, tanya satu kalimat dulu sebelum render (user 31-12-2026, sesudah video Jateng dirender ulang padahal yang diminta cuma thumbnail). **Permintaan untuk satu gambar jangan disebar ke video lain dan jangan dijadikan aturan.**
+- **Bahan yang dikirim user (artikel, komentar, tautan) adalah bahan utama.** Tandai satu per satu mana yang dipakai; yang tidak dipakai disebut beserta alasannya. Komentar warga ditampilkan apa adanya lewat kartu `ulasan` + `"komentar": true`, tanpa nama penulisnya (user 31-12-2026: "data beneran yang saya kirim apa jadi bahan?").
+- **Kalau `cek_gaya.py` menolak, betulkan atau katakan ke user**; jangan dirender diam-diam. Sebut nama gayanya di awal, dan susunan adegannya ikut gaya itu, bukan cuma angkanya.
 - Komentar untuk satu video = perbaikan video itu saja, **bukan aturan baru**. Aturan di sini hanya bertambah kalau user bilang berlaku untuk semua video.
 - Lihat sendiri gambar diam semua adegan sebelum render, dan seluruh video sebelum dikirim.
 - Bahasa Indonesia sederhana dan pendek. Jangan mengerjakan yang tidak diminta. Beri perkiraan waktu, dan sebut kekurangannya sebelum user menemukannya.

@@ -23,6 +23,14 @@ Tol Trans Jawa → **Exit Tol Pekalongan (Simpang Susun Bojong)** → Wiroditan 
 Pin memakai pusat Doro (−7,0267, 109,6902); kantor kecamatannya belum ada di OpenStreetMap, minta link Google Maps ke user bila perlu tepat.
 Hujan masih tinggi: banjir Wangandowo (Kec. Bojong) 29–30 Desember 2026 sudah surut, tidak dilewati rute ini.
 
+## Komentar warga (Facebook Radar Pekalongan, 23–28 Des 2026, ditempel user) = bahan utama videonya
+Video pertama ditolak user karena komentarnya tidak dipakai. Versi 2: komentar asli tampil di layar lalu dijawab satu per satu. Nama penulisnya tidak ditulis di mana pun.
+- **Ditanya terus:** "Lokasine tenpundi", "iki tempate nengdi", "Mulai jam berapa", "Proses pembagiane gmn.. ANTRI 1-1..".
+- **Pernah ikut di Doro:** bayar tiket Rp10 ribu tapi tetap rebutan; durian habis, "tinggal bambu penyangga dan hanya bisa gigit jari".
+- **Pernah ikut di Kajen:** "Saya kira bakalan tertib. Ternyata hampir mau mati"; ada yang pilih mundur, "kalah duwit buat beli duren daripada anak istri ikut desak-desakan".
+- **Usul warga:** kupon, antre satu orang satu, jalur masuk dan keluar terpisah, puluhan titik pembagian. **Peringatan:** copet.
+- **Kocak:** "Tak nglamar dadi juru parkir" (jadi kartu TIM JUKIR di penutup).
+
 ## Jangan
 - Menjanjikan pasti kebagian, atau menyebut ada kupon (belum diumumkan).
 - Memakai foto ANTARA, foto mantan bupati, atau nama warga dari komentar.

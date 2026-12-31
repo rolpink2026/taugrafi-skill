@@ -11,7 +11,7 @@
 | "Gak perlu durian pakai jubah, cukup mahkota aja" | `durian_mahkota.py`; stiker `durian_raja.png` di koleksi ikut diganti |
 | "pinnya pulse … itu di proyek video Wonogiri", "Wonogiri itu bagus banget, sesuai saya banget" | cincin sonar gaya Wonogiri di titik yang baru didatangi (`gumpalan[].denyut`, ukuran dalam km) |
 | (denyut versi pertama) "jelek soalnya yang ini, saya minta persis timingnya ukurannya" | denyut diukur ulang dari Wonogiri, seluruh video dirender lagi dengan suara yang sama |
-| "yang ijo tua ijo muda, terus muter … gradasi aja yang kalem" | latar poster dan thumbnail `"sinar": "kalem"` |
+| "yang ijo tua ijo muda, terus muter … gradasi aja yang kalem" | hanya untuk thumbnail Jateng (salah paham: sempat dipakai di video dan video lain, lalu dicabut) |
 
 ## Pola tiap kampung (±8 detik)
 rute tiba → bidang kecil menyala + **satu cincin melebar pelan, persis Wonogiri (1,4 detik)** → foto selayar penuh ±2 detik → kartu foto bergerak + kartu info → satu tulisan besar pas kata kuncinya. Beri jeda 0,62 detik sesudah kalimat nama kampung (`rakit_citra.py`), supaya cincinnya sempat terlihat.
