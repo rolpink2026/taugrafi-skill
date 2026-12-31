@@ -10,6 +10,15 @@ Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, di
 | "kasih semua efek biar kayak nyata … bukan nambah stiker" | `"nyata": true`: awan 3D yang ditembus kamera, bayangan awan, laut berkilau, matahari dari samping, lampu dan percikan di ujung rute |
 | latar poster hijau kalem | ditolak di sini (itu hanya untuk thumbnail Jateng); memakai sinar bawaan |
 
+- **Waktu render** (3436 frame, 3 pekerja, termasuk relief yang lebih rapat):
+
+| Bagian | Tanpa efek | Dengan efek |
+|---|---|---|
+| Pembuka (detik 0–11) | ±4 menit | ±18 menit |
+| Rute terbang (detik 22–33) | ±4 menit | ±20 menit |
+| Adegan dekat (per 11 detik) | ±4 menit | ±6 menit |
+| Seluruh video (1 menit 55 detik) | ±43 menit | ±1 jam 45 menit (tambah ±1 jam) |
+
 - `relief` dinaikkan **hanya untuk video ini** lewat `peningkatan`; bawaan gaya tetap 1,7.
 - `tambal_awan.py`: awan di citra satelit terlihat seperti salju di puncak gunung begitu petanya miring. Ditambal dari citra zoom lain yang bersih di titik yang sama.
 - Garis rute digambar mesin menurut **jarak** dengan inOutSine; jangan mencoba menjadwalkannya lewat kerapatan titik.
