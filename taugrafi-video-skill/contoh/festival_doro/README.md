@@ -23,4 +23,6 @@ Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, di
 - `tambal_awan.py`: awan di citra satelit terlihat seperti salju di puncak gunung begitu petanya miring. Ditambal dari citra zoom lain yang bersih di titik yang sama.
 - Garis rute digambar mesin menurut **jarak** dengan inOutSine; jangan mencoba menjadwalkannya lewat kerapatan titik.
 - Belum ada di repo: foto, citra peta, suara, dan rute OSRM (`data/rute_*.json`).
+- **Final:** suara Citra (`rakit_citra.py` 1.07), 1 menit 54 detik.
+- **Subtitle menimpa judul pembuka:** poster pembuka besar menutup tinggi subtitle (y 1500) sampai mengecil, jadi "Wargi Jabar" menumpuk di "GRATIS!". Sesudah `siapkan3d.py`, buang potongan subtitle pertama dari `adegan[0].sub` di `proyek3d.json` (sapaannya sudah tertulis di poster), dan lihat still detik 0,6 **sebelum** render penuh. Kalau telanjur selesai: render 2 detik awal saja (`--dari 0 --sampai 2.0`), lalu `sambung_awal.sh`.
 - **Thumbnail:** `buat_thumbnail.py` (desain "Peta Berawan", diambil dari adegan penutup yang disukai user). `sampul.json` adalah versi lamanya.
