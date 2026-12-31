@@ -90,7 +90,7 @@ s('ikhtisar').update(judul=None, radar=False, wilayah_pemicu=1.25, label_wilayah
   popup=[dict(jenis='poster', pemicu=-1.25, durasi=round(1.7 + .75, 2), kecil=1.7, y=1255, y_kecil=1000, skala_kecil=.3, lencana='BUAT WARGI JABAR', baris=[dict(teks='5.000', warna='krem', fs=250), dict(teks='DURIAN', warna='oranye', fs=215), dict(teks='GRATIS!', warna='merah', fs=250)], gambar_isi=[]),
     benda('logo', -1.2, T - .05, y=370, lebar=880), dict(jenis='gelembung', gambar='foto/h_durian.jpg', penanda='DORO', pemicu=2.1, durasi=round(w3 - .6 - 2.1, 2), dx=-30, dy=-265, r=92, warna='merah', nama='DORO'),
     stiker('5.000 DURIAN', w1, w2 - w1 - .1, x=540, y=1350, fs=70, warna='kuning', rot=-.03), stiker('GRATIS!', w2, w3 - w2 - .05, x=540, y=1335, fs=100, warna='merah', rot=.03),
-    stiker('SELASA|5 JANUARI', w5 - .05, T - w5 - .05, x=540, y=1345, fs='42|72', warna='krem|kuning', rot=-.03)])
+    stiker('SELASA 5 JANUARI|2027', w5 - .05, T - w5 - .05, x=540, y=1296, fs='46|106', warna='krem|kuning', rot=-.03)])
 # ================ 2. hook: komentar asli, lalu layar terbelah
 b1, b2, b3, b4 = tk('hook', 'di', .9), tk('hook', 'jam', 1.6), tk('hook', 'baginya', 2.3), tk('hook', 'sini,', 3.5); T = l('hook'); MEND = round(tt('hook', b4) + 1.5, 2)
 s('hook').update(judul=None, pil=[], peta=peta(DORO, 15),
