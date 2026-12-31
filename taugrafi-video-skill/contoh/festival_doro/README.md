@@ -1,0 +1,15 @@
+# Festival Durian Doro, 5 Januari 2027 (ajakan acara + rute untuk warga Jawa Barat)
+
+Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, digabung kartu komentar asli warga. Fakta: `taugrafi-skill/contoh/31-data-festival-durian-doro.md`.
+
+| Ucapan user | Yang dilakukan |
+|---|---|
+| "pas routing cuma diem aja, jelek banget" | kamera terbang mengikuti ujung garis (`susur()`), pin kota menancap saat garis lewat, waktunya cocok dengan suara |
+| "info komentar dll yang saya kirim apa jadi bahan?" | naskah disusun dari komentar: ditanya di layar, dijawab satu per satu (`ulasan` + `"komentar": true`, nama "Warga") |
+| "petanya masih flat … detik 5 sampai 8 sepi" | `relief` 4,2, `grid_dekat` 1400, `dem_zoom_dekat` 10, kamera miring 55–70°; sesudah pin turun kamera menukik ke lokasi sambil berputar ±170°, menghadap gunung, lalu naik lagi sebelum hook |
+| latar poster hijau kalem | ditolak di sini (itu hanya untuk thumbnail Jateng); memakai sinar bawaan |
+
+- `relief` dinaikkan **hanya untuk video ini** lewat `peningkatan`; bawaan gaya tetap 1,7.
+- `tambal_awan.py`: awan di citra satelit terlihat seperti salju di puncak gunung begitu petanya miring. Ditambal dari citra zoom lain yang bersih di titik yang sama.
+- Garis rute digambar mesin menurut **jarak** dengan inOutSine; jangan mencoba menjadwalkannya lewat kerapatan titik.
+- Belum ada di repo: foto, citra peta, suara, dan rute OSRM (`data/rute_*.json`).

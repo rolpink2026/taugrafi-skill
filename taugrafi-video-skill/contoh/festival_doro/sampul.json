@@ -1,0 +1,56 @@
+{
+ "pusat_sinar": 900,
+ "lencana": "SELASA, 5 JANUARI 2027",
+ "lencana_y": 965,
+ "baris": [
+  {
+   "teks": "5.000 DURIAN",
+   "warna": "krem",
+   "fs": 168,
+   "y": 1115
+  },
+  {
+   "teks": "GRATIS!",
+   "warna": "merah",
+   "fs": 250,
+   "y": 1325
+  }
+ ],
+ "gambar": [
+  {
+   "gambar": "foto/logo_stiker.png",
+   "x": 540,
+   "y": 565,
+   "lebar": 1010,
+   "rot": -0.02
+  },
+  {
+   "gambar": "foto/gunungan_stiker.png",
+   "x": 270,
+   "y": 1705,
+   "lebar": 430,
+   "rot": -0.02
+  }
+ ],
+ "bulat": [],
+ "stiker": [
+  {
+   "teks": "+ RUTE DARI",
+   "warna": "krem",
+   "fs": 92,
+   "x": 770,
+   "y": 1585,
+   "rot": 0.03,
+   "lebar": 430
+  },
+  {
+   "teks": "JAWA BARAT",
+   "warna": "kuning",
+   "fs": 128,
+   "x": 770,
+   "y": 1700,
+   "rot": 0.03,
+   "lebar": 530
+  }
+ ]
+}
