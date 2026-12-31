@@ -16,6 +16,7 @@
 Latar poster yang ramai dan berputar di Jelajah Juara ("jangan ramai … gradasi aja yang kalem"), video di kartu yang patah-patah, foto buram dari cuplikan video padahal ada foto aslinya, stiker polos menggantikan foto asli, stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
 
 ## Cara kerja
+- **Kerjakan persis yang diminta, jangan dilebarkan.** "Ganti background-nya" bisa berarti thumbnail saja, bukan render ulang video. Kalau permintaan menyentuh video yang sudah final dan lingkupnya bisa dua arti, tanya satu kalimat dulu sebelum render (user 31-12-2026, sesudah video Jateng dirender ulang padahal yang diminta cuma thumbnail).
 - Komentar untuk satu video = perbaikan video itu saja, **bukan aturan baru**. Aturan di sini hanya bertambah kalau user bilang berlaku untuk semua video.
 - Lihat sendiri gambar diam semua adegan sebelum render, dan seluruh video sebelum dikirim.
 - Bahasa Indonesia sederhana dan pendek. Jangan mengerjakan yang tidak diminta. Beri perkiraan waktu, dan sebut kekurangannya sebelum user menemukannya.
