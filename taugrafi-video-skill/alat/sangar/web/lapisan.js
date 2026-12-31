@@ -125,6 +125,7 @@ export class Lapisan {
       const P = this.pins[g.penanda]; if (!P) continue;
       if (P.t === null || g.t < P.t) P.t = g.t;
       P.label.push([a.t0, a.t1, g.label !== false, g.t]);
+      if (g.denyut) (P.denyut ||= []).push({ t0: a.t0 + g.denyut.mulai, t1: g.denyut.sampai != null ? a.t0 + g.denyut.sampai : a.t1, r: g.denyut.r_km, bidang: g.denyut.bidang_km, tempo: g.denyut.tempo ?? 0.95, kuat: g.denyut.kuat ?? 1.3 });      // opsional: cincin sonar gaya Wonogiri dimulai tepat saat rute tiba, ukurannya dalam km
     }
   }
   buildModel() {   // ikon landmark 3D (skala dibesarkan) di lokasi asli: peta.model = [{jenis, lonlat, skala, t, hilang_t}]
@@ -255,13 +256,21 @@ export class Lapisan {
         const rp = ((lt % 2.6) + 2.6) % 2.6, first = lt < 1.4 ? lt : rp;
         const rk = this.G.riak_skala ?? 1;   // riak sonar: 0,3 untuk wilayah luas (kabupaten) supaya tidak menutupi peta
         U.uRing.value[bi].set(P.base.x, P.base.z, (0.021 * this.R + 0.37 * this.R * E.outCubic(clamp(first / 1.4))) * rk, lt > 0 ? (1 - clamp(first / 1.4)) * (lt < 1.4 ? 1.3 : 0.45) * rendah : 0);
-        U.uRingCol.value[bi].copy(linC(P.col, 1.2)); bi++;
+        U.uRingCol.value[bi].copy(linC(P.col, 1.2)); P.slot = bi; bi++;
       }
       // label muncul +0,45 dtk sesudah mendarat (dalam jendela adegan yang memakainya)
       let la = 0; for (const [a0, a1, on, tg] of P.label) if (on && t >= a0 && t < a1) la = prog(t, Math.max(tg, a0) + 0.4, 0.35);
       P.labelA = la; P.labelMini = prog(t, P.t + 0.85, 0.4); if (PL) { P.labelA *= v; P.labelMini *= v; P.grp.visible = P.dot.visible = P.beam.visible = P.glow.visible = v > 0.005; if (v < 0.02) P.head = null; }
     }
     for (; bi < 6; bi++) { U.uBlob.value[bi].w = 0; U.uRing.value[bi].w = 0; }
+    for (const P of Object.values(this.pins)) for (const q of P.denyut || []) if (t >= q.t0 && t < q.t1) {
+      const i = P.slot ?? 5, u = (t - q.t0) % q.tempo, redup = clamp((q.t1 - t) / 0.3);
+      for (let k = 0; k < 2; k++) {      // cincin kedua menyusul selagi cincin pertama masih memudar
+        const lama = u + k * q.tempo, e = clamp(lama / 1.4), R = U.uRing.value[(i + k) % 6]; if (k && (lama > t - q.t0 || e >= 1)) break;
+        R.set(P.base.x, P.base.z, q.r * (0.054 + 0.946 * E.outCubic(e)), (1 - e) * q.kuat * redup); U.uRingCol.value[(i + k) % 6].copy(linC(P.col, 1.2));
+      }
+      if (q.bidang) { U.uBlob.value[i].set(P.base.x, P.base.z, Math.max(0, q.bidang * E.outBack(clamp((t - q.t0) / 0.55))), redup); U.uBlobCol.value[i].copy(linC(P.col, 1)); }
+    }
     // percikan cahaya saat pin mendarat
     this.fx.length = 0;
     for (const P of Object.values(this.pins)) if (P.t !== null && t > P.t && t < P.t + 0.9) this.fx.push({ pos: P.base, t: t - P.t, col: P.col, sc: P.sc });
