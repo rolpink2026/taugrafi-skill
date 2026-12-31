@@ -41,6 +41,7 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `web/kamera.js` | kameramen otomatis (menukik, kibas antar adegan, terbang ke tiap pin, crane penutup) + guncang + hentak zoom |
 | `web/kartu.js` | kartu foto 3D: masuk berputar dengan pegas, Ken Burns, kilau menyapu, keluar membalik |
 | `web/efek.js` | blur gerak (reproyeksi kamera), tilt-shift, grading (vinyet, aberasi, grain, split-tone) |
+| `web/nyata.js` | efek nyata opsional (`"nyata": true`): awan, laut, matahari, kabut, percikan |
 | `web/hamparan.js` | lapisan 2D: awan pembuka, judul kinetik per huruf, pil pegas, subtitle karaoke, label pin/sungai/gunung/kota, HUD koordinat + kompas, transisi kilat + bocoran cahaya, CTA follow dengan kursor |
 | `jalan_putih.py` | garis jalan putih transparan dari OSM (`jalan_dekat.png`, `jalan_jauh.png`), dipanggil `siapkan3d.py` bila `peta.jalan_putih` |
 | `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`, `bukti`, `ulasan`) |
@@ -76,6 +77,7 @@ Bagian video saja: `--dari 26.5 --sampai 30.5` (tanpa audio). Kirim lembar konta
 |---|---|---|
 | `mode` | `"campur"` | `campur` / `neon` / `siang` |
 | `relief` | 1.7 | pembesaran ketinggian |
+| `nyata` | mati | `true` = efek seperti rekaman udara (`web/nyata.js`): awan 3D berlapis yang ditembus kamera + bayangannya di tanah, laut berkilau, matahari dari samping, kabut jarak, berkas sinar, lampu dan percikan di ujung rute. Bisa diatur: `{"awan": 1, "tutup": 0.445, "lapang": 0.1, "sinar": 1, "percik": 1, "kabut": 1}` (`tutup` kecil = awan lebih banyak; `lapang` = area bersih di tengah, bagian dari jarak kamera). Pasangkan dengan `relief` ±4 dan kamera miring 55–70°. Render ±1,5–2× lebih lama. Contoh: `contoh/festival_doro` |
 | `neon` | true | ambil jalan OSM (false = tanpa neon, lebih cepat) |
 | `osm_zoom` | 12 | zoom petak vektor OSM (13 = lebih rinci, lebih lama) |
 | `neon_warna` | — | timpa warna per kelas: `{"utama":"#ff3d9a","kedua":"#2fe0ff","tol":"#ff4fe0","ketiga":"#5d7dff","kecil":"#3a4cd6","sungai":"#2f8bff"}` |

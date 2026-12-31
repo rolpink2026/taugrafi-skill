@@ -1,6 +1,7 @@
 // Peta 3D: proyeksi, relief dari DEM, citra satelit, langit, awan, debu cahaya.
 import * as THREE from 'three';
 import { hexRGB, hash, rng, warna } from './util.js';
+import { Nyata, fsNyata } from './nyata.js';
 
 const KM_EQ = 40075.016686;
 export const merc = (lon, lat) => {
@@ -142,6 +143,7 @@ export class Peta {
       uRevC: { value: new THREE.Vector2() }, uRevR: { value: 1e5 }, uRevBase: { value: 1 },
       uNeonGain: { value: G.neon_terang ?? 0.75 }, uMeriah: { value: G.cahaya === 'meriah' ? 1 : 0 }, uRevW: { value: 0.03 * this.R }, uRevRamp: { value: 0.08 * this.R }, uRingW: { value: (G.riak_lebar ?? 0.0085) * this.R },
     };
+    this.nyata = G.nyata ? new Nyata(this.D, this) : null;      // opsional: awan 3D, laut berkilau, matahari samping (nyata.js)
     this.dayFog = this.fogCol.clone(); this.nightFog = lin(G.kabut_malam || '#0e1a30');
     this.daySky = lin(G.langit || '#163a66'); this.nightSky = lin('#03070f');
     const neon = this.neonTex();
@@ -150,11 +152,11 @@ export class Peta {
       const isNear = L === this.near;
       const g = this.grid(L, isNear);
       const m = new THREE.ShaderMaterial({
-        uniforms: { ...this.uni, map: { value: L.tex }, uMask: { value: isNear ? this.maskTex() : null }, uMaskOn: { value: isNear ? 1 : 0 },
+        uniforms: { ...this.uni, ...(this.nyata?.u || {}), map: { value: L.tex }, uMask: { value: isNear ? this.maskTex() : null }, uMaskOn: { value: isNear ? 1 : 0 },
                     uNeonTex: { value: isNear && neon ? neon.lebar : null }, uNeonDet: { value: isNear && neon ? neon.rinci : null },
                     uDetBox: { value: this.detBox || new THREE.Vector4() }, uNeonOn: { value: isNear && neon ? 1 : 0 },
                     uEdge: { value: isNear && this.far ? 0.035 : 0 } },
-        vertexShader: VS, fragmentShader: this.rinci.length || L.jalan || this.area ? fsTambah(this.rinci.length, !!L.jalan, this.area ? this.area.e : null) : FS, transparent: isNear && !!this.far, depthWrite: true,
+        vertexShader: VS, fragmentShader: (q => this.nyata ? fsNyata(q) : q)(this.rinci.length || L.jalan || this.area ? fsTambah(this.rinci.length, !!L.jalan, this.area ? this.area.e : null) : FS), transparent: isNear && !!this.far, depthWrite: true,
       });
       if (L.jalan) Object.assign(m.uniforms, { uJln: { value: L.jalan }, uJlnM: { value: L.e.jalan_m || 96 }, uJlnA: { value: G.jalan_putih_alfa ?? 1 } });
       if (this.area) { this.area.T.forEach((q, i) => { m.uniforms['uAr' + i] = { value: q }; }); Object.assign(m.uniforms, this.area.u ||= { uArB: { value: this.area.box }, uArS: { value: Math.max(0.35, this.R / 32) }, uArK: { value: this.area.e.isi.map(() => new THREE.Vector4()) }, uArC: { value: this.area.e.isi.map(a => lin(warna(a.warna))) }, uArP: { value: this.area.e.isi.map(a => new THREE.Vector2(...this.xz(...a.asal))) } }); }
@@ -169,7 +171,7 @@ export class Peta {
       fragmentShader: 'uniform vec3 top, hor; varying vec3 vP; void main(){ float y = normalize(vP).y; vec3 c = mix(hor, top, pow(clamp(y,0.0,1.0),0.55)); gl_FragColor = vec4(c,1.0); }',
     }));
     this.sky.renderOrder = -1; scene.add(this.sky);
-    this.buildClouds(scene); this.buildDust(scene);
+    this.buildClouds(scene); this.buildDust(scene); this.nyata?.build(scene);
   }
 
   grid(L, isNear) {

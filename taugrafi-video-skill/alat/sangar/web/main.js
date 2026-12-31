@@ -15,6 +15,7 @@ import { Hamparan } from './hamparan.js';
 import { Bangunan } from './bangunan.js';
 import { Pohon } from './pohon.js';
 import { motionBlurPass, tiltShiftPass, gradePass } from './efek.js';
+import { sinarPass } from './nyata.js';
 import { E, clamp, lerp, smooth } from './util.js';
 
 const W = 1080, H = 1920;
@@ -57,6 +58,7 @@ async function mulai() {
   composer.addPass(new RenderPass(scene, kam.cam));
   const mb = motionBlurPass(); composer.addPass(mb); mb.uniforms.uK.value *= G.blur_gerak ?? 1;   // 0 = tanpa blur gerak
   const tsH = tiltShiftPass([1, 0]), tsV = tiltShiftPass([0, 1]); composer.addPass(tsH); composer.addPass(tsV);
+  const sinar = peta.nyata?.o.sinar ? sinarPass() : null; if (sinar) composer.addPass(sinar); if (peta.nyata) peta.nyata.kam = kam;
   const kp = new RenderPass(kartu.scene, kartu.cam); kp.clear = false; composer.addPass(kp);
   // pendar (bloom): bawaan dibuat bersih — ambang tinggi + radius kecil supaya tidak berkabut. Bisa diatur di gaya.
   const BL = { siang: G.bloom_siang ?? 0.27, malam: G.bloom_malam ?? 0.4, radius: G.bloom_radius ?? 0.24, ambang: G.bloom_ambang ?? 1.18 };
@@ -156,6 +158,7 @@ async function mulai() {
     const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 1.2);
     tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
     peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); raksasa?.tick(t, kam.cam, lap.pins); pohon.tick(S);
+    if (peta.nyata) { peta.nyata.tick(t, ps, kam.cam, lap); if (sinar) { sinar.uniforms.uT.value = t; sinar.uniforms.uK.value = peta.nyata.o.sinar; sinar.uniforms.uTembus.value = 0.45 * peta.nyata.tembus; } }
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
     const kinfo = kartu.tick(t, yaw);
     bloom.strength = lerp(BL.siang, BL.malam, S.malam); bloom.radius = BL.radius; bloom.threshold = BL.ambang;

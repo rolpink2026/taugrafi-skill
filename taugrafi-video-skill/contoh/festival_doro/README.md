@@ -7,6 +7,7 @@ Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, di
 | "pas routing cuma diem aja, jelek banget" | kamera terbang mengikuti ujung garis (`susur()`), pin kota menancap saat garis lewat, waktunya cocok dengan suara |
 | "info komentar dll yang saya kirim apa jadi bahan?" | naskah disusun dari komentar: ditanya di layar, dijawab satu per satu (`ulasan` + `"komentar": true`, nama "Warga") |
 | "petanya masih flat … detik 5 sampai 8 sepi" | `relief` 4,2, `grid_dekat` 1400, `dem_zoom_dekat` 10, kamera miring 55–70°; sesudah pin turun kamera menukik ke lokasi sambil berputar ±170°, menghadap gunung, lalu naik lagi sebelum hook |
+| "kasih semua efek biar kayak nyata … bukan nambah stiker" | `"nyata": true`: awan 3D yang ditembus kamera, bayangan awan, laut berkilau, matahari dari samping, lampu dan percikan di ujung rute |
 | latar poster hijau kalem | ditolak di sini (itu hanya untuk thumbnail Jateng); memakai sinar bawaan |
 
 - `relief` dinaikkan **hanya untuk video ini** lewat `peningkatan`; bawaan gaya tetap 1,7.
