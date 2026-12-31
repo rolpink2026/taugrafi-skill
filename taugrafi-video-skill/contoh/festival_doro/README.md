@@ -17,7 +17,7 @@ Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, di
 | Pembuka (detik 0–11) | ±4 menit | ±18 menit |
 | Rute terbang (detik 22–33) | ±4 menit | ±20 menit |
 | Adegan dekat (per 11 detik) | ±4 menit | ±6 menit |
-| Seluruh video (1 menit 55 detik) | ±43 menit | ±1 jam 45 menit (tambah ±1 jam) |
+| Seluruh video (1 menit 55 detik) | ±43 menit | 1 jam 49 menit (tambah ±1 jam 5 menit) |
 
 - `relief` dinaikkan **hanya untuk video ini** lewat `peningkatan`; bawaan gaya tetap 1,7.
 - `tambal_awan.py`: awan di citra satelit terlihat seperti salju di puncak gunung begitu petanya miring. Ditambal dari citra zoom lain yang bersih di titik yang sama.
