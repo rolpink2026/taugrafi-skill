@@ -1,6 +1,6 @@
 # Contoh: Raja Durian Jawa Tengah + kalender panen 15 lokasi
 
-**Gaya 12, Jelajah Fakta, patokan terbaru untuk video satu provinsi.** Turunan `contoh/raja_durian_jabar/` (foto asli selayar penuh, lalu kartu yang fotonya bergerak). Fakta dan sumber: `taugrafi-skill/contoh/30-data-raja-durian-jateng.md`. Status: suara final Citra direkam 31 Des 2026 (48 kalimat, sekali rekam), 13 adegan, 134 detik.
+**Gaya 12, Jelajah Fakta, patokan terbaru untuk video satu provinsi.** Turunan `contoh/raja_durian_jabar/` (foto asli selayar penuh, lalu kartu yang fotonya bergerak). Fakta dan sumber: `taugrafi-skill/contoh/30-data-raja-durian-jateng.md`. Status: **FINAL suara Citra** terkirim 31 Des 2026: 134,2 detik, 4.025 frame, 13 adegan, −14,0 LUFS, puncak −1,5 dBFS (48 kalimat, sekali rekam).
 
 ## Komentar user yang membentuk video ini
 | Kata user | Yang dikerjakan |
