@@ -16,6 +16,7 @@ Isinya daftar tempat dan user tidak menyebut gaya = `jelajah_menyala` (ada video
 | `"jelajah_video"` | `contoh/semarang_durian` | gaya 13: video lapak diputar di kartu, ending bukti ulasan; `resep-jelajah-video.md` |
 | `"jelajah_ulasan"` | `contoh/madiun_ulasan` | gaya 14: komentar pengunjung distabilo, bukti di depan, follow tanpa diucapkan; `resep-jelajah-ulasan.md` |
 | `"jelajah_juara"` | `contoh/raja_durian_jateng` | gaya 15: juara antardaerah satu provinsi, pin berdenyut persis Wonogiri, kartu TIM; `resep-jelajah-juara.md` |
+| `"jelajah_hajatan"` | `contoh/festival_doro` | gaya 16: ajakan ke satu acara, `nyata` + relief 4,2, tahun jleb, komentar warga; render ±2,5 kali lebih lama; `resep-jelajah-hajatan.md` |
 | `"bumi_3d"` | `contoh/durian_premium_jawa` (final) | bumi utuh sampai atap rumah, kota 3D asli, benda raksasa mendarat, foto hidup; butuh `peta.bumi`, langkah di `resep-bumi-3d.md` |
 | `false` | `contoh/durian_tg` | tanpa gaya acuan (bawaan mesin mentah) |
 

@@ -17,6 +17,7 @@
 | 13 | **Jelajah Video** | daftar tempat se-kota/kabupaten yang **ada video lapaknya**: video diputar di kartu, durian runtuh, ending bukti ulasan Google Maps + follow bersuara | 16 Titik Durian Semarang | 3D, `jelajah_video` + `references/resep-jelajah-video.md` |
 | 14 | **Jelajah Ulasan** | daftar tempat se-kota/kabupaten yang **ada teks ulasannya**: komentar asli pengunjung tampil dan distabilo, "ratingnya asli" di depan, alamat + telepon di kartu, follow tanpa diucapkan | 11 Titik Durian Madiun ([tonton](https://www.instagram.com/reel/DhcyqjIOTQH/)) | 3D, `jelajah_ulasan` + `references/resep-jelajah-ulasan.md` |
 | 15 | **Jelajah Juara** | "siapa juaranya?" antardaerah di satu provinsi: pembuka ngobrol dengan 4 kandidat, foto asli selayar penuh, pin berdenyut persis Wonogiri, papan kalender, kartu "Kamu tim mana?" | Raja Durian Jawa Tengah (patokan), Raja Durian Jawa Barat ([tonton](https://www.instagram.com/reel/Dhkcf2ohUJk/)) | 3D, `jelajah_juara` + `references/resep-jelajah-juara.md` |
+| 16 | **Jelajah Hajatan** | ajakan datang ke satu acara: peta hidup berawan, tahun acara jatuh jleb, komentar warga dijawab satu per satu, kamera terbang ikut rute dari kota penonton, pesan aman, ajakan kirim | Festival Durian Doro 2027 | 3D, `jelajah_hajatan` + `references/resep-jelajah-hajatan.md` |
 
 Nomor tidak pernah digeser: nomor 1 = yang dulu utama, nomor 11 = yang utama sekarang.
 Gaya 8 dan 9 dipakai hanya kalau user menyebut namanya (penilaian user 22-12-2026: "jelek semua").

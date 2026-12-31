@@ -1,0 +1,100 @@
+{
+ "diperiksa": "31-12-2026",
+ "tempat": [
+  {
+   "nama": "Lupis Mbah Satinem",
+   "koordinat": [
+    -7.78306,
+    110.36335
+   ],
+   "jam": {
+    "Selasa-Minggu": "05.30–09.00, 05.30 sampai habis"
+   },
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.telkomsel.com/jelajah/jelajah-nusantara/jelajah-jogja/lupis-mbah-satinem-jajanan-legendaris-jogja-yang-wajib-dicoba",
+   "layar": {
+    "05.30": "https://www.telkomsel.com/jelajah/jelajah-nusantara/jelajah-jogja/lupis-mbah-satinem-jajanan-legendaris-jogja-yang-wajib-dicoba",
+    "05.30 sampai habis": "https://mojok.co/terminal/aturan-tak-tertulis-lupis-mbah-satinem-jogja/",
+    "±Rp10.000 (2026)": "https://www.popmama.com/life/health/tempat-sarapan-di-jogja-00-nzqrb-6rthst",
+    "5 TITIK": "jumlah pin di video ini",
+    "INI 5 TITIKNYA": "jumlah pin di video ini",
+    "SENIN LIBUR!": "https://www.telkomsel.com/jelajah/jelajah-nusantara/jelajah-jogja/lupis-mbah-satinem-jajanan-legendaris-jogja-yang-wajib-dicoba"
+   },
+   "catatan": "Popmama menulis buka setiap hari; Telkomsel menulis tutup Senin dan bulan Ramadan. Titik: sudut Jl. Bumijo dan Jl. Diponegoro."
+  },
+  {
+   "nama": "Gudeg Mbah Lindu",
+   "koordinat": [
+    -7.79168,
+    110.3642
+   ],
+   "jam": {
+    "setiap hari": "Buka pagi, ±05.30"
+   },
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.popmama.com/life/health/rekomendasi-gudeg-yang-terkenal-dan-enak-di-yogyakarta-00-6wpcw-nwj32k",
+   "layar": {
+    "Buka pagi, ±05.30": "https://www.popmama.com/life/health/rekomendasi-gudeg-yang-terkenal-dan-enak-di-yogyakarta-00-6wpcw-nwj32k",
+    "±Rp20.000 (2026)": "https://www.jawapos.com/kuliner/2512260046/top-3-gudeg-paling-juara-yang-wajib-kamu-cicipi-saat-berlibur-ke-jogja",
+    "DITERUSKAN ANAK BUNGSUNYA": "https://go.kompas.com/read/2020/11/20/010422074/twitter.com (Kompas, 2020)"
+   },
+   "catatan": "Titik perkiraan di ruas Jl. Sosrowijayan; nomor rumah berbeda antar sumber."
+  },
+  {
+   "nama": "Pasar Ngasem",
+   "koordinat": [
+    -7.80796,
+    110.36025
+   ],
+   "jam": {
+    "setiap hari": "05.00–14.00"
+   },
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/kuliner/d-8144565/8-kuliner-pasar-ngasem-jogja-yang-wajib-dicoba-ada-jajanan-hingga-sarapan",
+   "layar": {
+    "05.00–14.00": "https://www.detik.com/jogja/kuliner/d-8144565/8-kuliner-pasar-ngasem-jogja-yang-wajib-dicoba-ada-jajanan-hingga-sarapan",
+    "3 tusuk Rp10.000 (2026)": "https://www.jawapos.com/kuliner/2601030090/berburu-sarapan-murah-meriah-ala-tradisional-di-pasar-ngasem-jogja-6-spot-ini-selalu-jadi-juaranya"
+   },
+   "catatan": ""
+  },
+  {
+   "nama": "SGPC Bu Wiryo",
+   "koordinat": [
+    -7.7667,
+    110.38492
+   ],
+   "jam": {
+    "setiap hari": "06.30–20.00"
+   },
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/kuliner/d-7027825/menikmati-sego-pecel-legendaris-bu-wiryo-dekat-ugm-tenar-sejak-1959",
+   "layar": {
+    "06.30–20.00": "https://www.detik.com/jogja/kuliner/d-7027825/menikmati-sego-pecel-legendaris-bu-wiryo-dekat-ugm-tenar-sejak-1959",
+    "SEJAK 1959": "https://www.detik.com/jogja/kuliner/d-7027825/menikmati-sego-pecel-legendaris-bu-wiryo-dekat-ugm-tenar-sejak-1959"
+   },
+   "catatan": "Jam dari artikel November 2023; sumber lain 07.00–21.00."
+  },
+  {
+   "nama": "Saoto Bathok Mbah Katro",
+   "koordinat": [
+    -7.76094,
+    110.44696
+   ],
+   "jam": {
+    "setiap hari": "06.00–16.00"
+   },
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://ceritakawan.goodnewsfromindonesia.id/wisata/saoto-bathok-mbah-katro-jogja",
+   "layar": {
+    "06.00–16.00": "https://ceritakawan.goodnewsfromindonesia.id/wisata/saoto-bathok-mbah-katro-jogja",
+    "Rp7.000–9.000 (2026)": "https://ceritakawan.goodnewsfromindonesia.id/wisata/saoto-bathok-mbah-katro-jogja"
+   },
+   "catatan": ""
+  }
+ ]
+}

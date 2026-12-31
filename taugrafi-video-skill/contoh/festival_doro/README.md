@@ -1,6 +1,6 @@
 # Festival Durian Doro, 5 Januari 2027 (ajakan acara + rute untuk warga Jawa Barat)
 
-Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, digabung kartu komentar asli warga. Fakta: `taugrafi-skill/contoh/31-data-festival-durian-doro.md`.
+**Patokan gaya 16 "Jelajah Hajatan"** (diresmikan user 31-12-2026): ajakan datang ke satu acara, dengan kartu komentar asli warga. Langkahnya: `references/resep-jelajah-hajatan.md`. Fakta: `taugrafi-skill/contoh/31-data-festival-durian-doro.md`.
 
 | Ucapan user | Yang dilakukan |
 |---|---|
@@ -20,7 +20,7 @@ Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, di
 | Adegan dekat (per 11 detik) | ±4 menit | ±6 menit |
 | Seluruh video (1 menit 55 detik) | ±43 menit | 1 jam 49 menit (tambah ±1 jam 5 menit) |
 
-- `relief` dinaikkan **hanya untuk video ini** lewat `peningkatan`; bawaan gaya tetap 1,7.
+- `relief` 4,2 hanya ada di gaya 16; gaya lain tetap 1,7.
 - `tambal_awan.py`: awan di citra satelit terlihat seperti salju di puncak gunung begitu petanya miring. Ditambal dari citra zoom lain yang bersih di titik yang sama.
 - Garis rute digambar mesin menurut **jarak** dengan inOutSine; jangan mencoba menjadwalkannya lewat kerapatan titik.
 - Belum ada di repo: foto, citra peta, suara, dan rute OSRM (`data/rute_*.json`).
