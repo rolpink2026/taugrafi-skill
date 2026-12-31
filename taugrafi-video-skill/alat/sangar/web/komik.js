@@ -63,9 +63,10 @@ export function poster(g, t, p, IMG) {
   const tk = p.kecil ?? 1.6, u = E.inOutCubic(clamp((lt - tk) / 0.6)), out = E.inCubic(clamp((lt - d) / 0.3)), a = 1 - out, k = (1 + (p.skala_kecil ?? 0.5) * u - u) * (1 - 0.3 * out), cx = W / 2, cy = (p.y ?? 800) + ((p.y_kecil ?? 330) - (p.y ?? 800)) * u;
   if (p.sinar !== false && u < 1) {      // sinar memancar di belakang judul, hilang saat peta mengambil alih
     g.save(); g.globalAlpha = (p.sinar_alfa ?? 0.86) * (1 - u); g.translate(cx, cy); const v = g.createRadialGradient(0, 0, 60, 0, 0, 1350); const S3 = p.sinar_warna || ['#2fa79a', '#0e6a72', '#04303f', 'rgba(2,34,46,0.62)']; v.addColorStop(0, S3[0]); v.addColorStop(0.45, S3[1]); v.addColorStop(1, S3[2]); g.fillStyle = v; g.fillRect(-W, -H, 2 * W, 2 * H);
+    if (p.sinar === 'kalem') { const m = g.createRadialGradient(0, 120, 80, 0, 120, 1500); S3.forEach((w, i) => m.addColorStop(i / (S3.length - 1), w)); g.fillStyle = m; g.fillRect(-W, -H, 2 * W, 2 * H); g.restore(); } else {      // latar gradasi diam, tanpa garis sinar dan titik
     g.fillStyle = S3[3]; const n = 18; for (let i = 0; i < n; i++) { const b = i / n * 6.283 + t * 0.10; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(b) * 2300, Math.sin(b) * 2300); g.lineTo(Math.cos(b + 3.1416 / n) * 2300, Math.sin(b + 3.1416 / n) * 2300); g.fill(); }
     g.fillStyle = 'rgba(190,255,240,0.13)'; for (let r = 0; r < 34; r++) for (let c = 0; c < 20; c++) { const x = (c + (r % 2) / 2) * 58 - 560, y = r * 58 - 880, q = Math.hypot(x, y); if (q > 520) { g.beginPath(); g.arc(x, y, Math.min(15, (q - 520) * 0.018), 0, 7); g.fill(); } }
-    g.restore();
+    g.restore(); }
   }
   const B = p.baris.map(b => ({ ...b, s: sprite(b.teks, b.fs, b.warna) })), tinggi = B.reduce((x, b) => x + b.fs * 0.96, 0) + (p.lencana ? 110 : 0);
   g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(k, k);

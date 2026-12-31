@@ -12,12 +12,13 @@ def cek(b, t, awas=False):
     else: (AWAS if awas else SALAH).append(t)
 tinggi = lambda q: sum(([float(x) for x in str(q.get('fs', 90)).split('|')] * q['teks'].count('|') + [float(str(q.get('fs', 90)).split('|')[-1])])[:q['teks'].count('|') + 1]) * .95      # tinggi stiker (px)
 KAL = G.get('jenis_isi') == 'kalender'      # varian data/kalender (bukan daftar lapak): angka dibuktikan lewat fakta.json tempat[].layar = {tulisan di layar: sumber}
+JJ = G.get('acuan') == 'jelajah_juara'      # gaya 15: patokannya Raja Durian Jateng; denyut pin PERSIS Wonogiri, latar poster kalem, penutup kartu TIM
 JV = G.get('acuan') == 'jelajah_video'      # gaya 13: patokannya Semarang, videonya wajib diputar dan ditutup kartu bukti
 JU = G.get('acuan') == 'jelajah_ulasan'      # gaya 14: patokannya Madiun; komentar pengunjung distabilo, kartu bukti di depan, follow tidak diucapkan
-AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_video' if JV else 'jelajah_ulasan' if JU else 'jelajah_menyala']
+AC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sangar/gaya_acuan.json'), encoding='utf-8'))['gaya']['jelajah_video' if JV else 'jelajah_ulasan' if JU else 'jelajah_juara' if JJ else 'jelajah_menyala']
 # 1. setelan mesin sama dengan contoh
 for k, v in AC.items():
-    if not k.startswith('_'): cek(G.get(k) == v or k == 'cta_durasi' and (JU or any(p['jenis'] == 'bukti' for p in S[-1].get('popup') or [])) and 2.8 <= G.get(k, 0) <= 3.8, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=k in (G.get('peningkatan') or []))
+    if not k.startswith('_'): cek(G.get(k) == v or k == 'cta_durasi' and (JU or any(p['jenis'] == 'bukti' for p in S[-1].get('popup') or [])) and 2.8 <= G.get(k, 0) <= 3.8, f"setelan 3d.{k} = {G.get(k)}, standarnya {v}", awas=not JJ and k in (G.get('peningkatan') or []))
 semua = ' '.join(t for _, t in VO); kata = len(semua.split()); popup = lambda a, *j: [p for p in a.get('popup') or [] if p['jenis'] in j]
 kota = {k for k in PT['penanda'] if not re.match(r'\d+ · ', k)}; TT = [k for k in PT['penanda'] if k not in kota]; n = len(TT)
 # 2. pembuka
@@ -214,6 +215,14 @@ if ds:
     cek(all(re.search(rf'\b{i}\. ', ds) for i in range(1, n + 1)), 'deskripsi tidak memuat semua titik'); cek(re.search(r'\d+ \w+ 20\d\d', ds), 'deskripsi tanpa tanggal data')
     for a, f in kartu:
         if f.get('rating'): cek(f"{f['rating']:.1f}".replace('.', ',') in ds, f"rating {f['nama']} tidak ada di deskripsi")
-if KAL: print('GAYA 12 Jelajah Fakta (jenis_isi kalender): rute, benda 3D, dan foto lapak TIDAK diperiksa. Untuk daftar tempat, hapus jenis_isi.')
+if JJ:      # user 31-12-2026: "mode gaya apapun harus persis sama samplenya"
+    for a in S:
+        for q in a.get('gumpalan') or []:
+            d = q.get('denyut')
+            if not d: continue
+            nm = q['penanda']; t0 = a['t0'] + d['mulai']; km = min([k['jarak_km'] for k in a.get('kamera3d') or [] if k.get('jarak_km') and t0 - .5 <= k['t'] <= t0 + 2] or [0]); tutup = [p['t'] for p in popup(a, 'layar', 'susun') if p['t'] > t0]
+            cek(d.get('tempo', 2.6) == 2.6 and d.get('kuat', .45) == .45, f'{nm}: denyut diubah; Wonogiri = satu cincin tiap 2,6 detik, kuat 0,45'); cek(not km or abs(d['r_km'] / km - .129) < .012, f"{nm}: cincin {d['r_km']} km pada kamera {km} km; Wonogiri = 0,129 x jarak kamera"); cek(not tutup or min(tutup) - t0 >= 1.4, f'{nm}: foto menutup cincin sebelum selesai melebar (perlu 1,4 detik)')
+    ber = [a for a in S if any(q.get('denyut') for q in a.get('gumpalan') or [])]; cek(len(ber) >= 6, f'pin berdenyut cuma di {len(ber)} tempat'); cek(all(popup(a, 'layar') for a in ber), 'ada kampung tanpa foto selayar penuh'); cek(ps and ps[0].get('sinar') == 'kalem', 'latar poster pembuka harus "sinar": "kalem" (user: "jangan ramai, gradasi aja yang kalem")'); cek(any(len(p['isi']) == 3 for a in S[-2:] for p in popup(a, 'kipas')), 'penutup tanpa tiga kartu TIM yang maju bergantian')
+if KAL: print('GAYA 15 Jelajah Juara' if JJ else 'GAYA 12 Jelajah Fakta (jenis_isi kalender): rute, benda 3D, dan foto lapak TIDAK diperiksa. Untuk daftar tempat, hapus jenis_isi.')
 if not KAL and kartu: print('PATOKAN'.ljust(34) + 'video ini'.rjust(10) + 'Wonogiri'.rjust(10) + 'Karanganyar'.rjust(13) + 'Semarang'.rjust(10)); [print(t.ljust(34) + ''.join(f'{v:.{d}f}'.rjust(w) for v, w in ((x, 10), (w_, 10), (k_, 13), (s_, 10)))) for t, x, w_, k_, s_, d in TABEL]; print('(pembanding, bukan syarat; Karanganyar = versi pendek, Semarang = gaya 13 Jelajah Video)')
 print(f"LOLOS {N['ok']} pemeriksaan"); [print('AWAS  ', t) for t in AWAS]; [print('SALAH ', t) for t in SALAH]; print('HASIL:', 'BOLEH RENDER' if not SALAH else f'{len(SALAH)} SALAH, BETULKAN DULU'); sys.exit(1 if SALAH else 0)

@@ -10,9 +10,10 @@
 5. **Pembuka beda tiap video, juga dalam satu seri** (user 30-12-2026: "intronya antar video sebelumnya jangan kaku … harus unik tiap intro video … harus lebih gokil lagi"). Yang harus beda: kalimat, alur cerita, **dan gerak gambarnya**. Mengganti nama daerah di kerangka yang sama = kaku. Unik **bukan berarti aneh**: pembuka "mahkota raja durian kabur" ditolak ("aneh, bagus punyaku yang disempurnakan"). Yang disukai: gaya orang ngobrol yang langsung nyambung ("Tak kasih tau siapa juara durian Jateng? … Bukan! … Bukan juga! … Hampir sih, tapi belum!"). Kalau user memberi contoh kalimat, **pakai kalimatnya lalu rapikan**, jangan diganti ide lain. Gambar raja durian = durian utuh pakai mahkota saja, tanpa jubah dan kursi. Pembuka baru, tidak menahan info; ajakan cukup "ikutin yuk". Isi video harus menepati pembukanya.
 6. **Suara**: draf pakai yang gratis. Final Siti atau Citra, sesudah user bilang oke, direkam sekali.
 7. **Kirim**: video ringan + penuh, thumbnail, deskripsi. Deskripsi maksimal **2.200 karakter** termasuk tagar (batas Instagram; emoji dihitung dua) dan 5 tagar, supaya satu teks muat di IG dan TikTok.
+8. **Gaya yang diminta harus persis sampelnya** (user 31-12-2026: "jika saya mau mode gaya apapun harus persis sama samplenya"). Waktu, ukuran, dan terangnya diukur dari video contoh, lalu dibandingkan gambar demi gambar pada detik yang sama sebelum dikirim. Jangan "diperbagus" sendiri: denyut pin Jateng yang dipercepat dan diterangkan dinilai "jelek".
 
 ## Yang tidak disukai
-Video di kartu yang patah-patah, foto buram dari cuplikan video padahal ada foto aslinya, stiker polos menggantikan foto asli, stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
+Latar poster yang ramai dan berputar di Jelajah Juara ("jangan ramai … gradasi aja yang kalem"), video di kartu yang patah-patah, foto buram dari cuplikan video padahal ada foto aslinya, stiker polos menggantikan foto asli, stiker bintang ledakan, judul pink pucat, benda hook lebih dari 4 detik, durian yang tidak berduri, pin telat jatuh, foto lapak yang kosong atau gelap memenuhi layar.
 
 ## Cara kerja
 - Komentar untuk satu video = perbaikan video itu saja, **bukan aturan baru**. Aturan di sini hanya bertambah kalau user bilang berlaku untuk semua video.

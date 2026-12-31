@@ -16,7 +16,7 @@ const srv = http.createServer((q, r) => {
   const d = await p.evaluate(async s => {
     const K = await import('/web/komik.js'); await K.muatKomik(); const c = document.getElementById('c'), g = c.getContext('2d'), I = {}; g.imageSmoothingQuality = 'high';
     for (const q of [...(s.gambar || []), ...(s.bulat || [])]) I[q.gambar] ||= await createImageBitmap(await (await fetch('/proj/' + q.gambar)).blob());
-    K.poster(g, 5, { kecil: 99, durasi: 99, sinar_alfa: 1, sinar_warna: s.sinar_warna, y: s.pusat_sinar ?? 1080, baris: [], t: 0 }, I);
+    K.poster(g, 5, { kecil: 99, durasi: 99, sinar_alfa: 1, sinar_warna: s.sinar_warna, sinar: s.sinar, y: s.pusat_sinar ?? 1080, baris: [], t: 0 }, I);
     const gambar = q => { const i = I[q.gambar], w = q.lebar, h = w * i.height / i.width; g.save(); g.translate(q.x, q.y); g.rotate(q.rot || 0); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 40; g.shadowOffsetY = 18; g.drawImage(i, -w / 2, -h / 2, w, h); g.restore(); };
     const huruf = (q, x, y) => { const z = K.sprite(q.teks, q.fs, q.warna), k = Math.min(1, (q.lebar || 1000) / (z.lebar + q.fs * 0.36)); g.save();      // selalu muat di layar
       g.translate(x, y); g.rotate(q.rot ?? -0.035); g.drawImage(z.c || z.kanvas || z, -(z.w ?? z.width) / 2 * k, -(z.h ?? z.height) / 2 * k, (z.w ?? z.width) * k, (z.h ?? z.height) * k); g.restore(); };

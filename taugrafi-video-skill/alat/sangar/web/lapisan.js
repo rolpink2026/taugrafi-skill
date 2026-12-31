@@ -125,7 +125,7 @@ export class Lapisan {
       const P = this.pins[g.penanda]; if (!P) continue;
       if (P.t === null || g.t < P.t) P.t = g.t;
       P.label.push([a.t0, a.t1, g.label !== false, g.t]);
-      if (g.denyut) (P.denyut ||= []).push({ t0: a.t0 + g.denyut.mulai, t1: g.denyut.sampai != null ? a.t0 + g.denyut.sampai : a.t1, r: g.denyut.r_km, bidang: g.denyut.bidang_km, tempo: g.denyut.tempo ?? 0.95, kuat: g.denyut.kuat ?? 1.3 });      // opsional: cincin sonar gaya Wonogiri dimulai tepat saat rute tiba, ukurannya dalam km
+      if (g.denyut) (P.denyut ||= []).push({ t0: a.t0 + g.denyut.mulai, t1: g.denyut.sampai != null ? a.t0 + g.denyut.sampai : a.t1, r: g.denyut.r_km, bidang: g.denyut.bidang_km, tempo: g.denyut.tempo ?? 2.6, kuat: g.denyut.kuat ?? 0.45 });      // opsional: cincin sonar PERSIS Wonogiri (satu cincin tiap 2,6 dtk, melebar 1,4 dtk, kuat 0,45), dimulai saat rute tiba, ukurannya dalam km
     }
   }
   buildModel() {   // ikon landmark 3D (skala dibesarkan) di lokasi asli: peta.model = [{jenis, lonlat, skala, t, hilang_t}]
