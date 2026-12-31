@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panduan taugrafi video skill</title>
-<meta name="claude:search" content="Panduan bergambar kemampuan skill pembuat video peta 3D: terjun superhero, kota neon dengan gedung 3D, pin lokasi, orbit kamera, slow-motion, polaroid, kartu info bintang, rute dari kota asal, 11 gaya bernama dari malam neon sampai Bumi 3D, gaya utama Jelajah Menyala, preset judul A sampai J, preset cahaya, pilihan suara, dan cara memintanya. Halaman gelap bergaya peta malam dengan galeri bingkai video vertikal.">
+<meta name="claude:search" content="Daftar pilihan gaya video peta 3D: 14 gaya bernama ditambah satu calon gaya baru, lengkap dengan gambar asli, video yang memakainya, cocok untuk apa, dan kalimat untuk memintanya. Bagian teratas menunjukkan video Wonogiri masuk gaya Jelajah Menyala. Di bawahnya ada rincian tiap gaya, preset judul, cahaya, kamera, suara, dan cara memintanya. Halaman gelap bergaya peta malam dengan bingkai video vertikal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,24 @@ th{color:var(--sub);font-weight:600}
 .cat{color:var(--sub);font-size:14px}
 .tag{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
 .minta li{margin-bottom:8px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.duo article{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);border-radius:18px;overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:9/16;display:block}
+.duo .isi{padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;justify-content:center}
+.duo h2{font-size:clamp(25px,2.7vw,36px);margin:2px 0 10px}
+.duo p{font-size:16px;margin:0 0 10px}.duo .nomor{font-weight:800;font-size:17px;margin:0}
+.ungu{background:#5a22b8;color:#fff}.emas{background:#f2b90c;color:#231800}
+.duo a{color:inherit;font-weight:800;display:inline-flex;align-items:center;min-height:44px}
+.kel{margin-top:38px}.kel h3{font-size:23px;margin:0 0 2px}.kel>p{color:var(--sub);margin:0}
+.pil{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:18px;margin-top:14px}
+.pil a{color:inherit;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pil a:hover,.pil a:focus-visible{border-color:var(--acc);outline:2px solid var(--acc)}
+.pil img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.pil div{padding:12px 14px 14px;font-size:15px;line-height:1.45}
+.pil b{display:block;font-size:18px;line-height:1.2;margin-bottom:6px}.pil .v{display:block;margin-bottom:6px}.pil .c{color:var(--sub);display:block}
+@media(min-width:760px){.berdua{grid-template-columns:repeat(2,minmax(0,1fr))}.berdua a{flex-direction:row;align-items:center}.berdua img{width:40%;aspect-ratio:1}.berdua div{padding:18px 22px;font-size:16px}.berdua b{font-size:21px}}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pil{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pil div{padding:10px;font-size:14px}.pil b{font-size:16px}.duo .isi{padding:14px}.duo p{font-size:15px}}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.angka b{font-size:18px}.hero img:nth-child(2){transform:none}.galeri{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.galeri figcaption{font-size:14px}.galeri figcaption b{font-size:15px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
@@ -65,13 +83,38 @@ th{color:var(--sub);font-weight:600}
 </head>
 <body>
 <nav><div class="scroll">
-<a href="#utama">Gaya utama</a><a href="#acuan">14 gaya</a><a href="#intro">Intro</a><a href="#alur">Alur</a><a href="#visual">Kemampuan visual</a><a href="#judul">Preset judul A–J</a><a href="#cahaya">Preset cahaya</a>
+<a href="#pilih">Pilihan gaya</a><a href="#utama">Wonogiri (gaya 11)</a><a href="#acuan15">Raja Durian Jateng</a><a href="#acuan">Isi tiap gaya</a><a href="#intro">Intro</a><a href="#alur">Alur</a><a href="#visual">Kemampuan visual</a><a href="#judul">Preset judul A–J</a><a href="#cahaya">Preset cahaya</a>
 <a href="#kamera">Kamera</a><a href="#suara">Suara</a><a href="#minta">Cara minta</a><a href="#batas">Batas</a>
 </div></nav>
 
-<header class="band"><div class="in hero">
+<section class="band" id="pilih"><div class="in">
+<h1>Pilihan gaya videomu</h1>
+<p>Ada 14 gaya, ditambah satu calon baru dari Raja Durian Jawa Tengah. Untuk memakainya, sebut saja namanya, misalnya <b>“pakai gaya Jelajah Menyala”</b>.</p>
+<div class="duo">
+<article class="ungu"><img src="gambar/menyala_cincin.jpg" alt="Video Wonogiri: cincin ungu memancar dari pin Kebun Durian Orchard"><div class="isi"><p class="nomor">Wonogiri ada di gaya 11</p><h2>Jelajah Menyala</h2><p>Ini gaya utamamu. Dipakai otomatis untuk daftar tempat di satu kabupaten atau kota, jadi tidak perlu disebut.</p><p>Cirinya: garis rute ke tiap titik, pin berdenyut saat tiba, dan kartu bintang Google Maps.</p><a href="#utama">Lihat isinya</a></div></article>
+<article class="emas"><img src="gambar/juara_3.jpg" alt="Video Raja Durian Jawa Tengah: cincin kuning memancar dari pin Pekalongan"><div class="isi"><p class="nomor">Raja Durian Jateng, calon gaya 15</p><h2>Jelajah Juara</h2><p>Untuk pertanyaan “siapa juaranya?” di satu provinsi: durian, kopi, mangga, apa saja yang ada peringkatnya.</p><p>Denyut pinnya diambil dari Wonogiri. Namanya baru usulan, belum resmi sebelum kamu setujui.</p><a href="#acuan15">Lihat isinya</a></div></article>
+</div>
+<div class="kel"><h3>Daftar tempat</h3><p>Lapak, kebun, warung, atau wisata di satu daerah.</p><div class="pil"><a href="#utama"><img src="gambar/menyala_6.jpg" loading="lazy" alt="Cuplikan gaya Jelajah Menyala"><div><b>11. Jelajah Menyala</b><span class="v">Wonogiri, Karanganyar, Malang</span><span class="c">Gaya utama. Rute ke tiap titik, pin berdenyut, kartu bintang.</span></div></a>
+<a href="#acuan13"><img src="gambar/video_1.jpg" onerror="this.onerror=null;this.src='gambar/video_sampul.jpg'" loading="lazy" alt="Cuplikan gaya Jelajah Video"><div><b>13. Jelajah Video</b><span class="v">16 Titik Durian Semarang</span><span class="c">Kalau ada video lapaknya. Videonya diputar di kartu.</span></div></a>
+<a href="#acuan14"><img src="gambar/ulasan_1.jpg" onerror="this.onerror=null;this.src='gambar/ulasan_sampul.jpg'" loading="lazy" alt="Cuplikan gaya Jelajah Ulasan"><div><b>14. Jelajah Ulasan</b><span class="v">11 Titik Durian Madiun</span><span class="c">Kalau ada teks ulasannya. Komentar pengunjung distabilo.</span></div></a>
+<a href="#acuan6"><img src="gambar/popup_3.jpg" loading="lazy" alt="Cuplikan gaya Jelajah Popup"><div><b>6. Jelajah Popup</b><span class="v">Candimulyo, 18 Lapak Klaten</span><span class="c">Satu kecamatan, banyak popup foto, dibuka cuplikan.</span></div></a>
+<a href="#acuan4"><img src="gambar/kuliner_24.jpg" loading="lazy" alt="Cuplikan gaya Jalur Kuliner"><div><b>4. Jalur Kuliner</b><span class="v">Durian Kaligesing</span><span class="c">Daerah berbukit di siang hari, rute dari kota asal.</span></div></a></div></div>
+<div class="kel"><h3>Data dan peringkat</h3><p>Juara, musim, harga, atau jenis. Bukan daftar alamat.</p><div class="pil berdua"><a href="#acuan15"><img src="gambar/juara_3.jpg" loading="lazy" alt="Cuplikan gaya Jelajah Juara (calon)"><div><b>15. Jelajah Juara (calon)</b><span class="v">Raja Durian Jateng, Raja Durian Jabar</span><span class="c">Siapa juaranya? Foto asli selayar penuh, kalender, kartu TIM.</span></div></a>
+<a href="#acuan12"><img src="gambar/fakta_1.jpg" loading="lazy" alt="Cuplikan gaya Jelajah Fakta"><div><b>12. Jelajah Fakta</b><span class="v">Raja Durian Jatim, 6 Durian Impor</span><span class="c">Satu benda lucu per daerah, papan kalender, tebak-tebakan.</span></div></a></div></div>
+<div class="kel"><h3>Acara, kota, dan sejarah</h3><p>Malam tahun baru, festival, atau cerita kota.</p><div class="pil"><a href="#acuan"><img src="gambar/draf9_6.jpg" loading="lazy" alt="Cuplikan gaya Malam Tahun Baru"><div><b>1. Malam Tahun Baru</b><span class="v">Tahun Baru Jogja, Bandung</span><span class="c">Kota neon malam hari dengan gedung 3D.</span></div></a>
+<a href="#acuan2"><img src="gambar/sumbu_7.jpg" loading="lazy" alt="Cuplikan gaya Sumbu Filosofi"><div><b>2. Sumbu Filosofi</b><span class="v">Sumbu Filosofi Jogja</span><span class="c">Sejarah, dengan kartu ilustrasi dulu dan sekarang.</span></div></a>
+<a href="#acuan3"><img src="gambar/magelang_6.jpg" loading="lazy" alt="Cuplikan gaya Kabupaten Polaroid"><div><b>3. Kabupaten Polaroid</b><span class="v">Tahun Baru Magelang</span><span class="c">Acara malam di wilayah luas, polaroid tiap tempat.</span></div></a>
+<a href="#acuan5"><img src="gambar/festival_9.jpg" loading="lazy" alt="Cuplikan gaya Rute Festival"><div><b>5. Rute Festival</b><span class="v">Tahun Baru Borobudur dan Magelang</span><span class="c">Acara se-kabupaten dari sore sampai fajar.</span></div></a></div></div>
+<div class="kel"><h3>Ringkas, lucu, dan paling realistis</h3><p>Dipakai kalau namanya disebut.</p><div class="pil"><a href="#acuan7"><img src="gambar/diorama_1.jpg" loading="lazy" alt="Cuplikan gaya Peta Diorama"><div><b>7. Peta Diorama</b><span class="v">Durian Klaten</span><span class="c">50–60 detik, benda miniatur yang bercerita.</span></div></a>
+<a href="#acuan8"><img src="gambar/gokil_1.jpg" loading="lazy" alt="Cuplikan gaya Kang Duren"><div><b>8. Kang Duren</b><span class="v">Durian Pekalongan</span><span class="c">Maskot durian yang melucu, suaranya gratis.</span></div></a>
+<a href="#acuan8"><img src="gambar/gokil_6.jpg" loading="lazy" alt="Cuplikan gaya Bu Duren"><div><b>9. Bu Duren</b><span class="v">Durian Pekalongan</span><span class="c">Ibu pasar yang cerewet, suaranya gratis.</span></div></a>
+<a href="#acuan10"><img src="gambar/bumi_1.jpg" loading="lazy" alt="Cuplikan gaya Bumi 3D"><div><b>10. Bumi 3D</b><span class="v">14 Toko Durian Premium</span><span class="c">Dari angkasa sampai atap rumah, lintas kota.</span></div></a></div></div>
+<p class="cat" style="margin-top:22px">Video rute dari kota ke kota, seperti Ciamis ke Pantai Drini, memakai mesin terpisah bernama Lewat Sini Ajah.</p>
+</div></section>
+
+<header class="band" style="background:var(--bg2)"><div class="in hero">
 <div>
-<h1>Naskah jadi video peta 3D yang hidup</h1>
+<h2>Naskah jadi video peta 3D yang hidup</h2>
 <p>Skill pasangan <code>taugrafi-skill</code> (riset fakta + naskah gaya Tau Grafi) dan <code>taugrafi-video-skill</code> (render MP4 9:16). Kamera menukik dari langit, kota menyala neon dengan gedung 3D, pin menancap di tiap tempat yang disebut, lalu narasi, judul, subtitle karaoke, musik dan efek suara menyatu.</p>
 <div class="angka">
 <div><b>1080×1920</b><span>30 fps, siap Reels, TikTok, Shorts</span></div>
@@ -82,7 +125,7 @@ th{color:var(--sub);font-weight:600}
 <div class="fr"><img src="gambar/terjun.jpg" alt="Kamera terjun menembus awan di atas kota"><img src="gambar/hero.jpg" alt="Kota neon dengan pin dan garis sumbu"><img src="gambar/gedung.jpg" alt="Tugu di antara gedung 3D dengan jendela menyala"></div>
 </div></header>
 
-<section class="band" id="utama" style="background:var(--bg2)"><div class="in">
+<section class="band" id="utama"><div class="in">
 <h2>Gaya 11, gaya utama: "Jelajah Menyala"</h2>
 <p>Gaya video <b>7 Titik Durian Wonogiri</b> dan <b>18 Titik Durian Karanganyar</b>. Ini yang dipakai otomatis untuk <b>daftar tempat di satu kabupaten atau kota</b>, jadi cukup sebut topik dan daerahnya. Bisa juga bilang <b>“pakai gaya Jelajah Menyala”</b>. Kabupatennya menyala, tiap kecamatan punya warna sendiri, semua tulisan memakai huruf kartun 3D, dan tiap tempat punya kartu bintang dari Google Maps. Durasinya sekitar 2 menit 50 detik, rendernya sekitar 2 jam. Langkah lengkap: <code>references/resep-jelajah-menyala.md</code>.</p>
 <div class="galeri"><figure><img src="gambar/menyala_1.jpg" alt="Poster 7 Titik Durian di Wonogiri" loading="lazy"><figcaption><b>Detik 0</b>poster raksasa, langsung jadi sampul</figcaption></figure><figure><img src="gambar/menyala_2.jpg" alt="Kabupaten Wonogiri menyala dengan kecamatan berwarna" loading="lazy"><figcaption><b>Peta menyala</b>pin jatuh, tiap kecamatan menyala warnanya sendiri</figcaption></figure><figure><img src="gambar/menyala_3.jpg" alt="Mangkok mi ayam bakso besar di atas sinar oranye" loading="lazy"><figcaption><b>Hook</b>benda yang menggugah, hurufnya jatuh pas diucapkan</figcaption></figure><figure><img src="gambar/menyala_4.jpg" alt="Gambar mi ayam bakso terbelah memperlihatkan peta" loading="lazy"><figcaption><b>Layar terbelah</b>tembus ke titik kejutan</figcaption></figure><figure><img src="gambar/menyala_5.jpg" alt="Kamera masuk ke kecamatan yang menyala oranye" loading="lazy"><figcaption><b>Masuk kecamatan</b>menyala saat kamera mendekat</figcaption></figure><figure><img src="gambar/menyala_6.jpg" alt="Kartu Nung Durian bintang 5,0" loading="lazy"><figcaption><b>Kartu bintang</b>rating, ulasan, dan jam dari Google Maps</figcaption></figure><figure><img src="gambar/menyala_7.jpg" alt="Barisan pohon kebun durian dari satelit" loading="lazy"><figcaption><b>Kebun dari satelit</b>barisan pohonnya kelihatan</figcaption></figure><figure><img src="gambar/menyala_8.jpg" alt="Peta lengkap tujuh titik di penutup" loading="lazy"><figcaption><b>Peta penutup</b>ditahan supaya bisa di-screenshot</figcaption></figure></div>
@@ -149,6 +192,12 @@ th{color:var(--sub);font-weight:600}
 <section class="band" id="acuan12"><div class="in">
 <h2>Gaya 12: "Jelajah Fakta" (musim, harga, dan jenis)</h2>
 <p>Gaya video final <b>Raja Durian Jawa Timur</b> dan <b>6 Durian Impor</b>. Cukup bilang <b>“pakai gaya Jelajah Fakta”</b>. Cocok untuk <b>topik data</b>, misalnya kalender panen, harga, atau jenis-jenis durian, bukan untuk daftar tempat. Tiap daerah punya satu benda 3D lucu di atas petanya, ada papan kalender yang bisa di-screenshot, dan pembukanya tebak-tebakan. Langkah lengkap: <code>references/resep-jelajah-fakta.md</code>.</p>
+</div></section>
+
+<section class="band" id="acuan15" style="background:var(--bg2)"><div class="in">
+<h2>Calon gaya 15: "Jelajah Juara" (siapa juaranya di satu provinsi)</h2>
+<p>Dari video <b>Raja Durian Jawa Tengah</b>, kelanjutan dari Raja Durian Jawa Barat. Cocok untuk <b>apa saja yang punya peringkat antardaerah</b>. Bedanya dengan Jelajah Fakta: isinya foto asli dari kampungnya, bukan benda 3D. Bedanya dengan Jelajah Menyala: yang didatangi delapan kampung di satu provinsi, bukan lapak di satu kabupaten. Durasinya sekitar 2 menit 15 detik.</p>
+<div class="galeri"><figure><img src="gambar/juara_1.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Sampul"><figcaption><b>Sampul</b>durian bermahkota, langsung jadi gambar pertama</figcaption></figure><figure><img src="gambar/juara_2.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Pembuka ngobrol"><figcaption><b>Pembuka ngobrol</b>“Banyumas? Bukan!”, peringkat aslinya muncul di foto</figcaption></figure><figure><img src="gambar/juara_3.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Pin berdenyut"><figcaption><b>Pin berdenyut</b>cincin memancar saat rute tiba, seperti Wonogiri</figcaption></figure><figure><img src="gambar/juara_4.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Juaranya"><figcaption><b>Juaranya</b>durian bermahkota berdiri di kampung nomor satu</figcaption></figure><figure><img src="gambar/juara_5.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Foto selayar penuh"><figcaption><b>Foto selayar penuh</b>±2 detik di tiap kampung, foto asli</figcaption></figure><figure><img src="gambar/juara_6.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Papan kalender"><figcaption><b>Papan kalender</b>15 lokasi, barisnya masuk satu per satu</figcaption></figure><figure><img src="gambar/juara_7.jpg" onerror="this.closest('figure').remove()" loading="lazy" alt="Kamu tim mana?"><figcaption><b>Kamu tim mana?</b>tiga kartu maju bergantian di akhir</figcaption></figure></div>
 </div></section>
 
 <section class="band" id="acuan13"><div class="in">

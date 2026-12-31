@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+
+# cuplikan yang memuat foto pihak lain: hanya di halaman pribadi user, tidak di repo publik
+taugrafi-video-skill/panduan/gambar/video_1.jpg
+taugrafi-video-skill/panduan/gambar/ulasan_1.jpg
+taugrafi-video-skill/panduan/gambar/juara_5.jpg
+taugrafi-video-skill/panduan/gambar/juara_7.jpg
