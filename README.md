@@ -8,6 +8,8 @@ perjalanan, tempat wisata, atau keunikan daerah di Indonesia.
 | **`taugrafi-skill/`** | Tim riset fakta (Google SERP/AI Overview, cadangan Bing → WebSearch), jarak motor/mobil, naskah standar **Tau Grafi**, penentuan panjang otomatis, pengecek naskah, storyboard, caption | Python 3 saja (tanpa ffmpeg) |
 | **`taugrafi-video-skill/`** | Naskah + storyboard → **MP4**: peta satelit, rute bercahaya gaya **Lewat Sini Ajah**, video daerah gaya **Tau Grafi**, voice-over, SFX; plus mesin 3D **"sangar"** (three.js: relief 3D, peta neon OpenStreetMap, kamera drone, kartu 3D, subtitle karaoke, musik + SFX sintetis) | Python 3, ffmpeg, pycairo; suara Cartesia (kunci API) atau gTTS; mesin 3D: Node + Playwright Chromium |
 
+Catatan kerja (permintaan, keputusan tiap video, yang tertunda) ada di folder [`catatan/`](catatan/README.md); tidak ikut terpasang.
+
 Pasang salah satu atau dua-duanya (salin foldernya ke `~/.claude/skills/` atau `.claude/skills/`
 di proyek). Memasang di PC, termasuk Windows: `taugrafi-video-skill/PASANG.md`.
 
