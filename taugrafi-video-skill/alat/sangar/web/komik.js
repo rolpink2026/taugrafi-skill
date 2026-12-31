@@ -40,14 +40,33 @@ function panah(g, x0, y0, x1, y1, u, K) {      // panah lengkung tebal menunjuk 
   g.restore();
 }
 // stiker: teks boleh beberapa baris dipisah "|", warna juga ("biru|oranye")
+// stiker "masuk": "jleb" (opsional): jatuh menghantam dari atas (atau "dari": "kanan"/"kiri"), penyet, debu dan gelombang; "jatuh" = lama jatuhnya (0,22 dtk), mendarat di p.t + jatuh
+const lamaJatuh = p => p.jatuh ?? 0.22;
+function stikerJleb(g, t, p) {
+  const d = p.durasi ?? 1.6, lt = t - p.t, J = lamaJatuh(p); if (lt < 0 || lt > d + 0.22) return; const out = E.inCubic(clamp((lt - d) / 0.22)), v = lt - J;
+  const S = sprite(p.teks, +(p.fs ?? 140), p.warna || 'merah'), x = p.x ?? 540, y = p.y ?? 960, rot = p.rot ?? -0.05, w = S.lebar, h = S.fs * 0.8, dx = p.dari === 'kanan' ? 900 : p.dari === 'kiri' ? -900 : 60, dy = p.dari === 'kanan' || p.dari === 'kiri' ? -90 : -1250;
+  const tempel = (X, Y, r, sx, sy, a) => { g.save(); g.globalAlpha *= a; g.translate(X, Y); g.rotate(r); g.scale(sx, sy); g.drawImage(S.c, -S.w / 2, -S.h / 2); g.restore(); };
+  if (v < 0) { for (let i = 5; i >= 0; i--) { const u = clamp(lt / J - i * 0.075), e = u ** 2.1; if (i && u <= 0) continue; const k = 1 + 0.75 * (1 - e); tempel(x + dx * (1 - e), y + dy * (1 - e), rot - 0.22 * (1 - e), k, k * 1.08, i ? 0.26 - i * 0.035 : 1); } return; }
+  g.save(); g.translate(x, y);
+  const kl = Math.exp(-v * 9); if (kl > 0.02) { const c = g.createRadialGradient(0, 0, 10, 0, 0, w * 1.15); c.addColorStop(0, `rgba(255,248,214,${0.95 * kl})`); c.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = c; g.fillRect(-w * 1.2, -w * 1.2, w * 2.4, w * 2.4); }
+  for (const [mulai, lama, jauh, tb] of [[0, 0.42, 1.25, 17], [0.07, 0.5, 1.6, 9]]) { const u = (v - mulai) / lama; if (u > 0 && u < 1) { const e = E.outCubic(u); g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - u)})`; g.lineWidth = tb * (1 - u) + 1; g.beginPath(); g.ellipse(0, h * 0.5, w * (0.35 + jauh * e), w * (0.35 + jauh * e) * 0.3, 0, 0, 7); g.stroke(); } }
+  if (v < 0.75) for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1, q = hash(i * 3.1 + 2), e = E.outCubic(clamp(v / 0.75)), X = s * (w * 0.36 + (90 + 210 * q) * e), Y = h * 0.68 - (s > 0 ? 18 + 95 * hash(i * 5.7) : 14 * hash(i * 5.7)) * e, r = (s > 0 ? 13 + 30 * hash(i * 1.9) : 9 + 13 * hash(i * 1.9)) * (0.5 + e); g.fillStyle = `rgba(255,246,226,${(s > 0 ? 0.62 : 0.4) * (1 - v / 0.75)})`; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }
+  sinarPop(g, w * 0.5, w * 0.95, v / 0.4); g.restore();
+  const q = Math.exp(-v * 9) * Math.cos(v * 31), nd = v > 0.42 ? 0.07 * Math.exp(-(v - 0.42) * 6) * Math.sin(Math.min(1, (v - 0.42) / 0.22) * 3.1416) : 0, k = (1 + nd) * (1 - out); if (k <= 0.01) return;
+  tempel(x, y + 0.27 * q * h * 0.5, rot + 0.03 * Math.exp(-v * 7) * Math.sin(v * 38) + 0.012 * Math.sin(t * 4.5), k * (1 + 0.2 * q), k * (1 - 0.27 * q), 1);
+}
 export function stikerKomik(g, t, p, q) {
+  if (p.masuk === 'jleb') return stikerJleb(g, t, p);
   const d = p.durasi ?? 1.6, lt = t - p.t; if (lt < 0 || lt > d + 0.22) return; const out = E.inCubic(clamp((lt - d) / 0.22)), s = Math.min(1.25, spring(lt, 3.0, 0.38)) * (1 - out); if (s <= 0.01) return;
   const B = p.teks.split('|'), C = (p.warna || 'oranye').split('|'), F = String(p.fs ?? 84).split('|').map(Number), L = B.map((b, i) => sprite(b, F[Math.min(i, F.length - 1)], C[Math.min(i, C.length - 1)]));
   const x0 = (q ? q.x : 0) + (p.x ?? (q ? 0 : 760)), y = (q ? q.y : 0) + (p.y ?? (q ? -170 : 640)), tinggi = L.reduce((a, l) => a + l.fs * 0.98, 0), maks = Math.max(...L.map(l => l.w)), k = Math.min(1, (p.lebar || 1000) / maks);
   const st = maks * k * 0.58 - 14, x = st > 526 ? 540 : clamp(x0, st + 14, 1066 - st);      // tidak pernah keluar layar
   if (p.panah && q) panah(g, x + (p.panah[0] ?? 0), y + (p.panah[1] ?? 0), q.x + (p.panah[2] ?? 0), q.y + (p.panah[3] ?? 0), clamp((lt - 0.18) / 0.32) * (1 - out), KOMIK[C[C.length - 1]] || KOMIK.oranye);
+  const gs = p.geser, gv = gs ? lt - gs.t : -1;      // geser (opsional): {t, dx, dy, skala} tersingkir ke samping saat teks lain menghantam di sebelahnya
+  if (gv > 0) { const e = Math.min(1.14, spring(gv, 3.2, 0.5)), z = 1 + ((gs.skala ?? 1) - 1) * e; g.save(); g.translate(x + (gs.dx || 0) * e, y + (gs.dy || 0) * e + 16 * Math.exp(-gv * 9) * Math.sin(gv * 42)); g.scale(z, z); g.translate(-x, -y); }
   g.save(); g.translate(x, y); sinarPop(g, maks * k * 0.42, maks * k * 0.80, lt / 0.45); g.rotate((p.rot ?? -0.06) + 0.018 * Math.sin(t * 4.5)); g.scale(s * k, s * k * (1 + 0.10 * Math.exp(-lt * 9) * Math.sin(lt * 30)));
   let yy = -tinggi / 2; for (const l of L) { g.drawImage(l.c, -l.w / 2, yy + l.fs * 0.49 - l.h / 2); yy += l.fs * 0.98; } g.restore();
+  if (gv > 0) g.restore();
 }
 // poster pembuka: lencana + 2-3 baris raksasa + gambar bergaris putih; sesudah p.kecil detik mengecil ke atas dan peta mengambil alih
 // papan yang barisnya masuk satu per satu dan memanjang ke bawah (opsional). q = {batas: [y0, y1, ..., yn] pecahan tinggi gambar: tepi atas baris 1 s/d tepi bawah baris n, t: [detik tiap baris sejak popup muncul]}

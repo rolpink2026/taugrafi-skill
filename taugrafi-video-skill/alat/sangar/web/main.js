@@ -79,6 +79,7 @@ async function mulai() {
     if (G.hentak_pil) for (const p of a.pils) hentak.push(p.t);
     if (a.judul && a.judul_t != null && G.guncang_judul) { hentak.push(a.judul_t + 0.1); guncang.push(a.judul_t + 0.12); }
     for (const g of a.gumpalan || []) if (g.t > a.t0 + 0.2) { hentak.push(g.t); guncang.push(g.t); }
+    for (const p of a.popup || []) if (p.masuk === 'jleb') { const h = p.t + (p.jatuh ?? 0.22); hentak.push(h); guncang.push(h, h); }      // teks menghantam: kamera ikut terhentak
   }
   // efek suara (dibaca audio3d.py)
   const sfx = (t, j, v = 1) => { if (t >= 0 && t < D.T) SFX.push({ t: +t.toFixed(3), j, v }); };
