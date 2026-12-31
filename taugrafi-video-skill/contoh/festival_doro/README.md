@@ -23,3 +23,4 @@ Gaya 11 **Jelajah Menyala** (Wonogiri) untuk **ajakan datang ke satu acara**, di
 - `tambal_awan.py`: awan di citra satelit terlihat seperti salju di puncak gunung begitu petanya miring. Ditambal dari citra zoom lain yang bersih di titik yang sama.
 - Garis rute digambar mesin menurut **jarak** dengan inOutSine; jangan mencoba menjadwalkannya lewat kerapatan titik.
 - Belum ada di repo: foto, citra peta, suara, dan rute OSRM (`data/rute_*.json`).
+- **Thumbnail:** `buat_thumbnail.py` (desain "Peta Berawan", diambil dari adegan penutup yang disukai user). `sampul.json` adalah versi lamanya.
