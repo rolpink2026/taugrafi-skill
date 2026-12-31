@@ -1,6 +1,6 @@
 # Contoh: Raja Durian Jawa Tengah + kalender panen 15 lokasi
 
-**Gaya 12, Jelajah Fakta, patokan terbaru untuk video satu provinsi.** Turunan `contoh/raja_durian_jabar/` (foto asli selayar penuh, lalu kartu yang fotonya bergerak). Fakta dan sumber: `taugrafi-skill/contoh/30-data-raja-durian-jateng.md`. Status: **FINAL suara Citra** terkirim 31 Des 2026: 134,2 detik, 4.025 frame, 13 adegan, −14,0 LUFS, puncak −1,5 dBFS (48 kalimat, sekali rekam).
+**Patokan resmi gaya 15, Jelajah Juara** (`references/resep-jelajah-juara.md`). Turunan `contoh/raja_durian_jabar/` (foto asli selayar penuh, lalu kartu yang fotonya bergerak). Fakta dan sumber: `taugrafi-skill/contoh/30-data-raja-durian-jateng.md`. Status: **FINAL suara Citra** terkirim 31 Des 2026: 134,2 detik, 4.025 frame, 13 adegan, −14,0 LUFS, puncak −1,5 dBFS (48 kalimat, sekali rekam).
 
 ## Komentar user yang membentuk video ini
 | Kata user | Yang dikerjakan |
@@ -10,9 +10,11 @@
 | (pembuka mahkota kabur) "Aneh, bagus punyaku yang disempurnakan" | **pakai kalimat contoh user, dirapikan**: "Tak kasih tau siapa juara durian Jateng? … Bukan! … Bukan juga! … Hampir sih, tapi belum! Nih, juaranya adalaaah …" |
 | "Gak perlu durian pakai jubah, cukup mahkota aja" | `durian_mahkota.py`; stiker `durian_raja.png` di koleksi ikut diganti |
 | "pinnya pulse … itu di proyek video Wonogiri", "Wonogiri itu bagus banget, sesuai saya banget" | cincin sonar gaya Wonogiri di titik yang baru didatangi (`gumpalan[].denyut`, ukuran dalam km) |
+| (denyut versi pertama) "jelek soalnya yang ini, saya minta persis timingnya ukurannya" | denyut diukur ulang dari Wonogiri, seluruh video dirender lagi dengan suara yang sama |
+| "yang ijo tua ijo muda, terus muter … gradasi aja yang kalem" | latar poster dan thumbnail `"sinar": "kalem"` |
 
 ## Pola tiap kampung (±8 detik)
-rute tiba → bidang kecil menyala + **cincin memancar dua kali (±1,8 detik)** → foto selayar penuh ±2 detik → kartu foto bergerak + kartu info → satu tulisan besar pas kata kuncinya. Beri jeda 0,62 detik sesudah kalimat nama kampung (`rakit_citra.py`), supaya cincinnya sempat terlihat.
+rute tiba → bidang kecil menyala + **satu cincin melebar pelan, persis Wonogiri (1,4 detik)** → foto selayar penuh ±2 detik → kartu foto bergerak + kartu info → satu tulisan besar pas kata kuncinya. Beri jeda 0,62 detik sesudah kalimat nama kampung (`rakit_citra.py`), supaya cincinnya sempat terlihat.
 
 ## Pembuka
 4 kandidat dengan peringkat asli; pin dan foto bulat jatuh pas nama disebut; peringkat muncul di foto saat "Bukan!" / "Hampir sih!"; "JUARANYA ADALAAAH…" ditahan ±1,4 detik, foto bulat hilang, peta mendekat ke juaranya.

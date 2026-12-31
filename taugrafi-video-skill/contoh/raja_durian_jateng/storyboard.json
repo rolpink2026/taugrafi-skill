@@ -14657,52 +14657,13 @@
   "model": []
  },
  "3d": {
-  "acuan": "jelajah_popup",
+  "acuan": "jelajah_juara",
   "cta_durasi": 3.4,
   "bangunan_pusat": [
    110.12,
    -7.2
   ],
-  "mendarat_t": 21.58,
-  "terjun_dari": 1.5,
-  "pembuka_jauh": 0.12,
-  "pin_min": 0.0145,
-  "pin_maks": 120,
-  "pin_skala": 0.7,
-  "riak_skala": 0.03,
-  "tilt_shift": 0,
-  "blur_gerak": 0.2,
-  "riak_lebar": 0.0022,
-  "rona_wilayah": 0.62,
-  "kabut_rapat": 0.00014,
-  "kilat_transisi": 0.3,
-  "pohon": false,
-  "bangunan": false,
-  "terang": 1.4,
-  "tirai": 1,
-  "tirai_jauh": true,
-  "redup": 1.05,
-  "huruf": "komik",
-  "kamera_min": 0.012,
-  "foto_hidup": true,
-  "subtitle_rapi": true,
-  "logo_akun": true,
-  "pin_sembunyi_dekat": 0,
-  "osm_zoom": 9,
-  "jalan_putih_alfa": 0.55,
-  "jenis_isi": "kalender",
-  "pembuka_tebakan": true,
-  "peningkatan": [
-   "pin_min",
-   "pin_maks",
-   "riak_skala",
-   "riak_lebar",
-   "kabut_rapat",
-   "pin_sembunyi_dekat",
-   "osm_zoom",
-   "kamera_min",
-   "jalan_putih_alfa"
-  ]
+  "mendarat_t": 21.58
  },
  "adegan": [
   {
@@ -14756,11 +14717,13 @@
      "y_kecil": 318,
      "skala_kecil": 0.47,
      "lencana": "PRODUKSI TERBANYAK SETAHUN",
+     "sinar": "kalem",
+     "sinar_alfa": 1,
      "sinar_warna": [
-      "#d9ffb0",
-      "#3fa34d",
-      "#0c3b1e",
-      "rgba(6,48,20,0.42)"
+      "#5fae7c",
+      "#3f8f63",
+      "#23694a",
+      "#124a35"
      ],
      "baris": [
       {
@@ -15139,11 +15102,13 @@
       "krem"
      ],
      "poster": {
+      "sinar": "kalem",
+      "sinar_alfa": 1,
       "sinar_warna": [
-       "#d9ffb0",
-       "#3fa34d",
-       "#0c3b1e",
-       "rgba(6,48,20,0.42)"
+       "#5fae7c",
+       "#3f8f63",
+       "#23694a",
+       "#124a35"
       ],
       "y": 960,
       "teks_y": -640,
@@ -15553,10 +15518,10 @@
       "pemicu": 1.5,
       "label": false,
       "denyut": {
-       "mulai": 1.35,
+       "mulai": 1.47,
        "sampai": 8.04,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -15569,7 +15534,7 @@
      "durasi": 1.0,
      "fs": "147",
      "x": 540,
-     "y": 585,
+     "y": 425,
      "warna": "kuning",
      "rot": -0.04
     },
@@ -15984,10 +15949,10 @@
       "pemicu": 0.5,
       "label": false,
       "denyut": {
-       "mulai": 0.75,
+       "mulai": 0.47,
        "sampai": 8.4,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -16301,10 +16266,10 @@
       "pemicu": 0.5,
       "label": false,
       "denyut": {
-       "mulai": 0.75,
+       "mulai": 0.47,
        "sampai": 7.84,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -16606,10 +16571,10 @@
       "pemicu": 0.5,
       "label": false,
       "denyut": {
-       "mulai": 0.75,
+       "mulai": 0.47,
        "sampai": 7.35,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -16622,7 +16587,7 @@
      "durasi": 1.5,
      "fs": "147",
      "x": 540,
-     "y": 585,
+     "y": 425,
      "warna": "kuning",
      "rot": -0.04
     },
@@ -16933,10 +16898,10 @@
       "pemicu": 0.5,
       "label": false,
       "denyut": {
-       "mulai": 0.75,
+       "mulai": 0.47,
        "sampai": 8.46,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -16949,7 +16914,7 @@
      "durasi": 1.11,
      "fs": "147",
      "x": 540,
-     "y": 585,
+     "y": 425,
      "warna": "kuning",
      "rot": -0.04
     },
@@ -17295,10 +17260,10 @@
       "pemicu": 0.5,
       "label": false,
       "denyut": {
-       "mulai": 0.75,
+       "mulai": 0.47,
        "sampai": 9.03,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -17600,10 +17565,10 @@
       "pemicu": 0.5,
       "label": false,
       "denyut": {
-       "mulai": 0.75,
+       "mulai": 0.47,
        "sampai": 7.5,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -17916,10 +17881,10 @@
       "pemicu": 0.63,
       "label": false,
       "denyut": {
-       "mulai": 0.88,
+       "mulai": 0.6,
        "sampai": 9.14,
-       "r_km": 14.5,
-       "bidang_km": 2.6
+       "r_km": 13.9,
+       "bidang_km": 2.45
       }
      }
     ]
@@ -17932,7 +17897,7 @@
      "durasi": 0.93,
      "fs": "147",
      "x": 540,
-     "y": 585,
+     "y": 425,
      "warna": "kuning",
      "rot": -0.04
     },
