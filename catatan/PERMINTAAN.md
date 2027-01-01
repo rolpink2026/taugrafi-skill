@@ -364,3 +364,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 
 - **[311]** Kurang mendekat sihh, kamera zoom innya gaknkelihatan mobil/motor jalan dan bangunannya gak kelihatan kek bangunan. Biar gak flatlah
 - **[312]** gak masukin ahh, terlalu deket dan ternyata jelek klo terlalu deket, itu brp meter/km ya posisi dekat pas menjelaskan sampai2 kelihatan kendaraannya itu?
+- **[313]** oke buatkan gambarnya dulu, nanti saya pilih
