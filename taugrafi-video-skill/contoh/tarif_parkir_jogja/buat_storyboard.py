@@ -97,7 +97,7 @@ def titik2(g, m=10):
     for a, b in zip(g, g[1:]):
         n = max(1, round(math.hypot((b[0] - a[0]) * 110300, (b[1] - a[1]) * 110574) / m))
         for i in range(n): yield [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]
-HINDAR = (455, 930, 625, 1235)      # pin dan labelnya
+HINDAR = [(486, 985, 594, 1235)]      # pin; labelnya ditambah per kawasan di papan_jalan()
 def papan_susun(daftar, akhir, pin=True, atas=642, bawah=1180, fs=34, T=(42, 70, 110, 150, 190), lama=99, longgar=False):
     """daftar: [(nama di JL, teks, detik muncul)] -> papan di titik jalan yang tidak tertutup foto, kartu, pin, tiang, atau papan lain selama kameranya bergerak"""
     isi, pakai = [], []; tabrak = lambda a, b, m=8: a[0] - m < b[2] and b[0] - m < a[2] and a[1] - m < b[3] and b[1] - m < a[3]
@@ -112,7 +112,7 @@ def papan_susun(daftar, akhir, pin=True, atas=642, bawah=1180, fs=34, T=(42, 70,
                 if abs(dx) > w * .46: continue
                 for tg in T:
                     R = {n: (s[0] + dx - w / 2, s[1] - tg - h, s[0] + dx + w / 2, s[1] - tg) for n, s in S.items()}; TI = {n: (s[0] - 6, s[1] - tg, s[0] + 6, s[1]) for n, s in S.items()}
-                    if any(r[1] < atas for r in R.values()) or (pin and any(tabrak(r, HINDAR, 0) for r in [*R.values(), *([] if longgar and nama == daftar[-1][0] else TI.values())])): continue
+                    if any(r[1] < atas for r in R.values()) or (pin and any(tabrak(r, q, 4) for q in HINDAR for r in [*R.values(), *([] if longgar and nama == daftar[-1][0] else TI.values())])): continue
                     if any(tabrak(R[n], R2[n]) or tabrak(TI[n], R2[n], 2) or tabrak(R[n], T2[n], 2) for R2, T2 in pakai for n in R if n in R2): continue
                     m = S[hidup[len(hidup) // 2]]; r = R[hidup[len(hidup) // 2]]; jauh = min([math.hypot(r[0] - R2[n][0], (r[1] - R2[n][1]) * 1.4) for R2, _ in pakai for n in R if n in R2] or [300])
                     nilai = -abs(m[0] - 540) * .25 - abs(m[1] - 940) * .5 - abs(dx) * .6 - tg * .3 + min(300, jauh) * .7
@@ -160,7 +160,7 @@ ISI = {
  'titiknol': ('a_titiknol', 'JALAN MATARAM', 'DWI AGUS / DETIKJOGJA', 'Kawasan Titik Nol', [('Bhayangkara', 'BHAYANGKARA', 'bhayangkara'), ('KH Ahmad Dahlan', 'AHMAD DAHLAN', 'ahmad')]),
  'mandala': ('a_mandala', 'STADION MANDALA KRIDA', 'SERLY PUTRI JUMBADI / DETIKJOGJA', 'Kawasan Mandala Krida', [('Kenari', 'KENARI', 'kenari'), ('Cendana', 'CENDANA', 'cendana')]),
  'beteng': ('a_beteng', 'POJOK BETENG KERATON', 'KEBUDAYAAN.JOGJAKOTA.GO.ID / KOMPAS.COM', 'Kawasan Pojok Beteng', [('Kolonel Sugiyono', 'SUGIYONO', 'kolonel'), ('Parangtritis', 'PARANGTRITIS', 'parangtritis'), ('Brigjen Katamso', 'KATAMSO', 'brigjen')])}
-SUDUT = {'tugu': 300, 'kotabaru': 338, 'titiknol': 292, 'mandala': 130, 'beteng': 176}; SUDUT.update(json.loads(os.environ.get('COBA', '{}'))); LAMA = {'kotabaru': 2.1, 'titiknol': 3.5, 'mandala': 3.8, 'beteng': 4.1}
+SUDUT = {'tugu': 300, 'kotabaru': 338, 'titiknol': 292, 'mandala': 130, 'beteng': 222}; ORBIT = {'beteng': 72}; LM = {'beteng': 1.8}; COBA_ = json.loads(os.environ.get('COBA', '{}')); SUDUT.update(COBA_.get('s', {})); ORBIT.update(COBA_.get('o', {})); LM.update(COBA_.get('l', {})); LAMA = {'kotabaru': 2.1, 'titiknol': 3.5, 'mandala': 3.8, 'beteng': 4.1}
 LEWAT = {'kotabaru': [('Jendral Sudirman', 'JEND. SUDIRMAN', .42)], 'titiknol': [('Mataram', 'MATARAM', .60)], 'mandala': [('Sultan Agung', 'SULTAN AGUNG', .36), ('Kusumanegara', 'KUSUMANEGARA', .80)], 'beteng': [('Tamansiswa', 'TAMANSISWA', .70)]}
 for n, k in enumerate(U):
     f, jd, kr, nama, daftar = ISI[k]; T = l(k); akhir = ujung(k, -.8); print(k); LW = []
@@ -168,7 +168,7 @@ for n, k in enumerate(U):
     else:
         a = U[n - 1]; R = json.load(open(f'data/rute_{a}_{k}.json'))['routes'][0]['geometry']['coordinates']; R = [XY(a)] + R[1:-1] + [XY(k)]; P = panjang(R); t0 = ujung(a, -.8); tiba = t0 + LAMA[k]; A0 = ARAH['v']; A1 = rumpang(A0, SUDUT[k] - 11); puncak = max(1.25, P * .5)
         susur(R, [(t0, 0), (tiba, P)], [(t0, DK * 1.1, MP, A0, OP), (t0 + (tiba - t0) * .5, puncak, 50, (A0 + A1) / 2, .03), (tiba, DK, MP, A1, OP)], halus_km=min(1.0, P * .22), n=400); RUTE[-1].update(lebar=9, hilang=round(LAMA[k] + .5, 2))
-    putar(akhir, XY(k), 22, d=DK * 1.1, m=MP); q = tiba - tt(k); g = max(q + 1.1, tk(k, daftar[0][2], 2.6) - .75)
+    putar(akhir, XY(k), ORBIT.get(k, 22), d=DK * 1.1, m=MP); q = tiba - tt(k); g = max(q + 1.1, tk(k, daftar[0][2], 2.6) - .75)
     nyalakan(k, max(t0 + .2, tiba - 1.3), .9, lama=.7, lebar=11, terang=4.6, dari=XY(k), hilang=2.0); nyalakan(k, tiba + .1, .3, lama=.5, lebar=4, terang=3.0, dari=XY(k), hilang=round(akhir - tiba + .9, 2), halo=False)      # menyapu terang, lalu tinggal garis tipis supaya mobil dan motornya kelihatan
     KAMDI.clear()
     for nm, tx, u in LEWAT.get(k, []):      # jalan yang dilewati: cari detik terdekat saat papannya muat di layar
@@ -178,7 +178,8 @@ for n, k in enumerate(U):
             if c_ and 150 < c_[0]['x_'] < 930: calon.append((c_[0]['nilai_'] - abs(du) * 400, c_))
         if calon: LW += max(calon, key=lambda z: z[0])[1]; print('  lewat', tx, 'detik %.1f' % LW[-1]['t_'], 'x', round(LW[-1]['x_']))
         else: print('  papan lewat tidak muat:', nm)
-    PP = papan_jalan([(nm, tx, tt(k, tk(k, kw, 3)) - .12) for nm, tx, kw in daftar], akhir + .05, lama=2.4 if k == 'beteng' else 99)
+    w_ = len(PIN(k)) * 19.5 + 52; HINDAR[1:] = [(540 - w_ / 2, 925, 540 + w_ / 2, 988)]
+    PP = papan_jalan([(nm, tx, tt(k, tk(k, kw, 3)) - .12) for nm, tx, kw in daftar], akhir + .05, lama=LM.get(k, 99))
     for nm, _, kw in daftar:      # jalan yang sedang disebut menyala lagi sebentar
         for gr in CARI[nm]['garis'][:4]: garis_('x', gr, tt(k, tk(k, kw, 3)) - .15, .45, warna='#fff3b0', lebar=9, kepala=False, langkah=9, hilang=.9, tembus=True); RUTE[-1]['terang'] = 2.6
     s(k).update(judul=None, pil=[], peta=peta(XY(k), 15, G(PIN(k), q - .3, denyut=DN(DK, q - .33, T - .75))),
@@ -206,7 +207,7 @@ k = 'penutup'; w1, w2, w3, w4 = tk(k, 'wajar,', .9), tk(k, 'kemahalan,', 1.5), t
 ke(MAL, PUSAT, ujung('tips', -.8), tt(k, 1.0), DK * 1.12, 11, MP, 54, rumpang(ARAH['v'], 30), OP, .0); kunci(ujung(k, EKOR), PUSAT, 9.5, 54, ARAH['v'] + 16, 'inOutSine', off=.0)
 s(k).update(judul='KAMU TIM MANA?', judul_pemicu=.1, judul_y=300, pil=[], peta=peta(TENGAH, 11, *[G(PIN(x), .1 + .05 * i, label=False) for i, x in enumerate(U)]),
   popup=[dict(jenis='kipas', pemicu=.15, durasi=round(T - .2, 2), y=930, catatan='FOTO: SERLY PUTRI JUMBADI · M BAGUS IBRAHIM / DETIKCOM', isi=[dict(gambar='foto/k_wajar.jpg', judul='TIM WAJAR', sub='demi parkir yang tertib', warna='biru', fokus=[.5, .5], pemicu=round(w1 - .25, 2), cap='OKE!'), dict(gambar='foto/k_mahal.jpg', judul='TIM KEMAHALAN', sub='dompet langsung tipis', warna='merah', fokus=[.5, .5], pemicu=round(w2 - .25, 2), cap='WADUH!'), dict(gambar='foto/k_jalan.jpg', judul='TIM JALAN KAKI', sub='gratis, sehat pula', warna='hijau', fokus=[.5, .5], pemicu=round(w3 - .25, 2), cap='GAS!')])]
-   + [dict(jenis='gelembung', gambar=f'foto/{ISI[x][0]}.jpg', penanda=PIN(x), pemicu=round(T + .2 + .1 * i, 2), durasi=round(EKOR - .3 - .1 * i, 2), dx=dx, dy=dy, r=84, warna=TITIK[x][2], nama=PIN(x)) for i, (x, dx, dy) in enumerate((('tugu', -60, -300), ('kotabaru', 90, -320), ('titiknol', -110, 500), ('mandala', 60, -300), ('beteng', 80, 440)))]
+   + [dict(jenis='gelembung', gambar=f'foto/{ISI[x][0]}.jpg', penanda=PIN(x), pemicu=round(T + .2 + .1 * i, 2), durasi=round(EKOR - .3 - .1 * i, 2), dx=dx, dy=dy, r=84, warna=TITIK[x][2], nama=PIN(x), y_maks=1320 if dy > 0 else None) for i, (x, dx, dy) in enumerate((('tugu', -60, -300), ('kotabaru', 90, -320), ('titiknol', -110, 620), ('mandala', 60, -300), ('beteng', 80, 560)))]
    + [dict(jenis='poster', pemicu=round(T + EKOR - .3, 2), durasi=.35, kecil=99, sinar=False, y=960, baris=[], gambar_isi=[])])      # poster kosong: kotak koordinat dan kompas tidak tampil
 for q in KAM:
     a = max(i for i in range(len(L)) if T0[i] <= q['t'] + 1e-6 or i == 0); t_ = q.pop('t'); S[a].setdefault('kamera3d', []).append(dict(pemicu=round(t_ - T0[a], 3), **q))

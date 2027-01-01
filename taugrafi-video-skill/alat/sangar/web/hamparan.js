@@ -155,6 +155,7 @@ export class Hamparan {
     this.awanPembuka(t);
     if (F.superhero != null) this.garisKecepatan(t, F.superhero);
     this.hud(t, F);
+    this.popup.papan(g, t, F);
     this.labelPeta(t, F);
     this.labelWilayah(t, F);
     this.popup.bawah(g, t, F);

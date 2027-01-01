@@ -1,6 +1,6 @@
 # Tarif parkir baru Kota Jogja (1 Januari 2027)
 
-Bukti bahwa kota 3D bisa dipakai dari jarak **600 meter** (pilihan user 1-1-2027: "pakai yang 600 meter saja … buktikan kamu bisa"). Gaya 16 "Jelajah Hajatan" + kota 3D + jalan menyala + papan nama jalan. **Menunggu penilaian user.**
+Bukti bahwa kota 3D bisa dipakai dari jarak **600 meter** (pilihan user 1-1-2027: "pakai yang 600 meter saja … buktikan kamu bisa"). Gaya 16 "Jelajah Hajatan" + kota 3D + jalan menyala + papan nama jalan. **Draf disetujui user 1-1-2027, final suara Citra** (`rakit_citra.py` 1.09).
 
 - Bahan utama: tulisan user (daftar jalan kawasan II dan III). Sama persis dengan detikJogja 31-12-2026 yang mengutip Dishub: 18 + 10 + 29 + 12 + 4 + 33 = **106 jalan**. Sumber tiap angka ada di `fakta.json`.
 - Tambahan riset: Malioboro dan sekitarnya (kawasan I) tetap tarif progresif; tidak diberi karcis = berhak tidak bayar (Kabid Perparkiran Dishub, detikJogja 5-12-2023).

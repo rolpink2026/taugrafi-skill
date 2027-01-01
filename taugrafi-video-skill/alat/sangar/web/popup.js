@@ -78,10 +78,10 @@ export class Popup {
   }
   bernama(nama, t) { return this.L.some(p => p.jenis === 'gelembung' && p.nama && p.penanda === nama && t >= p.t && t < p.t + (p.durasi ?? (p.a.t1 - p.t))); }   // nama sudah tertulis di bawah fotonya
   pin(F, nama) { const P = nama && F.pins.find(q => q.nama === nama); if (!P || !P.head) return null; const q = F.proj(P.head); return q.on ? q : null; }
+  papan(g, t, F) { for (const p of this.L) if (p.jenis === 'papan') papan(g, t, F, p); }      // papan nama jalan di peta (opsional), digambar sebelum label pin supaya tiangnya di belakang label
   bawah(g, t, F) {
     let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25, bukti: 0.35 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
     if (gl > 0) { g.save(); g.globalAlpha = gl; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.restore(); }   // peta digelapkan, judul & pil tetap terang
-    for (const p of this.L) if (p.jenis === 'papan') papan(g, t, F, p);      // papan nama jalan di peta (opsional)
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'susun') this.susun(g, t, F, p); for (const p of this.L) if (p.jenis === 'belah') { this.belah(g, t, p, F); if (p.cincin) this.cincin(g, t, p, F); }
     for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
   }
@@ -207,7 +207,7 @@ export class Popup {
   gelembung(g, t, F, p) {
     const img = this.img[p.gambar], t1 = p.t + (p.durasi ?? (p.a.t1 - p.t)); if (!img || t < p.t || t > t1 + 0.3) return;
     const q = this.pin(F, p.penanda); if (!q) return; const lt = t - p.t, s = Math.min(1.25, spring(lt, 2.1, 0.42)) * (1 - E.inCubic(clamp((t - t1) / 0.3))); if (s <= 0.01) return;
-    const r = (p.r ?? 92) * s, x = clamp(q.x + (p.dx ?? 0), r + 26, W - r - 26), y = clamp(q.y + (p.dy ?? -190), 330, 1180) + 7 * Math.sin(t * 2.4 + q.x), col = warna(p.warna || 'emas');
+    const r = (p.r ?? 92) * s, x = clamp(q.x + (p.dx ?? 0), r + 26, W - r - 26), y = clamp(q.y + (p.dy ?? -190), 330, p.y_maks ?? 1180) + 7 * Math.sin(t * 2.4 + q.x), col = warna(p.warna || 'emas');
     g.save(); g.strokeStyle = '#fff'; g.lineWidth = 7; g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 10; g.beginPath(); g.moveTo(x, y + r * 0.8); g.lineTo(q.x, q.y); g.stroke();
     g.shadowBlur = 28; g.shadowOffsetY = 10; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r + 9, 0, 7); g.fill(); g.shadowColor = 'transparent';
     g.lineWidth = 6; g.strokeStyle = col; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.stroke(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); penuh(g, img, x - r, y - r, 2 * r, 2 * r, 1.08 + 0.05 * Math.sin(t * 0.9), p.fokus); g.restore();

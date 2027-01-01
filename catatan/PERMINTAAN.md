@@ -367,3 +367,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[313]** oke buatkan gambarnya dulu, nanti saya pilih
 - **[314]** pakai yang 600 meter saja, dan buat buktinya lewat referensi ini saja. buktikan kamu bisa ya dan berhasil: [tulisan tarif parkir baru Kota Jogja, Perda 2/2026, motor Rp2.000 dan mobil Rp5.000, daftar jalan kawasan II dan III, sumber detikJogja/Dishub; isinya disimpan di `taugrafi-video-skill/contoh/tarif_parkir_jogja/daftar_jalan.py`]
 - **[315]** oke lanjut, kirim videonya kalau sudah jadi
+- **[316]** oke gas VO final pakai Citra. Dan yaa hapus aja itu [berkas kerja lama 14 Toko Durian Premium; video final, suara, foto, dan skripnya disimpan]
