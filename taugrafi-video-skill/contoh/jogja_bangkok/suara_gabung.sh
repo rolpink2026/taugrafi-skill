@@ -13,6 +13,6 @@ for a in D['adegan']:
 json.dump(D,open('proyek_ta.json','w'))
 P
 python3 $M/tanda_air.py --saring --proyek proyek_ta.json > ta.txt; wc -c ta.txt
-ffmpeg -v error -y -i utama.mp4 -i audio3d.wav -map 0:v -map 1:a -vf "$(cat ta.txt)" -c:v libx264 -preset fast -crf 20 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart draf2.mp4 && echo jadi
-ffprobe -v error -show_entries stream=codec_name,width,height,duration,nb_frames -of csv=p=0 draf2.mp4; ls -la draf2.mp4
-ffmpeg -hide_banner -i draf2.mp4 -vf blackdetect=d=0.08:pix_th=0.06,freezedetect=n=-60dB:d=0.5 -af ebur128=peak=true -f null - 2>&1 | grep -v Parsed | grep -E "black_start|freeze_start|  I: |Peak:"
+ffmpeg -v error -y -i utama.mp4 -i audio3d.wav -map 0:v -map 1:a -vf "$(cat ta.txt)" -c:v libx264 -preset fast -crf 20 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart final.mp4 && echo jadi
+ffprobe -v error -show_entries stream=codec_name,width,height,duration,nb_frames -of csv=p=0 final.mp4; ls -la final.mp4
+ffmpeg -hide_banner -i final.mp4 -vf blackdetect=d=0.08:pix_th=0.06,freezedetect=n=-60dB:d=0.5 -af ebur128=peak=true -f null - 2>&1 | grep -v Parsed | grep -E "black_start|freeze_start|  I: |Peak:"

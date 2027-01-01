@@ -11,7 +11,8 @@ Rujukan: reel Instagram `Df6yiSQMkZP` (kiriman user 1-1-2027: "amati tiru modifi
 | total "2 jutaan" | ±Rp2.260.000 | jumlah 11 baris di `gambar.py` |
 
 Sambungan yang masih terkejar di hari yang sama: EG9550 JB Sentral 05.30 tiba KL Sentral 10.10, EP9226 KL Sentral 11.05 tiba Padang Besar 16.28, kereta 46 berangkat 18.00 waktu Malaysia.
-Belum pasti: kursi ekonomi sampai Bangkok ±Rp200.000 (angka reel, cocok dengan tarif dasar kelas 3 155 baht + biaya kereta ekspres 190 baht), tetapi beberapa panduan menulis gerbong kelas 3 hanya sampai Hat Yai. Kasur kelas 2: 848 baht.
+Kursi ekonomi sampai Bangkok ±Rp200.000: kelas 3 Hat Yai ke Bangkok 338 baht (train36.com, thaitrainticket.com) + Padang Besar ke Hat Yai 50 baht = 388 baht, ±Rp210.000; gerbong kelas 3 dari Padang Besar dilepas di Hat Yai, jadi ganti gerbong di sana. Kasur kelas 2: 848 baht.
+**Suara final Citra** (`rakit_citra.py` 1.09): "2027" di kecepatan biasa terdengar seperti "2007"; kalimat itu direkam ulang dengan kecepatan 1,0 dan koma sebelum tahunnya.
 
 ## Versi 1 ditolak, versi 2 sedang dinilai
 - **Versi 1** (`versi1/`): kendaraan 3D + argo + kartu video kecil. "Gak enak banget animasi visualnya" [320].

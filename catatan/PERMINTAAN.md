@@ -374,3 +374,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[320]** Gak enak banget animasi visualnya sih, cek aja tanya agentmu [draf 1 Jogja ke Bangkok]
 - **[321]** Mayanlah
 - **[322]** Mayanlah walau pas nampilin video bagian bawah kok hitam, blur yang belakangnya map aja mungkin
+- **[323]** Sekalian VOnya juga saja khan?
