@@ -80,7 +80,7 @@ if (has('cek-gpu')) {
 async function buka(tag) {
   const browser = await luncur();
   const page = await browser.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 1 });
-  page.on('console', m => { const s = m.text(); if (s.startsWith('[sangar]')) console.log(`${tag} ${s}`); });
+  page.on('console', m => { const s = m.text(); if (s.startsWith('[sangar]')) console.log(`${tag} ${s}`); else if (/Shader Error/.test(s)) console.log(`${tag} ERROR shader: ${s.replace(/\s+/g, ' ').slice(0, 700)}`); });
   page.on('pageerror', e => console.log(`${tag} ERROR ${e.message}`));
   await page.goto(URL0);
   await page.waitForFunction(() => window.SIAP === true || window.GAGAL, null, { timeout: 300000, polling: 250 });

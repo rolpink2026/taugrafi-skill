@@ -13,6 +13,7 @@ import { Kartu } from './kartu.js';
 import { Kamera } from './kamera.js';
 import { Hamparan } from './hamparan.js';
 import { Bangunan } from './bangunan.js';
+import { KotaDekat } from './kotadekat.js';
 import { Pohon } from './pohon.js';
 import { motionBlurPass, tiltShiftPass, gradePass } from './efek.js';
 import { sinarPass } from './nyata.js';
@@ -47,6 +48,7 @@ async function mulai() {
   scene.add(new THREE.HemisphereLight(0xdfeaff, 0x40402c, 1.3));
   const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(30, 60, 20); scene.add(sun);
   const bangunan = new Bangunan(D, BASE, peta); await bangunan.load(scene);
+  const kotaD = D.peta.kota && !D.peta.bumi ? new KotaDekat(D, BASE, peta, scene) : null; if (kotaD) peta.siap = cam => kotaD.siap(cam);      // kota 3D di dekat titik (opsional)
   const pohon = new Pohon(D, peta); pohon.build(scene);
   const lap = new Lapisan(D, peta, scene), raksasa = D.peta.bumi ? new DurianRaksasa(D, peta, scene) : null;
   const kam = new Kamera(D, peta, lap);
@@ -54,7 +56,7 @@ async function mulai() {
   const ham = new Hamparan(D, BASE, peta); await ham.load();
 
   // ---------------------------------------------------------------- pasca-proses
-  const composer = new EffectComposer(renderer, D.peta.bumi && (G.halus_tepi ?? 4) ? new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: G.halus_tepi ?? 4 }) : undefined); composer.setPixelRatio(1); composer.setSize(W, H);
+  const composer = new EffectComposer(renderer, (D.peta.bumi || kotaD) && (G.halus_tepi ?? 4) ? new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: G.halus_tepi ?? 4 }) : undefined); composer.setPixelRatio(1); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, kam.cam));
   const mb = motionBlurPass(); composer.addPass(mb); mb.uniforms.uK.value *= G.blur_gerak ?? 1;   // 0 = tanpa blur gerak
   const tsH = tiltShiftPass([1, 0]), tsV = tiltShiftPass([0, 1]); composer.addPass(tsH); composer.addPass(tsV);
@@ -159,6 +161,7 @@ async function mulai() {
     const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 1.2);
     tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
     peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); raksasa?.tick(t, kam.cam, lap.pins); pohon.tick(S);
+    if (kotaD) kotaD.tick(t, ps, kam.cam);
     if (peta.nyata) { peta.nyata.tick(t, ps, kam.cam, lap); if (sinar) { sinar.uniforms.uT.value = t; sinar.uniforms.uK.value = peta.nyata.o.sinar; sinar.uniforms.uTembus.value = 0.45 * peta.nyata.tembus; } }
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
     const kinfo = kartu.tick(t, yaw);

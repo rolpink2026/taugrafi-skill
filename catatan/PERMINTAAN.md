@@ -359,3 +359,7 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[308]** 23:19 Klo pc cloud reset bisa hilang semua pekerjaanmu dong ya? Ada solusi? Termasuk apa saja yg sudah kamu kerjakan, catatannya, perintahnya, dll yang perlu disimpan
 - **[309]** 23:23 Nah hang penting juga itu malah bisa hilang, seharusnya rowayat permintaanku dan keputusan setiap .... itu di simpan di github yoo, kalau suara sih tinggal generate lagi khan... jadiin private aja biara aman klo kamu takut. Atau saya bisa set private belakangan jika pelru
 - **[310]** 23:27 Simpan catatannya taugrafi di folder khusus aja
+
+## 2027-01-01
+
+- **[311]** Kurang mendekat sihh, kamera zoom innya gaknkelihatan mobil/motor jalan dan bangunannya gak kelihatan kek bangunan. Biar gak flatlah

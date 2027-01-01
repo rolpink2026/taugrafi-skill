@@ -32,6 +32,15 @@ Tidak ada komentar warga? Langkah 4 memakai pertanyaan narator, dan **jangan men
 - Kotak koordinat dan kompas tidak tampil. Adegan terakhir harus punya popup `poster` (logo, atau poster kosong).
 - Poster besar menutup tempat subtitle: buang potongan subtitle pertama kalau menumpuk, lihat README contohnya.
 
+## Kota 3D di dekat titik (opsional)
+Permintaan user 1-1-2027 di tes sarapan Jogja: "kurang mendekat, mobil/motor jalan gak kelihatan, bangunannya gak kelihatan kayak bangunan". **Belum menjadi bagian tetap gaya 16**; pakai kalau diminta atau lokasinya di kota.
+
+1. `"3d": {"kota_dekat": [{"nama", "lon", "lat"}, ...]}`, lalu `siapkan3d.py` → `siapkan_kota.py <proyek>` (±2 menit untuk 5 titik) → `siapkan3d.py` lagi.
+2. Hasilnya: bangunan bertinggi asli beratap citra satelit, pohon, bayangan, mobil, dan motor (jaket hijau ojol ikut). Muncul larut saat kamera turun di bawah ±4,6 km, dan denyut pin ikut merambat ke tembok.
+3. Kamera: jarak 0,23–0,26 km, miring 60°, `off` 0,128. **Arahkan menyusuri jalan besar terdekat** supaya kendaraannya kelihatan, dan jangan ada gedung tinggi di antara kamera dan pin (lihat dari sisi seberangnya).
+4. Terbang antartitik yang dekat: puncaknya setengah jarak rute, supaya kotanya tetap kelihatan.
+5. Pakai `"kota_opsi": {"besar": 1.6, "mobil": 1, "motor": 1}` untuk ukuran dan ramainya kendaraan; `tinggi_bangunan` 1,15.
+
 ## Waktu
 Render ±1 jam 50 menit untuk video 2 menit (gaya lain ±45 menit). Kabari user dari awal, terutama kalau tanggal acaranya dekat.
 

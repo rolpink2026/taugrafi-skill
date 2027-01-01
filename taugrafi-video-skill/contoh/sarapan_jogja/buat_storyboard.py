@@ -23,7 +23,7 @@ TENGAH = (110.402, -7.785)
 R_ = lambda a, b: json.load(open(f'data/rute_{a}_{b}.json'))['routes'][0]['geometry']['coordinates']
 S = [dict(vo=vo, wav=f'vo/{i}_{k}.wav', kartu=None, radar=False) for i, (k, vo) in enumerate(VO)]; L = [dur(i, k) + JEDA for i, (k, _) in enumerate(VO)]
 T0 = [JEDA]; [T0.append(T0[-1] + x) for x in L[:-1]]; s = lambda k: S[NO[k]]; l = lambda k: L[NO[k]]; foto = lambda n: 'foto/' + n
-KAM = []; DP, MP, OP = 2.2, 54, .095; ARAH = {'v': 0}
+KAM = []; DP, MP, OP = 2.2, 60, .128; ARAH = {'v': 0}
 def kunci(t, p, d, m, a, ease='lin', off=0., **k): KAM.append(dict(t=round(t, 3), lon=round(p[0], 6), lat=round(p[1], 6), jarak_km=round(d, 3), miring=round(m, 2), arah=round(a, 2), off=round(off, 3), ease=ease, **k)); ARAH['v'] = a
 def rumpang(a, b): return a + ((b - a + 180) % 360 - 180)   # arah b lewat putaran terpendek dari a
 def bidik(p, q): return math.degrees(math.atan2((q[0] - p[0]) * math.cos(math.radians(p[1])), q[1] - p[1]))
@@ -82,7 +82,7 @@ def ke(p, q, t0, t1, d0, d1, m0, m1, a1, off0, off1):
     for i in range(n + 1): w = i / n; h = hl(w); j = hl(w / .6) if d1 < d0 / 3 else hl((w - .4) / .6) if d1 > d0 * 3 else h; kunci(t0 + (t1 - t0) * w, [lem(p[0], q[0], j), lem(p[1], q[1], j)], math.exp(lem(math.log(d0), math.log(d1), h)), lem(m0, m1, h), lem(a0, a1, h), off=lem(off0, off1, h))
 
 TITIK = {'satinem': ('LUPIS', [110.36335, -7.78306], 'merah'), 'lindu': ('GUDEG', [110.36420, -7.79168], 'oranye'), 'ngasem': ('PASAR', [110.36025, -7.80796], 'hijau'), 'sgpc': ('PECEL', [110.38492, -7.76670], 'biru'), 'katro': ('SOTO', [110.44696, -7.76094], 'ungu')}
-U = list(TITIK); PIN = lambda k: TITIK[k][0]; XY = lambda k: TITIK[k][1]; DK = 2.2; EKOR = 3.5
+U = list(TITIK); PIN = lambda k: TITIK[k][0]; XY = lambda k: TITIK[k][1]; DK = .23; EKOR = 3.5
 PUSAT = (110.392, -7.782)
 # ================ 1. pembuka: poster, "05.30" jleb, lima pin jatuh beruntun menghadap Merapi
 w1, w2 = tk('ikhtisar', 'pojokan', 1.4), tk('ikhtisar', 'sudah', 2.4); T = l('ikhtisar')
@@ -104,17 +104,17 @@ ISI = {
  'ngasem': ('a_ngasem', 'GERBANG PASAR NGASEM', 'ADJI G RINEPTA / DETIKJOGJA', 'Pasar Ngasem', 'Jl. Polowijan, dekat Taman Sari', [('jam', '05.00–14.00'), ('uang', '3 tusuk Rp10.000 (2026)')], ('SATE KOYOR!', 'cobain', 'kuning')),
  'sgpc': ('a_sgpc', 'WARUNGNYA DI JALAN AGRO', 'AGUNG P / MOJOK.CO', 'SGPC Bu Wiryo', 'Jl. Agro, dekat UGM', [('jam', '06.30–20.00'), ('cek', 'Sego pecel')], ('SEJAK|1959', 'sejak', 'krem|kuning')),
  'katro': ('a_katro', 'SEPORSI SAOTO MBAH KATRO', 'BRIGITTA ADELIA / MOJOK.CO', 'Saoto Bathok Mbah Katro', 'Dekat Candi Sambisari, Kalasan', [('jam', '06.00–16.00'), ('uang', 'Rp7.000–9.000 (2026)')], ('MANGKOKNYA|BATOK KELAPA', 'mangkok', 'krem|kuning'))}
-SUDUT = {'satinem': 24, 'lindu': 52, 'ngasem': 20, 'sgpc': -14, 'katro': 22}; LAMA = {'lindu': 1.7, 'ngasem': 1.8, 'sgpc': 2.6, 'katro': 2.7}
+SUDUT = {'satinem': 128, 'lindu': 130, 'ngasem': 100, 'sgpc': 112, 'katro': 12}; LAMA = {'lindu': 1.7, 'ngasem': 1.8, 'sgpc': 2.6, 'katro': 2.7}
 for n, k in enumerate(U):
     f, jd, kr, nama, lokasi, baris, (cap, kw, wc) = ISI[k]; T = l(k); akhir = ujung(k, -.8)
-    if n == 0: tiba = tt(k, .75); ke(PUSAT, XY(k), ujung('hook', -.75), tiba, 17, DK, 55, MP, SUDUT[k] - 8, -.02, OP)
+    if n == 0: tiba = tt(k, .75); ke(PUSAT, XY(k), ujung('hook', -.75), tiba, 17, DK, 55, MP, SUDUT[k] - 11, -.02, OP)
     else:
-        a = U[n - 1]; R = R_(a, k); R = [XY(a)] + R[1:-1] + [XY(k)]; P = panjang(R); t0 = ujung(a, -.8); tiba = t0 + LAMA[k]; A0 = ARAH['v']; A1 = rumpang(A0, SUDUT[k] - 8); puncak = max(3.4, P * .78)
+        a = U[n - 1]; R = R_(a, k); R = [XY(a)] + R[1:-1] + [XY(k)]; P = panjang(R); t0 = ujung(a, -.8); tiba = t0 + LAMA[k]; A0 = ARAH['v']; A1 = rumpang(A0, SUDUT[k] - 11); puncak = max(.9, P * .5)
         susur(R, [(t0, 0), (tiba, P)], [(t0, DK, MP, A0, OP), (t0 + (tiba - t0) * .5, puncak, 47, (A0 + A1) / 2, .02), (tiba, DK, MP, A1, OP)], halus_km=min(1.2, P * .2), n=400)
-    putar(akhir, XY(k), 18); q = tiba - tt(k); w = max(q + 1.75, tk(k, kw, 4.0)); g = q + 1.5
+    putar(akhir, XY(k), 22, d=DK * 1.12, m=MP); q = tiba - tt(k); g = q + 1.95; w = max(g + .25, tk(k, kw, 4.0))
     s(k).update(judul=None, pil=[], peta=peta(XY(k), 15, G(PIN(k), q - .3, denyut=DN(DK, q - .33, T - .75))),
       popup=[stiker(nama.upper().replace(' MBAH', '|MBAH').replace(' BU ', '|BU ').replace('PASAR ', 'PASAR|'), max(.1, q - .55), g - max(.1, q - .55) - .22, x=540, y=430, fs='50|70', warna='krem|kuning', rot=-.03),
-        susun(g, T - .85, kf(f, g, jd, kr, w=900, h=460, y=395, warna=TITIK[k][2])), stiker(cap, w, T - w - .95, x=540, y=772, fs='32|47' if '|' in cap else 56, warna=wc, rot=.02)],
+        susun(g, T - .85, kf(f, g, jd, kr, w=900, h=460, y=395, warna=TITIK[k][2])), stiker(cap, w, T - w - (.3 if k == 'satinem' else .95), x=540, y=724, fs='32|47' if '|' in cap else 56, warna=wc, rot=.02)],
       info=[kartu(g + .15, T - .85, n + 1, TITIK[k][2], nama, lokasi, baris, y=1262)])
 # ================ 3. penutup: naik, lima pin sekaligus, kamu tim mana
 w1, w2, w3, w4 = tk('penutup', 'manis,', .7), tk('penutup', 'gudeg,', 1.5), tk('penutup', 'kuah?', 2.6), tk('penutup', 'simpan', 3.1); T = l('penutup')
@@ -137,5 +137,5 @@ SB = dict(judul_video='5 Titik Sarapan Jogja', kredit='Citra: Esri · Peta: © O
   kata_kunci=['setengah', 'enam', 'antre', 'bensin', 'sarapan', 'lima', 'Lupis', 'Mbah', 'Satinem', 'Bumijo', 'sepuluh', 'ribuan', 'Senin', 'Gudeg', 'Lindu', 'Sosrowijayan', 'Malioboro', 'dua', 'puluh', 'Pasar', 'Ngasem', 'koyornya', 'SGPC', 'Wiryo', 'UGM', 'pecel', 'sembilan', 'tujuh', 'Saoto', 'Bathok', 'Katro', 'Sambisari', 'batok', 'manis', 'gudeg', 'kuah', 'Simpan'],
   jeda_antar_adegan=JEDA, ekor=EKOR, peta=dict(mosaic=['mosaic_esri_z8.jpg', 'mosaic_esri_z11.jpg'], rinci=['rinci/luas.jpg', 'rinci/kota.jpg', 'rinci/lindu.jpg', 'rinci/ngasem.jpg', 'rinci/sgpc.jpg', 'rinci/katro.jpg'], jalan_putih=True, jalan_luas=dict(dekat=11, jauh=7, jarak=400), area=AREA, wilayah='data/kab.json', kamera=dict(lon=TENGAH[0], lat=TENGAH[1], zoom=11),
     penanda={n: dict(lonlat=p, warna=w, gumpal=.008) for n, p, w in TITIK.values()}, rute=RUTE, model=[]),
-  **{'3d': dict(acuan='jelajah_hajatan', cta_durasi=round(EKOR - .1, 2), bangunan_pusat=XY('ngasem'), mendarat_t=1.8)}, adegan=S)
+  **{'3d': dict(acuan='jelajah_hajatan', cta_durasi=round(EKOR - .1, 2), bangunan_pusat=XY('ngasem'), mendarat_t=1.8, kota_dekat=[dict(nama=k, lon=XY(k)[0], lat=XY(k)[1]) for k in U])}, adegan=S)
 json.dump(SB, open('storyboard.json', 'w'), ensure_ascii=False, indent=1); print('adegan', len(S), 'durasi %.1f' % (T0[-1] + l('penutup') + EKOR))

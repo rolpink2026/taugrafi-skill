@@ -447,7 +447,7 @@ if len(SB.get("kredit", "")) > 109:   # satu baris 19 px: lewat ~109 huruf ujung
 out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("judul_video", ""),
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
-           peta=dict(dekat=near, jauh=far if far is not near else None, **({"bumi": {**json.load(open(P("bumi.json"))), **pk["bumi"]}} if BUMI else {}), **({"rinci": rinci} if rinci else {}), **({"area": area} if area else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
+           peta=dict(dekat=near, jauh=far if far is not near else None, **({"bumi": {**json.load(open(P("bumi.json"))), **pk["bumi"]}} if BUMI else {}), **({"rinci": rinci} if rinci else {}), **({"area": area} if area else {}), **({"kota": [{k: v for k, v in q.items() if k != "pusat"} for q in json.load(open(P("kota.json"))) if q["pusat"] == [clon, clat]]} if cfg3.get("kota_dekat") and os.path.exists(P("kota.json")) else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
                      penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)
