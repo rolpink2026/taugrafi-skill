@@ -39,13 +39,14 @@ Turunan Jelajah Popup (popup foto, kartu info, rute kuning), tetapi petanya bumi
 - **Tiga tempat satu kota**: mendarat di satu tempat, lalu naik sampai ketiga pin tampak di atas papan daftar; judul adegan mundur saat papan muncul.
 - **Kartu kaca** masuk dari samping, `cepat` 1,8 supaya jam dan rating sempat terbaca (kartu tampil ≥ 1,8 detik).
 
-## Perjalanan naik kendaraan (opsional, 1-1-2027, draf menunggu penilaian user)
+## Perjalanan naik kendaraan (opsional, 1-1-2027, versi 2 menunggu penilaian user)
 
-Contoh: `contoh/jogja_bangkok`. Untuk rute panjang lintas kota atau negara:
-- `peta.kendaraan`: kereta bergerbong, kapal, feri, atau bus 3D berjalan di ujung garis, ikut menikung, lengkap dengan klakson dan bunyi rel.
-- popup `argo`: total ongkos di atas layar, bertambah tiap naik kendaraan.
-- `rute[].lengkung: true` wajib untuk garis ratusan kilometer, kalau tidak garisnya melayang dari bumi yang melengkung.
-- Lihat seluruh rute dari ±4.300 km, miring 34: lengkung bumi dan langit gelapnya kelihatan. `awan_bumi` 0,42 supaya awannya tidak tampak berulang.
+Contoh: `contoh/jogja_bangkok`. Versi 1 (kereta, kapal, dan bus 3D berjalan di peta) **ditolak user: "gak enak banget animasi visualnya"**. Tiga penilai menemukan sebab yang sama: kendaraannya seperti mainan dan gerbongnya menekuk zigzag, kamera naik-turun 32 kali tanpa singgah, kartu video kecil menghantam layar 15 kali, dan semuanya bergerak bersamaan. Yang dipakai sekarang:
+- **Kendaraannya dari video atau foto asli**, lewat popup `liputan`: gambar besar di atas, satu panel tenang di bawah (nomor, nama, rute, harga, total). Kecepatan asli, potong langsung, tidak menghantam.
+- **Petanya tenang**: titik cahaya + garis seperti Doro, kamera mengikuti di ketinggian hampir tetap (`ikuti()`). Pindah tempat hanya saat layarnya tertutup video (`lompat()`), jadi tidak ada zoom naik-turun.
+- **Satu hal pada satu waktu**: peta atau video, tidak ditumpuk.
+- `rute[].lengkung: true` wajib untuk garis ratusan kilometer. `awan_bumi` 0,16 supaya laut tidak tampak berbintik.
+- `peta.kendaraan` dan popup `argo` masih ada di mesin, tetapi jangan dipakai tanpa diminta.
 
 ## Aturan dari koreksi user
 

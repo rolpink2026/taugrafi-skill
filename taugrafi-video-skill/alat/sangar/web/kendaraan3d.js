@@ -116,13 +116,13 @@ export class Kendaraan {
       const o = q.o, m0 = o.muncul ?? o.t0 - 0.3, m1 = o.hilang ?? o.t1 + 0.3, on = t >= m0 && t <= m1 + 0.25; for (const b of q.B) b.g.visible = on; if (!on) continue;
       const u = clamp((t - o.t0) / Math.max(1e-3, o.t1 - o.t0)) * (q.nt - 1), i = Math.min(q.nt - 2, Math.floor(u)), s0 = q.Q[q.n0 + i] + (q.Q[q.n0 + i + 1] - q.Q[q.n0 + i]) * (u - i), kp = this.di(q, s0);
       const jauh = Math.hypot(kp[0] - cam.position.x, kp[1] - cam.position.z), d = Math.hypot(jauh, cam.position.y); let uk = o.ukuran ?? 0.085; if (Array.isArray(uk)) { let j = 0; while (j < uk.length - 2 && t > uk[j + 1][0]) j++; const [a, b] = [uk[j], uk[Math.min(j + 1, uk.length - 1)]]; uk = a[1] + (b[1] - a[1]) * smooth(a[0], b[0] + 1e-6, t); }
-      const k = d * uk, tampil = E.outBack(clamp((t - m0) / 0.45)) * (1 - E.inCubic(clamp((t - m1) / 0.25))), jalan = clamp(Math.min(t - o.t0, o.t1 - t) / 0.3);
+      const k0 = d * uk, tampil = E.outBack(clamp((t - m0) / 0.45)) * (1 - E.inCubic(clamp((t - m1) / 0.25))), jalan = clamp(Math.min(t - o.t0, o.t1 - t) / 0.3), k = k0 * Math.max(0.02, tampil);
       q.B.forEach((b, j) => {
         const sd = s0 - k * (0.10 + j * 1.045), A = this.di(q, sd + k * 0.34), C = this.di(q, sd - k * 0.34), x = (A[0] + C[0]) / 2, z = (A[1] + C[1]) / 2, r2 = (x - cam.position.x) ** 2 + (z - cam.position.z) ** 2;
         b.g.position.set(x, this.peta.h(x, z) + k * 0.012 - lk * r2, z); const ar = Math.atan2(A[0] - C[0], A[1] - C[1]); b.g.rotation.set(0, ar, 0);
         if (o.jenis === 'kapal' || o.jenis === 'feri') { b.g.rotation.z = Math.sin(t * 1.9) * 0.022; b.g.rotation.x = Math.sin(t * 1.4 + 1) * 0.014; b.buih.material.opacity = 0.9 * jalan * clamp(tampil); b.buih.position.y = 0.003; }
         else b.g.position.y += k * 0.003 * Math.sin(t * 21 + j * 1.7) * jalan;
-        b.g.scale.setScalar(Math.max(1e-4, k * tampil)); b.b.material.opacity = 0.55 * clamp(tampil);
+        b.g.scale.setScalar(Math.max(1e-4, k)); b.b.material.opacity = 0.55 * clamp(tampil);
       });
       q.kepala = q.B[0].g.position;
     }

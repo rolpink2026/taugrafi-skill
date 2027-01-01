@@ -52,7 +52,8 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `siapkan_bumi.py`, `web/bumi.js`, `web/durian3d.js` | gaya Bumi 3D: bumi utuh, kota dari bangunan asli, benda raksasa (`resep-bumi-3d.md`) |
 | `kedalaman.py`, `web/fotohidup.js` | foto selayar bergerak 3D (`"foto_hidup": true`), bisa dipakai gaya lain |
 | `render_bertahap.sh` | render panjang per potongan, bisa dilanjutkan bila terputus |
-| `web/kendaraan3d.js`, `web/argo.js` | kendaraan 3D di ujung rute dan argo ongkos (opsional, `resep-bumi-3d.md`) |
+| `web/liputan.js` | potongan video/foto asli besar dengan panel nama dan harga (opsional, `resep-bumi-3d.md`) |
+| `web/kendaraan3d.js`, `web/argo.js` | kendaraan 3D di ujung rute dan argo ongkos (**ditolak user 1-1-2027**, jangan dipakai tanpa diminta) |
 | `web/main.js` | merangkai semuanya; `window.renderAt(t)` deterministik (frame bisa dirender acak/paralel) |
 
 ## Langkah

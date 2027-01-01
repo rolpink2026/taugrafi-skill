@@ -16,6 +16,7 @@ import { FotoHidup } from './fotohidup.js';
 import { muatKomik, stikerKomik, poster } from './komik.js';
 import { papan } from './papan.js';
 import { argo } from './argo.js';
+import { liputan } from './liputan.js';
 import { E, clamp, prog, spring, warna, hash, lerp } from './util.js';
 
 const W = 1080, H = 1920;
@@ -87,13 +88,13 @@ export class Popup {
     for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
   }
   async siapVideo(t) {      // opsional (gaya.video_hemat): lembar video dimuat hanya saat kartunya tampil, lalu dilepas. Untuk video dengan banyak potongan, supaya hemat memori
-    if (!this.D.gaya?.video_hemat) return; const perlu = new Set(); for (const p of this.L) if (p.jenis === 'susun') for (const q of p.isi) if (q.video && t >= q.t - 0.05 && t <= p.t + (p.durasi ?? 4) + 0.05) perlu.add(q.video.lembar);
+    if (!this.D.gaya?.video_hemat) return; const perlu = new Set(); for (const p of this.L) if (p.jenis === 'susun' || p.jenis === 'liputan') p.isi.forEach((q, i) => { const habis = p.jenis === 'liputan' && p.isi[i + 1] ? p.isi[i + 1].t : p.t + (p.durasi ?? 4); if (q.video && t >= q.t - 0.05 && t <= habis + 0.05) perlu.add(q.video.lembar); });
     for (const f of this.lembarV || []) if (!perlu.has(f)) { this.img[f]?.close?.(); delete this.img[f]; } this.lembarV = perlu; for (const f of perlu) if (!this.img[f]) this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob());
   }
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
     const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
-  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'argo') argo(g, t, p); for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, ulasan: this.ulasan, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'liputan') liputan(g, t, p, this.img); for (const p of this.L) if (p.jenis === 'argo') argo(g, t, p); for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, ulasan: this.ulasan, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   kanvasPoster(p, t) {      // belah + poster: gambar yang terbelah = poster hidup (komik.js), bukan foto
@@ -416,6 +417,7 @@ export class Popup {
       else if (p.jenis === 'duel') { a(p.t, 'whoosh', 0.9); a(p.t + 0.36, 'hantam', 1); for (const q of [p.kiri, p.kanan]) if (q.t != null) a(q.t, 'pop', 0.8); a(p.t + (d ?? 5), 'kibas', 0.7); }
       else if (p.jenis === 'lotre') { a(p.t, 'klik', 1); a(p.t + 0.1, 'gulir', 0.8); (p.hasil || [1, 1, 1]).forEach((r, i) => { const h = p.t + (p.henti?.[i] ?? 1.1 + i * 0.5); a(h, 'dug', 0.8); a(h + 0.04, r === 'ANYEP' ? 'klik' : 'ding', 0.8); }); }
       else if (p.jenis === 'kipas') { p.isi.forEach((q, i) => { a(p.t + i * 0.12, 'kibas', 0.6); a(q.t, 'whoosh', 0.6); if (q.cap) a(q.t + 0.72, 'hantam', 0.7); }); }
+      else if (p.jenis === 'liputan') { if (!p.langsung) a(p.t, 'kibas', 0.7); for (const q of (p.isi || []).slice(1)) a(q.t - 0.03, 'kibas', 0.35); for (const q of p.isi || []) if (q.bunyi) a(q.t + (q.bunyi_jeda ?? 0.05), q.bunyi, 1); if (p.panel?.harga) { a(p.panel.harga_t ?? p.t + 0.4, 'pop', 0.8); a((p.panel.harga_t ?? p.t + 0.4) + 0.06, 'ding', 0.9); } }
       else if (p.jenis === 'argo') { a(p.t, 'kibas', 0.8); for (const q of p.isi || []) { a(q.t, 'pop', 0.7); a(q.t + 0.08, 'ding', 0.9); } }
       else if (p.jenis === 'cek') { a(p.t, 'kibas', 0.8); for (const q of p.isi) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'ding', 0.7); } }
       else if (p.jenis === 'kilat') { a(p.t, 'whoosh', 0.8); for (const q of p.isi) { a(q.t, 'kibas', 0.6); a(q.t + 0.2, 'dug', 0.6); a(q.t + 0.3, 'ding', 0.4); } }

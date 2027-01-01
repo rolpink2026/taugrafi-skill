@@ -13,6 +13,10 @@ Rujukan: reel Instagram `Df6yiSQMkZP` (kiriman user 1-1-2027: "amati tiru modifi
 Sambungan yang masih terkejar di hari yang sama: EG9550 JB Sentral 05.30 tiba KL Sentral 10.10, EP9226 KL Sentral 11.05 tiba Padang Besar 16.28, kereta 46 berangkat 18.00 waktu Malaysia.
 Belum pasti: kursi ekonomi sampai Bangkok ±Rp200.000 (angka reel, cocok dengan tarif dasar kelas 3 155 baht + biaya kereta ekspres 190 baht), tetapi beberapa panduan menulis gerbong kelas 3 hanya sampai Hat Yai. Kasur kelas 2: 848 baht.
 
+## Versi 1 ditolak, versi 2 sedang dinilai
+- **Versi 1** (`versi1/`): kendaraan 3D + argo + kartu video kecil. "Gak enak banget animasi visualnya" [320].
+- **Versi 2** (`buat_storyboard.py`, `klip.py`): video asli besar + peta tenang. Baru jadi sampai detik 31 untuk dinilai user; adegan sesudahnya belum disusun.
+
 ## Cara membuat
 1. `susun_jalur.py`: rel dari brouter.de (profil `rail`), jalan dari OSRM, laut dan MRT dari titik kasar. Hasilnya `data/jalur.json`.
 2. `titik.json` (10 kota) lalu `siapkan_bumi.py . data`. Kota di utara khatulistiwa memakai indeks tinggi bangunan sendiri (`obt_index_utara.json`).
