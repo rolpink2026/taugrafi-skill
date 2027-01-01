@@ -34,3 +34,7 @@ Kursi ekonomi sampai Bangkok ±Rp200.000: kelas 3 Hat Yai ke Bangkok 338 baht (t
 
 ## Waktu dan ukuran
 3.055 frame, 3 pekerja: ±45 menit (±2,3 detik per frame per pekerja, ±6 GB memori). Petak peta ±14 ribu (±15 menit, ±1,2 GB). Draf 1: 1 menit 42 detik, 117 MB, −14 LUFS.
+
+**Thumbnail** (`buat_thumbnail.py` lalu `th_akhir.py`): bumi dan rute dari adegan penutup, di depannya kereta ASLI (foto Lempuyangan, Rizal Febri, CC BY-SA 4.0) dipotong tangan jadi stiker bergaris putih. Versi pertama memakai kereta 3D, diganti karena user menolak kendaraan 3D [320]. Jangan isi `kartu: []` di adegan, mesinnya gagal memuat; biarkan kosong.
+
+**Yang dibetulkan sesudah render penuh pertama:** nomor di tabel rincian disamakan dengan nomor di video (pajak feri bertanda "+", bukan nomor), "BANGKOK!" dikecilkan karena mentok tepi, biaya pelabuhan dijauhkan dari subtitle (`panel.tambahan.naik`, opsional), dan tulisan harga kasur yang cuma berkedip 0,4 detik dihapus. Cukup hapus potongan `bagian/b_*.mp4` yang berubah lalu jalankan lagi, potongan lain dipakai ulang.
