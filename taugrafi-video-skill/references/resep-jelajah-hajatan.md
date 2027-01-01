@@ -43,7 +43,7 @@ Permintaan user 1-1-2027 di tes sarapan Jogja: "kurang mendekat, mobil/motor jal
 6. Tulisan besar di antara foto dan pin: y 708, dua baris `25|37`, satu baris 50. Lebih besar dari itu menutupi label pinnya.
 
 ## Waktu
-Render ±1 jam 50 menit untuk video 2 menit (gaya lain ±45 menit). Dengan kota 3D: ±1 jam 20 menit untuk video 1 menit. Kabari user dari awal, terutama kalau tanggal acaranya dekat.
+Render ±1 jam 50 menit untuk video 2 menit (gaya lain ±45 menit). Dengan kota 3D: ±1 jam 20 menit untuk video 1 menit. Beberapa kota 3D berdekatan memakai ±2,4 GB per pekerja: kosongkan `/dev/shm` dulu, dan kalau "Target crashed" ulangi perintah yang sama dengan 2 pekerja (potongan yang jadi dilewati). Kabari user dari awal, terutama kalau tanggal acaranya dekat.
 
 ## Sebelum dikirim
 - Tahun acara tertulis di layar, thumbnail, dan caption.

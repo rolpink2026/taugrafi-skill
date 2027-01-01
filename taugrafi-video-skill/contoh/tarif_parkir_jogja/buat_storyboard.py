@@ -143,7 +143,7 @@ h1, h2, h3 = tk('hook', 'seribu', 1.4), tk('hook', 'dua', 2.3), tk('hook', 'seka
 s('hook').update(judul=None, pil=[], peta=peta(TENGAH, 11, *[G(PIN(k), .1) for k in U]),
   popup=[dict(jenis='belah', gambar='foto/motor_stiker.png', pemicu=0.0, masuk='lingkaran', iris=round(h3 - .1, 2), sudut=-14, tengah=.55, zoom=1.0,
       poster=dict(sinar_warna=['#ffd65a', '#f5a11f', '#b4500c', 'rgba(150,62,6,0.40)'], y=960, teks_y=-545, lencana='MULAI 2027', baris=[dict(teks='MOTOR JUGA NAIK', warna='krem', fs=122, tunda=.08), dict(teks='Rp1.000', warna='oranye', fs=130, tunda=round(h1, 2)), dict(teks='Rp2.000!', warna='merah', fs=235, tunda=round(h2 - .08, 2))], gambar_isi=[dict(gambar='foto/motor_stiker.png', x=0, y=178, lebar=800, rot=-.02, tunda=.05, ketuk=[round(h2, 2)])])),
-    stiker('SEKALI BAYAR|BUKAN PER JAM', h3 + .15, T - h3 - .3, x=540, y=340, fs='78|50', warna='kuning|krem', rot=-.03)])
+    stiker('SEKALI BAYAR|BUKAN PER JAM', h3 + .6, T - h3 - .75, x=540, y=340, fs='78|50', warna='kuning|krem', rot=-.03)])
 kunci(tt('hook', h3 - .1), PUSAT, 15, 56, 22, 'lin', off=.04); kunci(ujung('hook', -.3), PUSAT, 12.5, 54, 32, 'inOutSine', off=.05)
 # ================ 2. semua 106 jalan menyala, kamera mengitari kota
 p1 = tk('peta', 'seratus', .7); T = l('peta')
