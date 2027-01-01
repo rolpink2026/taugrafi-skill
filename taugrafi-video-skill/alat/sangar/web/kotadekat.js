@@ -36,7 +36,7 @@ export class KotaDekat {
       uGp: { value: new THREE.Vector4(0, 0, 0, 0) }, uGp2: { value: new THREE.Vector3() }, uSd: { value: null }, uSM: { value: new THREE.Matrix4() }, uSA: { value: 0 }, uBola: { value: new THREE.Vector4(0, 0, 0, 0) }, uBlob: U.uBlob, uBlobCol: U.uBlobCol, uRing: U.uRing, uRingCol: U.uRingCol, uRingW: U.uRingW, uMuncul: { value: 0 } };
     this.kota = D.peta.kota.map(k => ({ ...k, xz: peta.xz(k.lon, k.lat) }));
     const buat = (g, n, C, biji) => { g.scale(0.001, 0.001, 0.001); const m = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ uniforms: this.uni, vertexShader: VS_M, fragmentShader: FS_M, transparent: true }), n); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); for (let i = 0; i < n; i++) m.instanceColor.setXYZ(i, ...C[Math.floor(hash(i * biji) * C.length)]); m.frustumCulled = false; m.renderOrder = 3; m.visible = false; scene.add(m); return m; };
-    this.mobil = buat(MOBIL(), 900, CAT, 5.3); this.motor = buat(MOTOR(), 1400, JAKET, 7.1);
+    const P = this.o.parkir; this.mobil = buat(MOBIL(), P ? 1600 : 900, CAT, 5.3); this.motor = buat(MOTOR(), P ? 3400 : 1400, JAKET, 7.1);
   }
   xz(lon, lat) { return this.peta.xz(lon, lat); }
   h(x, z) { return this.peta.h(x, z); }
@@ -65,11 +65,24 @@ export class KotaDekat {
         m.set(-dz * b, 0, dx * b, x, 0, b, 0, this.h(x, z) + 0.0015, dx * b, 0, dz * b, z, 0, 0, 0, 1); M.setMatrixAt(n++, m);
       } } }); M.count = n; M.instanceMatrix.needsUpdate = true;
   }
+  parkirkan(K) {      // kota_opsi.parkir: [[geser dari sumbu (m, + = kiri arah garis), [[lon, lat], ...]], ...] -> deretan motor lalu mobil, diam di tepi jalan
+    const b = this.o.besar; K.P = { motor: [], mobil: [] };
+    this.o.parkir.forEach(([gs, L], a) => {
+      const p = L.map(q => this.xz(...q)), s = [0]; for (let i = 1; i < p.length; i++) s.push(s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const T = s[s.length - 1]; let u = 0.012, n = 0, i = 0;
+      const taruh = (jenis, lebar, tegak) => { while (i < s.length - 2 && s[i + 1] < u) i++; const A = p[i], B = p[i + 1], l = s[i + 1] - s[i] || 1, k = (u - s[i]) / l, dx = (B[0] - A[0]) / l, dz = (B[1] - A[1]) / l, g = gs / 1000, x = A[0] + (B[0] - A[0]) * k + dz * g, z = A[1] + (B[1] - A[1]) * k - dx * g, q = Math.sign(gs) * (0.94 + 0.12 * hash(n + a * 7.7)); u += lebar * b / 1000; n++;
+        if (Math.hypot(x - K.xz[0], z - K.xz[1]) < (this.o.parkir_km ?? 0.75)) K.P[jenis].push(tegak ? [x, z, dz * q, -dx * q] : [x, z, dx, dz]); };      // motor menghadap trotoar, mobil sejajar jalan
+      while (u < T - 0.012) { const h = hash(a * 3.1 + n * 0.37); if (h < 0.30) { u += 0.016; n++; continue; } const m = h < 0.78, j = m ? 9 + Math.floor(9 * hash(n * 1.9 + a)) : 2 + Math.floor(3 * hash(n * 2.3 + a)); for (let c = 0; c < j && u < T - 0.008; c++) taruh(m ? 'motor' : 'mobil', m ? 0.82 : 5.0, m); u += 0.006; }
+    });
+  }
+  parkir(K) {
+    if (!K.P) this.parkirkan(K); const m = new THREE.Matrix4(), b = this.o.besar;
+    for (const [jenis, M] of [['motor', this.motor], ['mobil', this.mobil]]) { let n = M.count; const maks = M.instanceMatrix.count, c = b * (jenis === 'motor' ? 1.05 : 0.95); for (const [x, z, dx, dz] of K.P[jenis]) { if (n >= maks) break; m.set(-dz * c, 0, dx * c, x, 0, c, 0, this.h(x, z) + 0.0015, dx * c, 0, dz * c, z, 0, 0, 0, 1); M.setMatrixAt(n++, m); } M.count = n; M.instanceMatrix.needsUpdate = true; }
+  }
   tick(t, ps, cam) {
     const U = this.uni; U.uCam.value.copy(cam.position); let dk = null; this.mobil.count = this.motor.count = 0;
     for (const K of this.kota) if (K.g) { const q = this.jarak(K, cam); K.g.visible = q < this.o.jauh; if (K.g.visible && (!dk || q < dk[0])) dk = [q, K]; }
     const m = dk ? 1 - smooth(this.o.dekat, this.o.jauh, dk[0]) : 0; U.uMuncul.value = m; if (dk) U.uSun.value.copy(dk[1].U.uSun.value);
-    const dekat = dk && dk[0] < 2.2; if (dekat) for (const K of this.kota) if (K.g && K.J && this.jarak(K, cam) < 2.2) { this.sebar(K, this.mobil, t, 'mobil'); this.sebar(K, this.motor, t, 'motor'); }
+    const dekat = dk && dk[0] < 2.2; if (dekat) for (const K of this.kota) if (K.g && K.J && this.jarak(K, cam) < 2.2) { this.sebar(K, this.mobil, t, 'mobil'); this.sebar(K, this.motor, t, 'motor'); if (this.o.parkir && K === dk[1]) this.parkir(K); }
     this.mobil.visible = this.motor.visible = !!dekat;
   }
 }

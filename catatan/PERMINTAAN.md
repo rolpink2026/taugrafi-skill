@@ -365,3 +365,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[311]** Kurang mendekat sihh, kamera zoom innya gaknkelihatan mobil/motor jalan dan bangunannya gak kelihatan kek bangunan. Biar gak flatlah
 - **[312]** gak masukin ahh, terlalu deket dan ternyata jelek klo terlalu deket, itu brp meter/km ya posisi dekat pas menjelaskan sampai2 kelihatan kendaraannya itu?
 - **[313]** oke buatkan gambarnya dulu, nanti saya pilih
+- **[314]** pakai yang 600 meter saja, dan buat buktinya lewat referensi ini saja. buktikan kamu bisa ya dan berhasil: [tulisan tarif parkir baru Kota Jogja, Perda 2/2026, motor Rp2.000 dan mobil Rp5.000, daftar jalan kawasan II dan III, sumber detikJogja/Dishub; isinya disimpan di `taugrafi-video-skill/contoh/tarif_parkir_jogja/daftar_jalan.py`]

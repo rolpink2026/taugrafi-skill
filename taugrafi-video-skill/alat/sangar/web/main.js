@@ -145,6 +145,7 @@ async function mulai() {
     const P = i => { const p = s.p3[clamp(i, 0, s.p3.length - 1)]; return new THREE.Vector3(p[0], p[1], p[2]); };
     return { nama: s.s.nama || '', p0: P(bi - 6), p1: P(bi + 6) };
   });
+  for (const a of D.adegan) for (const p of a.popup || []) if (p.jenis === 'papan') for (const q of p.isi || []) { const [x, z] = peta.xz(q.lon, q.lat); q.p3 = new THREE.Vector3(x, peta.h(x, z) + 0.004, z); }      // papan nama jalan (opsional)
   const pusatWilayah = new THREE.Vector3(C[0], peta.h(C[0], C[1]) + 0.3, C[1]);
   const v = new THREE.Vector3();
   const proj = p => { v.copy(p).project(kam.cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, on: v.z < 1 && Math.abs(v.x) < 1.4 && Math.abs(v.y) < 1.4 }; };

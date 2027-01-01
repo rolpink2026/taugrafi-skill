@@ -1,0 +1,252 @@
+{
+ "diperiksa": "1-1-2027",
+ "berlaku": "1-1-2027",
+ "dasar": "Perda Kota Yogyakarta 2/2026 (perubahan Perda 10/2023)",
+ "catatan": "Harian Jogja 16-10-2026 menulis tarif lama mobil Rp3.000; Dishub, detikJogja, dan tulisan user menulis Rp2.000. Yang dipakai Rp2.000.",
+ "tempat": [
+  {
+   "nama": "Kawasan Tugu",
+   "koordinat": [
+    -7.78286,
+    110.36707
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+   "jalan": [
+    "Pangeran Diponegoro",
+    "Jendral Sudirman",
+    "Kyai Mojo",
+    "Magelang",
+    "Pakuningratan",
+    "Kranggan",
+    "Poncowinatan",
+    "Asemgede",
+    "AM Sangaji",
+    "Tentara Rakyat Mataram",
+    "Tentara Pelajar",
+    "Bumijo",
+    "Dr. Sardjito",
+    "Dr. Wahidin",
+    "Gejayan",
+    "Laksda Adisucipto",
+    "C. Simanjuntak",
+    "Kahar Muzakir"
+   ],
+   "layar": {
+    "PARKIR MOBIL Rp2.000?": "https://www.detik.com/jogja/berita/d-8817638/alasan-dishub-jogja-tutupi-rambu-tarif-parkir-jalan-diponegoro",
+    "Rp5.000!": "https://www.detik.com/jogja/berita/d-8817638/alasan-dishub-jogja-tutupi-rambu-tarif-parkir-jalan-diponegoro",
+    "MULAI 1 JANUARI 2027": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+    "MULAI 2027": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+    "Rp1.000": "https://www.detik.com/jogja/berita/d-8817638/alasan-dishub-jogja-tutupi-rambu-tarif-parkir-jalan-diponegoro",
+    "Rp2.000!": "https://www.detik.com/jogja/berita/d-8817638/alasan-dishub-jogja-tutupi-rambu-tarif-parkir-jalan-diponegoro",
+    "106 JALAN!": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "+33 JALAN DI KAWASAN TIGA": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "Motor Rp2.000": "https://www.detik.com/jogja/berita/d-8817638/alasan-dishub-jogja-tutupi-rambu-tarif-parkir-jalan-diponegoro",
+    "Mobil Rp5.000": "https://www.detik.com/jogja/berita/d-8817638/alasan-dishub-jogja-tutupi-rambu-tarif-parkir-jalan-diponegoro",
+    "Motor Rp2.000 + Rp1.500": "https://joglosemar.co/tarif-parkir-jogja-kawasan-2-3-naik-2027/",
+    "Mobil Rp5.000 + Rp2.500": "https://joglosemar.co/tarif-parkir-jogja-kawasan-2-3-naik-2027/",
+    "Kabid Perparkiran Dishub di detikJogja, 5-12-2023": "https://www.detik.com/jogja/berita/d-7074048/parkir-resmi-di-jogja-tapi-tak-diberi-karcis-dishub-jangan-bayar",
+    "18 JALAN": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "18 jalan, mulai 1 Januari 2027": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)"
+   }
+  },
+  {
+   "nama": "Kawasan Kotabaru",
+   "koordinat": [
+    -7.7892,
+    110.3735
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+   "jalan": [
+    "Abu Bakar Ali",
+    "Cik Ditiro",
+    "Yos Sudarso",
+    "FM Noto",
+    "Johar Nurhadi",
+    "Juadi",
+    "Ahmad Jazuli",
+    "Sunaryo",
+    "Lawu",
+    "Munggur"
+   ],
+   "layar": {
+    "10 JALAN": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "10 jalan, mulai 1 Januari 2027": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)"
+   }
+  },
+  {
+   "nama": "Kawasan Titik Nol",
+   "koordinat": [
+    -7.80135,
+    110.36485
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+   "jalan": [
+    "KH Ahmad Dahlan",
+    "Dagen",
+    "RE Martadinata",
+    "Wakhid Hasyim",
+    "Mayjend Sutoyo",
+    "MT Haryono",
+    "HOS Cokroaminoto",
+    "Kapten Tendean",
+    "Bhayangkara",
+    "DI Panjaitan",
+    "Suryowijayan",
+    "Bugisan",
+    "Bantul",
+    "Ngasem",
+    "Ibu Ruswo",
+    "Kemetiran",
+    "Namburan",
+    "Wiratama",
+    "Limaran",
+    "Mataram",
+    "Gajahmada",
+    "Hayam Wuruk",
+    "Lempuyangan",
+    "M. Suryotomo",
+    "Mas Suharto",
+    "Remujung",
+    "Sandiloto",
+    "Mojar",
+    "Tilarso"
+   ],
+   "layar": {
+    "29 JALAN": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "29 jalan, mulai 1 Januari 2027": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)"
+   }
+  },
+  {
+   "nama": "Kawasan Mandala Krida",
+   "koordinat": [
+    -7.797,
+    110.3837
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+   "jalan": [
+    "Dr. Sutomo",
+    "Kusumanegara",
+    "Sultan Agung",
+    "Gedong Kuning",
+    "Cendana",
+    "Melati Wetan",
+    "M. Supeno",
+    "Kenari",
+    "Babaran",
+    "Ipda Tut Harsono",
+    "Veteran",
+    "Gambiran"
+   ],
+   "layar": {
+    "12 JALAN": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "12 jalan, mulai 1 Januari 2027": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)"
+   }
+  },
+  {
+   "nama": "Kawasan Pojok Beteng",
+   "koordinat": [
+    -7.81435,
+    110.36895
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+   "jalan": [
+    "Brigjen Katamso",
+    "Parangtritis",
+    "Kolonel Sugiyono",
+    "Tamansiswa"
+   ],
+   "layar": {
+    "4 JALAN": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)",
+    "4 jalan, mulai 1 Januari 2027": "daftar jalan di tulisan user, sama dengan detikJogja 31-12-2026 (dihitung di daftar_jalan.py)"
+   }
+  },
+  {
+   "nama": "Kawasan III (di luar kawasan II)",
+   "koordinat": null,
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-8822142/info-dab-ada-kenaikan-tarif-parkir-di-sejumlah-titik-jogja-mulai-besok",
+   "jalan": [
+    "Atmosukarto",
+    "Sabirin",
+    "I Dewa Nyoman Oka",
+    "Krasak",
+    "Kusbini",
+    "Serma Taruna Ramli",
+    "Amri Yahya",
+    "S. Parman",
+    "Letjen Suprapto",
+    "Wijilan",
+    "Sugeng Jeroni",
+    "Patangpuluhan",
+    "Jagalan",
+    "Tukangan",
+    "Juminahan",
+    "Danurejan",
+    "Masjid Pakualaman",
+    "Kemasan",
+    "Ngeksigondo",
+    "Karanglo",
+    "Nyi Pembayun",
+    "Pandeyan",
+    "Pramuka",
+    "Imogiri Timur",
+    "Bintaran",
+    "Argo Lobang",
+    "Andong",
+    "Kapas",
+    "Balerejo",
+    "Glagahsari",
+    "Batikan",
+    "Tunjung",
+    "Lowanu"
+   ],
+   "layar": {},
+   "catatan": "Jl. Argo Lobang dan Jl. Andong tidak ketemu di data peta, jadi hanya ada di daftar, garisnya tidak menyala."
+  },
+  {
+   "nama": "Malioboro dan sekitarnya",
+   "koordinat": [
+    -7.7975,
+    110.36518
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://joglosemar.co/tarif-parkir-jogja-kawasan-2-3-naik-2027/",
+   "layar": {
+    "2026: lewat 2 jam, tambah tiap jam": "https://joglosemar.co/tarif-parkir-jogja-kawasan-2-3-naik-2027/"
+   },
+   "catatan": "Kawasan I: motor Rp2.000 untuk 2 jam pertama lalu Rp1.500 per jam, mobil Rp5.000 lalu Rp2.500 per jam (Joglosemar 31-12-2026, Harian Jogja)."
+  },
+  {
+   "nama": "Minta karcis resmi Pemkot Jogja",
+   "koordinat": [
+    -7.7975,
+    110.36518
+   ],
+   "jam": null,
+   "rating": null,
+   "ulasan": null,
+   "sumber": "https://www.detik.com/jogja/berita/d-7074048/parkir-resmi-di-jogja-tapi-tak-diberi-karcis-dishub-jangan-bayar",
+   "layar": {},
+   "catatan": "Kabid Perparkiran Dishub, 5-12-2023: 'Ketika dia (konsumen) tidak diberikan karcis, dia berhak untuk menolak dan tidak membayar.' Dasarnya Perda 2/2019. Ucapan 2023, belum ada pernyataan baru yang mengubahnya."
+  }
+ ]
+}

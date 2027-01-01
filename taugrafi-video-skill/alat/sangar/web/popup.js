@@ -14,6 +14,7 @@
 //  poster    judul pembuka raksasa huruf kartun 3D (komik.js), lalu mengecil dan peta mengambil alih
 import { FotoHidup } from './fotohidup.js';
 import { muatKomik, stikerKomik, poster } from './komik.js';
+import { papan } from './papan.js';
 import { E, clamp, prog, spring, warna, hash, lerp } from './util.js';
 
 const W = 1080, H = 1920;
@@ -80,6 +81,7 @@ export class Popup {
   bawah(g, t, F) {
     let gl = 0; for (const p of this.L) { const k = { duel: 0.5, lotre: 0.45, kipas: 0.45, cek: 0.35, kilat: 0.25, bukti: 0.35 }[p.jenis]; if (!k) continue; const lt = t - p.t, d = p.durasi ?? 5; gl = Math.max(gl, (p.gelap ?? k) * clamp(lt / 0.3) * (1 - clamp((lt - d) / 0.42))); }
     if (gl > 0) { g.save(); g.globalAlpha = gl; g.fillStyle = '#05070d'; g.fillRect(0, 0, W, H); g.restore(); }   // peta digelapkan, judul & pil tetap terang
+    for (const p of this.L) if (p.jenis === 'papan') papan(g, t, F, p);      // papan nama jalan di peta (opsional)
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'susun') this.susun(g, t, F, p); for (const p of this.L) if (p.jenis === 'belah') { this.belah(g, t, p, F); if (p.cincin) this.cincin(g, t, p, F); }
     for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
   }

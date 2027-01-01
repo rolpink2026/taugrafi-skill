@@ -93,7 +93,7 @@ def tinggi_raster(lon, lat, r_m):
             d = json.loads(ambil(OBT + m)); a = d["uriPrefix"].replace("gs://open-buildings-temporal-data/", ""); e = "EPSG:" + m.split("EPSG_")[1][:5]
             for ts in d["tilesets"]:
                 for s in ts["sources"]: q = s["affineTransform"]; I.append([e, q["translateX"], q["translateY"] - s["dimensions"]["height"] * .5, q["translateX"] + s["dimensions"]["width"] * .5, q["translateY"], a + s["uris"][0]])
-        json.dump(I, open(p, "w"))
+        json.dump(I, open(q := f"{p}.{os.getpid()}", "w")); os.replace(q, p)      # ditulis utuh dulu: beberapa titik diproses bersamaan
     os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR"); I = json.load(open(p)); e = f"EPSG:327{int((lon + 180) / 6) + 1}"; x, y = [v[0] for v in transform("EPSG:4326", e, [lon], [lat])]; n = int(r_m * 2 / 1.0); H = np.zeros((n, n), np.float32)
     for c in I:
         if c[0] != e or c[1] > x + r_m or c[3] < x - r_m or c[2] > y + r_m or c[4] < y - r_m: continue

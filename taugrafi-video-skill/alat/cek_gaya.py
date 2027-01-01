@@ -139,7 +139,7 @@ cek(not re.search(r'(?<![\d.,:])(\+?62[\s.-]?8\d{1,2}|08\d{2}|\(0\d{2,3}\)|0\d{2
 cek(len(PT.get('rinci') or []) <= 12, 'petak rinci lebih dari 12'); KT_, AD_, DT_ = ((230, 360), (12, 17), (105, 150)) if JU else ((220, 330), (11, 15), (105, 134)) if papan and not JV else ((300, 400), (13, 17), (130, 165)) if JV else ((330 if n <= 7 else 380, 450), (14, 19), (150, 200))      # ada papan daftar = versi pendek ±2 menit
 for v, (lo, hi), t in ((kata, KT_, 'naskah {} kata'), (len(S), AD_, '{} adegan'), (round(D['T']), DT_, 'panjang {} detik')): cek(lo <= v <= hi, t.format(v) + f' ({lo}-{hi})', awas=True)
 for a in S:
-    for q in popup(a, 'stiker'): cek(q['durasi'] >= .75, f"adegan {a['i']}: stiker {q['teks']} hanya {q['durasi']:.1f} detik"); cek(q['teks'].upper() == q['teks'], f"stiker {q['teks']} harus huruf besar")
+    for q in popup(a, 'stiker'): cek(q['durasi'] >= .75, f"adegan {a['i']}: stiker {q['teks']} hanya {q['durasi']:.1f} detik"); cek(q['teks'].upper() == re.sub(r'Rp(?=\d)', 'RP', q['teks']), f"stiker {q['teks']} harus huruf besar")
     for q in [x for p in popup(a, 'susun') for x in p['isi']]: g = q.get('gambar') or q['video']['lembar']; cek(ada(g), f'{g} tidak ada'); cek(q.get('kredit'), f'kartu foto/video {g} tanpa kredit')
     for q in popup(a, 'layar'): cek(ada(q['gambar']), f"{q['gambar']} tidak ada"); cek(q.get('kredit'), f"foto {q['gambar']} tanpa kredit")
 from PIL import Image

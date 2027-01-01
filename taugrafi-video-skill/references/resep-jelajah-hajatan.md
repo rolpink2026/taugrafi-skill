@@ -33,13 +33,13 @@ Tidak ada komentar warga? Langkah 4 memakai pertanyaan narator, dan **jangan men
 - Poster besar menutup tempat subtitle: buang potongan subtitle pertama kalau menumpuk, lihat README contohnya.
 
 ## Kota 3D di dekat titik (opsional)
-Permintaan user 1-1-2027 di tes sarapan Jogja: "kurang mendekat, mobil/motor jalan gak kelihatan, bangunannya gak kelihatan kayak bangunan". **Ditolak user di jarak 0,23–0,26 km ("terlalu deket dan ternyata jelek"), jadi bukan bagian gaya 16.** Jangan dipakai kecuali user memintanya lagi, dan jangan sedekat itu.
+Permintaan user 1-1-2027 di tes sarapan Jogja: "kurang mendekat, mobil/motor jalan gak kelihatan, bangunannya gak kelihatan kayak bangunan". **Ditolak user di jarak 0,23–0,26 km ("terlalu deket dan ternyata jelek"), jadi bukan bagian gaya 16.** **Jarak yang dipilih user: 600 m** (1-1-2027, dari gambar 500 m, 1 km, 1,7 km). Contoh: `contoh/tarif_parkir_jogja`. Pakai untuk lokasi di kota kalau user memintanya.
 
 1. `"3d": {"kota_dekat": [{"nama", "lon", "lat"}, ...]}`, lalu `siapkan3d.py` → `siapkan_kota.py <proyek>` (±2 menit untuk 5 titik) → `siapkan3d.py` lagi.
 2. Hasilnya: bangunan bertinggi asli beratap citra satelit, pohon, bayangan, mobil, dan motor (jaket hijau ojol ikut). Muncul larut saat kamera turun di bawah ±4,6 km, dan denyut pin ikut merambat ke tembok.
-3. Kamera yang ditolak itu: jarak 0,23–0,26 km, miring 60°, `off` 0,128. **Arahkan menyusuri jalan besar terdekat** supaya kendaraannya kelihatan, dan jangan ada gedung tinggi di antara kamera dan pin (lihat dari sisi seberangnya).
+3. Kamera: jarak 0,60–0,66 km, miring 60°, `off` 0,128. **Arahkan menyusuri jalan besar terdekat** supaya kendaraannya kelihatan, dan jangan ada gedung tinggi di antara kamera dan pin (lihat dari sisi seberangnya).
 4. Terbang antartitik yang dekat: puncaknya setengah jarak rute, supaya kotanya tetap kelihatan.
-5. Pakai `"kota_opsi": {"besar": 1.6, "mobil": 1, "motor": 1}` untuk ukuran dan ramainya kendaraan; `tinggi_bangunan` 1,15.
+5. Pakai `"kota_opsi": {"besar": 1.6, "mobil": 1, "motor": 1}` untuk ukuran dan ramainya kendaraan (dari 600 m: `besar` 2,4). `"parkir": [[geser_m, [[lon, lat], ...]], ...]` = deretan motor dan mobil parkir di tepi jalan itu, `parkir_km` = jangkauannya dari pusat kota 3D; `tinggi_bangunan` 1,15.
 6. Tulisan besar di antara foto dan pin: y 708, dua baris `25|37`, satu baris 50. Lebih besar dari itu menutupi label pinnya.
 
 ## Waktu
