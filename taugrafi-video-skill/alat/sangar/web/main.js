@@ -8,6 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Peta } from './peta.js';
 import { Bumi } from './bumi.js';
 import { DurianRaksasa } from './durian3d.js';
+import { Kendaraan } from './kendaraan3d.js';
 import { Lapisan } from './lapisan.js';
 import { Kartu } from './kartu.js';
 import { Kamera } from './kamera.js';
@@ -51,6 +52,7 @@ async function mulai() {
   const kotaD = D.peta.kota && !D.peta.bumi ? new KotaDekat(D, BASE, peta, scene) : null; if (kotaD) peta.siap = cam => kotaD.siap(cam);      // kota 3D di dekat titik (opsional)
   const pohon = new Pohon(D, peta); pohon.build(scene);
   const lap = new Lapisan(D, peta, scene), raksasa = D.peta.bumi ? new DurianRaksasa(D, peta, scene) : null;
+  const kend = (D.peta.kendaraan || []).length ? new Kendaraan(D, peta, scene) : null;      // kendaraan 3D di ujung rute (opsional)
   const kam = new Kamera(D, peta, lap);
   const kartu = new Kartu(D, BASE); await kartu.load();
   const ham = new Hamparan(D, BASE, peta); await ham.load();
@@ -105,7 +107,8 @@ async function mulai() {
     if (a.sungai_t != null) sfx(a.sungai_t, 'air', 0.8);
   });
   if (raksasa) for (const q of raksasa.L) { const t0 = q.o.t ?? lap.pins[q.nama]?.t; if (t0 == null) continue; sfx(t0 - 0.02, 'dentum', 0.9); sfx(t0, 'hantam', 0.6); if (q.o.belah !== false) { sfx(t0 + (q.o.belah ?? 0.75), 'krek', 1); sfx(t0 + (q.o.belah ?? 0.75), 'sabet', 0.6); } }   // durian raksasa mendarat lalu terbelah
-  for (const r of D.peta.rute || []) if (r.t != null) sfx(r.t, r.putus ? 'kibas' : 'garis', r.putus ? 0.6 : 0.8);
+  for (const k of D.peta.kendaraan || []) { const m = k.muncul ?? k.t0 - 0.3; sfx(m, 'pop', 0.8); if (k.bunyi) sfx(k.bunyi_t ?? k.t0, k.bunyi, 1); if ((k.jenis || 'kereta') === 'kereta') for (let q = k.t0 + 0.2; q < k.t1 - 0.5; q += 1.28) sfx(q, 'rel', 0.9); }      // klakson dan bunyi rel
+  for (const r of D.peta.rute || []) if (r.t != null && r.bunyi !== false) sfx(r.t, r.putus ? 'kibas' : 'garis', r.putus ? 0.6 : 0.8);
   const ctaD = G.cta_durasi || 3.0;
   sfx(D.T - ctaD, 'whoosh'); sfx(D.T - ctaD + 1.35, 'klik'); sfx(D.T - ctaD + 1.4, 'ding'); sfx(D.T - ctaD + 1.42, 'kilau', 0.8);
   for (const [pt, pj, pv] of ham.popup.suara()) sfx(pt, pj, pv);   // suara popup & efek foto
@@ -161,7 +164,7 @@ async function mulai() {
     mb.uniforms.uPlaneY.value = peta.h(ps.p.x, ps.p.z);
     const ts = clamp((ps.tilt - 25) / 35) * (G.tilt_shift ?? 1.2);
     tsH.uniforms.uAmt.value = ts; tsV.uniforms.uAmt.value = ts;
-    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); raksasa?.tick(t, kam.cam, lap.pins); pohon.tick(S);
+    peta.tick(t, kam.cam, S); lap.tick(t, kam.cam, S); raksasa?.tick(t, kam.cam, lap.pins); kend?.tick(t, kam.cam); pohon.tick(S);
     if (kotaD) kotaD.tick(t, ps, kam.cam);
     if (peta.nyata) { peta.nyata.tick(t, ps, kam.cam, lap); if (sinar) { sinar.uniforms.uT.value = t; sinar.uniforms.uK.value = peta.nyata.o.sinar; sinar.uniforms.uTembus.value = 0.45 * peta.nyata.tembus; } }
     const yaw = clamp((ps.p.bear - bPrev) * Math.PI / 180 * 0.6, -0.3, 0.3);
@@ -187,7 +190,7 @@ async function mulai() {
   }
 
   window.posisiPin = (nama, t) => { render(t); const p = Object.values(lap.pins).find(x => x.nama === nama); return p && p.head ? proj(p.head) : null; };   // titik pin di layar (transisi intro)
-  window.renderAt = async (t, q = 0.92) => { if (peta.siap) { kam.pose(t, hentak, guncang, gempa); await peta.siap(kam.cam); } return render(t).toDataURL('image/jpeg', q); };
+  window.renderAt = async (t, q = 0.92) => { await ham.popup.siapVideo(t); if (peta.siap) { kam.pose(t, hentak, guncang, gempa); await peta.siap(kam.cam); } return render(t).toDataURL('image/jpeg', q); };
   window.renderPolos = async (t, q = 0.96) => { if (peta.siap) { kam.pose(t, hentak, guncang, gempa); await peta.siap(kam.cam); } render(t); return renderer.domElement.toDataURL('image/jpeg', q); };   // gambar 3D saja tanpa teks & panel (sampul)
   window.ubinPerlu = (T) => { const S = new Set(); for (const t of T) { kam.pose(t, hentak, guncang, gempa); for (const k of peta.perlu(kam.cam)) S.add(k); } return [...S]; };   // rencana unduh ubin (gaya Bumi 3D)
   // potret 3D (untuk polaroid): {t, penanda|lon/lat, jarak_km, miring, arah, fov} -> JPEG tanpa teks

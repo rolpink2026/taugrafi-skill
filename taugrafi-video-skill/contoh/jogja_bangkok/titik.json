@@ -1,0 +1,125 @@
+{
+ "pusat": [
+  104.6,
+  3.0
+ ],
+ "dem": [
+  95,
+  18.5,
+  113,
+  -10
+ ],
+ "dem_zoom": 8,
+ "dem_rinci": [
+  {
+   "nama": "jawa",
+   "zoom": 9,
+   "kotak": [
+    106,
+    -5.9,
+    111.5,
+    -8.3
+   ]
+  },
+  {
+   "nama": "semenanjung",
+   "zoom": 9,
+   "kotak": [
+    99.8,
+    7.2,
+    104.4,
+    1.0
+   ]
+  }
+ ],
+ "titik": [
+  {
+   "nama": "jogja",
+   "lon": 110.3755,
+   "lat": -7.79,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "senen",
+   "lon": 106.8447,
+   "lat": -6.1745,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "priok",
+   "lon": 106.8815,
+   "lat": -6.1075,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "ampar",
+   "lon": 104.0035,
+   "lat": 1.164,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "batamc",
+   "lon": 104.054,
+   "lat": 1.1305,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "harbour",
+   "lon": 103.8205,
+   "lat": 1.264,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "kl",
+   "lon": 101.6866,
+   "lat": 3.134,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "padang",
+   "lon": 100.3235,
+   "lat": 6.6635,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "bangkok",
+   "lon": 100.5405,
+   "lat": 13.8035,
+   "zoom": 19,
+   "r_km": 0.85,
+   "r_kota_m": 2300
+  },
+  {
+   "nama": "jbs",
+   "lon": 103.7646,
+   "lat": 1.4628,
+   "zoom": 19,
+   "r_km": 0.8,
+   "r_kota_m": 1080
+  },
+  {
+   "nama": "wdl",
+   "lon": 103.77,
+   "lat": 1.4446,
+   "zoom": 19,
+   "r_km": 0.8,
+   "r_kota_m": 1000
+  }
+ ]
+}

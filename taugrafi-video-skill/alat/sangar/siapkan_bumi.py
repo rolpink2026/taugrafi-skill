@@ -39,7 +39,7 @@ def citra(z, x, y):
     if not b or len(b) < 1200: return None
     try: im = Image.open(io.BytesIO(b)).convert("RGB")
     except Exception: return None
-    if z >= 17 and len(b) < 3200 and np.asarray(im).std() < 14: return None      # gambar pengganti Esri: abu-abu rata bertulisan
+    if z >= 17 and len(b) < 3200 and np.asarray(im).std() < 14 and np.asarray(im).mean() > 140: return None      # gambar pengganti Esri: abu-abu rata bertulisan
     return im
 
 # ------------------------------------------------------------------ relief
@@ -83,18 +83,19 @@ def tinggi_raster(lon, lat, r_m):
     import rasterio
     from rasterio.warp import transform
     from rasterio.windows import from_bounds
-    p = J("..", "obt_index.json"); p = p if os.path.exists(p) else J("obt_index.json")
+    sisi = "326" if lat > 0 else "327"; nm = "obt_index.json" if lat <= 0 else "obt_index_utara.json"      # utara khatulistiwa (Batam, Singapura, Malaysia, Thailand) memakai zona UTM 326xx
+    p = J("..", nm); p = p if os.path.exists(p) else J(nm)
     if not os.path.exists(p):
         I = []; t = ""; N = []
         while True:
             a = json.loads(ambil("https://storage.googleapis.com/storage/v1/b/open-buildings-temporal-data/o?prefix=v1/manifests/&maxResults=1000" + (f"&pageToken={t}" if t else ""))); N += [i["name"] for i in a["items"]]; t = a.get("nextPageToken")
             if not t: break
-        for m in [m for m in N if "2023" in m and any(f"327{q}" in m for q in range(46, 55))]:
+        for m in [m for m in N if "2023" in m and any(f"{sisi}{q}" in m for q in range(46, 55))]:
             d = json.loads(ambil(OBT + m)); a = d["uriPrefix"].replace("gs://open-buildings-temporal-data/", ""); e = "EPSG:" + m.split("EPSG_")[1][:5]
             for ts in d["tilesets"]:
                 for s in ts["sources"]: q = s["affineTransform"]; I.append([e, q["translateX"], q["translateY"] - s["dimensions"]["height"] * .5, q["translateX"] + s["dimensions"]["width"] * .5, q["translateY"], a + s["uris"][0]])
         json.dump(I, open(q := f"{p}.{os.getpid()}", "w")); os.replace(q, p)      # ditulis utuh dulu: beberapa titik diproses bersamaan
-    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR"); I = json.load(open(p)); e = f"EPSG:327{int((lon + 180) / 6) + 1}"; x, y = [v[0] for v in transform("EPSG:4326", e, [lon], [lat])]; n = int(r_m * 2 / 1.0); H = np.zeros((n, n), np.float32)
+    os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR"); I = json.load(open(p)); e = f"EPSG:{sisi}{int((lon + 180) / 6) + 1}"; x, y = [v[0] for v in transform("EPSG:4326", e, [lon], [lat])]; n = int(r_m * 2 / 1.0); H = np.zeros((n, n), np.float32)
     for c in I:
         if c[0] != e or c[1] > x + r_m or c[3] < x - r_m or c[2] > y + r_m or c[4] < y - r_m: continue
         try:
@@ -107,7 +108,7 @@ def denah(lon, lat, r_m, nama):
     p = J(f"denah_{nama}.geojson")
     if not os.path.exists(p):
         dx, dy = r_m / (111320 * math.cos(math.radians(lat))), r_m / 110574; b = f"--bbox={lon - dx:.6f},{lat - dy:.6f},{lon + dx:.6f},{lat + dy:.6f}"
-        exe = os.path.join(os.path.dirname(sys.executable), "overturemaps"); subprocess.run([exe, "download", b, "-f", "geojson", "--type=building", "-o", p], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+        exe = os.path.join(os.path.dirname(sys.executable), "overturemaps"); subprocess.run([*([exe] if os.path.exists(exe) else [sys.executable, "-m", "overturemaps.cli"]), "download", b, "-f", "geojson", "--type=building", "-o", p], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
     return json.load(open(p))["features"]
 
 def sejajar(polis, M, mpp):                               # geser denah supaya tepinya jatuh di tepi atap pada citra (maks 9 m)

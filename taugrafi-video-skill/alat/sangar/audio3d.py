@@ -96,6 +96,13 @@ def sfx_bank():
         u = np.maximum(0, t - st); x += (t >= st) * np.sin(2 * np.pi * 1450 * u) * np.exp(-u * 210) * (1 - 0.35 * st); st += 0.045 + 0.05 * (st / 2.0) ** 2
     B['gulir'] = norm(x, 0.45)
     t = tt(0.05); B['klik'] = norm(hp(rng.standard_normal(len(t)), 2500) * np.exp(-t * 160) + 0.5 * np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 120), 0.8)
+    # kendaraan (peta.kendaraan[].bunyi): klakson kereta dua nada, terompet kapal, klakson bus, ketukan sambungan rel. Ditaruh paling akhir dan memakai acak sendiri: bunyi lain tidak berubah
+    r2 = np.random.default_rng(23); nada = lambda F, d, det: sum(np.sign(np.sin(2 * np.pi * f * (1 + det * q) * tt(d))) * .5 + np.sin(2 * np.pi * f * (1 + det * q) * tt(d)) for f in F for q in (-1, 1)); amp = lambda d, a, z: np.minimum(1, tt(d) / a) * np.minimum(1, (d - tt(d)) / z)
+    B['klakson'] = norm(lp(np.concatenate([nada((311, 370, 466), .34, .002) * amp(.34, .03, .07), np.zeros(int(SR * .07)), nada((311, 370, 466), .75, .002) * amp(.75, .03, .30)]), 2600), .5)
+    B['terompet'] = norm(lp(nada((98, 147, 196), 1.7, .003) * amp(1.7, .12, .55), 900), .7); B['telolet'] = norm(lp(np.concatenate([nada((440, 554), .13, .002) * amp(.13, .01, .03), np.zeros(int(SR * .05)), nada((440, 554), .26, .002) * amp(.26, .01, .10)]), 3000), .42)
+    t = tt(1.3); x = np.zeros(len(t))
+    for st in (0, .13, .64, .77): u = t[t >= st] - st; x[t >= st] += (np.sin(2 * np.pi * 190 * u) * np.exp(-u * 42) + .7 * bp(r2.standard_normal(len(u)), 700, 3200) * np.exp(-u * 55)) * (1 if st in (0, .64) else .75)
+    B['rel'] = norm(x + .10 * lp(r2.standard_normal(len(t)), 420), .5)
     return B
 
 # ------------------------------------------------------------------ musik
@@ -192,7 +199,7 @@ def main():
     mus *= (MUS * (1 - DUCK * np.clip(g * 1.6, 0, 1)))[None, :]
     sfx = np.zeros((2, N)); B = sfx_bank()
     vol = {'menukik': .55, 'dentum': .7, 'kilau': .3, 'radar': .38, 'whoosh': .42, 'kibas': .32, 'hantam': .6, 'pop': .42, 'ding': .32,
-           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6, 'lambat': .5, 'jepret': .45, 'sabet': .6, 'krek': .7, 'gulir': .4}
+           'jatuh': .3, 'dug': .55, 'air': .3, 'klik': .55, 'gempa': .85, 'garis': .4, 'roket': .3, 'ledak': .6, 'lambat': .5, 'jepret': .45, 'sabet': .6, 'krek': .7, 'gulir': .4, 'klakson': .5, 'terompet': .55, 'telolet': .42, 'rel': .34}
     cues = json.load(open(os.path.join(PROJ, 'sfx3d.json')))
     for c in cues:
         s = B.get(c['j']);

@@ -169,6 +169,9 @@ export class Lapisan {
       if (r.halo === false) h.visible = false;
       if (r.tembus) a.material.depthTest = h.material.depthTest = false;
       if (r.putus) a.computeLineDistances();
+      if (r.lengkung && this.peta.uni.uLeng) for (const m of [a.material, h.material]) m.onBeforeCompile = s => {      // opsional: garis ikut lengkung bumi (rute ratusan km, gaya Bumi 3D)
+        s.uniforms.uLeng = this.peta.uni.uLeng; s.uniforms.uCamL = this.peta.uni.uCam; s.vertexShader = 'uniform float uLeng; uniform vec3 uCamL; vec3 lengkungkan(vec3 p) { vec2 d = p.xz - uCamL.xz; return vec3(p.x, p.y - uLeng * dot(d, d), p.z); }\n' + s.vertexShader.replace('vec4( instanceStart, 1.0 )', 'vec4( lengkungkan( instanceStart ), 1.0 )').replace('vec4( instanceEnd, 1.0 )', 'vec4( lengkungkan( instanceEnd ), 1.0 )');
+      };
       this.scene.add(a); this.scene.add(h);
       const ikon = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: linC('#ffffff', 4), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
       ikon.renderOrder = 9;   // kepala rute selalu di atas permukaan peta (citra detail bisa menutupinya)
@@ -282,7 +285,7 @@ export class Lapisan {
       if (R.r.putus) R.a.material.dashOffset = -t * (R.r.alir ?? 0) * this.R;
       R.a.material.color.copy(R.c0).multiplyScalar(0.45 + 0.55 * this.rendah); R.h.material.opacity *= 0.3 + 0.7 * this.rendah;
       if (R.r.hilang != null) { const f = 1 - clamp((t - (R.r.t || 0) - R.r.hilang) / 0.5); R.a.material.opacity *= f; R.h.material.opacity *= f; }      // garis memudar sekian detik sesudah mulai
-      const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0) && (R.r.kepala !== false) && p < 1; R.ikon.position.set(q[0], q[1] + this.up * (R.r.kepala_naik ?? 1), q[2]);
+      const q = R.p3[Math.min(R.p3.length - 1, k)]; R.ikon.visible = t >= (R.r.t || 0) && (R.r.kepala !== false) && p < 1; R.ikon.position.set(q[0], q[1] + this.up * (R.r.kepala_naik ?? 1), q[2]); if (R.r.lengkung && U.uLeng) R.ikon.position.y -= U.uLeng.value * ((q[0] - cam.position.x) ** 2 + (q[2] - cam.position.z) ** 2);
       R.ikon.scale.setScalar(0.06 * cam.position.distanceTo(R.ikon.position));
     }
   }

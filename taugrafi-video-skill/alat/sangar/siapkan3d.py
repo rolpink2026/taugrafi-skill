@@ -363,7 +363,7 @@ if cfg3.get("bangunan"):
     bangunan = bangunan_osm(near, fk, cfg3)
 
 # ------------------------------------------------------------------ salah tulis yang biasanya lolos tanpa pesan
-POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul", "poster", "susun", "bukti", "ulasan", "papan")
+POPUP = ("belah", "duel", "gelembung", "layar", "kipas", "lotre", "cek", "kilat", "stiker", "hujan", "judul", "poster", "susun", "bukti", "ulasan", "papan", "argo")
 WARNA = ("oranye", "hijau", "biru", "merah", "kuning", "ungu", "tosca", "pink", "emas", "putih")
 def periksa(x, letak):
     if isinstance(x, list): [periksa(v, letak) for v in x]
@@ -448,7 +448,7 @@ out = dict(W=1080, H=1920, FPS=SB.get("fps", 30), T=TOTAL, judul_video=SB.get("j
            kredit=SB.get("kredit", ""), kata_kunci=SB.get("kata_kunci", []),
            akun=SB.get("akun", "@lewatsiniajah"), label_wilayah=SB.get("label_wilayah", ""),
            peta=dict(dekat=near, jauh=far if far is not near else None, **({"bumi": {**json.load(open(P("bumi.json"))), **pk["bumi"]}} if BUMI else {}), **({"rinci": rinci} if rinci else {}), **({"area": area} if area else {}), **({"kota": [{k: v for k, v in q.items() if k != "pusat"} for q in json.load(open(P("kota.json"))) if q["pusat"] == [clon, clat]]} if cfg3.get("kota_dekat") and os.path.exists(P("kota.json")) else {}), pusat=[clon, clat], osm=osm, bangunan=bangunan,
-                     penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model),
+                     penanda=pk.get("penanda", {}), sungai=pk.get("sungai", []), kamera=cam, rute=rute, model=model, **({"kendaraan": pk["kendaraan"]} if pk.get("kendaraan") else {})),
            wilayah=wil, adegan=ad, gaya=SB.get("3d", {}))
 json.dump(out, open(P("proyek3d.json"), "w"), ensure_ascii=False, indent=1)
 print(f"proyek3d.json siap: {len(ad)} adegan, {TOTAL:.2f} detik")

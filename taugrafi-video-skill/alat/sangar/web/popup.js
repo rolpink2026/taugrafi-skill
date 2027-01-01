@@ -15,6 +15,7 @@
 import { FotoHidup } from './fotohidup.js';
 import { muatKomik, stikerKomik, poster } from './komik.js';
 import { papan } from './papan.js';
+import { argo } from './argo.js';
 import { E, clamp, prog, spring, warna, hash, lerp } from './util.js';
 
 const W = 1080, H = 1920;
@@ -72,7 +73,7 @@ export class Popup {
     const muat = async f => { if (!f || this.img[f]) return; try { this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob()); } catch (e) { console.log('[sangar] foto popup gagal ' + f); }
       if (this.D.gaya?.foto_hidup) { const r = await fetch(this.base + f.replace(/\.\w+$/, '.dalam.png')); if (r.ok) { this.dalam[f] = await createImageBitmap(await r.blob()); this.hidup ||= new FotoHidup(); } } };
     for (const a of this.D.adegan) for (const p of a.popup || []) {
-      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) { await muat(q.gambar); if (q.video) await muat(q.video.lembar); } for (const q of [...(p.gambar_isi || []), ...(p.poster?.gambar_isi || [])]) await muat(q.gambar);
+      this.L.push({ ...p, a }); await muat(p.gambar); await muat(p.kiri?.gambar); await muat(p.kanan?.gambar); for (const q of p.isi || []) { await muat(q.gambar); if (q.video && !this.D.gaya?.video_hemat) await muat(q.video.lembar); } for (const q of [...(p.gambar_isi || []), ...(p.poster?.gambar_isi || [])]) await muat(q.gambar);
     }
     this.awal = this.L.some(p => (p.jenis === 'belah' || p.jenis === 'poster') && p.t < 0.6);   // video dibuka foto: jangan mulai dari hitam
   }
@@ -85,10 +86,14 @@ export class Popup {
     for (const p of this.L) { if (p.jenis === 'gelembung') this.gelembung(g, t, F, p); } for (const p of this.L) { if (p.jenis === 'layar') this.layar(g, t, F, p); } for (const p of this.L) if (p.jenis === 'susun') this.susun(g, t, F, p); for (const p of this.L) if (p.jenis === 'belah') { this.belah(g, t, p, F); if (p.cincin) this.cincin(g, t, p, F); }
     for (const p of this.L) if (p.jenis === 'hujan' && p.belakang) this.hujan(g, t, p);   // belakang: durian jatuh di balik judul, pil, dan kartu
   }
+  async siapVideo(t) {      // opsional (gaya.video_hemat): lembar video dimuat hanya saat kartunya tampil, lalu dilepas. Untuk video dengan banyak potongan, supaya hemat memori
+    if (!this.D.gaya?.video_hemat) return; const perlu = new Set(); for (const p of this.L) if (p.jenis === 'susun') for (const q of p.isi) if (q.video && t >= q.t - 0.05 && t <= p.t + (p.durasi ?? 4) + 0.05) perlu.add(q.video.lembar);
+    for (const f of this.lembarV || []) if (!perlu.has(f)) { this.img[f]?.close?.(); delete this.img[f]; } this.lembarV = perlu; for (const f of perlu) if (!this.img[f]) this.img[f] = await createImageBitmap(await (await fetch(this.base + f)).blob());
+  }
   sumber(g, t, p) {      // kredit foto untuk popup kilat & cek (opsional: p.kredit), tempatnya sama dengan kredit foto selayar
     const d = p.durasi ?? 5, lt = t - p.t, al = clamp((lt - 0.5) / 0.3) * clamp((d - lt) / 0.25); if (al <= 0) return; g.save(); g.globalAlpha = al * 0.9; g.font = '20px "TG Semi"'; const w = g.measureText(p.kredit).width + 30, x = p.kredit_y ? (W - w) / 2 : W - w - 36, y = p.kredit_y ?? 300; rr(g, x, y, w, 36, 18); g.fillStyle = 'rgba(8,12,20,0.62)'; g.fill(); g.fillStyle = '#f2f5f8'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.kredit, x + w / 2, y + 19); g.restore();
   }
-  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, ulasan: this.ulasan, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
+  atas(g, t, F) { for (const p of this.L) if (p.jenis === 'argo') argo(g, t, p); for (const p of this.L) if (p.jenis === 'poster') poster(g, t, p, this.img); for (const p of this.L) if (p.kredit && (p.jenis === 'kilat' || p.jenis === 'cek')) this.sumber(g, t, p); for (const p of this.L) { const f = { duel: this.duel, lotre: this.lotre, kipas: this.kipas, cek: this.cek, kilat: this.kilat, bukti: this.bukti, ulasan: this.ulasan, hujan: p.belakang ? null : this.hujan }[p.jenis]; if (f) f.call(this, g, t, p, F); } for (const p of this.L) if (p.jenis === 'stiker') this.stiker(g, t, p, F); }
 
   // ------------------------------------------------------------ foto terbelah
   kanvasPoster(p, t) {      // belah + poster: gambar yang terbelah = poster hidup (komik.js), bukan foto
@@ -145,7 +150,7 @@ export class Popup {
 
   // ------------------------------------------------------------ kartu foto/video bertumpuk
   sumberGambar(q, lt, d) {      // -> [gambar, sx, sy, sw, sh]: bingkai video, foto hidup, atau foto biasa
-    if (q.video) { const v = q.video, im = this.img[v.lembar]; if (!im) return null; const w = im.width / v.kolom, h = im.height / v.baris; let i = Math.floor(Math.max(0, lt) * v.fps); const m = 2 * v.n - 2; i %= m; if (i >= v.n) i = m - i; return [im, (i % v.kolom) * w, Math.floor(i / v.kolom) * h, w, h]; }
+    if (q.video) { const v = q.video, im = this.img[v.lembar]; if (!im) return null; const w = im.width / v.kolom, h = im.height / v.baris; let i = Math.floor(Math.max(0, lt) * v.fps); const m = 2 * v.n - 2; if (v.tahan) i = Math.min(i, v.n - 1); else { i %= m; if (i >= v.n) i = m - i; } return [im, (i % v.kolom) * w, Math.floor(i / v.kolom) * h, w, h]; }
     const im = this.img[q.gambar]; if (!im) return null;
     if (q.gerak3d) {      // opsional: foto kartu bergerak pelan (zoom + geser), dan menonjol 3D kalau ada peta kedalamannya. {"zoom": [1.05, 1.25], "geser": [dx, dy] bagian foto, "kuat": 1.2}
       const m = q.gerak3d, k = clamp(lt / d), z = lerp((m.zoom || [1.05, 1.22])[0], (m.zoom || [1.05, 1.22])[1], k), fk = q.fokus || [0.5, 0.5], ge = m.geser || [0, 0], f = [fk[0] + ge[0] * (k - 0.5), fk[1] + ge[1] * (k - 0.5)], iw = (q.w ?? 520) - 32, ih = (q.h ?? 680) - 16 - (q.judul ? 84 : 16), uw = Math.round(iw * 1.2), uh = Math.round(ih * 1.2);
@@ -411,6 +416,7 @@ export class Popup {
       else if (p.jenis === 'duel') { a(p.t, 'whoosh', 0.9); a(p.t + 0.36, 'hantam', 1); for (const q of [p.kiri, p.kanan]) if (q.t != null) a(q.t, 'pop', 0.8); a(p.t + (d ?? 5), 'kibas', 0.7); }
       else if (p.jenis === 'lotre') { a(p.t, 'klik', 1); a(p.t + 0.1, 'gulir', 0.8); (p.hasil || [1, 1, 1]).forEach((r, i) => { const h = p.t + (p.henti?.[i] ?? 1.1 + i * 0.5); a(h, 'dug', 0.8); a(h + 0.04, r === 'ANYEP' ? 'klik' : 'ding', 0.8); }); }
       else if (p.jenis === 'kipas') { p.isi.forEach((q, i) => { a(p.t + i * 0.12, 'kibas', 0.6); a(q.t, 'whoosh', 0.6); if (q.cap) a(q.t + 0.72, 'hantam', 0.7); }); }
+      else if (p.jenis === 'argo') { a(p.t, 'kibas', 0.8); for (const q of p.isi || []) { a(q.t, 'pop', 0.7); a(q.t + 0.08, 'ding', 0.9); } }
       else if (p.jenis === 'cek') { a(p.t, 'kibas', 0.8); for (const q of p.isi) { a(q.t, 'pop', 0.8); a(q.t + 0.1, 'ding', 0.7); } }
       else if (p.jenis === 'kilat') { a(p.t, 'whoosh', 0.8); for (const q of p.isi) { a(q.t, 'kibas', 0.6); a(q.t + 0.2, 'dug', 0.6); a(q.t + 0.3, 'ding', 0.4); } }
       else if (p.jenis === 'ulasan') { a(p.t, 'pop', 0.9); a(p.t + 0.12, 'ding', 0.7); for (const q of p.isi || []) a(q.t, 'kibas', 0.5); }

@@ -39,6 +39,14 @@ Turunan Jelajah Popup (popup foto, kartu info, rute kuning), tetapi petanya bumi
 - **Tiga tempat satu kota**: mendarat di satu tempat, lalu naik sampai ketiga pin tampak di atas papan daftar; judul adegan mundur saat papan muncul.
 - **Kartu kaca** masuk dari samping, `cepat` 1,8 supaya jam dan rating sempat terbaca (kartu tampil ≥ 1,8 detik).
 
+## Perjalanan naik kendaraan (opsional, 1-1-2027, draf menunggu penilaian user)
+
+Contoh: `contoh/jogja_bangkok`. Untuk rute panjang lintas kota atau negara:
+- `peta.kendaraan`: kereta bergerbong, kapal, feri, atau bus 3D berjalan di ujung garis, ikut menikung, lengkap dengan klakson dan bunyi rel.
+- popup `argo`: total ongkos di atas layar, bertambah tiap naik kendaraan.
+- `rute[].lengkung: true` wajib untuk garis ratusan kilometer, kalau tidak garisnya melayang dari bumi yang melengkung.
+- Lihat seluruh rute dari ±4.300 km, miring 34: lengkung bumi dan langit gelapnya kelihatan. `awan_bumi` 0,42 supaya awannya tidak tampak berulang.
+
 ## Aturan dari koreksi user
 
 - Tidak boleh ada yang buram: ubin lengkap, foto tanpa latar buram, bitrate 20 Mbps.

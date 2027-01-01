@@ -1,0 +1,15 @@
+[
+ ["hook", "Nih, cuma modal dua jutaan, kamu bisa naik kereta dari Jogja sampai Bangkok!"],
+ ["janji", "Nggak pakai pesawat sama sekali. Lautnya diseberangi naik kapal, dan kamu lewat empat negara."],
+ ["jogja", "Mulainya dari Stasiun Lempuyangan. Naik KA Bengawan malam, tujuh puluh empat ribu, paginya sudah di Pasar Senen."],
+ ["priok", "Dari situ sambung KRL ke Tanjung Priok. Cuma tiga ribu!"],
+ ["kelud", "Terus naik kapal KM Kelud ke Batam, kelas ekonomi, empat ratus ribuan. Kapalnya nggak tiap hari, jadi cek jadwalnya dulu."],
+ ["batam", "Turun di Batu Ampar, naik bus Trans Batam ke Batam Center. Lima ribu doang."],
+ ["feri", "Nah, sekarang nyebrang ke Singapura! Tiket ferinya tiga ratus delapan puluh ribuan, belum termasuk pajak pelabuhan."],
+ ["singapura", "Turun di HarbourFront, naik MRT ke Woodlands, tiga puluh enam ribuan. Sambung bus ke pos perbatasan, terus naik kereta Shuttle Tebrau. Lima menit, sudah sampai Johor!"],
+ ["malaysia", "Ini yang baru. Mulai Januari 2027, dari Johor nggak ada lagi kereta langsung ke perbatasan Thailand. Kamu ganti kereta di Kuala Lumpur, totalnya sekitar sembilan ratus ribuan. Ambil yang setengah enam pagi, biar keburu kereta ke Bangkok!"],
+ ["padang", "Sampai Padang Besar, paspormu dicap dua kali. Keluar Malaysia, masuk Thailand, di satu stasiun."],
+ ["bangkok", "Terakhir, kereta malam ke Bangkok. Kursi ekonominya mulai dua ratus ribuan. Enam belas jam kemudian, sampai deh!"],
+ ["rekap", "Totalnya sekitar dua juta tiga ratus ribuan, sekali jalan, belum termasuk makan. Ini rinciannya, screenshot dulu!"],
+ ["penutup", "Jadi, kamu mau ngajak siapa ke Bangkok? Tag orangnya!"]
+]
