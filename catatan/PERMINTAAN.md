@@ -373,3 +373,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[319]** Ambil juga ya potongan2 videonya walau bentar, tapi jangan kena orang yang close up
 - **[320]** Gak enak banget animasi visualnya sih, cek aja tanya agentmu [draf 1 Jogja ke Bangkok]
 - **[321]** Mayanlah
+- **[322]** Mayanlah walau pas nampilin video bagian bawah kok hitam, blur yang belakangnya map aja mungkin

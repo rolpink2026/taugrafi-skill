@@ -42,7 +42,7 @@ Turunan Jelajah Popup (popup foto, kartu info, rute kuning), tetapi petanya bumi
 ## Perjalanan naik kendaraan (opsional, 1-1-2027, versi 2 menunggu penilaian user)
 
 Contoh: `contoh/jogja_bangkok`. Versi 1 (kereta, kapal, dan bus 3D berjalan di peta) **ditolak user: "gak enak banget animasi visualnya"**. Tiga penilai menemukan sebab yang sama: kendaraannya seperti mainan dan gerbongnya menekuk zigzag, kamera naik-turun 32 kali tanpa singgah, kartu video kecil menghantam layar 15 kali, dan semuanya bergerak bersamaan. Yang dipakai sekarang:
-- **Kendaraannya dari video atau foto asli**, lewat popup `liputan`: gambar besar di atas, satu panel tenang di bawah (nomor, nama, rute, harga, total). Kecepatan asli, potong langsung, tidak menghantam.
+- **Kendaraannya dari video atau foto asli**, lewat popup `liputan`: gambar besar di atas, satu panel tenang di bawah (nomor, nama, rute, harga, total). Kecepatan asli, potong langsung, tidak menghantam. Di belakang panelnya **peta yang diburamkan**, bukan warna gelap polos (user 1-1-2027: "bagian bawah kok hitam, blur yang belakangnya map aja"). Arahkan kamera ke tempat yang sedang dibahas (`pindah()`), dan pindahkan tepat saat gambarnya dipotong.
 - **Petanya tenang**: titik cahaya + garis seperti Doro, kamera mengikuti di ketinggian hampir tetap (`ikuti()`). Pindah tempat hanya saat layarnya tertutup video (`lompat()`), jadi tidak ada zoom naik-turun.
 - **Satu hal pada satu waktu**: peta atau video, tidak ditumpuk.
 - `rute[].lengkung: true` wajib untuk garis ratusan kilometer. `awan_bumi` 0,16 supaya laut tidak tampak berbintik.

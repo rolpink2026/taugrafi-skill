@@ -3,7 +3,7 @@
 Diperbarui 1 Januari 2027.
 
 **Menunggu jawaban atau bahan darimu**
-- Jogja ke Bangkok versi 2: cuplikan 31 detiknya sudah enak atau belum. Kalau sudah, render penuh (±1 jam), lalu suara finalnya Siti atau Citra.
+- Jogja ke Bangkok versi 2: drafnya sedang dirender. Sesudah kamu oke, suara finalnya Siti atau Citra.
 - Jogja ke Bangkok: izin pemilik reel untuk potongan videonya sebelum diunggah. Kalau tidak dapat izin, potongannya diganti foto.
 - Kota 3D dari 600 m: masuk tetap ke gaya 16, atau tetap pilihan.
 - Video sarapan Jogja: dilanjutkan dengan kamera 600 m atau tidak.
