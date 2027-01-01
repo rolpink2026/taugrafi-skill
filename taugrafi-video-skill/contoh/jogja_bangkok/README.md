@@ -26,3 +26,6 @@ Belum pasti: kursi ekonomi sampai Bangkok ±Rp200.000 (angka reel, cocok dengan 
 - `rute[].lengkung`: garis ratusan kilometer ikut lengkung bumi. `rute[].bunyi: false`: tanpa bunyi garis.
 - `gaya.video_hemat`: lembar video dimuat saat kartunya tampil saja. `video.tahan`: berhenti di bingkai terakhir, tidak mundur.
 - `melaju()` di `buat_storyboard.py`: kamera, garis, dan kendaraan memakai satu fungsi letak, jadi selalu bersama.
+
+## Waktu dan ukuran
+3.055 frame, 3 pekerja: ±45 menit (±2,3 detik per frame per pekerja, ±6 GB memori). Petak peta ±14 ribu (±15 menit, ±1,2 GB). Draf 1: 1 menit 42 detik, 117 MB, −14 LUFS.
