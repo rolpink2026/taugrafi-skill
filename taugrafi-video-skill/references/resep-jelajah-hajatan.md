@@ -40,9 +40,10 @@ Permintaan user 1-1-2027 di tes sarapan Jogja: "kurang mendekat, mobil/motor jal
 3. Kamera: jarak 0,23–0,26 km, miring 60°, `off` 0,128. **Arahkan menyusuri jalan besar terdekat** supaya kendaraannya kelihatan, dan jangan ada gedung tinggi di antara kamera dan pin (lihat dari sisi seberangnya).
 4. Terbang antartitik yang dekat: puncaknya setengah jarak rute, supaya kotanya tetap kelihatan.
 5. Pakai `"kota_opsi": {"besar": 1.6, "mobil": 1, "motor": 1}` untuk ukuran dan ramainya kendaraan; `tinggi_bangunan` 1,15.
+6. Tulisan besar di antara foto dan pin: y 708, dua baris `25|37`, satu baris 50. Lebih besar dari itu menutupi label pinnya.
 
 ## Waktu
-Render ±1 jam 50 menit untuk video 2 menit (gaya lain ±45 menit). Kabari user dari awal, terutama kalau tanggal acaranya dekat.
+Render ±1 jam 50 menit untuk video 2 menit (gaya lain ±45 menit). Dengan kota 3D: ±1 jam 20 menit untuk video 1 menit. Kabari user dari awal, terutama kalau tanggal acaranya dekat.
 
 ## Sebelum dikirim
 - Tahun acara tertulis di layar, thumbnail, dan caption.

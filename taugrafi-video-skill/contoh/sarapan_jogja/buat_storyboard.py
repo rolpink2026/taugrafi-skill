@@ -114,7 +114,7 @@ for n, k in enumerate(U):
     putar(akhir, XY(k), 22, d=DK * 1.12, m=MP); q = tiba - tt(k); g = q + 1.95; w = max(g + .25, tk(k, kw, 4.0))
     s(k).update(judul=None, pil=[], peta=peta(XY(k), 15, G(PIN(k), q - .3, denyut=DN(DK, q - .33, T - .75))),
       popup=[stiker(nama.upper().replace(' MBAH', '|MBAH').replace(' BU ', '|BU ').replace('PASAR ', 'PASAR|'), max(.1, q - .55), g - max(.1, q - .55) - .22, x=540, y=430, fs='50|70', warna='krem|kuning', rot=-.03),
-        susun(g, T - .85, kf(f, g, jd, kr, w=900, h=460, y=395, warna=TITIK[k][2])), stiker(cap, w, T - w - (.3 if k == 'satinem' else .95), x=540, y=724, fs='32|47' if '|' in cap else 56, warna=wc, rot=.02)],
+        susun(g, T - .85, kf(f, g, jd, kr, w=900, h=460, y=395, warna=TITIK[k][2])), stiker(cap, w, T - w - (.3 if k == 'satinem' else .95), x=540, y=708, fs=('25|37' if k in ('lindu', 'katro') else '32|47') if '|' in cap else 50, warna=wc, rot=.02)],
       info=[kartu(g + .15, T - .85, n + 1, TITIK[k][2], nama, lokasi, baris, y=1262)])
 # ================ 3. penutup: naik, lima pin sekaligus, kamu tim mana
 w1, w2, w3, w4 = tk('penutup', 'manis,', .7), tk('penutup', 'gudeg,', 1.5), tk('penutup', 'kuah?', 2.6), tk('penutup', 'simpan', 3.1); T = l('penutup')

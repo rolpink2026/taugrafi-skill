@@ -3,7 +3,9 @@
 Diperbarui 1 Januari 2027.
 
 **Menunggu jawaban atau bahan darimu**
-- Penilaian tes 5 titik sarapan Jogja (sudah dikirim 1 Januari 2027).
+- Penilaian draf 2 sarapan Jogja dengan kota 3D (dikirim 1 Januari 2027).
+- Apakah kota 3D masuk tetap ke gaya 16, atau tetap pilihan.
+- Cek fakta sarapan Jogja: jam buka SGPC Bu Wiryo, hari libur Lupis Mbah Satinem, jam dan letak Gudeg Mbah Lindu.
 - Izin menghapus berkas kerja video lama di PC cloud (disk hampir penuh).
 - Durian Balikpapan, gaya 14: datanya belum masuk. ZIP per lapak, di bawah 30 MB.
 - Nama pengulas Google Maps untuk Madiun.
