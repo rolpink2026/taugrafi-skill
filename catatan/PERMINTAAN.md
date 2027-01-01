@@ -372,3 +372,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[318]** Ok, lanjut buat ini referensinya: [tautan reel Instagram Df6yiSQMkZP, Yogya ke Bangkok tanpa pesawat 2 jutaan]. Amati tiru modifikasi agar beda narasinya, tapi tetap sama lho jadi cuma diubah kalimat penyampaiannya. Misal dari begini nih cuma modal 2 juta kamu bisa naik kereta dari ... ke Bangkok, gitu2 lah ya, cek aja gas
 - **[319]** Ambil juga ya potongan2 videonya walau bentar, tapi jangan kena orang yang close up
 - **[320]** Gak enak banget animasi visualnya sih, cek aja tanya agentmu [draf 1 Jogja ke Bangkok]
+- **[321]** Mayanlah

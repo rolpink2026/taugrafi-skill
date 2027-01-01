@@ -20,9 +20,10 @@ export function liputan(g, t, p, img) {
     if (P.nomor != null) { g.beginPath(); g.arc(x + 42, y, 42, 0, 7); g.fillStyle = c; g.fill(); g.fillStyle = '#fff'; g.font = '46px "TG Tebal"'; g.textAlign = 'center'; g.fillText(P.nomor, x + 42, y + 3); x += 108; }
     g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.font = '50px "TG Tebal"'; g.fillText(P.nama, x, y - 17); g.fillStyle = '#b9c8de'; g.font = '30px "TG Semi"'; g.fillText(P.rute || '', x, y + 30);
     const hp = P.harga_t ?? p.t + 0.4, uh = t - hp; if (P.harga && uh > 0) {      // harga muncul saat diucapkan, totalnya ikut bertambah
-      const k = E.outBack(clamp(uh / 0.35)), yy = T + 128, tot = P.total || [0, 0], isi = tot[0] + (tot[1] - tot[0]) * E.outCubic(clamp(uh / 0.7)); g.globalAlpha = al * clamp(uh / 0.12);
+      const k = E.outBack(clamp(uh / 0.35)), yy = T + 128, tot = P.total || [0, 0], tb = P.tambahan, ut = tb ? t - tb.t : -1, isi = ut > 0 && tb.total ? tb.total[0] + (tb.total[1] - tb.total[0]) * E.outCubic(clamp(ut / 0.7)) : tot[0] + (tot[1] - tot[0]) * E.outCubic(clamp(uh / 0.7)); g.globalAlpha = al * clamp(uh / 0.12);
       g.save(); g.translate(60, yy); g.scale(k, k); g.fillStyle = '#ffd84a'; g.font = '92px "TG Tebal"'; g.fillText(P.harga, 0, 0); g.restore();
       g.textAlign = 'right'; g.fillStyle = '#8fa3c0'; g.font = '25px "TG Tebal"'; g.fillText('TOTAL SEMENTARA', W - 60, yy - 27); g.fillStyle = '#ffffff'; g.font = '50px "TG Tebal"'; g.fillText(rupiah(isi), W - 60, yy + 20);
+      if (ut > 0) { g.globalAlpha = al * clamp(ut / 0.2); g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.font = '29px "TG Semi"'; g.fillText(tb.teks, 62, yy + 70 + 8 * (1 - E.outCubic(clamp(ut / 0.3)))); }      // biaya tambahan di bawah harga, totalnya ikut naik
     }
   }
   g.restore();

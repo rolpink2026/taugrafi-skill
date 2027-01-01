@@ -403,7 +403,7 @@ for s in SC:
             q = dict(f, t=waktu(s, f.get("pemicu")))
             if f.get("henti"): q["henti"] = [round(waktu(s, x) - q["t"], 3) if isinstance(x, str) else x for x in f["henti"]]   # kata = berhenti tepat saat diucapkan
             if f.get("isi"): q["isi"] = [dict(x, t=waktu(s, x.get("pemicu"))) for x in f["isi"]]
-            if (f.get("panel") or {}).get("harga_pemicu") is not None: q["panel"] = dict(f["panel"], harga_t=waktu(s, f["panel"]["harga_pemicu"]))
+            if (f.get("panel") or {}).get("harga_pemicu") is not None: q["panel"] = dict(f["panel"], harga_t=waktu(s, f["panel"]["harga_pemicu"]), **({"tambahan": dict(f["panel"]["tambahan"], t=waktu(s, f["panel"]["tambahan"]["pemicu"]))} if f["panel"].get("tambahan") else {}))
             for k in ("kiri", "kanan"):
                 if f.get(k):
                     q[k] = dict(f[k])

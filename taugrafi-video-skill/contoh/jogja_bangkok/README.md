@@ -15,7 +15,7 @@ Belum pasti: kursi ekonomi sampai Bangkok ±Rp200.000 (angka reel, cocok dengan 
 
 ## Versi 1 ditolak, versi 2 sedang dinilai
 - **Versi 1** (`versi1/`): kendaraan 3D + argo + kartu video kecil. "Gak enak banget animasi visualnya" [320].
-- **Versi 2** (`buat_storyboard.py`, `klip.py`): video asli besar + peta tenang. Baru jadi sampai detik 31 untuk dinilai user; adegan sesudahnya belum disusun.
+- **Versi 2** (`buat_storyboard.py`, `klip.py`): video asli besar + peta tenang. Cuplikan detik 0–31 sudah dikirim; adegan sampai Bangkok sudah tersusun dan gambarnya sudah dicek, belum dirender.
 
 ## Cara membuat
 1. `susun_jalur.py`: rel dari brouter.de (profil `rail`), jalan dari OSRM, laut dan MRT dari titik kasar. Hasilnya `data/jalur.json`.
