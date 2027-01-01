@@ -27,7 +27,7 @@ Urut dari yang terbaru. Nomor dalam kurung siku = nomor pesan di `PERMINTAAN.md`
 
 | Video | Gaya | Status | Keputusan penting |
 |---|---|---|---|
-| **5 Titik Sarapan Jogja** | 16 | Tes, draf suara gratis | Diminta 5 titik saja [303]. Belum dinilai. Jam buka SGPC, libur Lupis Mbah Satinem, dan titik Gudeg Mbah Lindu perlu dicek |
+| **5 Titik Sarapan Jogja** | 16 | Tes, draf suara gratis | Diminta 5 titik saja [303]. Dikirim 1 Januari 2027, belum dinilai. Kalau jadi final: foto Mbah Lindu digeser turun (kepala terpotong sedikit) dan tulisan "SENIN LIBUR!" ditahan lebih lama. Jam buka SGPC, libur Lupis Mbah Satinem, dan titik Gudeg Mbah Lindu perlu dicek |
 | **Festival Durian Doro 2027** (acara 5 Januari 2027) | 16, patokan | **Final Citra**. Versi pertama sudah kamu unggah; versi "2027 jleb" dikirim 31 Desember | Draf 1 ditolak: rute diam, komentar tidak dipakai [292] [293]. Efek nyata: "Joss" [296]. Tahun 2027 jatuh jleb di belakang "5 JANUARI" [299]–[301], "Josss" [302] |
 | **Raja Durian Jawa Tengah** | 15, patokan | **Final Citra** | Juara cukup pakai mahkota, tanpa jubah [277]. Kartu "Kamu tim mana" satu per satu [274]. Thumbnail latar peta [291] |
 | **Raja Durian Jawa Barat** | 15 | **Final Citra**, tayang | Minimal 7 lokasi [262]. Kandidat 3–5 sebelum juaranya [270]. Tanpa tahun di awal [266] |
