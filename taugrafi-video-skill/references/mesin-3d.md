@@ -46,7 +46,7 @@ Contoh jadi: Durian Simimang (54 dtk, kabupaten) dan Rahasia Tugu Jogja & Sumbu 
 | `web/hamparan.js` | lapisan 2D: awan pembuka, judul kinetik per huruf, pil pegas, subtitle karaoke, label pin/sungai/gunung/kota, HUD koordinat + kompas, transisi kilat + bocoran cahaya, CTA follow dengan kursor |
 | `jalan_putih.py` | garis jalan putih transparan dari OSM (`jalan_dekat.png`, `jalan_jauh.png`), dipanggil `siapkan3d.py` bila `peta.jalan_putih` |
 | `web/popup.js` | popup & efek foto (`belah`, `duel`, `layar`, `gelembung`, `kipas`, `lotre`, `cek`, `kilat`, `stiker`, `hujan`, `bukti`, `ulasan`) |
-| `web/kotadekat.js` + `siapkan_kota.py` | kota 3D di dekat titik pada peta biasa (opsional, `kota_dekat`): bangunan, pohon, mobil, motor; langkah di `resep-jelajah-hajatan.md` |
+| `web/kotadekat.js` + `siapkan_kota.py` | kota 3D di dekat titik pada peta biasa (opsional, `kota_dekat`; ditolak user di jarak ±230 m, jangan dipakai tanpa diminta): bangunan, pohon, mobil, motor; langkah di `resep-jelajah-hajatan.md` |
 | `intro_cuplikan.py` | intro ±6 detik dari potongan terbaik + transisi + audio menyambung |
 | `gaya_acuan.json` | setelan 7 gaya bernama (`"acuan"`) |
 | `siapkan_bumi.py`, `web/bumi.js`, `web/durian3d.js` | gaya Bumi 3D: bumi utuh, kota dari bangunan asli, benda raksasa (`resep-bumi-3d.md`) |
