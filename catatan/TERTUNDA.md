@@ -3,7 +3,7 @@
 Diperbarui 1 Januari 2027.
 
 **Menunggu jawaban atau bahan darimu**
-- Jogja ke Bangkok: izin pemilik reel untuk potongan videonya sebelum diunggah. Kalau tidak dapat izin, potongannya diganti foto.
+- Jogja ke Bangkok: izin pemilik reel untuk potongan videonya sebelum diunggah. Videonya sudah final; kalau tidak dapat izin, potongannya diganti foto.
 - Kota 3D dari 600 m: masuk tetap ke gaya 16, atau tetap pilihan.
 - Video sarapan Jogja: dilanjutkan dengan kamera 600 m atau tidak.
 - Cek fakta sarapan Jogja: jam buka SGPC Bu Wiryo, hari libur Lupis Mbah Satinem, jam dan letak Gudeg Mbah Lindu.
