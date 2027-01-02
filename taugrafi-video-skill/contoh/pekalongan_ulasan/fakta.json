@@ -1,0 +1,165 @@
+{
+ "dibaca": "2 Januari 2027",
+ "tempat": [
+  {
+   "nama": "Mutiara durian farm",
+   "jenis": "Toko Buah dan Sayuran",
+   "rating": 4.0,
+   "ulasan": 228,
+   "alamat": "Jl. Raya Dororejo",
+   "jam": null,
+   "koordinat": [
+    -7.0446219,
+    109.6893571
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 1
+  },
+  {
+   "nama": "DURIAN LOKAL DORO KEDAI DURIAN CRISTAL KASOGUNUNG DORO",
+   "jenis": "Pertanian",
+   "rating": 4.8,
+   "ulasan": 110,
+   "alamat": "Jl. Raya Doro - Pekalongan, Kasogunung, Doro, Kec. Doro, Kabupaten Pekalongan, Jawa Tengah 51191",
+   "jam": null,
+   "koordinat": [
+    -7.0373251,
+    109.6928542
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 2
+  },
+  {
+   "nama": "Durian Lokal Baihaqi",
+   "jenis": "Toko",
+   "rating": 4.6,
+   "ulasan": 23,
+   "alamat": "Suroloyo, Lemah Abang, Kec. Doro, Kabupaten Pekalongan, Jawa Tengah 51191",
+   "jam": {
+    "Sabtu": "Buka 24 jam",
+    "Minggu": "Buka 24 jam",
+    "Senin": "Buka 24 jam",
+    "Selasa": "Buka 24 jam",
+    "Rabu": "Buka 24 jam",
+    "Kamis": "Buka 24 jam",
+    "Jumat": "Buka 24 jam"
+   },
+   "koordinat": [
+    -7.0510858,
+    109.6915397
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 3
+  },
+  {
+   "nama": "Durian Lokal \" Wasro\"",
+   "jenis": "Toko",
+   "rating": 4.5,
+   "ulasan": 32,
+   "alamat": "WMXR+HHR, Suroloyo, Lemah Abang, Kec. Doro, Kabupaten Pekalongan, Jawa Tengah 51191",
+   "jam": {
+    "Sabtu": "07.00–21.00",
+    "Minggu": "07.00–21.00",
+    "Senin": "07.00–21.00",
+    "Selasa": "07.00–21.00",
+    "Rabu": "07.00–21.00",
+    "Kamis": "07.00–21.00",
+    "Jumat": "07.00–21.00"
+   },
+   "koordinat": [
+    -7.0510219,
+    109.6913771
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 4
+  },
+  {
+   "nama": "Saung Durian Doro",
+   "jenis": "Perkebunan Pohon",
+   "rating": 4.1,
+   "ulasan": 76,
+   "alamat": "XM5P+QGQ",
+   "jam": null,
+   "koordinat": [
+    -7.0405424,
+    109.6863554
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 5
+  },
+  {
+   "nama": "SULIS DUREN",
+   "jenis": "Restoran",
+   "rating": 4.6,
+   "ulasan": 39,
+   "alamat": "Jl. Urip Sumoharjo No.196, Kradenan, Kec. Pekalongan Sel., Kota Pekalongan, Jawa Tengah 51132",
+   "jam": {
+    "Sabtu": "10.00–22.00",
+    "Minggu": "10.00–22.00",
+    "Senin": "10.00–22.00",
+    "Selasa": "10.00–22.00",
+    "Rabu": "10.00–22.00",
+    "Kamis": "10.00–22.00",
+    "Jumat": "10.00–22.00"
+   },
+   "koordinat": [
+    -6.9095619,
+    109.6619014
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 6
+  },
+  {
+   "nama": "Kebun durian sigarung",
+   "jenis": "Kafe",
+   "rating": 4.6,
+   "ulasan": 149,
+   "alamat": "WJGR+564, Jl. Raya Lebakbarang No.KM 5, RT.08/RW.04, Sirkun, Lolong, Kec. Karanganyar, Kabupaten Pekalongan, Jawa Tengah 51182",
+   "jam": {
+    "Sabtu": "10.00–22.00",
+    "Minggu": "10.00–22.00",
+    "Senin": "10.00–22.00",
+    "Selasa": "10.00–22.00",
+    "Rabu": "10.00–22.00",
+    "Kamis": "10.00–22.00",
+    "Jumat": "10.00–22.00"
+   },
+   "koordinat": [
+    -7.0752158,
+    109.6411528
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 7
+  },
+  {
+   "nama": "OMAH DUREN DADE",
+   "jenis": "Rumah Makan",
+   "rating": 4.8,
+   "ulasan": 53,
+   "alamat": "Sampel RT.04, RT./rw:/RW.02, Sampel, Lolong, Kec. Karanganyar, Kabupaten Pekalongan, Jawa Tengah 51182",
+   "jam": {
+    "Sabtu": "07.00–21.00",
+    "Minggu": "07.00–21.00",
+    "Senin": "07.00–21.00",
+    "Selasa": "07.00–21.00",
+    "Rabu": "07.00–21.00",
+    "Kamis": "07.00–21.00",
+    "Jumat": "07.00–21.00"
+   },
+   "koordinat": [
+    -7.0651239,
+    109.6409692
+   ],
+   "sumber": "Google Maps (kiriman user)",
+   "dibaca": "2 Januari 2027",
+   "no": 8
+  }
+ ]
+}

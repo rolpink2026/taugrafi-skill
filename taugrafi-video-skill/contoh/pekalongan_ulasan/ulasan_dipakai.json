@@ -1,0 +1,74 @@
+{
+ "tempat": [
+  {
+   "no": 2,
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "setahun lalu",
+     "teks": "Duren lokal premium sih ini. Harga worth it. Bakule best"
+    },
+    {
+     "bintang": 1,
+     "waktu": "2 tahun lalu",
+     "teks": "Sebenernya duriannya joss tpi sayang penjualnya milihin stok lama yg udah busuk dengan harga yang masih mahal. Buat yg bawa pulang kalau gak ngerti durian mending makan disana aja"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "3 tahun lalu",
+     "teks": "Ada yang 100 RB DAPAT 8 DURIAN Ada yang 100 RB DAPAT 3 DURIAN Ada yang 100 RB DAPAT 2 DURIAN Semuanya tergantung besar kecilnya ya"
+    },
+    {
+     "bintang": 4,
+     "waktu": "setahun lalu",
+     "teks": "Bli durian lokal nya ukuran sedeng ga terlalu besar ga terlalu kecil 70k kupikir 50 heheh"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "Diedit 11 bulan lalu",
+     "teks": "Bisa minta dipilihin Penjualnya jujur Harga bisa dinego"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "4 bulan lalu",
+     "teks": "Durian lokalnya bagus Bisa dicicipi sebelum di bawa pulang Minta d bungkus juga dilayani"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "3 bulan lalu",
+     "teks": "Suasana asri..nyaman...garansi klo ga manis bisa tuker...ada musholla bagi yg muslim"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "ulasan_teks": [
+    {
+     "bintang": 5,
+     "waktu": "11 bulan lalu",
+     "teks": "awalnya agak gak percaya kalau ada duren yang katanya enak Dan benar saja setelah kesini, nyoba beberapa buah rasanya beda beda dan enak"
+    }
+   ]
+  }
+ ]
+}

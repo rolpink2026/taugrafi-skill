@@ -3,6 +3,7 @@
 Diperbarui 2 Januari 2027.
 
 **Menunggu jawaban atau bahan darimu**
+- Durian Pekalongan (gaya 14): tunggu komentar untuk draf 1, lalu izin suara final (Citra atau Siti).
 - Jogja ke Bangkok: izin pemilik reel untuk potongan videonya sebelum diunggah. Videonya sudah final; kalau tidak dapat izin, potongannya diganti foto.
 - Kota 3D dari 600 m: masuk tetap ke gaya 16, atau tetap pilihan.
 - Video sarapan Jogja: **ditunda, "jangan dulu"** (2 Januari 2027). Jangan dikerjakan atau ditanyakan lagi sampai user memintanya.

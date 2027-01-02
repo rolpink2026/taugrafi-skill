@@ -381,3 +381,4 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 
 - **[325]** baca folder catatan dulu, lalu lanjutkan yang tertunda
 - **[326]** Jangan dulu [melanjutkan video sarapan Jogja dengan kamera 600 m]
+- **[327]** lanjut ke pakelongan saja deh pake gaya yang keren ya yang ada ulasan dan videonya yang jelas lupa saya pake gaya jelajah ulasan [ZIP Google Maps Pekalongan: 9 tempat, foto, video, dan teks ulasan]
