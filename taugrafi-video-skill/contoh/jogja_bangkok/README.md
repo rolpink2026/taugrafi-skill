@@ -14,7 +14,7 @@ Sambungan yang masih terkejar di hari yang sama: EG9550 JB Sentral 05.30 tiba KL
 Kursi ekonomi sampai Bangkok ±Rp200.000: kelas 3 Hat Yai ke Bangkok 338 baht (train36.com, thaitrainticket.com) + Padang Besar ke Hat Yai 50 baht = 388 baht, ±Rp210.000; gerbong kelas 3 dari Padang Besar dilepas di Hat Yai, jadi ganti gerbong di sana. Kasur kelas 2: 848 baht.
 **Suara final Citra** (`rakit_citra.py` 1.09): "2027" di kecepatan biasa terdengar seperti "2007"; kalimat itu direkam ulang dengan kecepatan 1,0 dan koma sebelum tahunnya.
 
-## Versi 1 ditolak, versi 2 sedang dinilai
+## Versi 1 ditolak, versi 2 jadi final
 - **Versi 1** (`versi1/`): kendaraan 3D + argo + kartu video kecil. "Gak enak banget animasi visualnya" [320].
 - **Versi 2** (`buat_storyboard.py`, `klip.py`): video asli besar + peta tenang. Cuplikan detik 0–31 dinilai "mayanlah", dengan satu koreksi: bagian bawah video jangan hitam, pakai peta yang diburamkan [322].
 

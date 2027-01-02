@@ -1,6 +1,6 @@
 # Yang masih tertunda
 
-Diperbarui 1 Januari 2027.
+Diperbarui 2 Januari 2027.
 
 **Menunggu jawaban atau bahan darimu**
 - Jogja ke Bangkok: izin pemilik reel untuk potongan videonya sebelum diunggah. Videonya sudah final; kalau tidak dapat izin, potongannya diganti foto.
