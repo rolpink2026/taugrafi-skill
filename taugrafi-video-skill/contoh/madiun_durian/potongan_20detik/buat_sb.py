@@ -1,3 +1,4 @@
+# Nama pengulas diganti PENGULAS 1-4 karena repo ini publik. Nama aslinya ada di data Google Maps kiriman user.
 import json,wave,os,math
 VO=json.load(open('scenes_vo.json')); JEDA=.45; NO={k:i for i,(k,_) in enumerate(VO)}
 def dur(i,k): w=wave.open(f'vo/{i}_{k}.wav'); return w.getnframes()/w.getframerate()
@@ -20,21 +21,21 @@ def kata(t,sampai,nama,teks,sorot,y,warna,**o):
     return dict(jenis='ulasan',pemicu=round(t,2),durasi=round(sampai-t,2),y=y,bintang=u['bintang'],waktu=u['waktu'],nama=nama,teks=('' if u['teks'].startswith(teks) else '… ')+teks+('' if u['teks'].endswith(teks) else ' …'),isi=[dict(teks=q,pemicu=round(p,2)) for q,p in sorot],warna=warna,sumber='Ulasan Google Maps · dibaca 29 Des 2026',**o)
 # 1. hook: foto antrean asli + kartu nomor 438
 T=l('hook'); a1,a2,a3=tk('hook','nomor',1.35),tk('hook','empat',2.0),tk('hook','delapan!',3.0)
-s('hook').update(judul=None,pil=[],peta=dict(lon=TENGAH[0],lat=TENGAH[1],zoom=11,gumpalan=[]),popup=[layar('antre',-1.2,T+1.2-.05,'tempat','SiFa',fokus=[.5,.5]),stiker('BELI DURIAN|AJA ANTRE!',-.9,T+.5,x=540,y=462,fs='60|70',warna='krem|kuning',rot=-.03),
-  susun(a1-.15,T-a1+.05,[kv('tiket',a1-.15,'KARTU ANTREANNYA','SiFa',y=925,w=968,h=626,rot=-.025,fs=42,warna='hijau')]),stiker('NOMOR 438!',a2-.05,T-a2-.3,x=540,y=1378,fs=60,warna='merah',rot=-.03)])
+s('hook').update(judul=None,pil=[],peta=dict(lon=TENGAH[0],lat=TENGAH[1],zoom=11,gumpalan=[]),popup=[layar('antre',-1.2,T+1.2-.05,'tempat','PENGULAS 1',fokus=[.5,.5]),stiker('BELI DURIAN|AJA ANTRE!',-.9,T+.5,x=540,y=462,fs='60|70',warna='krem|kuning',rot=-.03),
+  susun(a1-.15,T-a1+.05,[kv('tiket',a1-.15,'KARTU ANTREANNYA','PENGULAS 1',y=925,w=968,h=626,rot=-.025,fs=42,warna='hijau')]),stiker('NOMOR 438!',a2-.05,T-a2-.3,x=540,y=1378,fs=60,warna='merah',rot=-.03)])
 # 2. tempatnya
 T=l('tempat'); b1,b2,b3,b4=tk('tempat','gudang',.25),tk('tempat','turi,',1.6),tk('tempat','hujan',2.9),tk('tempat','tetap',3.8)
 s('tempat').update(judul=PIN,judul_pemicu=round(max(.45,b1),2),pil=[dict(teks='TURI · KAB. SLEMAN',warna='oranye',pemicu=round(b2-.1,2),sampai=round(b3-.05,2))],peta=dict(lon=P[0],lat=P[1],zoom=15,gumpalan=[dict(penanda=PIN,pemicu=.35)]),
   info=[dict(pemicu=.75,durasi=round(b3-.8,2),y=900,cap_y=-34,cepat=2.8,warna='oranye',nama='Gudang Durian Madding',lokasi='Sempu, Wonokerto, Kec. Turi',rating=F['rating'],ulasan=F['ulasan'],baris=[dict(ikon='jam',teks='09.00–19.00'),dict(ikon='telp',teks=F['telepon'])],foto='foto/depan.jpg',kredit='GOOGLE MAPS')],
-  popup=[susun(b3-.1,T-b3-.15,[kv('ramai',b3-.1,'ANTRE PILIH DURIAN','SiFa',y=740,w=860,h=560,rot=.02,fs=38,warna='oranye')]),kata(b3+.15,T-.25,'SiFa','suasana hujan deras tapi pengunjung tetap full.',[('hujan deras',b3+.2),('pengunjung tetap full.',b4)],1186,'oranye')])
+  popup=[susun(b3-.1,T-b3-.15,[kv('ramai',b3-.1,'ANTRE PILIH DURIAN','PENGULAS 1',y=740,w=860,h=560,rot=.02,fs=38,warna='oranye')]),kata(b3+.15,T-.25,'PENGULAS 1','suasana hujan deras tapi pengunjung tetap full.',[('hujan deras',b3+.2),('pengunjung tetap full.',b4)],1186,'oranye')])
 # 3. boleh diicip
 T=l('icip'); c1,c2,c3,c4=tk('icip','boleh',1.3),tk('icip','diicip',1.6),tk('icip','nggak',2.4),tk('icip','ditukar.',3.4)
-s('icip').update(judul=None,pil=[],peta=dict(lon=P[0],lat=P[1],zoom=15,gumpalan=[]),popup=[layar('daging',-.1,T+.05,'daging','Rio Widjanarko',fokus=[.5,.5]),stiker('BOLEH|ICIP DULU!',c1-.1,T-c1-.42,x=540,y=478,fs='50|70',warna='krem|kuning',rot=-.04),
-  kata(c1,T-.42,'arz homedecor','bebas memilih dan boleh diicipin dulu kalo ga manis boleh ditukar',[('boleh diicipin dulu',c2-.1),('kalo ga manis boleh ditukar',c3)],1190,'emas',ekor=False)])
+s('icip').update(judul=None,pil=[],peta=dict(lon=P[0],lat=P[1],zoom=15,gumpalan=[]),popup=[layar('daging',-.1,T+.05,'daging','PENGULAS 2',fokus=[.5,.5]),stiker('BOLEH|ICIP DULU!',c1-.1,T-c1-.42,x=540,y=478,fs='50|70',warna='krem|kuning',rot=-.04),
+  kata(c1,T-.42,'PENGULAS 3','bebas memilih dan boleh diicipin dulu kalo ga manis boleh ditukar',[('boleh diicipin dulu',c2-.1),('kalo ga manis boleh ditukar',c3)],1190,'emas',ekor=False)])
 # 4. jangan kesiangan
 T=l('siang'); d1,d2,d3,d4=tk('siang','kesiangan',.7),tk('siang','ada',1.7),tk('siang','jam',2.5),tk('siang','montongnya',3.5); d5=tk('siang','habis.',4.3)
-s('siang').update(judul=None,pil=[],peta=dict(lon=P[0],lat=P[1],zoom=15,gumpalan=[]),popup=[layar('palet',-.1,T+EKOR+.6,'tempat','Rio Widjanarko',fokus=[.5,.5]),stiker('JANGAN|KESIANGAN!',d1-.25,T+EKOR-d1+.4,x=540,y=478,fs='54|70',warna='krem|merah',rot=-.04),
-  kata(d2,T+EKOR+.3,'Alex Jaya','baru jam 2 siang montongnya dah habis semua!',[('jam 2 siang',d3),('montongnya dah habis semua!',d4)],1140,'merah',ekor=False),stiker('BUKA JAM 09.00',d5+.1,T+EKOR-d5,x=540,y=1372,fs=50,warna='hijau',rot=-.02)])
+s('siang').update(judul=None,pil=[],peta=dict(lon=P[0],lat=P[1],zoom=15,gumpalan=[]),popup=[layar('palet',-.1,T+EKOR+.6,'tempat','PENGULAS 2',fokus=[.5,.5]),stiker('JANGAN|KESIANGAN!',d1-.25,T+EKOR-d1+.4,x=540,y=478,fs='54|70',warna='krem|merah',rot=-.04),
+  kata(d2,T+EKOR+.3,'PENGULAS 4','baru jam 2 siang montongnya dah habis semua!',[('jam 2 siang',d3),('montongnya dah habis semua!',d4)],1140,'merah',ekor=False),stiker('BUKA JAM 09.00',d5+.1,T+EKOR-d5,x=540,y=1372,fs=50,warna='hijau',rot=-.02)])
 # kamera
 kunci(0,TENGAH,46,20,-14); kunci(ujung('hook',-.55),TENGAH,42,22,-8); M=tt('tempat',.55); kunci(M-.35,P,3.0,46,6,'inCubic',fov=60); kunci(M,P,DP,50,10,'outCubic'); kunci(ujung('tempat'),P,DP,50,26); kunci(ujung('icip'),P,DP,50,40); kunci(ujung('siang',EKOR),P,DP,50,58)
 for q in KAM:
