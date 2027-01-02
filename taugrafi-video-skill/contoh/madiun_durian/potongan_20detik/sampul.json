@@ -1,0 +1,5 @@
+{"sinar_warna":["#ffe9a0","#e0862a","#5a2606","rgba(90,40,6,0.40)"],"pusat_sinar":1150,
+"lencana":"GUDANG DURIAN MADDING","lencana_y":285,
+"baris":[{"teks":"BELI DURIAN","warna":"krem","fs":190,"y":430},{"teks":"DAPAT NOMOR","warna":"oranye","fs":170,"y":590},{"teks":"438!","warna":"merah","fs":235,"y":822}],
+"bulat":[{"gambar":"foto/antre.jpg","x":540,"y":1290,"r":285,"warna":"#ffb400","bintang":"4,8","fokus":[0.5,0.5],"zoom":1.0}],
+"stiker":[{"teks":"TURI, SLEMAN","warna":"hijau","fs":110,"x":540,"y":1672,"rot":-0.03,"lebar":760}]}
