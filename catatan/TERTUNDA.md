@@ -5,7 +5,7 @@ Diperbarui 2 Januari 2027.
 **Menunggu jawaban atau bahan darimu**
 - Jogja ke Bangkok: izin pemilik reel untuk potongan videonya sebelum diunggah. Videonya sudah final; kalau tidak dapat izin, potongannya diganti foto.
 - Kota 3D dari 600 m: masuk tetap ke gaya 16, atau tetap pilihan.
-- Video sarapan Jogja: dilanjutkan dengan kamera 600 m atau tidak.
+- Video sarapan Jogja: **ditunda, "jangan dulu"** (2 Januari 2027). Jangan dikerjakan atau ditanyakan lagi sampai user memintanya.
 - Cek fakta sarapan Jogja, sudah dicari di web 2 Januari 2027 (kuota SearchApi habis, Google Maps belum terbaca):
   - Lupis Mbah Satinem: **Senin libur, cocok** (RRI, Telkomsel, Liputan6), juga libur selama Ramadan. Popmama menulis buka tiap hari.
   - SGPC Bu Wiryo: **belum pasti**, sumber terbagi antara buka 06.30 dan 07.00. Kalimat "Buka setengah tujuh" perlu diganti atau dicek ke warungnya.
