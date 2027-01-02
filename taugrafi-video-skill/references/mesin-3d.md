@@ -146,7 +146,7 @@ Fungsi `terbang`, `putar`, `ke` di `contoh/klaten_18_lapak/buat_storyboard.py`:
 - Gambar baru: buat dengan AI (latar putih polos, benda utuh di tengah), hapus latarnya, ekspor PNG transparan, lalu `python3 alat/stiker_potong.py`.
 - Stiker bisa tersentak saat diketuk: `gambar_isi[].ketuk: [detik, …]` (ikut berbunyi).
 - **Sampul/thumbnail**: `node alat/sangar/sampul.mjs sampul.json keluar.png` (1080x1920, huruf kartun yang sama; judul otomatis muat). Contoh: `contoh/wonogiri_durian/sampul.json`, `contoh/semarang_durian/sampul.json`. Isi penting di y 250–1670 supaya tidak terpotong di halaman profil.
-- `peta.penanda.<nama>.tanpa_label_sampai` (detik video): label pin disembunyikan dulu, untuk titik kejutan.
+- `peta.penanda.<nama>.tanpa_label_sampai` (detik video): label pin disembunyikan dulu, untuk titik kejutan. `tanpa_label_antara: [[dari, sampai]]`: label kecil pin disembunyikan di rentang itu, misalnya supaya nama tempat tidak muncul di bawah ulasan yang mengeluh.
 
 ## Area menyala (`peta.area`): kecamatan berwarna di dalam kabupaten
 User menolak draf yang wilayahnya tidak menyala. Video daftar tempat **wajib** punya dua lapis: kabupaten (garis batas digambar, tirai naik, isi keemasan, luar meredup)
