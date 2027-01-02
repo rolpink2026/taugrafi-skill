@@ -376,3 +376,7 @@ Disalin dari chat, urut waktu (UTC). Kunci API, nomor HP, email, alamat folder k
 - **[322]** Mayanlah walau pas nampilin video bagian bawah kok hitam, blur yang belakangnya map aja mungkin
 - **[323]** Sekalian VOnya juga saja khan?
 - **[324]** Apakah semua sudah dicommit? Jadi saat saya pindah sesi masih aman, bisa lanjut semua yang ada di sini, semua catatan dari sini? Kamu harus bikin lho kalau belum
+
+## 2027-01-02
+
+- **[325]** baca folder catatan dulu, lalu lanjutkan yang tertunda
